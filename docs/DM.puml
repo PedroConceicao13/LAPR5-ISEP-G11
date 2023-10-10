@@ -6,85 +6,131 @@ skinparam linetype ortho
 hide methods
 hide circle
 
-class RobIsep <<root>>{
-
+package "ROBOT" <<aggregate>> {
+    class RobIsep <<root>>{
+        - serialNumber
+        - code
+        - nickname
  }
-
-package EDIFICIO <<aggregate>>{
-
-class Edificio <<root>>{
-- nome
 }
 
-class Piso {
-- numero
-- dimensoes
+package Building <<aggregate>>{
 
-}
+    class Building <<root>>{
+        - name
+        - lengthMax
+        - widthMax
+    }
 
-class Sala {
-- numero
-- posicaoCantoNO
-- dimensao
-}
+    class Lift {
+    - position
+    - orientation
+    }
 
-class Porta {
--posicao
--orientacao
 
 }
 
-class Elevador {
-- posicao
-- orientacao
+package Floor <<aggregate>>{
+
+    class Floor <<root>> {
+    - number
+    - length
+    - width
+    }
+
+    class BuildingConnection{
+    }
+}
+
+package Room <<aggregate>>{
+
+    class Room <<root>> {
+    - number
+    /' positionCantoNO '/
+    - length
+    - width
+    }
+
+    class Door {
+    - position
+    - orientation
+    }
 
 }
 
-class Passagens{
-- posicao
--
-}
-}
 package USER <<aggregate>>{
 
-class AdministradorSistema{
+    class SystemAdmin{
+    }
+
+    class FleetManager{
+    }
+
+    class CampusManager{
+    }
+
+    class Utente{
+    }
+
+    /'enum TipoUtente{
+        + aluno
+        + docente
+        + funcionario
+    } '/
+
+    class Student{
+    }
+
+    class Teacher{
+    }
+
+    class Employee{
+    }
+    
+
+    class TaskManager{
+    }
+
 }
 
-class GestorFrotas{
+package TarefaVigilância <<aggregate>>{
+
+    class SurveillanceTask <<root>>{
+        - phoneNumberSOS
+    }
 }
 
-class GestorCampus{
-}
+    package DeliveryTask <<aggregate>>{
 
-class Utente{
-}
-
-class Aluno{
-}
-
-class Docente{
-}
-
-class Funcionario{
-}
-}
-
-package TAREFA <<aggregate>>{
-
-class Tarefa {
-}
-
-enum TipoTarefa{
-+ vigilancia
-+ limpeza
-+ entrega
+    class DeliveryTask  <<root>>{
+        - pickUpName
+        - pickUpContact
+        - deliveryName
+        - deliveryContact
+        - confirmationCode
+        - description
+    }
 
 }
 
-Edificio "1" -- "*" Piso
-Piso "1" -- "*" Sala
-Sala "1" -- "1" Porta
-Piso "1" -- "1..*" Elevador
+
+Building "1" --- "*" Floor : contains >
+Building "1" --- "1..*" Lift : has > 
+Floor "1" --- "*" Room : has > 
+Floor "1" --- "1..*" BuildingConnection : has >
+Room "1" --- "1" Door : has >
+SurveillanceTask "1" --- "1" Building : surveills >
+SurveillanceTask "1" --- "1..*" Floor : surveills >
+DeliveryTask "1" --- "2" Room : operates >
+FleetManager "1" --- "1..*" RobIsep : manages >
+CampusManager "1" --- "1..*" Building : manages >
+BuildingConnection "*" --- "2" Building : connects >
+TaskManager "1" --- "1..*" DeliveryTask : manages >
+TaskManager "1" --- "1..*" SurveillanceTask : manages >
+
+
+
+
 
 
 

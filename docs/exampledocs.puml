@@ -1,0 +1,327 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide methods
+hide circle
+
+package USER <<aggregate>> {
+    class User <<root>> <<entity>> {
+        - shortName
+    }
+
+    enum "Status" as UserStatus <<enum>> {
+        + ENABLED
+        + DISABLED
+    }
+
+    class Email <<value object>> {
+        - address
+    }
+
+    class Password <<value object>> {
+        - password
+    }
+
+
+    class NIF <<value object>> {
+        - number
+    }
+
+
+    class BirthDate <<value object>> {
+        - date
+    }
+
+    class Name <<value object>> {
+        - firstName
+        - lastName
+    }
+}
+
+class Role
+
+class Manager {
+}
+
+package TEACHER <<aggregate>> {
+    class Teacher <<root>> <<entity>> {
+    }
+
+
+    class Acronym <<value object>>
+}
+
+class TeacherInCharge {
+}
+
+package STUDENT <<aggregate>> {
+    class Student <<root>> <<entity>> {
+    }
+
+
+    class MechanographicNumber <<value object>> <<automatically generated>>
+
+}
+
+package GRADE <<aggregate>> {
+    class Grade <<root>> <<entity>> {
+
+    }
+}
+
+package COURSE <<aggregate>> {
+    class Course <<root>> <<entity>> {
+        - id <<unique>> <<automatically generated>>
+        - name <<unique>>
+        - description
+        - minStudents
+        - maxStudents
+        - remainingVacancies
+        - teacher
+        - teacherInCharge
+    }
+
+
+
+    enum CourseStatus <<enum>> {
+        + CLOSE
+        + OPEN
+        + CLOSED
+        + ENROLL
+        + IN_PROGRESS
+    }
+}
+package ENROLLMENT <<aggregate>> {
+    class Enrollment <<root>> <<entity>> {
+        - id <<unique>> <<automatically generated>>
+    }
+
+    enum EnrollmentStatus <<enum>> {
+        + PENDING
+        + APPROVED
+        + REJECTED
+    }
+}
+
+class Schedule <<entity>> {
+
+}
+
+package CLASS <<aggregate>> {
+    class "Class" <<root>> <<entity>> {
+        - title <<unique>>
+    }
+
+    class Duration <<value object>>
+
+    class "Date" as ClassDate <<value object>>
+}
+
+package EXAM <<aggregate>> {
+    class Exam <<root>> <<entity>> {
+        - title <<unique>>
+    }
+
+    class OpenDate <<value object>>
+    class CloseDate <<value object>>
+
+    class ExamGrade <<entity>>{
+
+    }
+
+    class Specification <<value object>> {
+
+    }
+
+    class GrammarValidationService <<service>> {
+        + validate
+    }
+
+    class ExamInterpreter <<service>> {
+        + interpret
+    }
+}
+
+package FORMATIVEEXAM <<aggregate>> {
+    class FormativeExam <<root>> <<entity>> {
+        - title <<unique>>
+        - headerDescription
+        - numQuestions
+
+    }
+
+    class QuestionType<<valueObject>>
+
+    class SectionDescripitions <<value object>>
+
+
+
+
+
+
+
+}
+
+package SHARED_BOARD <<aggregate>> {
+    class SharedBoard <<root>> <<entity>> {
+        - title <<unique>>
+    }
+
+    class Line <<value object>> {
+        - title
+        - id
+    }
+
+    class Column <<value object>> {
+        - title
+        - id
+    }
+}
+
+package LOG <<aggregate>> {
+    class Log <<root>> <<entity>> {
+        - id <<unique>> <<automatically generated>>
+        - update
+    }
+}
+
+package POST-IT <<aggregate>> {
+    class Cell <<root>> <<entity>>{
+
+    }
+
+    class Content <<value object>> {
+
+    }
+
+    class TextContent {
+
+    }
+
+    class ImageContent {
+
+    }
+}
+
+class Invite <<entity>> {
+
+}
+
+class InviteStatus <<enum>> {
+    + PENDING
+    + ACCEPTED
+    + REJECTED
+}
+
+package MEETING <<aggregate>> {
+    class Meeting <<root>> <<entity>> {
+
+    }
+
+    class "<<value object>>\nDate" as MeetingDate
+    class "<<value object>>\nDuration" as MeetingDuration
+
+}
+
+User --> "1" Name
+User --> "1" Email
+User --> "1" Password
+User --> "1" UserStatus
+User --> "1" NIF
+User --> "1" BirthDate
+User "1" -- "0...*" Course : participates in >
+
+User -left> "1" Role : has >
+Role <|-- Teacher
+Role <|-- Student
+Role <|-- Manager
+
+Teacher --> "1" Acronym
+
+Student --> "1" MechanographicNumber
+Student "1" -- "*" Grade : has >
+
+Grade "1" -- "1" Course : refers to >
+
+Course --> "1" CourseStatus
+
+Enrollment --> "1" EnrollmentStatus
+
+Class --> "1" Duration
+Class --> "1" ClassDate
+
+'relationships
+
+Manager "1" -- "*" User : manages >
+Manager "1" -- "*" Course : manages >
+Manager "1" -- "*" Enrollment : manages >
+
+Teacher "1" -up- "*" Exam : creates >
+Student "*" -up- "1" Exam : takes >
+Course "1" -- "0..*" Exam : related to <
+
+User "1" - "*" SharedBoard : owns >
+
+SharedBoard --> "1..20" Line
+SharedBoard --> "1..10" Column
+
+SharedBoard "1" - "*" Log : is logged >
+
+Course "1" - "*" Class : has >
+Course "*" - "*" Teacher : teaches <
+
+Enrollment "*" -- "1" Course : relative to >
+Student "*" -- "*" Enrollment : requests >
+User "1" -- "0...*" Enrollment : can have >
+
+Student "*" -- "*" Class : participates in >
+
+Teacher "1" - "*" Schedule : makes >
+Schedule "1" - "1" Class : is for >
+
+Teacher "1" -- "0..1" TeacherInCharge : is <
+Course "*" -- "1" TeacherInCharge : has >
+
+FormativeExam -> "1" QuestionType
+
+FormativeExam -> "1" SectionDescripitions
+FormativeExam --> "1" Course : related to >
+
+Exam -> "1" ExamGrade
+
+Exam -> "1" OpenDate
+Exam --> "1" CloseDate
+
+Exam --> "1" Specification
+
+GrammarValidationService .up.> "1" Specification
+ExamInterpreter .up.> "1" Specification
+
+Cell "1" -up- "1" Line : is in >
+Cell "1" -up- "1" Column : is in >
+
+Cell --> "1" Content
+
+TextContent -up-|> Content
+ImageContent -up-|> Content
+
+Grade "1" -- "1..*" ExamGrade : is calculated with >
+
+User "1" -- "*" Meeting : schedules >
+User "*" - "*" Meeting : participates >
+
+User "*" - "*" Invite : receives >
+Meeting "1" -up- "*" Invite : refers to <
+Meeting --> "1" MeetingDate
+Meeting --> "1" MeetingDuration
+
+Invite -left> "1" InviteStatus
+
+note "Must be referent to the same Course" as GradeNote
+
+GradeNote . Grade
+GradeNote .. ExamGrade
+
+@enduml
