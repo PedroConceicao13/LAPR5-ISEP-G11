@@ -1,0 +1,92 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide methods
+hide circle
+
+class RobIsep <<root>>{
+
+ }
+
+package EDIFICIO <<aggregate>>{
+
+class Edificio <<root>>{
+- nome
+}
+
+class Piso {
+- numero
+- dimensoes
+
+}
+
+class Sala {
+- numero
+- posicaoCantoNO
+- dimensao
+}
+
+class Porta {
+-posicao
+-orientacao
+
+}
+
+class Elevador {
+- posicao
+- orientacao
+
+}
+
+class Passagens{
+- posicao
+-
+}
+}
+package USER <<aggregate>>{
+
+class AdministradorSistema{
+}
+
+class GestorFrotas{
+}
+
+class GestorCampus{
+}
+
+class Utente{
+}
+
+class Aluno{
+}
+
+class Docente{
+}
+
+class Funcionario{
+}
+}
+
+package TAREFA <<aggregate>>{
+
+class Tarefa {
+}
+
+enum TipoTarefa{
++ vigilancia
++ limpeza
++ entrega
+
+}
+
+Edificio "1" -- "*" Piso
+Piso "1" -- "*" Sala
+Sala "1" -- "1" Porta
+Piso "1" -- "1..*" Elevador
+
+
+
+
+@enduml
