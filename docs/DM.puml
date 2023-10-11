@@ -38,7 +38,11 @@ package Floor <<aggregate>>{
     - width
     }
 
-    class BuildingConnection{
+}
+
+package BuildingConnection <<aggregate>>{
+
+    class BuildingConnection <<root>> {
     }
 }
 
