@@ -1,4 +1,5 @@
-@startuml
+"@startuml Domain Model"
+Title Domain Model
 'https://plantuml.com/class-diagram
 
 skinparam packageStyle rectangle
