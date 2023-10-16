@@ -29,6 +29,7 @@ export default class BuildingController implements IBuildingController {
         }
     };
 
+    // For commit identification purposes only
     public async getBuildings(req: Request, res: Response, next: NextFunction){
         try{
             const buildingOrError = await this.buildingServiceInstance.getBuildings() as Result<Array<IBuildingDTO>>;

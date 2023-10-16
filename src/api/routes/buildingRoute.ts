@@ -33,7 +33,7 @@ export default (app: Router) => {
       })
 
       // There is no need to validate the request body, since it is empty
-
+      // For commit identification purposes only
       route.get('', (req, res, next) => {
         ctrl.getBuildings(req, res, next);
       })
