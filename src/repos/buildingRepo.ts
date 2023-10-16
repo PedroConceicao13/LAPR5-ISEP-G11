@@ -69,6 +69,7 @@ export default class BuildingRepo implements IBuildingRepo{
         }
     }
 
+    // For commit identification purposes only
     public async findAll(): Promise<Array<Building>> {
         
         const buildingRecord = await this.buildingSchema.find();

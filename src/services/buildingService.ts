@@ -13,6 +13,7 @@ export default class BuildingService implements IBuildingService {
         @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo
     ){}
 
+    // For commit identification purposes only
     public async getBuilding( buildingId: string): Promise<Result<IBuildingDTO>> {
         try{
             const building = await this.buildingRepo.findByDomainId(buildingId);
