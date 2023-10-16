@@ -120,7 +120,7 @@ package TarefaVigilância <<aggregate>>{
 
 
 Building "1" --- "*" Floor : contains >
-Building "1" --- "1..*" Lift : has > 
+Building "1" --- "1" Lift : has > 
 Floor "1" --- "*" Room : has > 
 Floor "1" --- "1..*" BuildingConnection : has >
 Room "1" --- "1" Door : has >
@@ -130,6 +130,9 @@ DeliveryTask "1" --- "2" Room : operates >
 FleetManager "1" --- "1..*" RobIsep : manages >
 CampusManager "1" --- "1..*" Building : manages >
 BuildingConnection "*" --- "2" Building : connects >
+
+TaskManager "1" --- "1..*" Tasks : 
+
 TaskManager "1" --- "1..*" DeliveryTask : manages >
 TaskManager "1" --- "1..*" SurveillanceTask : manages >
 
