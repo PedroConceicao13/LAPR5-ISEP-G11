@@ -8,6 +8,8 @@ import config from "../../../config";
 
 const route = Router();
 
+//http://localhost:4000/api/buildings
+
 export default (app: Router) => {
     app.use("/buildings", route);
 
@@ -16,9 +18,11 @@ export default (app: Router) => {
     route.post('',
         celebrate({
             body: Joi.object({
-                name: Joi.string().required(),
+                buildingCode: Joi.string().required() && Joi.string().max(5).required(),
+                name: Joi.string().required() && Joi.string().max(50).required(),
                 maxLength: Joi.number().required(),
-                maxWidth: Joi.number().required()
+                maxWidth: Joi.number().required(),
+                description: Joi.string().required() && Joi.string().max(255).required()
             })
         }),
       (req, res, next) =>
@@ -26,5 +30,11 @@ export default (app: Router) => {
       {
         console.log(req.body); // For debugging purposes
         ctrl.createBuilding(req,res,next);
+      })
+
+      // There is no need to validate the request body, since it is empty
+
+      route.get('', (req, res, next) => {
+        ctrl.getBuildings(req, res, next);
       })
 };

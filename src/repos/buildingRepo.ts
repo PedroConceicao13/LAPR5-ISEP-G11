@@ -68,4 +68,16 @@ export default class BuildingRepo implements IBuildingRepo{
             return null;
         }
     }
+
+    public async findAll(): Promise<Array<Building>> {
+        
+        const buildingRecord = await this.buildingSchema.find();
+
+        if(buildingRecord === null){
+            return null;
+        }
+        else{
+            return buildingRecord.map((item) => BuildingMap.toDomain(item));
+        }
+    }
 }
