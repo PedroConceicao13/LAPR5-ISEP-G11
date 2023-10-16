@@ -12,9 +12,11 @@ export class BuildingMap extends Mapper<Building> {
 
     public static toDTO(building: Building): IBuildingDTO{
         return{
+            buildingCode: building.buildingCode,
             name: building.name,
             maxLength: building.maxLength,
-            maxWidth: building.maxWidth
+            maxWidth: building.maxWidth,
+            description: building.description
         } as IBuildingDTO;
     }
 
@@ -32,9 +34,11 @@ export class BuildingMap extends Mapper<Building> {
     public static toPersistence (building: Building): any {
         return{
             domainId: building.id.toString(),
+            buildingCode : building.buildingCode,
             name: building.name,
             maxLength: building.maxLength,
-            maxWidth: building.maxWidth
+            maxWidth: building.maxWidth,
+            description: building.description
         }
     }
 }

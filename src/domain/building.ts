@@ -7,9 +7,11 @@ import { BuildingId } from "./buildingId";
 import IBuildingDTO from "../dto/IBuildingDTO";
 
 interface BuildingProps {
-    name: string;
+    buildingCode: string;
+    name?: string;
     maxLength: number;
     maxWidth: number;
+    description?: string;
 }
 
 export class Building extends AggregateRoot<BuildingProps> {
@@ -21,11 +23,25 @@ export class Building extends AggregateRoot<BuildingProps> {
         return new BuildingId(this.buildingId.toValue());
     }
 
-    get name (): string {
+    get buildingCode (): string {
+        return this.props.buildingCode;
+    }
+
+    set buildingCode ( value: string) {
+        if(!value || value.length > 5 || !/^[\w\s]+$/.test(value)){
+            throw new Error('Invalid building code');
+        }
+        this.props.buildingCode = value;
+    }
+
+    get name (): string | undefined {
         return this.props.name;
     }
 
-    set name ( value: string) {
+    set name ( value: string | undefined) {
+        if(value && (value.length > 50 || !/^[\w\s]+$/.test(value))){
+            throw new Error('Invalid name');
+        }
         this.props.name = value;
     }
 
@@ -44,19 +60,33 @@ export class Building extends AggregateRoot<BuildingProps> {
     set maxWidth ( value: number) {
         this.props.maxWidth = value;
     }
+
+    get description (): string {
+        return this.props.description;
+    }
+
+    set description ( value: string) {
+        if(!value || value.length > 255){
+            throw new Error('Invalid description');
+        }
+        this.props.description = value;
+    }
+
     private constructor (props: BuildingProps, id?: UniqueEntityID) {
         super(props, id);
     }
 
     public static create (buildingDTO: IBuildingDTO, id?: UniqueEntityID): Result<Building> {
+        const buildingCode = buildingDTO.buildingCode;
         const name = buildingDTO.name;
         const maxLength = buildingDTO.maxLength;
         const maxWidth = buildingDTO.maxWidth;
+        const description = buildingDTO.description;
 
         if (!!name === false || name.length === 0) {
             return Result.fail<Building>('Must provide a building name')
         } else {
-            const building = new Building({ name, maxLength, maxWidth }, id);
+            const building = new Building({ buildingCode ,name, maxLength, maxWidth, description }, id);
             return Result.ok<Building>( building )
         }
     }
