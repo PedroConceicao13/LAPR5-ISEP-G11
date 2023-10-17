@@ -18,11 +18,11 @@ export default (app: Router) => {
     route.post('',
         celebrate({
             body: Joi.object({
-                buildingCode: Joi.string().required() && Joi.string().max(5).required(),
-                name: Joi.string().required() && Joi.string().max(50).required(),
+                buildingCode: Joi.string().max(5).required(),
+                name: Joi.string().max(50).required(),
                 maxLength: Joi.number().required(),
                 maxWidth: Joi.number().required(),
-                description: Joi.string().required() && Joi.string().max(255).required()
+                description: Joi.string().max(255).required()
             })
         }),
       (req, res, next) =>

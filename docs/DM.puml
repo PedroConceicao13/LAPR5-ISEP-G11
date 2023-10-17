@@ -131,8 +131,7 @@ FleetManager "1" --- "1..*" RobIsep : manages >
 CampusManager "1" --- "1..*" Building : manages >
 BuildingConnection "*" --- "2" Building : connects >
 
-TaskManager "1" --- "1..*" Tasks : 
-
+TaskManager "1" --- "1..*" Tasks : manages >
 TaskManager "1" --- "1..*" DeliveryTask : manages >
 TaskManager "1" --- "1..*" SurveillanceTask : manages >
 

@@ -47,7 +47,8 @@ export default class BuildingRepo implements IBuildingRepo{
 
                 return BuildingMap.toDomain(buildingCreated);
             } else {
-                buildingDocument.name = building.name;
+                console.log(buildingDocument.buildingCode);
+                buildingDocument.buildingCode = building.buildingCode;
                 await buildingDocument.save();
 
                 return building;
