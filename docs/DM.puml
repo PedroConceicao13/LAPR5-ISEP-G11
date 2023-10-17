@@ -8,19 +8,23 @@ hide methods
 hide circle
 
 package "ROBOT" <<aggregate>> {
-    class RobIsep <<root>>{
-        - serialNumber
-        - code
-        - nickname
+    class Robot <<root>>{
+        - robotType
+        - brand
+        - model
  }
 }
 
 package Building <<aggregate>>{
 
     class Building <<root>>{
+        - buildingCode
         - name
         - lengthMax
         - widthMax
+        - description
+        - minFloors
+        - maxFloors
     }
 
     class Lift {
@@ -127,7 +131,7 @@ Room "1" --- "1" Door : has >
 SurveillanceTask "1" --- "1" Building : surveills >
 SurveillanceTask "1" --- "1..*" Floor : surveills >
 DeliveryTask "1" --- "2" Room : operates >
-FleetManager "1" --- "1..*" RobIsep : manages >
+FleetManager "1" --- "1..*" Robot : manages >
 CampusManager "1" --- "1..*" Building : manages >
 BuildingConnection "*" --- "2" Building : connects >
 
