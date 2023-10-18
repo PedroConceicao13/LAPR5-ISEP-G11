@@ -1,5 +1,5 @@
 import {Repo} from "../../core/infra/Repo";
-import {Floor} from "../../domain/Floor";
+import {Floor} from "../../domain/floor";
 import {FloorId} from "../../domain/floorId";
 
 export default interface IFloorRepo extends Repo<Floor> {

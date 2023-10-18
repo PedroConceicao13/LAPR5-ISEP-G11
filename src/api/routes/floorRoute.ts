@@ -16,6 +16,7 @@ export default (app: Router) => {
     route.post('',
         celebrate({
             body: Joi.object({
+                name : Joi.string().required(),
                 floorNumber: Joi.number().required(),
                 length: Joi.number().required(),
                 width: Joi.number().required()

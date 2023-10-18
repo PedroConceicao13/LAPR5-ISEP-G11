@@ -44,7 +44,7 @@ export default class FloorRepo implements IFloorRepo{
 
                 return FloorMap.toDomain(floorCreated);
             } else {
-                floorDocument.name = floor.floorNumber.toString();
+                floorDocument.name = floor.name;
                 await floorDocument.save();
 
                 return floor;
