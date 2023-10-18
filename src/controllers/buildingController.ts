@@ -28,4 +28,20 @@ export default class BuildingController implements IBuildingController {
             return next(e);
         }
     };
+
+    // For commit identification purposes only
+    public async getBuildings(req: Request, res: Response, next: NextFunction){
+        try{
+            const buildingOrError = await this.buildingServiceInstance.getBuildings() as Result<Array<IBuildingDTO>>;
+
+            if(buildingOrError.isFailure){
+                return res.status(404).send();
+            }
+
+            const buildingDTO = buildingOrError.getValue();
+            return res.json( buildingDTO ).status(200);
+        } catch (e){
+            return next(e);
+        }
+    }
 } 

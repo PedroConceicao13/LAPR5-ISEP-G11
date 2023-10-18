@@ -4,9 +4,11 @@ import mongoose from "mongoose";
 const BuildingSchema = new mongoose.Schema(
     {
         domainId: {type : String, unique: true},
-        name: {type : String, unique: true},
+        buildingCode: {type : String, unique: true},
+        name: {type : String},
         maxLength: {type : Number},
-        maxWidth: {type : Number}
+        maxWidth: {type : Number},
+        description: {type : String}
     },
     {
         timestamps: true

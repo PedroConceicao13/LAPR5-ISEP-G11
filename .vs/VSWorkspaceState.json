@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\api",
+    "\\src\\api\\middlewares",
+    "\\src\\api\\routes"
+  ],
+  "SelectedNode": "\\src\\api\\routes\\roleRoute.ts",
+  "PreviewInSolutionExplorer": false
+}

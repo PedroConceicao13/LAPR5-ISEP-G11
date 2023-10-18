@@ -47,7 +47,8 @@ export default class BuildingRepo implements IBuildingRepo{
 
                 return BuildingMap.toDomain(buildingCreated);
             } else {
-                buildingDocument.name = building.name;
+                console.log(buildingDocument.buildingCode);
+                buildingDocument.buildingCode = building.buildingCode;
                 await buildingDocument.save();
 
                 return building;
@@ -66,6 +67,19 @@ export default class BuildingRepo implements IBuildingRepo{
         }
         else{
             return null;
+        }
+    }
+
+    // For commit identification purposes only
+    public async findAll(): Promise<Array<Building>> {
+        
+        const buildingRecord = await this.buildingSchema.find();
+
+        if(buildingRecord === null){
+            return null;
+        }
+        else{
+            return buildingRecord.map((item) => BuildingMap.toDomain(item));
         }
     }
 }

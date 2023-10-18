@@ -6,7 +6,6 @@ import IBuildingRepo from '../services/IRepos/IBuildingRepo';
 import IBuildingService from './IServices/IBuildingService';
 import { Result } from "../core/logic/Result";
 import { BuildingMap } from "../mappers/BuildingMap";
-import { emit } from 'process';
 
 @Service()
 export default class BuildingService implements IBuildingService {
@@ -14,6 +13,7 @@ export default class BuildingService implements IBuildingService {
         @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo
     ){}
 
+    // For commit identification purposes only
     public async getBuilding( buildingId: string): Promise<Result<IBuildingDTO>> {
         try{
             const building = await this.buildingRepo.findByDomainId(buildingId);
@@ -45,6 +45,24 @@ export default class BuildingService implements IBuildingService {
             const buildingDTOResult = BuildingMap.toDTO( buildingResult) as IBuildingDTO;
             return Result.ok<IBuildingDTO>(buildingDTOResult)
         } catch (e){
+            throw e;
+        }
+    }
+
+    public async getBuildings(): Promise<Result<Array<IBuildingDTO>>>{
+        try{
+            const buildings = await this.buildingRepo.findAll();
+            
+            const buildingsDTO: Array<IBuildingDTO> = [];
+
+            buildings.forEach( building => {
+                buildingsDTO.push(BuildingMap.toDTO(building) as IBuildingDTO);
+            });
+
+            return Result.ok<Array<IBuildingDTO>>(buildingsDTO);
+        }
+
+        catch (e){
             throw e;
         }
     }
