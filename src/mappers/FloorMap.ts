@@ -4,7 +4,7 @@ import { Document, Model } from 'mongoose';
 import { IFloorPersistence } from '../dataschema/IFloorPersistence';
 
 import IFloorDTO from "../dto/IFloorDTO";
-import { Floor } from "../domain/Floor";
+import { Floor } from "../domain/floor";
 
 import { UniqueEntityID} from "../core/domain/UniqueEntityID";
 
@@ -12,6 +12,7 @@ import { UniqueEntityID} from "../core/domain/UniqueEntityID";
 export class FloorMap extends Mapper<Floor> {
     public static toDTO(floor: Floor): IFloorDTO{
         return{
+            name: floor.name,
             floorNumber: floor.floorNumber,
             length: floor.length,
             width: floor.width
@@ -32,6 +33,7 @@ export class FloorMap extends Mapper<Floor> {
     public static toPersistence (floor: Floor): any {
         return{
             domainId: floor.id.toString(),
+            name: floor.name,
             floorNumber: floor.floorNumber,
             length: floor.length,
             width: floor.width
