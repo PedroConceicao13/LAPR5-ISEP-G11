@@ -1,5 +1,5 @@
-"@startuml Domain Model"
-Title Domain Model
+"@startuml"
+
 'https://plantuml.com/class-diagram
 
 skinparam packageStyle rectangle
@@ -7,12 +7,22 @@ skinparam linetype ortho
 hide methods
 hide circle
 
-package "ROBOT" <<aggregate>> {
+package "Robot" <<aggregate>> {
     class Robot <<root>>{
-        - robotType
-        - brand
-        - model
+        - designation
+        - serialNumber
+        - status
  }
+}
+
+package "RobotType" <<aggregate>> {
+    class RobotType <<root>>{
+        - brand 
+        - model
+        - designation
+        - taskType
+    }
+
 }
 
 package Building <<aggregate>>{
@@ -28,8 +38,6 @@ package Building <<aggregate>>{
     }
 
     class Lift {
-    - position
-    - orientation
     }
 
 
@@ -41,6 +49,7 @@ package Floor <<aggregate>>{
     - number
     - length
     - width
+    - description
     }
 
 }
@@ -58,6 +67,7 @@ package Room <<aggregate>>{
     /' positionCantoNO '/
     - length
     - width
+    - description
     }
 
     class Door {
@@ -102,7 +112,7 @@ package USER <<aggregate>>{
 
 }
 
-package TarefaVigilância <<aggregate>>{
+package SurveillanceTask <<aggregate>>{
 
     class SurveillanceTask <<root>>{
         - phoneNumberSOS
