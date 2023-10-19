@@ -1,7 +1,10 @@
+import buildingSchema from "../persistence/schemas/buildingSchema";
+
 export interface IFloorPersistence {
     domainId: string;
-    name: string;
     floorNumber: number;
     length: number;
     width: number;
+    buildingCode: string;
+    description: string;
 }
