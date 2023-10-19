@@ -7,6 +7,8 @@ import IFloorService from './IServices/IFloorService';
 import { Result } from "../core/logic/Result";
 import { FloorMap } from "../mappers/FloorMap";
 import { emit } from 'process';
+import IBuildingRepo from './IRepos/IBuildingRepo';
+
 
 @Service()
 export default class FloorService implements IFloorService {

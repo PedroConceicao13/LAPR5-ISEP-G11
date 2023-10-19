@@ -8,11 +8,13 @@ import IFloorDTO from "../dto/IFloorDTO";
 
 
 
+
 interface FloorProps {
-    name : string;
     floorNumber : number;
     length : number;
     width : number;
+    buildingCode : string;
+    description?: string;
 }
 
 export class Floor extends AggregateRoot<FloorProps> {
@@ -22,12 +24,7 @@ export class Floor extends AggregateRoot<FloorProps> {
     get floorId (): FloorId {
         return new FloorId(this.floorId.toValue());
     }
-    get name (): string {
-        return this.props.name;
-    }
-    set name (value: string) {
-        this.props.name = value;
-    }
+   
     get floorNumber(): number {
         return this.props.floorNumber;
     }
@@ -46,14 +43,32 @@ export class Floor extends AggregateRoot<FloorProps> {
     set width(value: number) {
         this.props.width = value;
     }
+   
+    get buildingCode(): string {
+        return this.props.buildingCode;
+    }
+
+    set buildingCode(value: string) {
+        this.props.buildingCode = value;
+    }
+
+    get description(): string {
+        return this.props.description;
+    }
+
+    set description(value: string) {
+        this.props.description = value;
+    }
+
     private constructor (props: FloorProps, id?: UniqueEntityID) {
         super(props, id);
     }
     public static create (floorDTO: IFloorDTO, id?: UniqueEntityID): Result<Floor> {
-        const name = floorDTO.name;
         const floorNumber = floorDTO.floorNumber;
         const length = floorDTO.length;
         const width = floorDTO.width;
+        const buildingCode = floorDTO.buildingCode;
+        const description = floorDTO.description;
 
         if (!!floorNumber === false || floorNumber <= 0) {
             return Result.fail<Floor>('Must provide a floor number')
@@ -63,7 +78,7 @@ export class Floor extends AggregateRoot<FloorProps> {
         else if (!!width === false || width <= 0) {
             return Result.fail<Floor>('Must provide a floor width')
         } else {
-            const floor = new Floor({ name,floorNumber, length, width }, id);
+            const floor = new Floor({floorNumber, length, width, buildingCode, description}, id);
             return Result.ok<Floor>( floor )
         }
     }
