@@ -13,7 +13,8 @@ import IBuildingRepo from './IRepos/IBuildingRepo';
 @Service()
 export default class FloorService implements IFloorService {
     constructor(
-        @Inject(config.repos.floor.name) private floorRepo : IFloorRepo
+        @Inject(config.repos.floor.name) private floorRepo : IFloorRepo,
+        @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo
     ){}
 
     public async getFloor( floorId: string): Promise<Result<IFloorDTO>> {
@@ -34,6 +35,10 @@ export default class FloorService implements IFloorService {
 
     public async createFloor(floorDTO: IFloorDTO): Promise<Result<IFloorDTO>> {
         try{
+            const buildingOrError = await this.buildingRepo.findByCode(floorDTO.buildingCode);
+            if (buildingOrError === null){
+                throw new Error("Building not found");
+            }
             const floorOrError = await Floor.create(floorDTO);
 
             if(floorOrError.isFailure){

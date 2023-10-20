@@ -82,4 +82,15 @@ export default class BuildingRepo implements IBuildingRepo{
             return buildingRecord.map((item) => BuildingMap.toDomain(item));
         }
     }
+
+    public async findByCode(buildingCode: string): Promise<Building> {
+        const query = { buildingCode: buildingCode};
+        const buildingRecord = await this.buildingSchema.findOne(query as FilterQuery<IBuildingPersistence & Document>);
+        if(buildingRecord === null){
+            return null;
+        }
+        else{
+            return BuildingMap.toDomain(buildingRecord);
+        }
+    }
 }
