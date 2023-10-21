@@ -7,4 +7,5 @@ export interface IFloorPersistence {
     width: number;
     buildingCode: string;
     description: string;
+    floorCode: string;
 }

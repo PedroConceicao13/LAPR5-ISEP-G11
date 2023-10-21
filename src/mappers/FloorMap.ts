@@ -16,7 +16,8 @@ export class FloorMap extends Mapper<Floor> {
             length: floor.length,
             width: floor.width,
             buildingCode: floor.buildingCode,
-            description: floor.description
+            description: floor.description,
+            floorCode: floor.floorCode
         } as IFloorDTO;
     }
 
@@ -38,7 +39,8 @@ export class FloorMap extends Mapper<Floor> {
             length: floor.length,
             width: floor.width,
             buildingCode: floor.buildingCode,
-            description: floor.description
+            description: floor.description,
+            floorCode: floor.floorCode
         }
     }
 }

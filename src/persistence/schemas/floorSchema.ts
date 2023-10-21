@@ -10,7 +10,8 @@ const FloorSchema = new mongoose.Schema(
         length: {type : Number},
         width: {type : Number},
         buildingCode: {type : String},
-        description: {type : String}
+        description: {type : String},
+        floorCode: {type : String, unique: true},
     },
     {
         timestamps: true
