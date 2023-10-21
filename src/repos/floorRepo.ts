@@ -63,4 +63,14 @@ export default class FloorRepo implements IFloorRepo{
         return null;
         }
     }
+    public async findByCode(floorCode: string): Promise<Floor> {
+        const query = { floorCode: floorCode};
+        const floorRecord = await this.floorSchema.findOne(query as FilterQuery<IFloorPersistence & Document>);
+
+        if(floorRecord != null){
+            return FloorMap.toDomain(floorRecord);
+        } else {
+        return null;
+        }
+    }
 }

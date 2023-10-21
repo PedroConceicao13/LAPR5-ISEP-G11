@@ -28,4 +28,19 @@ export default class FloorController implements IFloorController {
             return next(e);
         }
     };
+
+    public async editFloor(req: Request, res: Response, next: NextFunction) {
+        try {
+            const floorOrError = await this.floorServiceInstance.editFloor(req.body as IFloorDTO) as Result<IFloorDTO>;
+
+            if(floorOrError.isFailure){
+                return res.status(402).send();
+            }
+
+            const floorDTO = floorOrError.getValue();
+            return res.json( floorDTO ).status(200);
+        } catch (e){
+            return next(e);
+        }
+    }
 }

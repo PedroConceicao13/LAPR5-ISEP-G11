@@ -55,4 +55,28 @@ export default class FloorService implements IFloorService {
             throw e;
         }
     }
+
+    public async editFloor(floorDTO: IFloorDTO): Promise<Result<IFloorDTO>> {
+        try{
+            const floor = await this.floorRepo.findByCode(floorDTO.floorCode);
+
+            if(floor === null){
+                console.log("Floor not found");
+                return Result.fail<IFloorDTO>("Floor not found");
+            }
+            else{
+                floor.floorNumber = floorDTO.floorNumber;
+                floor.length = floorDTO.length;
+                floor.width = floorDTO.width;
+                floor.description = floorDTO.description;
+
+                await this.floorRepo.save(floor);
+
+                const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;
+                return Result.ok<IFloorDTO>(floorDTOResult)
+            }
+        } catch (e){
+            throw e;
+        }
+    }
 }
