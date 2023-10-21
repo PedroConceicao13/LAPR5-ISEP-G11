@@ -67,4 +67,30 @@ export default class BuildingService implements IBuildingService {
         }
     }
 
+    public async editBuilding(buildingCode: string, buildingDTO: IBuildingDTO): Promise<Result<IBuildingDTO>>{
+        try{
+
+            const buildingResult = await this.buildingRepo.findByCode(buildingCode);
+
+            if(buildingResult === null){
+                console.log("Building not found");
+                return Result.fail<IBuildingDTO>("Building not found");
+            }
+
+            buildingResult.name = buildingDTO.name ?? buildingResult.name;
+            buildingResult.maxLength = buildingDTO.maxLength ?? buildingResult.maxLength;
+            buildingResult.maxWidth = buildingDTO.maxWidth ?? buildingResult.maxWidth;
+            buildingResult.description = buildingDTO.description ?? buildingResult.description;
+
+            // Save the changes to the database
+            await this.buildingRepo.save(buildingResult);
+
+            const buildingDTOResult = BuildingMap.toDTO(buildingResult) as IBuildingDTO;
+            return Result.ok<IBuildingDTO>(buildingDTOResult);
+        }
+            catch (e){
+                throw e;
+            }
+    }
+
 }

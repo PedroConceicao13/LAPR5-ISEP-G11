@@ -37,4 +37,19 @@ export default (app: Router) => {
       route.get('', (req, res, next) => {
         ctrl.getBuildings(req, res, next);
       })
+
+      route.patch('/:buildingCode',
+        celebrate({
+          body: Joi.object({
+            name: Joi.string().max(50).optional(),
+            maxLength: Joi.number().optional(),
+            maxWidth: Joi.number().optional(),
+            description: Joi.string().max(255).optional()
+          })
+          }),
+          (req, res, next) => 
+            {
+              console.log(req.body); // For debugging purposes
+              ctrl.editBuilding(req, res, next)
+            })
 };

@@ -5,4 +5,5 @@ import IBuildingDTO from "../../dto/IBuildingDTO";
 export default interface IBuildingService {
     createBuilding(buildingDTO: IBuildingDTO): Promise<Result<IBuildingDTO>>; 
     getBuildings(): Promise<Result<Array<IBuildingDTO>>>;
+    editBuilding(buildingCode: string, buildingDTO: IBuildingDTO): Promise<Result<IBuildingDTO>>;
 }
