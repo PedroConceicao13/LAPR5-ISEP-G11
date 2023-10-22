@@ -83,29 +83,54 @@ export default async ({ expressApp }) => {
     path: config.services.floor.path
   }
 
+  const roomSchema = {
+    // compare with the approach followed in repos and services
+    name: 'roomSchema',
+    schema: '../persistence/schemas/roomSchema',
+  };
+
+  const roomController = {
+    name: config.controllers.room.name,
+    path: config.controllers.room.path
+  }
+
+  const roomRepo = {
+    name: config.repos.room.name,
+    path: config.repos.room.path
+  }
+
+  const roomService = {
+    name: config.services.room.name,
+    path: config.services.room.path
+  }
+
   await dependencyInjectorLoader({
     mongoConnection,
     schemas: [
       userSchema,
       roleSchema,
       buildingSchema,
-      floorSchema
+      floorSchema,
+      roomSchema
     ],
     controllers: [
       roleController,
       buildingController,
-      floorController
+      floorController,
+      roomController
     ],
     repos: [
       roleRepo,
       userRepo,
       buildingRepo,
-      floorRepo
+      floorRepo,
+      roomRepo
     ],
     services: [
       roleService,
       buildingService,
-      floorService
+      floorService,
+      roomService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');
