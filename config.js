@@ -53,13 +53,13 @@ export default {
       name: "FloorController",
       path: "../controllers/floorController"
     },
-    lift: {
-      name: "LiftController",
-      path: "../controllers/liftController"
-    },
     room: {
       name: "RoomController",
       path: "../controllers/roomController"
+    },
+    lift: {
+      name: "LiftController",
+      path: "../controllers/liftController"
     },
     },
 
@@ -80,6 +80,15 @@ export default {
       name: "FloorRepo",
       path: "../repos/floorRepo"
     },
+    room: {
+      name: "RoomRepo",
+      path: "../repos/roomRepo"
+    },
+    lift: {
+      name: "LiftRepo",
+      path: "../repos/liftRepo"
+    },
+
   },
 
   services: {
@@ -94,6 +103,14 @@ export default {
     floor: {
       name: "FloorService",
       path: "../services/floorService"
+    },
+    room: {
+      name: "RoomService",
+      path: "../services/roomService"
+    },
+    lift: {
+      name: "LiftService",
+      path: "../services/liftService"
     },
   },
 };

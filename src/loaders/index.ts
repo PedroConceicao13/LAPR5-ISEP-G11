@@ -132,23 +132,31 @@ export default async ({ expressApp }) => {
       userSchema,
       roleSchema,
       buildingSchema,
-      floorSchema
+      floorSchema,
+      roomSchema,
+      liftSchema,
     ],
     controllers: [
       roleController,
       buildingController,
-      floorController
+      floorController,
+      roomController,
+      liftController
     ],
     repos: [
       roleRepo,
       userRepo,
       buildingRepo,
-      floorRepo
+      floorRepo,
+      roomRepo,
+      liftRepo
     ],
     services: [
       roleService,
       buildingService,
-      floorService
+      floorService,
+      roomService,
+      liftService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');
