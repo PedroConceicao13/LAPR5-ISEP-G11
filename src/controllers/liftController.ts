@@ -1,0 +1,31 @@
+import {Request, Response, NextFunction} from 'express';
+import { Inject, Service } from 'typedi';
+import config from "../../config";
+
+import ILiftController from "./IControllers/ILiftController";
+import ILiftService from '../services/IServices/ILiftService';
+import ILiftDTO from '../dto/ILiftDTO';
+
+import { Result } from "../core/logic/Result";
+
+@Service()
+export default class LiftController implements ILiftController {
+    constructor(
+        @Inject(config.services.lift.name) private liftServiceInstance : ILiftService
+    ) {}
+
+    public async createLift(req: Request, res: Response, next: NextFunction) {
+        try {
+            const liftOrError = await this.liftServiceInstance.createLift(req.body as ILiftDTO) as Result<ILiftDTO>;
+
+            if(liftOrError.isFailure){
+                return res.status(402).send();
+            }
+
+            const liftDTO = liftOrError.getValue();
+            return res.json( liftDTO ).status(201);
+        } catch (e){
+            return next(e);
+        }
+    };
+}

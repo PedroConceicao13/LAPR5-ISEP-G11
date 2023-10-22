@@ -83,6 +83,28 @@ export default async ({ expressApp }) => {
     path: config.services.floor.path
   }
 
+  const liftSchema = {
+    // compare with the approach followed in repos and services
+    name: 'liftSchema',
+    schema: '../persistence/schemas/liftSchema',
+  };
+
+  const liftController = {
+    name: config.controllers.lift.name,
+    path: config.controllers.lift.path
+  }
+
+  const liftRepo = {
+    name: config.repos.lift.name,
+    path: config.repos.lift.path
+  }
+
+  const liftService = {
+    name: config.services.lift.name,
+    path: config.services.lift.path
+  }
+
+
   const roomSchema = {
     // compare with the approach followed in repos and services
     name: 'roomSchema',
@@ -110,27 +132,23 @@ export default async ({ expressApp }) => {
       userSchema,
       roleSchema,
       buildingSchema,
-      floorSchema,
-      roomSchema
+      floorSchema
     ],
     controllers: [
       roleController,
       buildingController,
-      floorController,
-      roomController
+      floorController
     ],
     repos: [
       roleRepo,
       userRepo,
       buildingRepo,
-      floorRepo,
-      roomRepo
+      floorRepo
     ],
     services: [
       roleService,
       buildingService,
-      floorService,
-      roomService
+      floorService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');
