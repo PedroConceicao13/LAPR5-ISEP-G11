@@ -7,7 +7,7 @@ skinparam linetype ortho
 hide methods
 hide circle
 
-package "Robot" <<aggregate>> {
+package Robot <<aggregate>> {
     class Robot <<root>>{
         - designation
         - serialNumber
@@ -15,7 +15,7 @@ package "Robot" <<aggregate>> {
  }
 }
 
-package "RobotType" <<aggregate>> {
+package RobotType <<aggregate>> {
     class RobotType <<root>>{
         - brand 
         - model
@@ -63,16 +63,11 @@ package BuildingConnection <<aggregate>>{
 package Room <<aggregate>>{
 
     class Room <<root>> {
-    - number
+    - roomNumber
     /' positionCantoNO '/
     - length
     - width
     - description
-    }
-
-    class Door {
-    - position
-    - orientation
     }
 
 }
@@ -137,7 +132,6 @@ Building "1" --- "*" Floor : contains >
 Building "1" --- "1" Lift : has > 
 Floor "1" --- "*" Room : has > 
 Floor "1" --- "1..*" BuildingConnection : has >
-Room "1" --- "1" Door : has >
 SurveillanceTask "1" --- "1" Building : surveills >
 SurveillanceTask "1" --- "1..*" Floor : surveills >
 DeliveryTask "1" --- "2" Room : operates >
@@ -148,6 +142,7 @@ BuildingConnection "*" --- "2" Building : connects >
 TaskManager "1" --- "1..*" Tasks : manages >
 TaskManager "1" --- "1..*" DeliveryTask : manages >
 TaskManager "1" --- "1..*" SurveillanceTask : manages >
+Robot "1" --- "1" RobotType : has >
 
 
 
