@@ -53,6 +53,10 @@ export default {
       name: "FloorController",
       path: "../controllers/floorController"
     },
+    lift: {
+      name: "LiftController",
+      path: "../controllers/liftController"
+    },
     },
 
   repos: {
@@ -72,6 +76,10 @@ export default {
       name: "FloorRepo",
       path: "../repos/floorRepo"
     },
+    lift: {
+      name: "LiftRepo",
+      path: "../repos/liftRepo"
+    },
   },
 
   services: {
@@ -86,6 +94,10 @@ export default {
     floor: {
       name: "FloorService",
       path: "../services/floorService"
+    },
+    lift: {
+      name: "LiftService",
+      path: "../services/liftService"
     },
   },
 };
