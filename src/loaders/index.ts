@@ -83,29 +83,55 @@ export default async ({ expressApp }) => {
     path: config.services.floor.path
   }
 
+  const liftSchema = {
+    // compare with the approach followed in repos and services
+    name: 'liftSchema',
+    schema: '../persistence/schemas/liftSchema',
+  };
+
+  const liftController = {
+    name: config.controllers.lift.name,
+    path: config.controllers.lift.path
+  }
+
+  const liftRepo = {
+    name: config.repos.lift.name,
+    path: config.repos.lift.path
+  }
+
+  const liftService = {
+    name: config.services.lift.name,
+    path: config.services.lift.path
+  }
+
+
   await dependencyInjectorLoader({
     mongoConnection,
     schemas: [
       userSchema,
       roleSchema,
       buildingSchema,
-      floorSchema
+      floorSchema,
+      liftSchema
     ],
     controllers: [
       roleController,
       buildingController,
-      floorController
+      floorController,
+      liftController
     ],
     repos: [
       roleRepo,
       userRepo,
       buildingRepo,
-      floorRepo
+      floorRepo,
+      liftRepo
     ],
     services: [
       roleService,
       buildingService,
-      floorService
+      floorService,
+      liftService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');
