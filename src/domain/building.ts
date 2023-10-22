@@ -83,7 +83,7 @@ export class Building extends AggregateRoot<BuildingProps> {
         const maxWidth = buildingDTO.maxWidth;
         const description = buildingDTO.description;
 
-        if (!!name === false || name.length === 0) {
+        if (!!buildingCode === false || buildingCode.length === 0) {
             return Result.fail<Building>('Must provide a building name')
         } else {
             const building = new Building({ buildingCode ,name, maxLength, maxWidth, description }, id);
