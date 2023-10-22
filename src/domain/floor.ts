@@ -15,7 +15,6 @@ interface FloorProps {
     width : number;
     buildingCode : string;
     description?: string;
-    floorCode: string;
 }
 
 export class Floor extends AggregateRoot<FloorProps> {
@@ -61,14 +60,6 @@ export class Floor extends AggregateRoot<FloorProps> {
         this.props.description = value;
     }
 
-    get floorCode(): string {
-        return this.props.floorCode;
-    }
-
-    set floorCode(value: string) {
-        this.props.floorCode = value;
-    }
-
     private constructor (props: FloorProps, id?: UniqueEntityID) {
         super(props, id);
     }
@@ -78,9 +69,8 @@ export class Floor extends AggregateRoot<FloorProps> {
         const width = floorDTO.width;
         const buildingCode = floorDTO.buildingCode;
         const description = floorDTO.description;
-        const floorCode = floorDTO.floorCode;
 
-        if (!!floorNumber === false || floorNumber <= 0) {
+        if (!!floorNumber === false) {
             return Result.fail<Floor>('Must provide a floor number')
         } else if (!!length === false || length <= 0) {
             return Result.fail<Floor>('Must provide a floor length')
@@ -88,7 +78,7 @@ export class Floor extends AggregateRoot<FloorProps> {
         else if (!!width === false || width <= 0) {
             return Result.fail<Floor>('Must provide a floor width')
         } else {
-            const floor = new Floor({floorNumber, length, width, buildingCode, description, floorCode}, id);
+            const floor = new Floor({floorNumber, length, width, buildingCode, description}, id);
             return Result.ok<Floor>( floor )
         }
     }

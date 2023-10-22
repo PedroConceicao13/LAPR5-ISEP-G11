@@ -17,7 +17,6 @@ export class FloorMap extends Mapper<Floor> {
             width: floor.width,
             buildingCode: floor.buildingCode,
             description: floor.description,
-            floorCode: floor.floorCode
         } as IFloorDTO;
     }
 
@@ -40,7 +39,14 @@ export class FloorMap extends Mapper<Floor> {
             width: floor.width,
             buildingCode: floor.buildingCode,
             description: floor.description,
-            floorCode: floor.floorCode
         }
+    }
+
+    public static listToDTO(floorList: Floor[]): IFloorDTO[]{
+        let result: IFloorDTO[] = [];
+        floorList.forEach((floor) => {
+            result.push(FloorMap.toDTO(floor));
+        });
+        return result;
     }
 }

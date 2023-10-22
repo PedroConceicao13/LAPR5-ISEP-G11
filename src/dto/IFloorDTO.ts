@@ -7,5 +7,4 @@ export default interface FloorDTO {
     width : number;
     buildingCode : string;
     description : string;
-    floorCode : string;
 }

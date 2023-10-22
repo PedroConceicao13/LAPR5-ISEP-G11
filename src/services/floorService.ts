@@ -56,27 +56,44 @@ export default class FloorService implements IFloorService {
         }
     }
 
-    public async editFloor(floorDTO: IFloorDTO): Promise<Result<IFloorDTO>> {
+    public async editFloor(floorDTO: IFloorDTO, buildingCode: string, floorNumber: number,): Promise<Result<IFloorDTO>> {
         try{
-            const floor = await this.floorRepo.findByCode(floorDTO.floorCode);
-
+            const floor = await this.floorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorNumber);
             if(floor === null){
-                console.log("Floor not found");
                 return Result.fail<IFloorDTO>("Floor not found");
             }
             else{
-                floor.floorNumber = floorDTO.floorNumber;
-                floor.length = floorDTO.length;
-                floor.width = floorDTO.width;
-                floor.description = floorDTO.description;
+                floor.floorNumber = floorDTO.floorNumber ?? floor.floorNumber;
+                floor.length = floorDTO.length ?? floor.length;
+                floor.width = floorDTO.width ?? floor.width;
+                floor.description = floorDTO.description ?? floor.description;
+
 
                 await this.floorRepo.save(floor);
 
                 const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;
+            
                 return Result.ok<IFloorDTO>(floorDTOResult)
             }
         } catch (e){
             throw e;
         }
+    }
+
+        public async listFloorsOfABuilding(buildingCode: string): Promise<Result<IFloorDTO[]>> {
+            try{
+                const floors = await this.floorRepo.findByBuildingCode(buildingCode);
+    
+                if(floors === null){
+                    return Result.fail<IFloorDTO[]>("Building not found");
+                }
+                else{
+                    const floorDTOResult = FloorMap.listToDTO( floors ) as IFloorDTO[];
+                    console.log(floorDTOResult);
+                    return Result.ok<IFloorDTO[]>(floorDTOResult)
+                }
+            } catch (e){
+                throw e;
+            }
     }
 }

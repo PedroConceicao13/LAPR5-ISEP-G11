@@ -21,7 +21,6 @@ export default (app: Router) => {
                 width: Joi.number().required(),
                 buildingCode: Joi.string().max(5).required(),
                 description: Joi.string().optional().max(250),
-                floorCode: Joi.string().max(5).required()
             })
         }),
       (req, res, next) =>
@@ -31,14 +30,13 @@ export default (app: Router) => {
         ctrl.createFloor(req,res,next);
       })
 
-  route.patch('',
+  route.patch('/:buildingCode/:floorNumber',
       celebrate({
         body: Joi.object({
-          floorNumber: Joi.number().required(),
-          length: Joi.number().required(),
-          width: Joi.number().required(),
+          floorNumber: Joi.number().optional(),
+          length: Joi.number().optional(),
+          width: Joi.number().optional(),
           description: Joi.string().optional().max(250),
-          floorCode: Joi.string().max(5).required()
         })
       }),
       (req, res, next) =>
@@ -46,5 +44,12 @@ export default (app: Router) => {
       {
         console.log(req.body); // For debugging purposes
         ctrl.editFloor(req,res,next);
+      })
+
+  route.get('/:buildingCode',
+      (req, res, next) =>
+
+      {
+        ctrl.listFloorsOfABuilding(req,res,next);
       })
 }

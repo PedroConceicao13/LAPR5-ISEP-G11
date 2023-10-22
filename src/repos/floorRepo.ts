@@ -63,14 +63,30 @@ export default class FloorRepo implements IFloorRepo{
         return null;
         }
     }
-    public async findByCode(floorCode: string): Promise<Floor> {
-        const query = { floorCode: floorCode};
+
+    public async findAll(): Promise<Array<Floor>> {
+        const floors = await this.floorSchema.find();
+        return floors.map((floor) => FloorMap.toDomain(floor));
+    }
+
+    public async findByBuildingCodeAndFloorNumber(buildingCode: string, floorNumber: number): Promise<Floor> {
+        const query = { buildingCode: buildingCode, floorNumber: floorNumber};
         const floorRecord = await this.floorSchema.findOne(query as FilterQuery<IFloorPersistence & Document>);
 
         if(floorRecord != null){
             return FloorMap.toDomain(floorRecord);
         } else {
         return null;
+        }
+    }
+
+    public async findByBuildingCode(buildingCode: string): Promise<Array<Floor>> {
+        const query = {buildingCode: buildingCode};
+        const floors = await this.floorSchema.find(query as FilterQuery<IFloorPersistence & Document>);
+        if (floors != null){
+            return floors.map((floor) => FloorMap.toDomain(floor));
+        } else {
+            return null;
         }
     }
 }
