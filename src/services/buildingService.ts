@@ -83,7 +83,15 @@ export default class BuildingService implements IBuildingService {
             buildingResult.description = buildingDTO.description ?? buildingResult.description;
 
             // Save the changes to the database
-            await this.buildingRepo.save(buildingResult);
+
+            if(await this.buildingRepo.save(buildingResult) === null){
+                console.log("Error saving the changes");
+                return Result.fail<IBuildingDTO>("Error saving the changes");
+            }
+            else{
+                console.log("sucesso");
+                console.log(await this.buildingRepo.save(buildingResult));
+            }
 
             const buildingDTOResult = BuildingMap.toDTO(buildingResult) as IBuildingDTO;
             return Result.ok<IBuildingDTO>(buildingDTOResult);
