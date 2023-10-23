@@ -19,7 +19,7 @@ export default class FloorController implements IFloorController {
             const floorOrError = await this.floorServiceInstance.createFloor(req.body as IFloorDTO) as Result<IFloorDTO>;
 
             if(floorOrError.isFailure){
-                return res.status(402).send();
+                return res.status(404).send();
             }
 
             const floorDTO = floorOrError.getValue();
