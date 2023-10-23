@@ -126,6 +126,27 @@ export default async ({ expressApp }) => {
     path: config.services.room.path
   }
 
+
+  const passageSchema = {
+    name: 'passageSchema',
+    schema: '../persistence/schemas/passageSchema',
+  };
+
+  const passageController = {
+    name: config.controllers.passage.name,
+    path: config.controllers.passage.path
+  }
+
+  const passageRepo = {
+    name: config.repos.passage.name,
+    path: config.repos.passage.path
+  }
+
+  const passageService = {
+    name: config.services.passage.name,
+    path: config.services.passage.path
+  }
+
   await dependencyInjectorLoader({
     mongoConnection,
     schemas: [
@@ -135,13 +156,15 @@ export default async ({ expressApp }) => {
       floorSchema,
       roomSchema,
       liftSchema,
+      passageSchema
     ],
     controllers: [
       roleController,
       buildingController,
       floorController,
       roomController,
-      liftController
+      liftController,
+      passageController
     ],
     repos: [
       roleRepo,
@@ -149,14 +172,16 @@ export default async ({ expressApp }) => {
       buildingRepo,
       floorRepo,
       roomRepo,
-      liftRepo
+      liftRepo,
+      passageRepo
     ],
     services: [
       roleService,
       buildingService,
       floorService,
       roomService,
-      liftService
+      liftService,
+      passageService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

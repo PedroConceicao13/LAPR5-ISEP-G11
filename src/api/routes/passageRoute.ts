@@ -1,0 +1,30 @@
+import config from "../../../config";
+import {Router} from "express";
+import {Container} from "typedi";
+import IPassageController from "../../controllers/IControllers/IPassageController";
+import {celebrate, Joi} from "celebrate";
+
+const route = Router();
+
+//http://localhost:4000/api/passage
+
+export default (app: Router) => {
+  app.use("/passage", route);
+
+  const ctrl = Container.get(config.controllers.passage.name) as IPassageController;
+
+  route.post('',
+    celebrate({
+      body: Joi.object({
+        buildingA: Joi.string().max(5).required(),
+        floorA: Joi.number().required(),
+        buildingB: Joi.string().max(5).required(),
+        floorB: Joi.number().required(),
+      })
+    }),
+    (req, res, next) => {
+      ctrl.createPassage(req, res, next);
+    }
+  )
+
+}
