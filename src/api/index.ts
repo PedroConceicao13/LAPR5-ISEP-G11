@@ -5,6 +5,7 @@ import role from './routes/roleRoute';
 import building from './routes/buildingRoute';
 import floor from './routes/floorRoute';
 import room from './routes/roomRoute';
+import lift from './routes/liftRoute';
 
 export default () => {
 	const app = Router();
@@ -15,6 +16,7 @@ export default () => {
 	building(app);
 	floor(app);
 	room(app);
+	lift(app);
 
 	return app
 }

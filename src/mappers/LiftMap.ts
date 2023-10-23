@@ -12,7 +12,7 @@ import { UniqueEntityID} from "../core/domain/UniqueEntityID";
 export class LiftMap extends Mapper<Lift> {
     public static toDTO(lift: Lift): ILiftDTO{
         return{
-            
+            buildingCode: lift.buildingCode,
         } as ILiftDTO;
     }
 
@@ -30,6 +30,7 @@ export class LiftMap extends Mapper<Lift> {
     public static toPersistence (lift: Lift): any {
         return{
             domainId: lift.id.toString(),
+            buildingCode: lift.buildingCode,
             
         }
     }
