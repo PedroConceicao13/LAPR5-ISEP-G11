@@ -35,7 +35,6 @@ export default class LiftService implements ILiftService {
         }
     }
 
-    // In LiftService.ts
     public async createLift(liftDTO: ILiftDTO): Promise<Result<ILiftDTO>> {
         try {
             const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode); 
@@ -64,6 +63,26 @@ export default class LiftService implements ILiftService {
             const liftDTOResult = LiftMap.toDTO(liftResult) as ILiftDTO;
             return Result.ok<ILiftDTO>(liftDTOResult)
         } catch (e) {
+            throw e;
+        }
+    }
+
+    public async editLift(liftDTO: ILiftDTO, domainID: string): Promise<Result<ILiftDTO>> {
+        try{
+            const lift = await this.liftRepo.findByDomainId(domainID);
+            if(lift === null){
+                console.log("Lift not found");
+                return Result.fail<ILiftDTO>("Lift not found");
+            }
+            else{
+                Lift.edit(lift, liftDTO);
+                await this.liftRepo.save(lift);
+
+                const liftDTOResult = LiftMap.toDTO( lift ) as ILiftDTO;
+            
+                return Result.ok<ILiftDTO>(liftDTOResult)
+            }
+        } catch (e){
             throw e;
         }
     }

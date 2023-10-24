@@ -6,7 +6,7 @@ const LiftSchema = new mongoose.Schema(
         domainId: {type : String, unique: true},
         buildingCode: {type : String},
         liftCode: {type : String},
-        floorIds: {type : [String], unique: true},
+        floorIds: {type : [String]},
         brand: {type : String},
         model: {type : String},
         serialNumber: {type : String},

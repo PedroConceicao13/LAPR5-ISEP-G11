@@ -28,7 +28,21 @@ route.post('',
   (req, res, next) => {
     console.log(req.body); // For debugging purposes
     ctrl.createLift(req,res,next);
-  }
+  })
 
-);
+  route.patch('/:domainID',
+      celebrate({
+        body: Joi.object({
+        brand: Joi.string().max(50).optional(), 
+        model: Joi.string().max(50).optional(),
+        serialNumber: Joi.string().max(50).regex(/^\S+$/).optional(),
+        description: Joi.string().max(250).optional(),
+        })
+      }),
+      (req, res, next) =>
+
+      {
+        console.log(req.body); // For debugging purposes
+        ctrl.editLift(req,res,next);
+      });
 }

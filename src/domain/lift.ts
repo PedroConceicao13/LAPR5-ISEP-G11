@@ -96,5 +96,13 @@ export class Lift extends AggregateRoot<LiftProps> {
         const lift = new Lift({buildingCode, liftCode, floorIds, brand, model, serialNumber, description}, id);
         return Result.ok<Lift>( lift )
     }
+
+    public static edit(lift: Lift, liftDTO: ILiftDTO): Result<Lift> {
+        lift.brand = liftDTO.brand ?? lift.brand;
+        lift.model = liftDTO.model ?? lift.model;
+        lift.serialNumber = liftDTO.serialNumber ?? lift.serialNumber;
+        lift.description = liftDTO.description ?? lift.description;
+        return Result.ok<Lift>(lift);
+    }
 }
     

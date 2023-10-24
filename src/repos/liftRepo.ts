@@ -40,11 +40,21 @@ export default class LiftRepo implements ILiftRepo{
             if(liftDocument === null){
                 const rawLift: any = LiftMap.toPersistence(lift);
 
+                console.log(rawLift)
+
                 const liftCreated = await this.liftSchema.create(rawLift);
 
                 return LiftMap.toDomain(liftCreated);
             } else {
+                liftDocument.buildingCode = lift.buildingCode;
+                liftDocument.liftCode = lift.liftCode;
+                liftDocument.floorIds = lift.floorIds;
+                liftDocument.brand = lift.brand;
+                liftDocument.model = lift.model;
+                liftDocument.serialNumber = lift.serialNumber;
+                liftDocument.description = lift.description;
                 await liftDocument.save();
+                
                 return lift;
             }
         } catch (err){

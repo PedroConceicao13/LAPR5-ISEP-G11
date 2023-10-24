@@ -6,6 +6,7 @@ export interface ILiftPersistence {
     liftCode: string;
     floorIds: string[];
     brand: string; 
+    model: string;
     serialNumber: string;
     description: string;
 }
