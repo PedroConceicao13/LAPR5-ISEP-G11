@@ -6,10 +6,10 @@ import {celebrate, Joi} from "celebrate";
 
 const route = Router();
 
-//http://localhost:4000/api/passage
+//http://localhost:4000/api/passages
 
 export default (app: Router) => {
-  app.use("/passage", route);
+  app.use("/passages", route);
 
   const ctrl = Container.get(config.controllers.passage.name) as IPassageController;
 
