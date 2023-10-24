@@ -30,7 +30,7 @@ export default (app: Router) => {
         ctrl.createFloor(req,res,next);
       })
 
-  route.patch('/:buildingCode/:floorNumber',
+  route.patch('/:domainID',
       celebrate({
         body: Joi.object({
           floorNumber: Joi.number().optional(),

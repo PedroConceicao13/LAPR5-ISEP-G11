@@ -43,12 +43,17 @@ export default class BuildingRepo implements IBuildingRepo{
             if(buildingDocument === null){
                 const rawBuilding: any = BuildingMap.toPersistence(building);
 
+                console.log(rawBuilding)
+
                 const buildingCreated = await this.buildingSchema.create(rawBuilding);
 
                 return BuildingMap.toDomain(buildingCreated);
             } else {
-                console.log(buildingDocument.buildingCode);
                 buildingDocument.buildingCode = building.buildingCode;
+                buildingDocument.name = building.name;
+                buildingDocument.maxLength = building.maxLength;
+                buildingDocument.maxWidth = building.maxWidth;
+                buildingDocument.description = building.description;
                 await buildingDocument.save();
 
                 return building;

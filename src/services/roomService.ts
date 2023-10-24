@@ -9,16 +9,29 @@ import IRoomDTO from '../dto/IRoomDTO';
 import { Result } from '../core/logic/Result';
 import { Room } from '../domain/room';
 import { RoomMap } from '../mappers/RoomMap';
+import IFloorRepo from './IRepos/IFloorRepo';
 
 @Service()
 export default class RoomService implements IRoomService {
     constructor(
-        @Inject(config.repos.room.name) private roomRepo : IRoomRepo
+        @Inject(config.repos.room.name) private roomRepo : IRoomRepo,
+        @Inject(config.repos.floor.name) private floorRepo : IFloorRepo
     ){}
 
 
     public async createRoom(roomDTO: IRoomDTO): Promise<Result<IRoomDTO>> {
         try{
+            
+            const floor = await this.floorRepo.findByDomainId(roomDTO.floorId.toString());
+            
+            if(floor === null){
+                return Result.fail<IRoomDTO>("Floor not found");
+            }
+
+            if(roomDTO.length > floor.length || roomDTO.width > floor.width){
+                return Result.fail<IRoomDTO>("Room dimensions are smaller than floor dimensions");
+            }
+
             const roomOrError = await Room.create(roomDTO);
 
             if(roomOrError.isFailure){

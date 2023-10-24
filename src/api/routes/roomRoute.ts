@@ -21,6 +21,7 @@ export default (app: Router) => {
     celebrate({
         body: Joi.object({
             roomNumber: Joi.string().required(),
+            floorId: Joi.string().required(),
             roomCategory: Joi.string().valid('Office', 'Amphitheater', 'Laboratory', 'Classroom', 'Other').required(),
             length: Joi.number().required(),
             width: Joi.number().required(),

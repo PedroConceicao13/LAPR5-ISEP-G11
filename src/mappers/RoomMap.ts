@@ -13,6 +13,7 @@ export class RoomMap extends Mapper<Room> {
     public static toDTO(room: Room): IRoomDTO{
         return {
             roomNumber: room.roomNumber,
+            floorId: room.floorId,
             roomCategory: room.roomCategory,
             length: room.length,
             width: room.width,
@@ -35,6 +36,7 @@ export class RoomMap extends Mapper<Room> {
         return{
             domainId: room.id.toString(),
             roomNumber: room.roomNumber,
+            floorId: room.floorId,
             roomCategory: room.roomCategory,
             length: room.length,
             width: room.width,

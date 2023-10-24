@@ -7,6 +7,7 @@ import IFloorService from '../services/IServices/IFloorService';
 import IFloorDTO from '../dto/IFloorDTO';
 
 import { Result } from "../core/logic/Result";
+import { UniqueEntityID } from '../core/domain/UniqueEntityID';
 
 @Service()
 export default class FloorController implements IFloorController {
@@ -19,7 +20,7 @@ export default class FloorController implements IFloorController {
             const floorOrError = await this.floorServiceInstance.createFloor(req.body as IFloorDTO) as Result<IFloorDTO>;
 
             if(floorOrError.isFailure){
-                return res.status(402).send();
+                return res.status(404).send();
             }
 
             const floorDTO = floorOrError.getValue();
@@ -31,7 +32,7 @@ export default class FloorController implements IFloorController {
 
     public async editFloor(req: Request, res: Response, next: NextFunction) {
         try {
-            const floorOrError = await this.floorServiceInstance.editFloor(req.body as IFloorDTO, req.params.buildingCode, parseInt(req.params.floorNumber)) as Result<IFloorDTO>;
+            const floorOrError = await this.floorServiceInstance.editFloor(req.body as IFloorDTO, req.params.domainID) as Result<IFloorDTO>;
             if(floorOrError.isFailure){
                 return res.status(404).send();
             }
