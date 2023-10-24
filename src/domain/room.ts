@@ -7,6 +7,7 @@ import  IRoomDTO  from "../dto/IRoomDTO";
 
 interface RoomProps {
     roomNumber: string;
+    floorId: UniqueEntityID,
     roomCategory: RoomCategory;
     length: number;
     width: number;
@@ -27,6 +28,10 @@ export class Room extends AggregateRoot<RoomProps> {
         return this.props.roomNumber
     }
 
+    get floorId(): UniqueEntityID {
+        return this.props.floorId;
+    }
+
     get roomCategory(): RoomCategory {
         return this.props.roomCategory;
     }
@@ -45,6 +50,10 @@ export class Room extends AggregateRoot<RoomProps> {
 
     set roomNumber(value: string){
         this.props.roomNumber = value;
+    }
+
+    set floorId(value: UniqueEntityID){
+        this.props.floorId = value;
     }
 
     set roomCategory(value: RoomCategory){
@@ -70,6 +79,7 @@ export class Room extends AggregateRoot<RoomProps> {
     public static create(roomDTO: IRoomDTO, id?: UniqueEntityID): Result<Room> {
 
         const roomNumber = roomDTO.roomNumber;
+        const floorId = roomDTO.floorId;
         const roomCategory = roomDTO.roomCategory;
         const length = roomDTO.length;
         const width = roomDTO.width;
@@ -78,7 +88,7 @@ export class Room extends AggregateRoot<RoomProps> {
         if(!!roomNumber === false || roomNumber.length === 0){
             return Result.fail<Room>("Room number cannot be empty");
         } else {
-            const room = new Room({ roomNumber, roomCategory, length, width, description }, id);
+            const room = new Room({ roomNumber, roomCategory, length, width, description, floorId }, id);
             return Result.ok<Room>(room);
         }
 
