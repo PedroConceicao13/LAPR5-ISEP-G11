@@ -40,7 +40,11 @@ export default class FloorService implements IFloorService {
             if (buildingOrError === null){
                 throw new Error("Building not found");
             }
-            const floorOrError = await Floor.create(floorDTO);
+            const floorNumberExistsInBuilding = await this.floorRepo.findByBuildingCodeAndFloorNumber(floorDTO.buildingCode, floorDTO.floorNumber);
+            if (floorNumberExistsInBuilding != null){
+                throw new Error("Floor number already exists in building");
+            }
+            const floorOrError = Floor.create(floorDTO);
 
             if(floorOrError.isFailure){
                 return Result.fail<IFloorDTO>(floorOrError.errorValue());
@@ -59,14 +63,13 @@ export default class FloorService implements IFloorService {
 
     public async editFloor(floorDTO: IFloorDTO, domainID: string): Promise<Result<IFloorDTO>> {
         try{
-            console.log(domainID);
             const floor = await this.floorRepo.findByDomainId(domainID);
             if(floor === null){
                 console.log("Floor not found");
                 return Result.fail<IFloorDTO>("Floor not found");
             }
             else{
-                await Floor.edit(floor, floorDTO);
+                Floor.edit(floor, floorDTO);
                 await this.floorRepo.save(floor);
 
                 const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;

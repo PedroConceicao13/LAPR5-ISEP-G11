@@ -79,10 +79,11 @@ export class Floor extends AggregateRoot<FloorProps> {
         }
     }
 
-    public static edit(floor: Floor, floorDTO: IFloorDTO): void {
+    public static edit(floor: Floor, floorDTO: IFloorDTO): Result<Floor> {
         floor.floorNumber = floorDTO.floorNumber ?? floor.floorNumber;
         floor.length = floorDTO.length ?? floor.length;
         floor.width = floorDTO.width ?? floor.width;
         floor.description = floorDTO.description ?? floor.description;
+        return Result.ok<Floor>(floor);
     }
 }
