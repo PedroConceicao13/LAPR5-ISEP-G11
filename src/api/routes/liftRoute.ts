@@ -8,30 +8,27 @@ import config from "../../../config";
 
 const route = Router();
 
-//http://localhost:4000/api/lift
-
+//http://localhost:4000/api/lifts
 export default (app: Router) => {
-    app.use("/lift", route);
+app.use("/lifts", route);
 
-    const ctrl = Container.get(config.controllers.lift.name) as ILiftController;
+const ctrl = Container.get(config.controllers.lift.name) as ILiftController;
 
-    route.post('',
-        celebrate({
-            body: Joi.object({
-                buildingCode: Joi.string().max(5).required(),
-            })
-        }),
-      (req, res, next) =>
+route.post('',
+  celebrate({
+    body: Joi.object({
+      buildingCode: Joi.string().max(5).required(),
+      floorIds: Joi.array().items(Joi.string().max(50)).required(),
+      brand: Joi.string().max(50).optional(), 
+      model: Joi.string().max(50).optional(),
+      serialNumber: Joi.string().max(50).regex(/^\S+$/).optional(),
+      description: Joi.string().max(250).optional(),
+    })
+  }),
+  (req, res, next) => {
+    console.log(req.body); // For debugging purposes
+    ctrl.createLift(req,res,next);
+  }
 
-      {
-        console.log(req.body); // For debugging purposes
-        ctrl.createLift(req,res,next);
-      })
-
-      // There is no need to validate the request body, since it is empty
-      // For commit identification purposes only
-      route.get('', (req, res, next) => {
-        ctrl.createLift(req, res, next);
-      })
-
-};
+);
+}
