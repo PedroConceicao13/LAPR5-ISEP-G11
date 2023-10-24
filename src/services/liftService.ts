@@ -87,4 +87,21 @@ export default class LiftService implements ILiftService {
         }
     }
 
+    public async listLiftsOfABuilding(buildingCode: string): Promise<Result<ILiftDTO[]>> {
+        try{
+            const lifts = await this.liftRepo.findByBuildingCode(buildingCode);
+
+            if(lifts === null){
+                return Result.fail<ILiftDTO[]>("Building not found");
+            }
+            else{
+                const liftDTOResult = LiftMap.listToDTO( lifts ) as ILiftDTO[];
+                console.log(liftDTOResult);
+                return Result.ok<ILiftDTO[]>(liftDTOResult)
+            }
+        } catch (e){
+            throw e;
+        }
+    }
+
 }

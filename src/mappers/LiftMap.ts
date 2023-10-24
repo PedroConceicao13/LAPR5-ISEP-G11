@@ -46,4 +46,12 @@ export class LiftMap extends Mapper<Lift> {
             
         }
     }
+
+    public static listToDTO(liftList: Lift[]): ILiftDTO[]{
+        let result: ILiftDTO[] = [];
+        liftList.forEach((lift) => {
+            result.push(LiftMap.toDTO(lift));
+        });
+        return result;
+    }
 }

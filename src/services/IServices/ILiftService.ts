@@ -4,5 +4,6 @@ import ILiftDTO from "../../dto/ILiftDTO";
 export default interface ILiftService {
     createLift(liftDTO: ILiftDTO): Promise<Result<ILiftDTO>>;
     editLift( liftDTO : ILiftDTO, domainID : string): Promise<Result<ILiftDTO>>;
+    listLiftsOfABuilding(buildingCode: string): Promise<Result<Array<ILiftDTO>>>;
 
 }

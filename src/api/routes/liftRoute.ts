@@ -44,5 +44,12 @@ route.post('',
       {
         console.log(req.body); // For debugging purposes
         ctrl.editLift(req,res,next);
-      });
+      })
+
+      route.get('/:buildingCode',
+      (req, res, next) =>
+
+      {
+        ctrl.listLiftsOfABuilding(req,res,next);
+      })
 }
