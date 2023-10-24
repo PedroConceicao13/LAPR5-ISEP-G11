@@ -27,4 +27,23 @@ export default (app: Router) => {
     }
   )
 
+  route.patch('/:passageId',
+    celebrate({
+      body: Joi.object({
+        buildingA: Joi.string().max(5).optional(),
+        floorA: Joi.number().optional(),
+        buildingB: Joi.string().max(5).optional(),
+        floorB: Joi.number().optional(),
+      })
+    }),
+    (req, res, next) => {
+      ctrl.editPassage(req, res, next);
+    }
+  )
+
+  route.get('',
+    (req, res, next) => {
+      ctrl.listAllPassages(req, res, next);
+    }
+  )
 }

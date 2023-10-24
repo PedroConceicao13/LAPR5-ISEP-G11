@@ -16,6 +16,8 @@ export class PassageMap extends Mapper<Passage> {
   }
 
   public static toDomain(passage: any | Model<IPassagePersistence & Document>): Passage {
+    if (passage === null) return null;
+
     const passageOrError = Passage.create(
       passage,
       new UniqueEntityID(passage.domainId)

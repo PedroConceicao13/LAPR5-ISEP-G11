@@ -27,4 +27,32 @@ export default class PassageController implements IPassageController {
       return next(e);
     }
   }
+
+  public async editPassage(req: Request, res: Response, next: NextFunction) {
+    try {
+      const passageOrError = await this.passageServiceInstance.editPassage(req.params.passageId, req.body as PassageDTO) as Result<PassageDTO>;
+      if (passageOrError.isFailure) {
+        console.log(passageOrError.errorValue());
+        return res.status(400).send();
+      }
+
+      return res.json(passageOrError.getValue()).status(200);
+    } catch (e) {
+      return next(e);
+    }
+  }
+
+  public async listAllPassages(req: Request, res: Response, next: NextFunction) {
+    try {
+      const passagesOrError = await this.passageServiceInstance.listAllPassages();
+
+      if (passagesOrError.isFailure) {
+        return res.status(400).send();
+      }
+
+      return res.json(passagesOrError.getValue()).status(200);
+    } catch (e) {
+      return next(e);
+    }
+  }
 }

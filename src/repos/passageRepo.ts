@@ -32,7 +32,23 @@ export default class PassageRepo implements IPassageRepo {
       return PassageMap.toDomain(passageCreated);
     }
 
+    if (passage.buildingA) passageDocument.buildingA = passage.buildingA;
+    if (passage.floorA) passageDocument.floorA = passage.floorA;
+    if (passage.buildingB) passageDocument.buildingB = passage.buildingB;
+    if (passage.floorB) passageDocument.floorB = passage.floorB;
     passageDocument.save();
     return passage;
+  }
+
+  public async findAll(): Promise<Passage[]> {
+    const floors = await this.passageSchema.find();
+    return floors.map((floor) => PassageMap.toDomain(floor));
+  }
+
+  public async findById(passageId: string): Promise<Passage> {
+    const query = { domainId: passageId };
+    const floor = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
+
+    return PassageMap.toDomain(floor);
   }
 }
