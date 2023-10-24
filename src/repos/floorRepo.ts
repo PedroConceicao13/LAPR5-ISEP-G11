@@ -7,6 +7,7 @@ import { FloorMap } from '../mappers/FloorMap';
 import { Document, FilterQuery, Model } from 'mongoose';
 import { IFloorPersistence } from '../dataschema/IFloorPersistence';
 import { Filter } from 'mongodb';
+import { UniqueEntityID } from '../core/domain/UniqueEntityID';
 
 @Service()
 export default class FloorRepo implements IFloorRepo{
@@ -45,6 +46,10 @@ export default class FloorRepo implements IFloorRepo{
                 return FloorMap.toDomain(floorCreated);
             } else {
                 floorDocument.floorNumber = floor.floorNumber;
+                floorDocument.length = floor.length;
+                floorDocument.width = floor.width;
+                floorDocument.buildingCode = floor.buildingCode;
+                floorDocument.description = floor.description;
                 await floorDocument.save();
 
                 return floor;
@@ -53,10 +58,10 @@ export default class FloorRepo implements IFloorRepo{
             throw err;
         }
     }
-    public async findByDomainId(floorId: FloorId | string): Promise<Floor> {
+    public async findByDomainId(floorId: string): Promise<Floor> {
         const query = { domainId: floorId};
         const floorRecord = await this.floorSchema.findOne(query as FilterQuery<IFloorPersistence & Document>);
-
+        console.log(floorId);
         if(floorRecord != null){
             return FloorMap.toDomain(floorRecord);
         } else {

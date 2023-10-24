@@ -17,10 +17,11 @@ export default class roomController implements IRoomController {
 
     public async createRoom(req: Request, res: Response, next: NextFunction) {
         try {
+
             const roomOrError = await this.roomServiceInstance.createRoom(req.body as IRoomDTO) as Result<IRoomDTO>;
 
             if(roomOrError.isFailure){
-                return res.status(402).send();
+                return res.status(404).send();
             }
 
             const roomDTO = roomOrError.getValue();
