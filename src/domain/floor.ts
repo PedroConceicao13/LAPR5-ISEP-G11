@@ -70,9 +70,7 @@ export class Floor extends AggregateRoot<FloorProps> {
         const buildingCode = floorDTO.buildingCode;
         const description = floorDTO.description;
 
-        if (!!floorNumber === false) {
-            return Result.fail<Floor>('Must provide a floor number')
-        } else if (!!length === false || length <= 0) {
+         if (!!length === false || length <= 0) {
             return Result.fail<Floor>('Must provide a floor length')
         }
         else if (!!width === false || width <= 0) {
@@ -81,5 +79,12 @@ export class Floor extends AggregateRoot<FloorProps> {
             const floor = new Floor({floorNumber, length, width, buildingCode, description}, id);
             return Result.ok<Floor>( floor )
         }
+    }
+
+    public static edit(floor: Floor, floorDTO: IFloorDTO): void {
+        floor.floorNumber = floorDTO.floorNumber ?? floor.floorNumber;
+        floor.length = floorDTO.length ?? floor.length;
+        floor.width = floorDTO.width ?? floor.width;
+        floor.description = floorDTO.description ?? floor.description;
     }
 }

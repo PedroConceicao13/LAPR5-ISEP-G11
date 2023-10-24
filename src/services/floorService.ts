@@ -8,6 +8,7 @@ import { Result } from "../core/logic/Result";
 import { FloorMap } from "../mappers/FloorMap";
 import { emit } from 'process';
 import IBuildingRepo from './IRepos/IBuildingRepo';
+import { UniqueEntityID } from '../core/domain/UniqueEntityID';
 
 
 @Service()
@@ -56,19 +57,16 @@ export default class FloorService implements IFloorService {
         }
     }
 
-    public async editFloor(floorDTO: IFloorDTO, buildingCode: string, floorNumber: number,): Promise<Result<IFloorDTO>> {
+    public async editFloor(floorDTO: IFloorDTO, domainID: string): Promise<Result<IFloorDTO>> {
         try{
-            const floor = await this.floorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorNumber);
+            console.log(domainID);
+            const floor = await this.floorRepo.findByDomainId(domainID);
             if(floor === null){
+                console.log("Floor not found");
                 return Result.fail<IFloorDTO>("Floor not found");
             }
             else{
-                floor.floorNumber = floorDTO.floorNumber ?? floor.floorNumber;
-                floor.length = floorDTO.length ?? floor.length;
-                floor.width = floorDTO.width ?? floor.width;
-                floor.description = floorDTO.description ?? floor.description;
-
-
+                await Floor.edit(floor, floorDTO);
                 await this.floorRepo.save(floor);
 
                 const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;
