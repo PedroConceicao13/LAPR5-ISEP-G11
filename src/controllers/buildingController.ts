@@ -54,7 +54,7 @@ export default class BuildingController implements IBuildingController {
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.json( buildingDTO ).status(200);
+            return res.json( buildingDTO ).status(201);
         } catch(e){
             return next(e);
         }
