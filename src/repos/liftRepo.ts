@@ -61,4 +61,37 @@ export default class LiftRepo implements ILiftRepo{
         return null;
         }
     }
+
+    public async findByBuildingCode(buildingCode: string): Promise<Lift[]> {
+        const query = { buildingCode: buildingCode};
+        const liftRecord = await this.liftSchema.find(query as FilterQuery<ILiftPersistence & Document>);
+
+        if(liftRecord != null){
+            return liftRecord.map((lift) => {
+                return LiftMap.toDomain(lift);
+            });
+        } else {
+        return null;
+        }
+    }
+
+    public async findAll(): Promise<Array<Lift>> {
+        const lifts = await this.liftSchema.find();
+        return lifts.map((lift) => LiftMap.toDomain(lift));
+    }
+
+    public async findByBuildingCodeAndFloorId(buildingCode: string, floorId: string): Promise<Lift[]> {
+        const query = { buildingCode: buildingCode, floorIds: floorId};
+        const liftRecord = await this.liftSchema.find(query as FilterQuery<ILiftPersistence & Document>);
+
+        if(liftRecord != null){
+            return liftRecord.map((lift) => {
+                return LiftMap.toDomain(lift);
+            });
+        } else {
+        return null;
+        }
+    }
+
+
 }

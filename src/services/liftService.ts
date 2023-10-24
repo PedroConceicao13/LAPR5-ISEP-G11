@@ -8,13 +8,15 @@ import { Result } from "../core/logic/Result";
 import { LiftMap } from "../mappers/LiftMap";
 import { emit } from 'process';
 import IBuildingRepo from './IRepos/IBuildingRepo';
+import IFloorRepo from './IRepos/IFloorRepo';
 
 
 @Service()
 export default class LiftService implements ILiftService {
     constructor(
         @Inject(config.repos.lift.name) private liftRepo : ILiftRepo,
-        @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo
+        @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo,
+        @Inject(config.repos.floor.name) private floorRepo : IFloorRepo
     ){}
 
     public async getLift( liftId: string): Promise<Result<ILiftDTO>> {
@@ -33,25 +35,35 @@ export default class LiftService implements ILiftService {
         }
     }
 
+    // In LiftService.ts
     public async createLift(liftDTO: ILiftDTO): Promise<Result<ILiftDTO>> {
-        try{
-            const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode);
-            if (buildingOrError === null){
+        try {
+            const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode); 
+            if (buildingOrError === null) {
                 throw new Error("Building not found");
             }
+            
+            for (let i = 0; i < liftDTO.floorIds.length; i++) {
+                const floorOrError = await this.floorRepo.findByDomainId(liftDTO.floorIds[i]);
+                console.log(floorOrError);
+                if (floorOrError === null) {
+                    throw new Error("Floor not found");
+                }
+            }
+
             const liftOrError = await Lift.create(liftDTO);
 
-            if(liftOrError.isFailure){
+            if (liftOrError.isFailure) {
                 return Result.fail<ILiftDTO>(liftOrError.errorValue());
             }
 
             const liftResult = liftOrError.getValue();
-
+            console.log(liftResult);
             await this.liftRepo.save(liftResult);
 
-            const liftDTOResult = LiftMap.toDTO( liftResult) as ILiftDTO;
+            const liftDTOResult = LiftMap.toDTO(liftResult) as ILiftDTO;
             return Result.ok<ILiftDTO>(liftDTOResult)
-        } catch (e){
+        } catch (e) {
             throw e;
         }
     }
