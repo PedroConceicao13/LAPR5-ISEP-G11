@@ -7,8 +7,6 @@ import { FloorId } from "./floorId";
 import IFloorDTO from "../dto/IFloorDTO";
 
 
-
-
 interface FloorProps {
     floorNumber : number;
     length : number;
@@ -24,7 +22,7 @@ export class Floor extends AggregateRoot<FloorProps> {
     get floorId (): FloorId {
         return new FloorId(this.floorId.toValue());
     }
-   
+
     get floorNumber(): number {
         return this.props.floorNumber;
     }
@@ -43,7 +41,7 @@ export class Floor extends AggregateRoot<FloorProps> {
     set width(value: number) {
         this.props.width = value;
     }
-   
+
     get buildingCode(): string {
         return this.props.buildingCode;
     }

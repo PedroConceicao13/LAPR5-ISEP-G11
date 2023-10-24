@@ -1,4 +1,5 @@
 import { IRoomPersistence } from "../../dataschema/IRoomPersistence";
+import { RoomCategory } from "../../domain/roomCategory";
 import mongoose from "mongoose";
 
 
@@ -6,7 +7,7 @@ const roomSchema = new mongoose.Schema(
     {
         domainId: {type : String, unique: true},
         roomNumber: {type : String, unique: true},
-        category: {type : String},
+        roomCategory: {type : String, enum: Object.values(RoomCategory)},
         length: {type : Number},
         width: {type : Number},
         description: {type : String}

@@ -14,7 +14,7 @@ export default {
   /**
    * Your favorite port : optional change to 4000 by JRT
    */
-  port: parseInt(process.env.PORT, 10) || 4000, 
+  port: parseInt(process.env.PORT, 10) || 4000,
 
   /**
    * That long string from mlab
@@ -61,6 +61,10 @@ export default {
       name: "LiftController",
       path: "../controllers/liftController"
     },
+    passage: {
+      name: "PassageController",
+      path: "../controllers/passageController"
+    }
     },
 
   repos: {
@@ -88,7 +92,10 @@ export default {
       name: "LiftRepo",
       path: "../repos/liftRepo"
     },
-
+    passage: {
+      name: "PassageRepo",
+      path: "../repos/passageRepo"
+    }
   },
 
   services: {
@@ -112,5 +119,9 @@ export default {
       name: "LiftService",
       path: "../services/liftService"
     },
+    passage: {
+      name: "PassageService",
+      path: "../services/passageService"
+    }
   },
 };

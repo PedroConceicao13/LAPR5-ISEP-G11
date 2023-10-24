@@ -37,10 +37,6 @@ package Building <<aggregate>>{
         - maxFloors
     }
 
-    class Lift {
-    }
-
-
 }
 
 package Floor <<aggregate>>{
@@ -52,6 +48,17 @@ package Floor <<aggregate>>{
     - description
     }
 
+}
+
+package Lift <<aggregate>>{
+
+    class Lift <<root>> {
+        - liftCode
+        - brand
+        - model
+        - serialNumber
+        - description
+}
 }
 
 package BuildingConnection <<aggregate>>{
@@ -130,6 +137,7 @@ package SurveillanceTask <<aggregate>>{
 
 Building "1" --- "*" Floor : contains >
 Building "1" --- "1" Lift : has > 
+Lift "1" --- "*" Floor : has >
 Floor "1" --- "*" Room : has > 
 Floor "1" --- "1..*" BuildingConnection : has >
 SurveillanceTask "1" --- "1" Building : surveills >

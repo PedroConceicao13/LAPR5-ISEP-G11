@@ -13,7 +13,7 @@ const route = Router();
 
 export default (app: Router) => {
 
-    app.use('/rooms', route);
+    app.use("/rooms", route);
 
     const ctrl = Container.get(config.controllers.room.name) as IRoomController;
 
@@ -21,15 +21,16 @@ export default (app: Router) => {
     celebrate({
         body: Joi.object({
             roomNumber: Joi.string().required(),
-            category: Joi.string().required(),
+            roomCategory: Joi.string().valid('Office', 'Amphitheater', 'Laboratory', 'Classroom', 'Other').required(),
             length: Joi.number().required(),
             width: Joi.number().required(),
             description: Joi.string().required()
+            })
+        }),
+        (req, res, next) => 
+        {
+            console.log(req.body);
+            ctrl.createRoom(req, res, next);
         })
-    })
-    ,(req, res, next) => 
-    {
-        console.log(req.body); // For debugging purposes
-        ctrl.createRoom(req, res, next);
-    })
-};
+}
+    
