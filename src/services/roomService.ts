@@ -22,7 +22,7 @@ export default class RoomService implements IRoomService {
     public async createRoom(roomDTO: IRoomDTO): Promise<Result<IRoomDTO>> {
         try{
             
-            const floor = await this.floorRepo.findByDomainId(roomDTO.floorId);
+            const floor = await this.floorRepo.findByDomainId(roomDTO.floorId.toString());
             
             if(floor === null){
                 return Result.fail<IRoomDTO>("Floor not found");
