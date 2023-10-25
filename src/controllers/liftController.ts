@@ -27,5 +27,31 @@ export default class LiftController implements ILiftController {
         } catch (e){
             return next(e);
         }
-    };
+    }
+
+    public async editLift(req: Request, res: Response, next: NextFunction) {
+        try {
+            const liftOrError = await this.liftServiceInstance.editLift(req.body as ILiftDTO, req.params.domainID) as Result<ILiftDTO>;
+            if(liftOrError.isFailure){
+                return res.status(404).send();
+            }
+            const liftDTO = liftOrError.getValue();
+            return res.json( liftDTO ).status(200);
+        } catch (e){
+            return next(e);
+        }
+    }
+
+    public async listLiftsOfABuilding(req: Request, res: Response, next: NextFunction){
+        try {
+            const liftOrError = await this.liftServiceInstance.listLiftsOfABuilding(req.params.buildingCode) as Result<Array<ILiftDTO>>;
+            if(liftOrError.isFailure){
+                return res.status(404).send();
+            }
+            const liftDTO = liftOrError.getValue();
+            return res.json( liftDTO ).status(200);
+        } catch (e){
+            return next(e);
+        }
+    }
 }

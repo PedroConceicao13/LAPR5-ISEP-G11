@@ -13,6 +13,12 @@ export class LiftMap extends Mapper<Lift> {
     public static toDTO(lift: Lift): ILiftDTO{
         return{
             buildingCode: lift.buildingCode,
+            liftCode: lift.liftCode,
+            floorIds: lift.floorIds,
+            brand: lift.brand,
+            model: lift.model,
+            serialNumber: lift.serialNumber,
+            description: lift.description,
         } as ILiftDTO;
     }
 
@@ -31,7 +37,21 @@ export class LiftMap extends Mapper<Lift> {
         return{
             domainId: lift.id.toString(),
             buildingCode: lift.buildingCode,
+            liftCode: lift.liftCode,
+            floorIds: lift.floorIds,
+            brand: lift.brand,
+            model: lift.model,
+            serialNumber: lift.serialNumber,
+            description: lift.description,
             
         }
+    }
+
+    public static listToDTO(liftList: Lift[]): ILiftDTO[]{
+        let result: ILiftDTO[] = [];
+        liftList.forEach((lift) => {
+            result.push(LiftMap.toDTO(lift));
+        });
+        return result;
     }
 }

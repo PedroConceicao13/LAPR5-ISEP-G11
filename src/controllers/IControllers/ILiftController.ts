@@ -1,5 +1,7 @@
 import {Request, Response, NextFunction} from 'express';
 
-export default interface IFloorController{
+export default interface ILiftController{
     createLift(req: Request, res: Response, next: NextFunction);
+    editLift(req: Request, res: Response, next: NextFunction);
+    listLiftsOfABuilding(req: Request, res: Response, next: NextFunction);
 }
