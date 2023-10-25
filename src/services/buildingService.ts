@@ -77,12 +77,7 @@ export default class BuildingService implements IBuildingService {
                 return Result.fail<IBuildingDTO>("Building not found");
             }
 
-            buildingResult.name = buildingDTO.name ?? buildingResult.name;
-            buildingResult.maxLength = buildingDTO.maxLength ?? buildingResult.maxLength;
-            buildingResult.maxWidth = buildingDTO.maxWidth ?? buildingResult.maxWidth;
-            buildingResult.description = buildingDTO.description ?? buildingResult.description;
-
-            // Save the changes to the database
+            Building.edit(buildingResult, buildingDTO);
 
             if(await this.buildingRepo.save(buildingResult) === null){
                 console.log("Error saving the changes");

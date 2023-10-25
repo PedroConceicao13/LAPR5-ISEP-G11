@@ -90,4 +90,13 @@ export class Building extends AggregateRoot<BuildingProps> {
             return Result.ok<Building>( building )
         }
     }
+
+    public static edit(buildingResult: Building, buildingDTO: IBuildingDTO): Result<Building> {
+        buildingResult.name = buildingDTO.name ?? buildingResult.name;
+        buildingResult.maxLength = buildingDTO.maxLength ?? buildingResult.maxLength;
+        buildingResult.maxWidth = buildingDTO.maxWidth ?? buildingResult.maxWidth;
+        buildingResult.description = buildingDTO.description ?? buildingResult.description;
+
+        return Result.ok<Building>(buildingResult);
+    }
 }
