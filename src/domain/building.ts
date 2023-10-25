@@ -1,5 +1,6 @@
 import { AggregateRoot } from "../core/domain/AggregateRoot";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { Guard } from "../core/logic/Guard";
 
 import { Result } from "../core/logic/Result";
 import { BuildingId } from "./buildingId";
@@ -77,21 +78,32 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     public static create (buildingDTO: IBuildingDTO, id?: UniqueEntityID): Result<Building> {
-        const buildingCode = buildingDTO.buildingCode;
-        const name = buildingDTO.name;
-        const maxLength = buildingDTO.maxLength;
-        const maxWidth = buildingDTO.maxWidth;
-        const description = buildingDTO.description;
+        
+        const guardedProps = [
+            { argument: buildingDTO.buildingCode, argumentName: 'buildingCode' },
+            { argument: buildingDTO.maxLength, argumentName: 'maxLength' },
+            { argument: buildingDTO.maxWidth, argumentName: 'maxWidth' }
+        ];
 
-        if (!!buildingCode === false || buildingCode.length === 0) {
-            return Result.fail<Building>('Must provide a building name')
+        const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
+
+        if (!guardResult.succeeded) {
+            return Result.fail<Building>(guardResult.message);
         } else {
-            const building = new Building({ buildingCode ,name, maxLength, maxWidth, description }, id);
-            return Result.ok<Building>( building )
+            const building = new Building({
+                buildingCode: buildingDTO.buildingCode,
+                name: buildingDTO.name,
+                maxLength: buildingDTO.maxLength,
+                maxWidth: buildingDTO.maxWidth,
+                description: buildingDTO.description
+            }, id);
+
+            return Result.ok<Building>(building);
         }
     }
 
     public static edit(buildingResult: Building, buildingDTO: IBuildingDTO): Result<Building> {
+        
         buildingResult.name = buildingDTO.name ?? buildingResult.name;
         buildingResult.maxLength = buildingDTO.maxLength ?? buildingResult.maxLength;
         buildingResult.maxWidth = buildingDTO.maxWidth ?? buildingResult.maxWidth;
