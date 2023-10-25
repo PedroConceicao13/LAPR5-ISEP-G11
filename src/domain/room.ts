@@ -104,22 +104,6 @@ export class Room extends AggregateRoot<RoomProps> {
     
                 return Result.ok<Room>(room);
         }
-
-        /*const roomNumber = roomDTO.roomNumber;
-        const floorId = roomDTO.floorId;
-        const roomCategory = roomDTO.roomCategory;
-        const length = roomDTO.length;
-        const width = roomDTO.width;
-        const description = roomDTO.description;
-
-        if(!roomNumber || roomNumber.length > 50){
-            return Result.fail<Room>("Room number cannot be empty");
-        } else {
-            const room = new Room({ roomNumber, roomCategory, length, width, description, floorId }, id);
-            return Result.ok<Room>(room);
-        } */
-
-
     }
 
 

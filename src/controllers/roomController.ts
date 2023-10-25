@@ -31,4 +31,20 @@ export default class roomController implements IRoomController {
         }
     };
 
+    public async getAllRooms(req: Request, res: Response, next: NextFunction) {
+        try {
+
+            const roomOrError = await this.roomServiceInstance.getAllRooms() as Result<Array<IRoomDTO>>;    
+
+            if(roomOrError.isFailure){
+                return res.status(404).send();
+            }
+
+            const roomDTO = roomOrError.getValue();
+            return res.json( roomDTO ).status(200);
+        } catch (e){
+            return next(e);
+        }
+    };
+
 }

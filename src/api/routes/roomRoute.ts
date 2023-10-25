@@ -33,5 +33,9 @@ export default (app: Router) => {
             console.log(req.body);
             ctrl.createRoom(req, res, next);
         })
+
+    route.get('', (req, res, next) => {
+        ctrl.getAllRooms(req, res, next);
+    })
 }
     

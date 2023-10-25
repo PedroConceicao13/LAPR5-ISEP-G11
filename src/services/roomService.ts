@@ -48,4 +48,21 @@ export default class RoomService implements IRoomService {
             throw e;
         }
     }
+
+    public async getAllRooms(): Promise<Result<Array<IRoomDTO>>> {
+        try{
+            const rooms = await this.roomRepo.findAll();
+
+            const roomsDTO: Array<IRoomDTO> = [];
+
+            rooms.forEach(room => {
+                roomsDTO.push(RoomMap.toDTO(room) as IRoomDTO);
+            });
+
+            return Result.ok<Array<IRoomDTO>>(roomsDTO);
+        }
+        catch(e){
+            throw e;
+        }
+    }
 }
