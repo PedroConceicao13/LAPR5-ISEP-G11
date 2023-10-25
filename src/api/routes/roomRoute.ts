@@ -20,12 +20,12 @@ export default (app: Router) => {
     route.post('',
     celebrate({
         body: Joi.object({
-            roomNumber: Joi.string().required(),
+            roomNumber: Joi.string().max(50).required(),
             floorId: Joi.string().required(),
             roomCategory: Joi.string().valid('Office', 'Amphitheater', 'Laboratory', 'Classroom', 'Other').required(),
             length: Joi.number().required(),
             width: Joi.number().required(),
-            description: Joi.string().required()
+            description: Joi.string().max(250).required()
             })
         }),
         (req, res, next) => 
