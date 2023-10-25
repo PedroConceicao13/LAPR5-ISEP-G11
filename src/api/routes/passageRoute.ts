@@ -46,4 +46,11 @@ export default (app: Router) => {
       ctrl.listAllPassages(req, res, next);
     }
   )
+
+  route.get('/floors',
+    (req, res, next) =>
+    {
+      ctrl.listFloorsWithPassages(req,res,next);
+    }
+  )
 }

@@ -7,6 +7,9 @@ import PassageDTO from "../dto/IPassageDTO";
 import {Result} from "../core/logic/Result";
 import {Passage} from "../domain/passage";
 import {PassageMap} from "../mappers/PassageMap";
+import FloorDTO from "../dto/IFloorDTO";
+import { FloorMap } from "../mappers/FloorMap";
+import IFloorDTO from "../dto/IFloorDTO";
 
 @Service()
 export default class PassageService implements IPassageService {
@@ -63,6 +66,33 @@ export default class PassageService implements IPassageService {
     }
   }
 
+  public async listFloorsWithPassages(): Promise<Result<FloorDTO[]>> {
+
+    try{
+      const floors: FloorDTO[] = [];
+      const listAllPassages = await this.listAllPassages();
+      for(let i = 0; i < listAllPassages.getValue().length; i++){
+
+        const passage = listAllPassages.getValue()[i];
+        const floorA = await this.floorRepo.findByBuildingCodeAndFloorNumber(passage.buildingA, passage.floorA);
+        const floorB = await this.floorRepo.findByBuildingCodeAndFloorNumber(passage.buildingB, passage.floorB);
+
+        if(floorA != null && floorB != null){
+          const floorADTO = FloorMap.toDTO(floorA) as IFloorDTO;
+          const floorBDTO = FloorMap.toDTO(floorB) as IFloorDTO;
+          
+          if(!floors.includes(floorADTO)) floors.push(floorADTO);
+          if(!floors.includes(floorBDTO)) floors.push(floorBDTO);
+        }
+       
+    }
+    return Result.ok<FloorDTO[]>(floors);
+    } catch (e) {
+      return Result.fail<FloorDTO[]>(e);
+    }
+
+  }
+
   private async globalValidation(passageDTO: PassageDTO): Promise<void> {
     // check if building A and building B are different
     if (passageDTO.buildingA === passageDTO.buildingB) throw new Error("Passage cannot be created between floors of the same building");
@@ -76,3 +106,5 @@ export default class PassageService implements IPassageService {
     if (floorBOrError === null) throw new Error("Floor B not found");
   }
 }
+
+
