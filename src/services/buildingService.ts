@@ -6,11 +6,13 @@ import IBuildingRepo from '../services/IRepos/IBuildingRepo';
 import IBuildingService from './IServices/IBuildingService';
 import { Result } from "../core/logic/Result";
 import { BuildingMap } from "../mappers/BuildingMap";
+import IFloorRepo from '../services/IRepos/IFloorRepo';
 
 @Service()
 export default class BuildingService implements IBuildingService {
     constructor(
-        @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo
+        @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo,
+        @Inject(config.repos.floor.name) private floorRepo : IFloorRepo
     ){}
 
     // For commit identification purposes only
@@ -99,6 +101,37 @@ export default class BuildingService implements IBuildingService {
             catch (e){
                 throw e;
             }
+    }
+
+    public async listBuildingsWithMinAndMaxFloors(minFloors: number, maxFloors: number): Promise<Result<IBuildingDTO[]>>{
+        try{
+            const floors = await this.floorRepo.findAll();
+            if (floors === null) {
+                return Result.fail<IBuildingDTO[]>("No floors found");
+            }
+            const buildings = await this.buildingRepo.findAll();
+            if (buildings === null) {
+                return Result.fail<IBuildingDTO[]>("No buildings found");
+            }
+            const buildingsDTO: IBuildingDTO[] = [];
+            for (let i = 0; i < buildings.length; i++) {
+                let cont = 0;
+                for (let j = 0; j < floors.length; j++) {
+                    if (floors[j].buildingCode === buildings[i].buildingCode) {
+                        cont++;
+                    }
+                }
+                if ( minFloors <= cont && cont <= maxFloors) {
+                    buildingsDTO.push(BuildingMap.toDTO(buildings[i]) as IBuildingDTO);
+                }
+            }
+            if (buildingsDTO.length === 0) {
+                return Result.fail<IBuildingDTO[]>("No buildings found");
+            }
+            return Result.ok<IBuildingDTO[]>(buildingsDTO);
+        } catch (e){
+            throw e;
+        }
     }
 
 }

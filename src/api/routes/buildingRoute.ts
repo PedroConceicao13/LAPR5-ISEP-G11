@@ -52,4 +52,8 @@ export default (app: Router) => {
               console.log(req.body); // For debugging purposes
               ctrl.editBuilding(req, res, next)
             })
+
+      route.get('/:min/:max', (req, res, next) => {
+        ctrl.listBuildingsWithMinAndMaxFloors(req, res, next);
+      })
 };
