@@ -4,4 +4,5 @@ export default interface IPassageController {
   createPassage(req: Request, res: Response, next: NextFunction);
   editPassage(req: Request, res: Response, next: NextFunction);
   listAllPassages(req: Request, res: Response, next: NextFunction);
+  listFloorsWithPassages(req: Request, res: Response, next: NextFunction);
 }

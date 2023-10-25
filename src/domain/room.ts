@@ -85,7 +85,7 @@ export class Room extends AggregateRoot<RoomProps> {
         const width = roomDTO.width;
         const description = roomDTO.description;
 
-        if(!!roomNumber === false || roomNumber.length === 0){
+        if(!roomNumber || roomNumber.length > 50){
             return Result.fail<Room>("Room number cannot be empty");
         } else {
             const room = new Room({ roomNumber, roomCategory, length, width, description, floorId }, id);
