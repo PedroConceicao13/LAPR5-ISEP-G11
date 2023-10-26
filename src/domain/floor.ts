@@ -49,6 +49,9 @@ export class Floor extends AggregateRoot<FloorProps> {
     }
 
     set buildingCode(value: string) {
+        if (value.length > 5){
+            throw new Error("building code must be 5 characteres or less.");
+        }
         this.props.buildingCode = value;
     }
 
@@ -57,6 +60,9 @@ export class Floor extends AggregateRoot<FloorProps> {
     }
 
     set description(value: string) {
+        if (value.length > 250){
+            throw new Error("description must be 250 characteres or less");
+        }
         this.props.description = value;
     }
 

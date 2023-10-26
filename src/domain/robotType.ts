@@ -28,6 +28,9 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
     }
 
     set description(value: string) {
+        if (value.length > 25) {
+            throw new Error("Description must be 25 characteres or less.");
+        }
         this.props.description = value;
     }
 
@@ -36,6 +39,9 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
     }
 
     set brand(value: string) {
+        if (value.length > 50) {
+            throw new Error("Brand must be 50 characteres or less.");
+        }
         this.props.brand = value;
     }
 
@@ -44,6 +50,9 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
     }
 
     set model(value: string) {
+        if (value.length > 100) {
+            throw new Error("Model must be 100 characteres or less.");
+        }
         this.props.model = value;
     }
 
