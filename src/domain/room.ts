@@ -50,6 +50,8 @@ export class Room extends AggregateRoot<RoomProps> {
     }
 
     set roomNumber(value: string){
+        if(!value || value.length > 50 || !/^[\w\s]+$/.test(value)){
+        }
         this.props.roomNumber = value;
     }
 
@@ -58,14 +60,23 @@ export class Room extends AggregateRoot<RoomProps> {
     }
 
     set roomCategory(value: RoomCategory){
+        if(!Object.values(RoomCategory).includes(value)){
+            Result.fail<Room>('Invalid room category');
+        }
         this.props.roomCategory = value;
     }
 
     set length(value: number){
+        if(value <= 0){
+            Result.fail<Room>('Room length must be greater than 0');
+        }
         this.props.length = value;
     }
 
     set width(value: number){
+        if(value <= 0){
+            Result.fail<Room>('Room width must be greater than 0');
+        }
         this.props.width = value;
     }
 
@@ -89,10 +100,32 @@ export class Room extends AggregateRoot<RoomProps> {
 
         const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
+        if(roomDTO.roomNumber.length > 50){
+            return Result.fail<Room>('Room number must have less than 50 characters');
+        }
+
+        const roomCategories = Object.keys(RoomCategory).map(key => RoomCategory[key as any]);
+
+        if(!roomCategories.includes(roomDTO.roomCategory)){
+            return Result.fail<Room>('Invalid room category');
+        }
+
+        if(!Object.values(RoomCategory).includes(roomDTO.roomCategory)){
+            return Result.fail<Room>('Invalid room category');
+        }
+
+        if(roomDTO.length <= 0 || roomDTO.width <= 0){
+            return Result.fail<Room>('Room length and width must be greater than 0');
+        }
+
+        if(roomDTO.description && roomDTO.description.length > 250){
+            return Result.fail<Room>('Room description must have less than 250 characters');
+        }
+
         if (!guardResult.succeeded) {
             return Result.fail<Room>(guardResult.message);
         } else {
-                
+
                 const room = new Room({
                     roomNumber: roomDTO.roomNumber,
                     floorId: roomDTO.floorId,
@@ -101,7 +134,7 @@ export class Room extends AggregateRoot<RoomProps> {
                     width: roomDTO.width,
                     description: roomDTO.description
                 }, id);
-    
+
                 return Result.ok<Room>(room);
         }
     }

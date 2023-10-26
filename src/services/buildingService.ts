@@ -58,7 +58,7 @@ export default class BuildingService implements IBuildingService {
             if(!buildings){
                 return Result.fail<Array<IBuildingDTO>>("No buildings found");
             }
-            
+
             const buildingsDTO: Array<IBuildingDTO> = [];
 
             buildings.forEach( building => {
