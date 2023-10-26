@@ -7,7 +7,7 @@ import IRobotTypeController from "../../controllers/IControllers/IRobotTypeContr
 const route = Router();
 
 export default (app: Router) => {
-    app.use("/robotType", route);
+    app.use("/robotTypes", route);
 
     const ctrl = Container.get(config.controllers.robotType.name) as IRobotTypeController;
 
