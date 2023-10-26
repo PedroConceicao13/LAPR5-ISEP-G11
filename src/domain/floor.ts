@@ -6,6 +6,8 @@ import { FloorId } from "./floorId";
 
 import IFloorDTO from "../dto/IFloorDTO";
 
+import { Guard } from "../core/logic/Guard";
+
 
 interface FloorProps {
     floorNumber : number;
@@ -62,20 +64,29 @@ export class Floor extends AggregateRoot<FloorProps> {
         super(props, id);
     }
     public static create (floorDTO: IFloorDTO, id?: UniqueEntityID): Result<Floor> {
-        const floorNumber = floorDTO.floorNumber;
-        const length = floorDTO.length;
-        const width = floorDTO.width;
-        const buildingCode = floorDTO.buildingCode;
-        const description = floorDTO.description;
 
-         if (!!length === false || length <= 0) {
-            return Result.fail<Floor>('Must provide a floor length')
-        }
-        else if (!!width === false || width <= 0) {
-            return Result.fail<Floor>('Must provide a floor width')
+        const guardedProps = [
+            { argument: floorDTO.floorNumber, argumentName: 'floorNumber' },
+            { argument: floorDTO.length, argumentName: 'length' },
+            { argument: floorDTO.width, argumentName: 'width' },
+            { argument: floorDTO.buildingCode, argumentName: 'buildingCode' },
+            { argument: floorDTO.description, argumentName: 'description'}
+        ];
+
+        const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
+
+        if (!guardResult.succeeded) {
+            return Result.fail<Floor>(guardResult.message);
         } else {
-            const floor = new Floor({floorNumber, length, width, buildingCode, description}, id);
-            return Result.ok<Floor>( floor )
+            const floor = new Floor({
+                floorNumber: floorDTO.floorNumber,
+                length: floorDTO.length,
+                width: floorDTO.width,
+                buildingCode: floorDTO.buildingCode,
+                description: floorDTO.description
+            }, id);
+
+            return Result.ok<Floor>(floor);
         }
     }
 
