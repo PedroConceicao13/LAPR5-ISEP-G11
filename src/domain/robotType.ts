@@ -69,6 +69,15 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
 
         const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
+        if (robotTypeDTO.description.length > 25) {
+            return Result.fail<RobotType>("Description must be 25 characteres or less.");
+        }
+        if (robotTypeDTO.brand.length > 50) {
+            return Result.fail<RobotType>("Brand must be 50 characteres or less.");
+        }
+        if (robotTypeDTO.model.length > 100) {
+            return Result.fail<RobotType>("Model must be 100 characteres or less.");
+        }
         if (!guardResult.succeeded) {
             return Result.fail<RobotType>(guardResult.message);
         } else {
