@@ -28,5 +28,11 @@ export default (app: Router) => {
     (req, res, next) => {
       console.log(req.body); // For debugging purposes
       ctrl.createRobot(req, res, next);
-    });
+    })
+
+    route.patch('/:code',      
+      (req, res, next) => {
+        console.log(req.body); // For debugging purposes
+        ctrl.disableRobot(req,res,next);
+      })
 }

@@ -115,7 +115,7 @@ export class Robot extends AggregateRoot<RobotProps> {
       return Result.fail<Robot>("Invalid code");
     }
 
-    if(robotDTO.description.length > 255){
+    if(robotDTO.description && robotDTO.description.length > 255){
       return Result.fail<Robot>("Invalid description");
     }
 
@@ -132,6 +132,11 @@ export class Robot extends AggregateRoot<RobotProps> {
 
         return Result.ok<Robot>(robot);
       }
+  }
+
+  public static disable(robot: Robot): Result<Robot> {
+    robot.props.status = RobotStatus.DISABLED;
+    return Result.ok<Robot>(robot);
   }
 }
 

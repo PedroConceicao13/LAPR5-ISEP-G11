@@ -10,6 +10,7 @@ import { Robot } from "../domain/robot";
 import { RobotMap } from "../mappers/RobotMap";
 
 
+
 @Service()
 export default class RobotService implements IRobotService {
   constructor(
@@ -23,6 +24,30 @@ export default class RobotService implements IRobotService {
 
       if(robotOrError.isFailure){
         return Result.fail<IRobotDTO>("Error creating robot.");
+      }
+
+      const robotResult = robotOrError.getValue();
+
+      await this.robotRepo.save(robotResult);
+
+      const robotDTOResult = RobotMap.toDTO(robotResult) as IRobotDTO;
+      return Result.ok<IRobotDTO>(robotDTOResult)
+    } catch (e){
+      throw e;
+    }
+  }
+
+  public async disableRobot(code: string): Promise<Result<IRobotDTO>> {
+    try{
+      const robot = await this.robotRepo.findByCode(code);
+      if(!robot){
+        return Result.fail<IRobotDTO>("Robot not found.");
+      }
+
+      const robotOrError = Robot.disable(robot);
+
+      if(robotOrError.isFailure){
+        return Result.fail<IRobotDTO>("Error disabling robot.");
       }
 
       const robotResult = robotOrError.getValue();
