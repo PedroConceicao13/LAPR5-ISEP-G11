@@ -24,7 +24,7 @@ export default class BuildingController implements IBuildingController {
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.json( buildingDTO ).status(201);
+            return res.status(201).json(buildingDTO);
         } catch (e){
             return next(e);
         }
@@ -36,11 +36,11 @@ export default class BuildingController implements IBuildingController {
             const buildingOrError = await this.buildingServiceInstance.getBuildings() as Result<Array<IBuildingDTO>>;
 
             if(buildingOrError.isFailure){
-                return res.status(404).send();
+                return res.status(404).send(buildingOrError.errorValue());
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.json( buildingDTO ).status(200);
+            return res.status(201).json(buildingDTO);
         } catch (e){
             return next(e);
         }
@@ -51,11 +51,11 @@ export default class BuildingController implements IBuildingController {
             const buildingOrError = await this.buildingServiceInstance.editBuilding(req.params.buildingCode, req.body as IBuildingDTO) as Result<IBuildingDTO>;
 
             if(buildingOrError.isFailure){
-                return res.status(404).send();
+                return res.status(404).send(buildingOrError.errorValue());
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.json( buildingDTO ).status(201);
+            return res.status(201).json(buildingDTO);
         } catch(e){
             return next(e);
         }
@@ -66,11 +66,11 @@ export default class BuildingController implements IBuildingController {
             const buildingOrError = await this.buildingServiceInstance.listBuildingsWithMinAndMaxFloors(parseInt(req.params.min),parseInt(req.params.max)) as Result<IBuildingDTO[]>;
 
             if(buildingOrError.isFailure){
-                return res.status(404).send();
+                return res.status(404).send(buildingOrError.errorValue());
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.json( buildingDTO ).status(200);
+            return res.status(201).json(buildingDTO);
         } catch(e){
             return next(e);
         }

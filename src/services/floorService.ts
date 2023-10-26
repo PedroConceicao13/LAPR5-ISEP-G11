@@ -37,12 +37,13 @@ export default class FloorService implements IFloorService {
     public async createFloor(floorDTO: IFloorDTO): Promise<Result<IFloorDTO>> {
         try{
             const buildingOrError = await this.buildingRepo.findByCode(floorDTO.buildingCode);
-            if (buildingOrError === null){
-                throw new Error("Building not found");
+            if (!buildingOrError){
+                return Result.fail<IFloorDTO>("Building not found");
             }
+
             const floorNumberExistsInBuilding = await this.floorRepo.findByBuildingCodeAndFloorNumber(floorDTO.buildingCode, floorDTO.floorNumber);
-            if (floorNumberExistsInBuilding != null){
-                throw new Error("Floor number already exists in building");
+            if (!floorNumberExistsInBuilding){
+                return Result.fail<IFloorDTO>("Floor number already exists in building");
             }
             const floorOrError = Floor.create(floorDTO);
 
