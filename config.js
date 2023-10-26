@@ -64,6 +64,10 @@ export default {
     passage: {
       name: "PassageController",
       path: "../controllers/passageController"
+    },
+    map: {
+      name: "MapController",
+      path: "../controllers/mapController"
     }
     },
 
@@ -95,6 +99,10 @@ export default {
     passage: {
       name: "PassageRepo",
       path: "../repos/passageRepo"
+    },
+    map: {
+      name: "MapRepo",
+      path: "../repos/mapRepo"
     }
   },
 
@@ -122,6 +130,10 @@ export default {
     passage: {
       name: "PassageService",
       path: "../services/passageService"
+    },
+    map: {
+      name: "MapService",
+      path: "../services/mapService"
     }
   },
 };

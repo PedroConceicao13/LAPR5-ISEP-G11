@@ -10,19 +10,20 @@ import {PassageMap} from "../mappers/PassageMap";
 export default class PassageRepo implements IPassageRepo {
   constructor(
     @Inject('passageSchema') private passageSchema: Model<IPassagePersistence & Document>,
-  ) {}
+  ) {
+  }
 
   public async exists(passage: Passage): Promise<boolean> {
     const idX = passage.id instanceof PassageId ? (<PassageId>passage.id).toValue() : passage.id;
 
-    const query = { domainId: idX };
+    const query = {domainId: idX};
     const passageDocument = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
 
     return !!passageDocument;
   }
 
   public async save(passage: Passage): Promise<Passage> {
-    const query = { domainId: passage.id.toString() };
+    const query = {domainId: passage.id.toString()};
 
     const passageDocument = await this.passageSchema.findOne(query);
 
@@ -32,21 +33,19 @@ export default class PassageRepo implements IPassageRepo {
       return PassageMap.toDomain(passageCreated);
     }
 
-    if (passage.buildingA) passageDocument.buildingA = passage.buildingA;
-    if (passage.floorA) passageDocument.floorA = passage.floorA;
-    if (passage.buildingB) passageDocument.buildingB = passage.buildingB;
-    if (passage.floorB) passageDocument.floorB = passage.floorB;
+    if (passage.floorAId) passageDocument.floorAId = passage.floorAId;
+    if (passage.floorBId) passageDocument.floorBId = passage.floorBId;
     passageDocument.save();
     return passage;
   }
 
   public async findAll(): Promise<Passage[]> {
-    const floors = await this.passageSchema.find();
-    return floors.map((floor) => PassageMap.toDomain(floor));
+    const passages = await this.passageSchema.find();
+    return passages.map((passage) => PassageMap.toDomain(passage));
   }
 
   public async findById(passageId: string): Promise<Passage> {
-    const query = { domainId: passageId };
+    const query = {domainId: passageId};
     const floor = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
 
     return PassageMap.toDomain(floor);

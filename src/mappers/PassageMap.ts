@@ -6,12 +6,10 @@ import {IPassagePersistence} from "../dataschema/IPassagePersistence";
 import {UniqueEntityID} from "../core/domain/UniqueEntityID";
 
 export class PassageMap extends Mapper<Passage> {
-  public static toDTO(passage: Passage): PassageDTO {
+  public static async toDTO(passage: Passage): Promise<PassageDTO> {
     return {
-      buildingA: passage.buildingA,
-      floorA: passage.floorA,
-      buildingB: passage.buildingB,
-      floorB: passage.floorB,
+      floorAId: passage.floorAId,
+      floorBId: passage.floorBId
     } as PassageDTO;
   }
 
@@ -31,10 +29,8 @@ export class PassageMap extends Mapper<Passage> {
   public static toPersistence(passage: Passage): any {
     return {
       domainId: passage.id.toString(),
-      buildingA: passage.buildingA,
-      floorA: passage.floorA,
-      buildingB: passage.buildingB,
-      floorB: passage.floorB,
+      floorAId: passage.floorAId,
+      floorBId: passage.floorBId,
     }
   }
 }
