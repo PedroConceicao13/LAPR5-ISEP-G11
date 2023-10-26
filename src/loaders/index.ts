@@ -147,6 +147,26 @@ export default async ({ expressApp }) => {
     path: config.services.passage.path
   }
 
+  const robotTypeSchema = {
+    name: 'robotTypeSchema',
+    schema: '../persistence/schemas/robotTypeSchema',
+  };
+
+  const robotTypeController = {
+    name: config.controllers.robotType.name,
+    path: config.controllers.robotType.path
+  }
+
+  const robotTypeRepo = {
+    name: config.repos.robotType.name,
+    path: config.repos.robotType.path
+  }
+
+  const robotTypeService = {
+    name: config.services.robotType.name,
+    path: config.services.robotType.path
+  }
+
   await dependencyInjectorLoader({
     mongoConnection,
     schemas: [
@@ -156,7 +176,8 @@ export default async ({ expressApp }) => {
       floorSchema,
       roomSchema,
       liftSchema,
-      passageSchema
+      passageSchema,
+      robotTypeSchema
     ],
     controllers: [
       roleController,
@@ -164,7 +185,8 @@ export default async ({ expressApp }) => {
       floorController,
       roomController,
       liftController,
-      passageController
+      passageController,
+      robotTypeController
     ],
     repos: [
       roleRepo,
@@ -173,7 +195,8 @@ export default async ({ expressApp }) => {
       floorRepo,
       roomRepo,
       liftRepo,
-      passageRepo
+      passageRepo,
+      robotTypeRepo
     ],
     services: [
       roleService,
@@ -181,7 +204,8 @@ export default async ({ expressApp }) => {
       floorService,
       roomService,
       liftService,
-      passageService
+      passageService,
+      robotTypeService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');
