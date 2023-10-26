@@ -89,7 +89,6 @@ export class Robot extends AggregateRoot<RobotProps> {
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
     if (!guardResult.succeeded) {
-      console.log("estou aqui");
       return Result.fail<Robot>(guardResult.message);
     } else {
       const robot = new Robot({
