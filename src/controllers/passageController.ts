@@ -24,7 +24,7 @@ export default class PassageController implements IPassageController {
         return res.status(400).send(passageOrError.errorValue());
       }
 
-      return res.json(passageOrError.getValue()).status(201);
+      return res.status(201).json(passageOrError.getValue());
     } catch (e) {
       return next(e);
     }
@@ -37,7 +37,7 @@ export default class PassageController implements IPassageController {
         return res.status(400).send(passageOrError.errorValue());
       }
 
-      return res.json(passageOrError.getValue()).status(200);
+      return res.status(200).json(passageOrError.getValue());
     } catch (e) {
       return next(e);
     }
@@ -55,7 +55,7 @@ export default class PassageController implements IPassageController {
         return res.status(status).send(passagesOrError.errorValue());
       }
 
-      return res.json(passagesOrError.getValue()).status(200);
+      return res.status(200).json(passagesOrError.getValue());
     } catch (e) {
       return next(e);
     }
@@ -68,7 +68,7 @@ export default class PassageController implements IPassageController {
         return res.status(404).send();
       }
       const floorDTO = floorOrError.getValue();
-      return res.json(floorDTO).status(200);
+      return res.status(200).json(floorDTO);
     } catch (e) {
       return next(e);
     }
