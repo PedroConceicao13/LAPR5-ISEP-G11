@@ -41,4 +41,18 @@ export default class RobotController implements IRobotController {
       return next(e);
     }
   }
+
+  public async listAllRobots(req: Request, res: Response, next: NextFunction) {
+    try {
+      const robotsOrError = await this.robotServiceInstance.listAllRobots();
+      if (robotsOrError.isFailure){
+        return res.status(400).send(robotsOrError.errorValue());
+      }
+
+      const robotDTOs = robotsOrError.getValue();
+      return res.status(200).json(robotDTOs).end();
+    } catch (e){
+      return next(e);
+    }
+  }
 }

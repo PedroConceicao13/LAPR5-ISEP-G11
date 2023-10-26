@@ -61,4 +61,17 @@ export default class RobotService implements IRobotService {
     }
   }
 
+  public async listAllRobots(): Promise<Result<IRobotDTO[]>> {
+    try {
+      const robots = await this.robotRepo.findAll();
+      const robotDTOs = robots.map((robot) => {
+        return RobotMap.toDTO(robot);
+      }) as IRobotDTO[];
+
+      return Result.ok<IRobotDTO[]>(robotDTOs);
+    } catch (e) {
+      return Result.fail<IRobotDTO[]>(e.message);
+    }
+  }
+
 }

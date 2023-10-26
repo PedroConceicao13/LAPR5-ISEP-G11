@@ -1,16 +1,14 @@
 import {Inject, Service} from 'typedi';
 
 import {Document, FilterQuery, Model} from 'mongoose';
-import { IRobotPersistence } from "../dataschema/IRobotPersistence";
-import { RobotId } from "../domain/RobotId";
-import { Robot } from "../domain/robot";
+import {IRobotPersistence} from "../dataschema/IRobotPersistence";
+import {RobotId} from "../domain/RobotId";
+import {Robot} from "../domain/robot";
 import IRobotRepo from "../services/IRepos/IRobotRepo";
-import { RobotMap } from "../mappers/RobotMap";
+import {RobotMap} from "../mappers/RobotMap";
 
 @Service()
 export default class RobotRepo implements IRobotRepo {
-  private models: any;
-
   constructor(
     @Inject('robotSchema') private robotSchema: Model<IRobotPersistence & Document>,
   ) {
@@ -25,7 +23,7 @@ export default class RobotRepo implements IRobotRepo {
   public async exists(robot: Robot): Promise<boolean> {
     const idX = robot.id instanceof RobotId ? (<RobotId>robot.id).toValue() : robot.id;
 
-    const query = { domainId: idX };
+    const query = {domainId: idX};
     const robotDocument = await this.robotSchema.findOne(query as FilterQuery<IRobotPersistence & Document>);
 
     return !!robotDocument === true;
@@ -33,7 +31,7 @@ export default class RobotRepo implements IRobotRepo {
   }
 
   public async save(robot: Robot): Promise<Robot> {
-    const query = { domainId: robot.id.toString() };
+    const query = {domainId: robot.id.toString()};
 
     const robotDocument = await this.robotSchema.findOne(query);
 
@@ -63,7 +61,7 @@ export default class RobotRepo implements IRobotRepo {
   }
 
   public async findByDomainId(robotId: RobotId | string): Promise<Robot> {
-    const query = { domainId: robotId };
+    const query = {domainId: robotId};
     const robotRecord = await this.robotSchema.findOne(query as FilterQuery<IRobotPersistence & Document>);
 
     if (robotRecord === null) {
@@ -73,16 +71,11 @@ export default class RobotRepo implements IRobotRepo {
     }
   }
 
-  // For commit identification purposes only
   public async findAll(): Promise<Array<Robot>> {
-
     const robotRecord = await this.robotSchema.find();
 
-    if (robotRecord === null) {
-      return null;
-    } else {
-      return robotRecord.map((item) => RobotMap.toDomain(item));
-    }
+    if (robotRecord !== null) return robotRecord.map((robot) => RobotMap.toDomain(robot));
+    return null;
   }
 
   public async findByCode(code: string): Promise<Robot> {
