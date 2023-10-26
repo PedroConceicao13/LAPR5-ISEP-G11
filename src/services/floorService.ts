@@ -42,7 +42,7 @@ export default class FloorService implements IFloorService {
             }
 
             const floorNumberExistsInBuilding = await this.floorRepo.findByBuildingCodeAndFloorNumber(floorDTO.buildingCode, floorDTO.floorNumber);
-            if (!floorNumberExistsInBuilding){
+            if (floorNumberExistsInBuilding){
                 return Result.fail<IFloorDTO>("Floor number already exists in building");
             }
             const floorOrError = Floor.create(floorDTO);
