@@ -25,7 +25,7 @@ export default (app: Router) => {
             roomCategory: Joi.string().valid('Office', 'Amphitheater', 'Laboratory', 'Classroom', 'Other').required(),
             length: Joi.number().required(),
             width: Joi.number().required(),
-            description: Joi.string().max(250).required()
+            description: Joi.string().max(250).optional()
             })
         }),
         (req, res, next) =>

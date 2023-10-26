@@ -22,7 +22,7 @@ export default (app: Router) => {
                 name: Joi.string().max(50).required(),
                 maxLength: Joi.number().required(),
                 maxWidth: Joi.number().required(),
-                description: Joi.string().max(255).required()
+                description: Joi.string().max(255).optional()
             })
         }),
       (req, res, next) =>
@@ -47,7 +47,7 @@ export default (app: Router) => {
             description: Joi.string().max(255).optional()
           })
           }),
-          (req, res, next) => 
+          (req, res, next) =>
             {
               console.log(req.body); // For debugging purposes
               ctrl.editBuilding(req, res, next)
