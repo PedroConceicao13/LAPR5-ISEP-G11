@@ -9,7 +9,7 @@ import config from "../../../config";
 
 const route = Router();
 
-//http://localhost:4000/api/rooms
+// http://localhost:4000/api/rooms
 
 export default (app: Router) => {
 
@@ -28,7 +28,7 @@ export default (app: Router) => {
             description: Joi.string().max(250).required()
             })
         }),
-        (req, res, next) => 
+        (req, res, next) =>
         {
             console.log(req.body);
             ctrl.createRoom(req, res, next);
@@ -38,4 +38,3 @@ export default (app: Router) => {
         ctrl.getAllRooms(req, res, next);
     })
 }
-    
