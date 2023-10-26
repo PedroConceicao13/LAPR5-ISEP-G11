@@ -21,11 +21,11 @@ export default class roomController implements IRoomController {
             const roomOrError = await this.roomServiceInstance.createRoom(req.body as IRoomDTO) as Result<IRoomDTO>;
 
             if(roomOrError.isFailure){
-                return res.status(404).send();
+                return res.status(404).send(roomOrError.errorValue());
             }
 
             const roomDTO = roomOrError.getValue();
-            return res.json( roomDTO ).status(201);
+            return res.status(201).json(roomDTO);
         } catch (e){
             return next(e);
         }
@@ -34,14 +34,14 @@ export default class roomController implements IRoomController {
     public async getAllRooms(req: Request, res: Response, next: NextFunction) {
         try {
 
-            const roomOrError = await this.roomServiceInstance.getAllRooms() as Result<Array<IRoomDTO>>;    
+            const roomOrError = await this.roomServiceInstance.getAllRooms() as Result<Array<IRoomDTO>>;
 
             if(roomOrError.isFailure){
-                return res.status(404).send();
+                return res.status(404).send(roomOrError.errorValue());
             }
 
             const roomDTO = roomOrError.getValue();
-            return res.json( roomDTO ).status(200);
+            return res.status(201).json( roomDTO );
         } catch (e){
             return next(e);
         }

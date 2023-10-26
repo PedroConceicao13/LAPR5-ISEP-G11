@@ -21,20 +21,22 @@ export default class RoomService implements IRoomService {
 
     public async createRoom(roomDTO: IRoomDTO): Promise<Result<IRoomDTO>> {
         try{
-            
+
             const floor = await this.floorRepo.findByDomainId(roomDTO.floorId.toString());
-            
+
             if(floor === null){
                 return Result.fail<IRoomDTO>("Floor not found");
             }
 
             if(roomDTO.length > floor.length || roomDTO.width > floor.width){
+                console.log("Room dimensions are smaller than floor dimensions")
                 return Result.fail<IRoomDTO>("Room dimensions are smaller than floor dimensions");
             }
 
             const roomOrError = await Room.create(roomDTO);
 
             if(roomOrError.isFailure){
+                console.log("Room creation failed")
                 return Result.fail<IRoomDTO>(roomOrError.errorValue());
             }
 

@@ -50,22 +50,37 @@ export class Robot extends AggregateRoot<RobotProps> {
   }
 
   set nickname(value: string) {
+    if (value.length > 30) {
+      Result.fail<Robot>("Invalid nickname");
+    }
     this.props.nickname = value;
   }
 
   set serialNumber(value: string) {
+    if (value.length > 50) {
+      Result.fail<Robot>("Invalid serial number");
+    }
     this.props.serialNumber = value;
   }
 
   set code(value: string) {
+    if (value.length > 30) {
+      Result.fail<Robot>("Invalid code");
+    }
     this.props.code = value;
   }
 
   set description(value: string) {
+    if (value.length > 255) {
+      Result.fail<Robot>("Invalid description");
+    }
     this.props.description = value;
   }
 
   set status(value: RobotStatus) {
+    if(!Object.values(RobotStatus).includes(value)){
+      Result.fail<Robot>("Invalid status");
+    }
     this.props.status = value;
   }
 
@@ -88,19 +103,35 @@ export class Robot extends AggregateRoot<RobotProps> {
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
-    if (!guardResult.succeeded) {
-      return Result.fail<Robot>(guardResult.message);
-    } else {
-      const robot = new Robot({
+    if(robotDTO.nickname.length > 30){
+      return Result.fail<Robot>("Invalid nickname");
+    }
+
+    if(robotDTO.serialNumber.length > 50){
+      return Result.fail<Robot>("Invalid serial number");
+    }
+
+    if(robotDTO.code.length > 30){
+      return Result.fail<Robot>("Invalid code");
+    }
+
+    if(robotDTO.description.length > 255){
+      return Result.fail<Robot>("Invalid description");
+    }
+
+      if (!guardResult.succeeded) {
+        return Result.fail<Robot>(guardResult.message);
+      } else {
+        const robot = new Robot({
           nickname: robotDTO.nickname,
           serialNumber: robotDTO.serialNumber,
           code: robotDTO.code,
           status: RobotStatus.ENABLED,
           robotTypeId: robotDTO.robotTypeId
-      }, id);
+        }, id);
 
-      return Result.ok<Robot>(robot);
-    }
+        return Result.ok<Robot>(robot);
+      }
   }
 }
 

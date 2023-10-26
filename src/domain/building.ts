@@ -30,7 +30,7 @@ export class Building extends AggregateRoot<BuildingProps> {
 
     set buildingCode ( value: string) {
         if(!value || value.length > 5 || !/^[\w\s]+$/.test(value)){
-            throw new Error('Invalid building code');
+            Result.fail<Building>('Invalid building code');
         }
         this.props.buildingCode = value;
     }
@@ -41,7 +41,7 @@ export class Building extends AggregateRoot<BuildingProps> {
 
     set name ( value: string | undefined) {
         if(value && (value.length > 50 || !/^[\w\s]+$/.test(value))){
-            throw new Error('Invalid name');
+            Result.fail<Building>('Invalid name');
         }
         this.props.name = value;
     }
@@ -68,7 +68,7 @@ export class Building extends AggregateRoot<BuildingProps> {
 
     set description ( value: string) {
         if(!value || value.length > 255){
-            throw new Error('Invalid description');
+            Result.fail<Building>('Invalid description');
         }
         this.props.description = value;
     }
@@ -78,7 +78,7 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     public static create (buildingDTO: IBuildingDTO, id?: UniqueEntityID): Result<Building> {
-        
+
         const guardedProps = [
             { argument: buildingDTO.buildingCode, argumentName: 'buildingCode' },
             { argument: buildingDTO.maxLength, argumentName: 'maxLength' },
@@ -86,6 +86,18 @@ export class Building extends AggregateRoot<BuildingProps> {
         ];
 
         const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
+
+        if(buildingDTO.buildingCode.length > 5 || !/^[\w\s]+$/.test(buildingDTO.buildingCode)){
+            return Result.fail<Building>('Invalid building code');
+        }
+
+        if(buildingDTO.name.length > 50 || !/^[\w\s]+$/.test(buildingDTO.name)){
+            return Result.fail<Building>('Invalid name');
+        }
+
+        if(buildingDTO.description && buildingDTO.description.length > 255){
+            return Result.fail<Building>('Invalid description');
+        }
 
         if (!guardResult.succeeded) {
             return Result.fail<Building>(guardResult.message);
@@ -103,7 +115,7 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     public static edit(buildingResult: Building, buildingDTO: IBuildingDTO): Result<Building> {
-        
+
         buildingResult.name = buildingDTO.name ?? buildingResult.name;
         buildingResult.maxLength = buildingDTO.maxLength ?? buildingResult.maxLength;
         buildingResult.maxWidth = buildingDTO.maxWidth ?? buildingResult.maxWidth;
