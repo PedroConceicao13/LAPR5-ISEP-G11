@@ -43,7 +43,7 @@ export default (app: Router) => {
     }
   )
 
-  route.get('/floors',
+  route.get('/:buildingCode',
     (req, res, next) =>
     {
       ctrl.listFloorsWithPassages(req,res,next);
