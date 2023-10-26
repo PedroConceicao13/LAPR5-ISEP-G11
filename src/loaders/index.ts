@@ -147,6 +147,28 @@ export default async ({ expressApp }) => {
     path: config.services.passage.path
   }
 
+
+  const mapSchema = {
+    name: 'mapSchema',
+    schema: '../persistence/schemas/mapSchema',
+  }
+
+  const mapController = {
+    name: config.controllers.map.name,
+    path: config.controllers.map.path
+  }
+
+  const mapRepo = {
+    name: config.repos.map.name,
+    path: config.repos.map.path
+  }
+
+  const mapService = {
+    name: config.services.map.name,
+    path: config.services.map.path
+  }
+
+
   const robotTypeSchema = {
     name: 'robotTypeSchema',
     schema: '../persistence/schemas/robotTypeSchema',
@@ -197,6 +219,7 @@ export default async ({ expressApp }) => {
       roomSchema,
       liftSchema,
       passageSchema,
+      mapSchema,
       robotTypeSchema,
       robotSchema
     ],
@@ -207,6 +230,7 @@ export default async ({ expressApp }) => {
       roomController,
       liftController,
       passageController,
+      mapController,
       robotTypeController,
       robotController
     ],
@@ -218,6 +242,7 @@ export default async ({ expressApp }) => {
       roomRepo,
       liftRepo,
       passageRepo,
+      mapRepo,
       robotTypeRepo,
       robotRepo
     ],
@@ -228,6 +253,7 @@ export default async ({ expressApp }) => {
       roomService,
       liftService,
       passageService,
+      mapService,
       robotTypeService,
       robotService
     ]
