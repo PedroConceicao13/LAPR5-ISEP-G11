@@ -6,5 +6,6 @@ export default interface IPassageService {
   createPassage(passageDTO: PassageDTO): Promise<Result<PassageDTO>>;
   editPassage(passageId: string, passageDTO: PassageDTO): Promise<Result<PassageDTO>>;
   listAllPassages(): Promise<Result<PassageDTO[]>>;
+  listPassagesBetweenBuildings(buildingCodeA: string, buildingCodeB: string): Promise<Result<PassageDTO[]>>;
   listFloorsWithPassages(buildingCode: string): Promise<Result<Array<IFloorDTO>>>;
 }

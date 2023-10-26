@@ -65,6 +65,10 @@ export default {
       name: "PassageController",
       path: "../controllers/passageController"
     },
+    map: {
+      name: "MapController",
+      path: "../controllers/mapController"
+    },
     robotType: {
       name: "RobotTypeController",
       path: "../controllers/robotTypeController"
@@ -100,6 +104,10 @@ export default {
       name: "PassageRepo",
       path: "../repos/passageRepo"
     },
+    map: {
+      name: "MapRepo",
+      path: "../repos/mapRepo"
+    },
     robotType: {
       name: "RobotTypeRepo",
       path: "../repos/robotTypeRepo"
@@ -130,6 +138,10 @@ export default {
     passage: {
       name: "PassageService",
       path: "../services/passageService"
+    },
+    map: {
+      name: "MapService",
+      path: "../services/mapService"
     },
     robotType: {
       name: "RobotTypeService",

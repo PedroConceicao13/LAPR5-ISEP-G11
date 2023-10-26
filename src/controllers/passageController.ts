@@ -21,7 +21,7 @@ export default class PassageController implements IPassageController {
       const passageOrError = await this.passageServiceInstance.createPassage(req.body as PassageDTO) as Result<PassageDTO>;
 
       if (passageOrError.isFailure) {
-        return res.status(400).send();
+        return res.status(400).send(passageOrError.errorValue());
       }
 
       return res.json(passageOrError.getValue()).status(201);
@@ -34,8 +34,7 @@ export default class PassageController implements IPassageController {
     try {
       const passageOrError = await this.passageServiceInstance.editPassage(req.params.passageId, req.body as PassageDTO) as Result<PassageDTO>;
       if (passageOrError.isFailure) {
-        console.log(passageOrError.errorValue());
-        return res.status(400).send();
+        return res.status(400).send(passageOrError.errorValue());
       }
 
       return res.json(passageOrError.getValue()).status(200);
@@ -44,12 +43,16 @@ export default class PassageController implements IPassageController {
     }
   }
 
-  public async listAllPassages(req: Request, res: Response, next: NextFunction) {
+  public async listPassagesBetweenBuildings(req: Request, res: Response, next: NextFunction) {
     try {
-      const passagesOrError = await this.passageServiceInstance.listAllPassages();
+      const passagesOrError = await this.passageServiceInstance.listPassagesBetweenBuildings(req.params.buildingCodeA, req.params.buildingCodeB) as Result<PassageDTO[]>;
 
       if (passagesOrError.isFailure) {
-        return res.status(400).send();
+        const error = passagesOrError.errorValue();
+        let status = 400;
+
+        if (error.toString().toLowerCase().indexOf('not found') > -1) status = 404;
+        return res.status(status).send(passagesOrError.errorValue());
       }
 
       return res.json(passagesOrError.getValue()).status(200);
@@ -58,16 +61,16 @@ export default class PassageController implements IPassageController {
     }
   }
 
-  public async listFloorsWithPassages(req: Request, res: Response, next: NextFunction){
+  public async listFloorsWithPassages(req: Request, res: Response, next: NextFunction) {
     try {
-        const floorOrError = await this.passageServiceInstance.listFloorsWithPassages(req.params.buildingCode) as Result<IFloorDTO[]>;
-        if(floorOrError.isFailure){
-            return res.status(404).send();
-        }
-        const floorDTO = floorOrError.getValue();
-        return res.json( floorDTO ).status(200);
-    } catch (e){
-        return next(e);
+      const floorOrError = await this.passageServiceInstance.listFloorsWithPassages(req.params.buildingCode) as Result<IFloorDTO[]>;
+      if (floorOrError.isFailure) {
+        return res.status(404).send();
+      }
+      const floorDTO = floorOrError.getValue();
+      return res.json(floorDTO).status(200);
+    } catch (e) {
+      return next(e);
     }
   }
 }

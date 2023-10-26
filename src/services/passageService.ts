@@ -8,14 +8,16 @@ import {Result} from "../core/logic/Result";
 import {Passage} from "../domain/passage";
 import {PassageMap} from "../mappers/PassageMap";
 import FloorDTO from "../dto/IFloorDTO";
-import { FloorMap } from "../mappers/FloorMap";
 import IFloorDTO from "../dto/IFloorDTO";
+import {FloorMap} from "../mappers/FloorMap";
+import IBuildingRepo from "./IRepos/IBuildingRepo";
 
 @Service()
 export default class PassageService implements IPassageService {
   constructor(
     @Inject(config.repos.passage.name) private passageRepo: IPassageRepo,
-    @Inject(config.repos.floor.name) private floorRepo: IFloorRepo
+    @Inject(config.repos.floor.name) private floorRepo: IFloorRepo,
+    @Inject(config.repos.building.name) private buildingRepo: IBuildingRepo
   ) {
   }
 
@@ -24,16 +26,16 @@ export default class PassageService implements IPassageService {
       await this.globalValidation(passageDTO);
 
       const passageOrError = await Passage.create(passageDTO);
-
       if (passageOrError.isFailure) {
         return Result.fail<PassageDTO>(passageOrError.errorValue());
       }
 
       const savedPassage = await this.passageRepo.save(passageOrError.getValue());
 
-      const passageDTOResult = PassageMap.toDTO(savedPassage) as PassageDTO;
+      const passageDTOResult = await PassageMap.toDTO(savedPassage) as PassageDTO;
       return Result.ok<PassageDTO>(passageDTOResult);
     } catch (e) {
+      console.log(e);
       return Result.fail<PassageDTO>(e);
     }
   }
@@ -48,18 +50,53 @@ export default class PassageService implements IPassageService {
       return Result.fail<PassageDTO>(editedPassage.errorValue());
     }
 
-    await this.globalValidation(PassageMap.toDTO(editedPassage.getValue()));
+    await this.globalValidation(await PassageMap.toDTO(editedPassage.getValue()));
 
     await this.passageRepo.save(editedPassage.getValue());
 
-    const editedPassageDTO = PassageMap.toDTO(editedPassage.getValue());
+    const editedPassageDTO = await PassageMap.toDTO(editedPassage.getValue());
     return Result.ok<PassageDTO>(editedPassageDTO);
   }
 
   public async listAllPassages(): Promise<Result<PassageDTO[]>> {
     try {
       const passages = await this.passageRepo.findAll();
-      const passagesDTO = passages.map((passage) => PassageMap.toDTO(passage) as PassageDTO);
+      const passagesDTO = await Promise.all(passages.map((passage) => PassageMap.toDTO(passage)));
+      return Result.ok<PassageDTO[]>(passagesDTO);
+    } catch (e) {
+      return Result.fail<PassageDTO[]>(e);
+    }
+  }
+
+  public async listPassagesBetweenBuildings(buildingCodeA: string, buildingCodeB: string): Promise<Result<PassageDTO[]>> {
+    try {
+      // check if building A and B are different
+      if (buildingCodeA === buildingCodeB) return Result.fail<PassageDTO[]>('There are no passages between the same building');
+
+      // check if building A exists
+      const buildingA = await this.buildingRepo.findByCode(buildingCodeA);
+      if (buildingA === null) return Result.fail<PassageDTO[]>('Building A not found');
+
+      // check if building B exists
+      const buildingB = await this.buildingRepo.findByCode(buildingCodeB);
+      if (buildingB === null) return Result.fail<PassageDTO[]>('Building B not found');
+
+      const result: Passage[] = [];
+      const allPassages = await this.passageRepo.findAll();
+      for (let passage of allPassages) {
+        const passageBuildingA = (await this.floorRepo.findByDomainId(passage.floorAId)).buildingCode;
+        const passageBuildingB = (await this.floorRepo.findByDomainId(passage.floorBId)).buildingCode;
+
+        if (
+          (passageBuildingA === buildingCodeA || passageBuildingA === buildingCodeB)
+          && (passageBuildingB === buildingCodeA || passageBuildingB === buildingCodeB)
+        ) {
+          // add passage to result
+          result.push(passage);
+        }
+      }
+
+      const passagesDTO = await Promise.all(result.map((passage) => PassageMap.toDTO(passage)));
       return Result.ok<PassageDTO[]>(passagesDTO);
     } catch (e) {
       return Result.fail<PassageDTO[]>(e);
@@ -68,25 +105,25 @@ export default class PassageService implements IPassageService {
 
   public async listFloorsWithPassages(): Promise<Result<FloorDTO[]>> {
 
-    try{
+    try {
       const floors: FloorDTO[] = [];
       const listAllPassages = await this.listAllPassages();
-      for(let i = 0; i < listAllPassages.getValue().length; i++){
+      for (let i = 0; i < listAllPassages.getValue().length; i++) {
 
         const passage = listAllPassages.getValue()[i];
-        const floorA = await this.floorRepo.findByBuildingCodeAndFloorNumber(passage.buildingA, passage.floorA);
-        const floorB = await this.floorRepo.findByBuildingCodeAndFloorNumber(passage.buildingB, passage.floorB);
+        const floorA = await this.floorRepo.findByDomainId(passage.floorAId);
+        const floorB = await this.floorRepo.findByDomainId(passage.floorBId);
 
-        if(floorA != null && floorB != null){
+        if (floorA != null && floorB != null) {
           const floorADTO = FloorMap.toDTO(floorA) as IFloorDTO;
           const floorBDTO = FloorMap.toDTO(floorB) as IFloorDTO;
-          
-          if(!floors.includes(floorADTO)) floors.push(floorADTO);
-          if(!floors.includes(floorBDTO)) floors.push(floorBDTO);
+
+          if (!floors.includes(floorADTO)) floors.push(floorADTO);
+          if (!floors.includes(floorBDTO)) floors.push(floorBDTO);
         }
-       
-    }
-    return Result.ok<FloorDTO[]>(floors);
+
+      }
+      return Result.ok<FloorDTO[]>(floors);
     } catch (e) {
       return Result.fail<FloorDTO[]>(e);
     }
@@ -94,17 +131,16 @@ export default class PassageService implements IPassageService {
   }
 
   private async globalValidation(passageDTO: PassageDTO): Promise<void> {
-    // check if building A and building B are different
-    if (passageDTO.buildingA === passageDTO.buildingB) throw new Error("Passage cannot be created between floors of the same building");
-
     // check if floor A exists
-    const floorAOrError = await this.floorRepo.findByBuildingCodeAndFloorNumber(passageDTO.buildingA, passageDTO.floorA);
+    const floorAOrError = await this.floorRepo.findByDomainId(passageDTO.floorAId);
     if (floorAOrError === null) throw new Error("Floor A not found");
 
     // check if floor B exists
-    const floorBOrError = await this.floorRepo.findByBuildingCodeAndFloorNumber(passageDTO.buildingB, passageDTO.floorB);
+    const floorBOrError = await this.floorRepo.findByDomainId(passageDTO.floorBId);
     if (floorBOrError === null) throw new Error("Floor B not found");
+
+    // check if building A and building B are different
+    if (floorAOrError.buildingCode === floorBOrError.buildingCode) throw new Error("Passage cannot be created between floors of the same building");
+
   }
 }
-
-

@@ -8,4 +8,5 @@ export default interface IBuildingRepo extends Repo<Building> {
     findByDomainId(buildingId: BuildingId | string): Promise<Building>;
     findAll(): Promise<Array<Building>>;
     findByCode(buildingCode: string): Promise<Building>;
+    exists(building: Building): Promise<boolean>;
 }

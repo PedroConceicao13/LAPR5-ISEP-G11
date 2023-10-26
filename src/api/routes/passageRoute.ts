@@ -6,20 +6,18 @@ import {celebrate, Joi} from "celebrate";
 
 const route = Router();
 
-//http://localhost:4000/api/passage
+//http://localhost:4000/api/passages
 
 export default (app: Router) => {
-  app.use("/passage", route);
+  app.use("/passages", route);
 
   const ctrl = Container.get(config.controllers.passage.name) as IPassageController;
 
   route.post('',
     celebrate({
       body: Joi.object({
-        buildingA: Joi.string().max(5).required(),
-        floorA: Joi.number().required(),
-        buildingB: Joi.string().max(5).required(),
-        floorB: Joi.number().required(),
+        floorAId: Joi.string().required(),
+        floorBId: Joi.string().required(),
       })
     }),
     (req, res, next) => {
@@ -30,10 +28,8 @@ export default (app: Router) => {
   route.patch('/:passageId',
     celebrate({
       body: Joi.object({
-        buildingA: Joi.string().max(5).optional(),
-        floorA: Joi.number().optional(),
-        buildingB: Joi.string().max(5).optional(),
-        floorB: Joi.number().optional(),
+        floorAId: Joi.string().optional(),
+        floorBId: Joi.string().optional(),
       })
     }),
     (req, res, next) => {
@@ -41,9 +37,9 @@ export default (app: Router) => {
     }
   )
 
-  route.get('',
+  route.get('/:buildingCodeA/:buildingCodeB',
     (req, res, next) => {
-      ctrl.listAllPassages(req, res, next);
+      ctrl.listPassagesBetweenBuildings(req, res, next);
     }
   )
 
