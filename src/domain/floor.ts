@@ -75,6 +75,14 @@ export class Floor extends AggregateRoot<FloorProps> {
 
         const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
+        if (floorDTO.buildingCode.length > 5 ){
+            return Result.fail<Floor>("building code must be 5 characteres or less.");
+        }
+
+        if (floorDTO.description.length > 250){
+            return Result.fail<Floor>("description must be 250 characteres or less");
+        }
+
         if (!guardResult.succeeded) {
             return Result.fail<Floor>(guardResult.message);
         } else {
