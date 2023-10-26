@@ -5,6 +5,7 @@ import { Result } from "../core/logic/Result";
 import { LiftId } from "./liftId";
 
 import ILiftDTO from "../dto/ILiftDTO";
+import { Guard } from "../core/logic/Guard";
 
 interface LiftProps {
     buildingCode : string;
@@ -85,16 +86,28 @@ export class Lift extends AggregateRoot<LiftProps> {
     }
 
     public static create (liftDTO : ILiftDTO, id?: UniqueEntityID): Result<Lift> {
-        const buildingCode = liftDTO.buildingCode;
-        const floorIds = liftDTO.floorIds;
-        const brand = liftDTO.brand;
-        const model = liftDTO.model;
-        const serialNumber = liftDTO.serialNumber;
-        const description = liftDTO.description;
-        const liftCode = buildingCode + "1";
 
-        const lift = new Lift({buildingCode, liftCode, floorIds, brand, model, serialNumber, description}, id);
-        return Result.ok<Lift>( lift )
+        const guardedProps = [
+            { argument: liftDTO.buildingCode, argumentName: 'buildingCode' },
+            { argument: liftDTO.floorIds, argumentName: 'floorId' },
+        ];
+
+        const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
+
+        if (!guardResult.succeeded) {
+            return Result.fail<Lift>(guardResult.message);
+        } else {
+            const lift = new Lift({
+                buildingCode: liftDTO.buildingCode,
+                floorIds: liftDTO.floorIds,
+                brand: liftDTO.brand,
+                model :liftDTO.model,
+                serialNumber: liftDTO.serialNumber,
+                description: liftDTO.description,
+                liftCode: liftDTO.buildingCode + "1"
+            }, id);
+             return Result.ok<Lift>( lift )
+        }
     }
 
     public static edit(lift: Lift, liftDTO: ILiftDTO): Result<Lift> {

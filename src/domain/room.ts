@@ -3,6 +3,7 @@ import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 import { Result } from "../core/logic/Result";
 import { RoomId } from "./roomId";
 import { RoomCategory } from "./roomCategory";
+import { Guard } from "../core/logic/Guard";
 import  IRoomDTO  from "../dto/IRoomDTO";
 
 interface RoomProps {
@@ -78,21 +79,31 @@ export class Room extends AggregateRoot<RoomProps> {
 
     public static create(roomDTO: IRoomDTO, id?: UniqueEntityID): Result<Room> {
 
-        const roomNumber = roomDTO.roomNumber;
-        const floorId = roomDTO.floorId;
-        const roomCategory = roomDTO.roomCategory;
-        const length = roomDTO.length;
-        const width = roomDTO.width;
-        const description = roomDTO.description;
+        const guardedProps = [
+            { argument: roomDTO.roomNumber, argumentName: 'roomNumber' },
+            { argument: roomDTO.floorId, argumentName: 'floorId' },
+            { argument: roomDTO.roomCategory, argumentName: 'roomCategory' },
+            { argument: roomDTO.length, argumentName: 'length' },
+            { argument: roomDTO.width, argumentName: 'width' }
+        ];
 
-        if(!roomNumber || roomNumber.length > 50){
-            return Result.fail<Room>("Room number cannot be empty");
+        const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
+
+        if (!guardResult.succeeded) {
+            return Result.fail<Room>(guardResult.message);
         } else {
-            const room = new Room({ roomNumber, roomCategory, length, width, description, floorId }, id);
-            return Result.ok<Room>(room);
+                
+                const room = new Room({
+                    roomNumber: roomDTO.roomNumber,
+                    floorId: roomDTO.floorId,
+                    roomCategory: roomDTO.roomCategory,
+                    length: roomDTO.length,
+                    width: roomDTO.width,
+                    description: roomDTO.description
+                }, id);
+    
+                return Result.ok<Room>(room);
         }
-
-
     }
 
 

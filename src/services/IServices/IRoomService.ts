@@ -3,4 +3,5 @@ import IRoomDTO from "../../dto/IRoomDTO";
 
 export default interface IRoomService {
     createRoom(roomDTO : IRoomDTO): Promise<Result<IRoomDTO>>;
+    getAllRooms(): Promise<Result<Array<IRoomDTO>>>;
 }
