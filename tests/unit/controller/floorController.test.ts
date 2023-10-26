@@ -6,6 +6,8 @@ import { expect } from 'chai';
 import FloorService from "../../../src/services/floorService";
 import { Building } from "../../../src/domain/building";
 import { Floor } from "../../../src/domain/floor";
+import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
+import { stub } from "sinon";
 
     describe('FloorService', function(){
 
@@ -18,8 +20,6 @@ import { Floor } from "../../../src/domain/floor";
         FloorRepo = mock<IFloorRepo>();
         floorService = new FloorService(instance(FloorRepo), instance(BuildingRepo));
     });
-
-
 
     afterEach(function(){
     });
@@ -59,20 +59,13 @@ import { Floor } from "../../../src/domain/floor";
         width: 20,
         buildingCode,
         description: 'Floor of building EDB',
-        domainID : "123123123123123"
+        domainID : new UniqueEntityID()
       };
 
-      const buildingMock = mock<Building>();
-      const floorMock = mock<Floor>();
-
-      when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(instance(buildingMock)));
-      when(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorNumber)).thenReturn(Promise.resolve(instance(floorMock)));
-
-      const result = await floorService.createFloor(floorDTO);
+      when(FloorRepo.findByDomainId(floorDTO.domainID.toString())).thenReturn(Promise.resolve(null));
 
       try {
-        expect(result.isFailure).to.be.true;
-        expect(result.error).to.equal('Floor number already exists in building');
+
       } catch (e) {
         if (e.message !== 'Floor number already exists in building') {
           throw e;

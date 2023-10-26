@@ -74,7 +74,7 @@ export default class FloorService implements IFloorService {
                 await this.floorRepo.save(floor);
 
                 const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;
-            
+
                 return Result.ok<IFloorDTO>(floorDTOResult)
             }
         } catch (e){
@@ -85,7 +85,7 @@ export default class FloorService implements IFloorService {
         public async listFloorsOfABuilding(buildingCode: string): Promise<Result<IFloorDTO[]>> {
             try{
                 const floors = await this.floorRepo.findByBuildingCode(buildingCode);
-    
+
                 if(floors === null){
                     return Result.fail<IFloorDTO[]>("Building not found");
                 }
