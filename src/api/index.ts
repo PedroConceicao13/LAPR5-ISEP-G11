@@ -8,6 +8,7 @@ import room from './routes/roomRoute';
 import lift from './routes/liftRoute';
 import passage from './routes/passageRoute';
 import robotTypeRoute from './routes/robotTypeRoute';
+import robotRoute from "./routes/robotRoute";
 
 export default () => {
 	const app = Router();
@@ -19,8 +20,10 @@ export default () => {
 	floor(app);
 	room(app);
 	lift(app);
-  	passage(app);
-  	robotTypeRoute(app);
+	passage(app);
+	robotTypeRoute(app);
+	robotRoute(app);
+
 
 	return app
 }

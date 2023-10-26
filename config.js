@@ -73,6 +73,10 @@ export default {
       name: "RobotTypeController",
       path: "../controllers/robotTypeController"
     },
+    robot:{
+      name: "RobotController",
+      path: "../controllers/robotController"
+    }
     },
 
   repos: {
@@ -112,6 +116,10 @@ export default {
       name: "RobotTypeRepo",
       path: "../repos/robotTypeRepo"
     },
+    robot: {
+      name: "RobotRepo",
+      path: "../repos/robotRepo"
+    }
   },
 
   services: {
@@ -147,5 +155,9 @@ export default {
       name: "RobotTypeService",
       path: "../services/robotTypeService"
     },
+    robot: {
+      name: "RobotService",
+      path: "../services/robotService"
+    }
   },
 };

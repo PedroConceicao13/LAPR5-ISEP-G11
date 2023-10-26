@@ -1,0 +1,39 @@
+import { Inject, Service } from "typedi";
+import config from "../../config";
+import IRobotService from "./IServices/IRobotService";
+import IRobotRepo from "./IRepos/IRobotRepo";
+import IRobotTypeRepo from "./IRepos/IRobotTypeRepo";
+
+import { Result } from "../core/logic/Result";
+import IRobotDTO from "../dto/IRobotDTO";
+import { Robot } from "../domain/robot";
+import { RobotMap } from "../mappers/RobotMap";
+
+
+@Service()
+export default class RobotService implements IRobotService {
+  constructor(
+    @Inject(config.repos.robot.name) private robotRepo : IRobotRepo,
+    @Inject(config.repos.robotType.name) private robotTypeRepo : IRobotTypeRepo
+  ){}
+
+  public async createRobot(robotDTO: IRobotDTO): Promise<Result<IRobotDTO>> {
+    try{
+      const robotOrError= await Robot.create(robotDTO);
+
+      if(robotOrError.isFailure){
+        return Result.fail<IRobotDTO>("Error creating robot.");
+      }
+
+      const robotResult = robotOrError.getValue();
+
+      await this.robotRepo.save(robotResult);
+
+      const robotDTOResult = RobotMap.toDTO(robotResult) as IRobotDTO;
+      return Result.ok<IRobotDTO>(robotDTOResult)
+    } catch (e){
+      throw e;
+    }
+  }
+
+}
