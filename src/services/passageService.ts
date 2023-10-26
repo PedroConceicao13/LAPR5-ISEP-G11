@@ -103,7 +103,7 @@ export default class PassageService implements IPassageService {
     }
   }
 
-  public async listFloorsWithPassages(): Promise<Result<FloorDTO[]>> {
+  public async listFloorsWithPassages(buildingCode: string): Promise<Result<FloorDTO[]>> {
 
     try {
       const floors: FloorDTO[] = [];
@@ -118,10 +118,12 @@ export default class PassageService implements IPassageService {
           const floorADTO = FloorMap.toDTO(floorA) as IFloorDTO;
           const floorBDTO = FloorMap.toDTO(floorB) as IFloorDTO;
 
-          if (!floors.includes(floorADTO)) floors.push(floorADTO);
-          if (!floors.includes(floorBDTO)) floors.push(floorBDTO);
-        }
+          if (floorADTO.buildingCode === buildingCode || floorBDTO.buildingCode === buildingCode){
 
+            if (!floors.includes(floorADTO)) floors.push(floorADTO);
+            if (!floors.includes(floorBDTO)) floors.push(floorBDTO);
+          }
+        }
       }
       return Result.ok<FloorDTO[]>(floors);
     } catch (e) {

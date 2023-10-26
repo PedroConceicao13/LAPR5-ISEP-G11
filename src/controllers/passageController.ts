@@ -68,7 +68,7 @@ export default class PassageController implements IPassageController {
         return res.status(404).send();
       }
       const floorDTO = floorOrError.getValue();
-      return res.json(floorDTO).status(200);
+      return res.status(200).json(floorDTO);
     } catch (e) {
       return next(e);
     }
