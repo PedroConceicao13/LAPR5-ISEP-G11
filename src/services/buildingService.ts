@@ -54,6 +54,10 @@ export default class BuildingService implements IBuildingService {
     public async getBuildings(): Promise<Result<Array<IBuildingDTO>>>{
         try{
             const buildings = await this.buildingRepo.findAll();
+
+            if(!buildings){
+                return Result.fail<Array<IBuildingDTO>>("No buildings found");
+            }
             
             const buildingsDTO: Array<IBuildingDTO> = [];
 
