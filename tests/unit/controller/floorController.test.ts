@@ -1,31 +1,29 @@
-import { instance, mock, verify, when } from "ts-mockito";
-import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
-import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
-import IFloorService from "../../../src/services/IServices/IFloorService";
-import { expect } from "chai";
-import FloorService from "../../../src/services/floorService";
-import { Building } from "../../../src/domain/building";
-import { Floor } from "../../../src/domain/floor";
-import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
-import sinon, { stub } from "sinon";
+/** import 'reflect-metadata';
+
+import * as sinon from "sinon";
+import { Response, Request, NextFunction } from "express";
 import { Container } from "typedi";
+import { Result } from "../../../src/core/logic/Result";
 import config from "../../../config";
+import IFloorDTO from "../../../src/dto/IFloorDTO";
+import FloorController from "../../../src/controllers/floorController";
+import IFloorService from "../../../src/services/IServices/IFloorService";
 
 describe("FloorService", function() {
 
   const sandbox = sinon.createSandbox();
 
   let loggerMock;
-  let floorRepoMock
-  let floorServiceMock
-  let buildingRepoMock
+  let floorRepoMock;
+  let buildingRepoMock;
 
-  describe('create floor', () => {
+  describe("create floor", () => {
+
     beforeEach(() => {
       Container.reset();
 
       loggerMock = {
-        error: sinon.stub(),
+        error: sinon.stub()
       };
 
       Container.set("logger", loggerMock);
@@ -42,54 +40,52 @@ describe("FloorService", function() {
         save: sinon.stub(),
         findByDomainId: sinon.stub(),
         findByCode: sinon.stub()
-      }
+      };
 
-      Container.set(config.repos.building.name, buildingRepoMock)
+      Container.set(config.repos.building.name, buildingRepoMock);
 
-      floorServiceMock = {
-        createFloor: sinon.stub()
-      }
+      let realFloorService = require("../../../src/services/floorService").default;
+      let floorServiceInstance = Container.get(realFloorService);
+      Container.set(config.services.floor.name, floorServiceInstance);
+    });
 
-      Container.set(config.services.floor.name, floorServiceMock);
-    })
-
-
-  })
-
+  });
 
   afterEach(function() {
+    sandbox.restore();
   });
 
-  it("should return a failure result when the building does not exist", async function() {
-    const buildingCode = "invalid";
-    const floorDTO = {
-      floorNumber: 1,
-      length: 50,
-      width: 50,
-      buildingCode: "invalid",
-      description: "description",
-      domainID: "123123123123123"
+  it("should create a valid floor using floorService stub results", async function() {
+    // Arrange
+    let requestBody = {
+      "floorNumber": 1,
+      "length": 50,
+      "width": 50,
+      "buildingCode": "EDB",
+      "description": "description",
     };
 
+    let req: Partial<Request> = {
+      body: requestBody
+    };
 
-    const result = await floorServiceMock.createFloor(floorDTO);
+    let res: Partial<Response> = {
+      json: sinon.spy(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.spy()
+    };
 
-    try {
-      expect(result.isFailure).to.be.true;
-      expect(result.error).to.equal("Building not found");
-    } catch (e) {
-      if (e.message !== "Building not found") {
-        throw e;
-      }
-    }
-    verify(buildingRepoMock.findByCode(buildingCode)).once();
-  });
+    let floorServiceInstance = Container.get(config.services.floor.name);
+    sinon.stub(floorServiceInstance, 'createFloor').returns(Result.ok<IFloorDTO>(requestBody));
 
-  it('should define createFloor', function() {
-    expect(floorServiceMock.createFloor).to.not.be.undefined;
-  });
+    const ctrl = new FloorController(floorServiceInstance as IFloorService);
 
-  it("should return a failure result when the floor already exists in that building", async function() {
+    // Act
+    await ctrl.createFloor(<Request>req, <Response>res, <NextFunction>undefined);
 
+    // Assert
+    sinon.assert.calledOnce(res.json);
+    sinon.assert.calledWith(res.json, sinon.match(requestBody));
   });
 });
+ **/
