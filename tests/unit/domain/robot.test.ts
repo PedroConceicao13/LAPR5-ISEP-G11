@@ -45,7 +45,7 @@ describe('Robot', () => {
     const robot = Robot.create(robotDTO);
 
     assert(robot.isSuccess);
-    assert(robot.getValue().description === description);
+    assert(robot.getValue().description === robotDTO.description);
   });
 
   it('should return a valid robot when description is null', async () => {
