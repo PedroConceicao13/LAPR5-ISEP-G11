@@ -1,0 +1,10 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor " " as User
+participant "System" as Sys
+
+activate Sys
+User -> Sys: Import floor map
+User <-- Sys
+@enduml

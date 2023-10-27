@@ -1,0 +1,19 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor " " as User
+participant "System" as Sys
+
+activate Sys
+User -> Sys: Add a new robot to the fleet
+User <-- Sys
+
+User -> Sys: Inhibit a robot
+User <-- Sys
+
+User -> Sys: Consult all robots from a fleet
+User <-- Sys
+
+User -> Sys: Add a new robot type
+User <-- Sys
+@enduml
