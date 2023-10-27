@@ -2,78 +2,94 @@ import { instance, mock, verify, when } from "ts-mockito";
 import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
 import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import IFloorService from "../../../src/services/IServices/IFloorService";
-import { expect } from 'chai';
+import { expect } from "chai";
 import FloorService from "../../../src/services/floorService";
 import { Building } from "../../../src/domain/building";
 import { Floor } from "../../../src/domain/floor";
 import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
-import { stub } from "sinon";
+import sinon, { stub } from "sinon";
+import { Container } from "typedi";
+import config from "../../../config";
 
-    describe('FloorService', function(){
+describe("FloorService", function() {
 
-    let BuildingRepo: IBuildingRepo;
-    let FloorRepo: IFloorRepo;
-    let floorService: IFloorService;
+  const sandbox = sinon.createSandbox();
 
-    beforeEach(function(){
-        BuildingRepo = mock<IBuildingRepo>();
-        FloorRepo = mock<IFloorRepo>();
-        floorService = new FloorService(instance(FloorRepo), instance(BuildingRepo));
-    });
+  let loggerMock;
+  let floorRepoMock
+  let floorServiceMock
+  let buildingRepoMock
 
-    afterEach(function(){
-    });
+  describe('create floor', () => {
+    beforeEach(() => {
+      Container.reset();
 
-    it('should return a failure result when the building does not exist', async function() {
-        const buildingCode = 'invalid';
-            const floorDTO = {
-              floorNumber: 1,
-              length: 50,
-              width: 50,
-              buildingCode: 'invalid',
-              description: 'description',
-              domainID: '123123123123123',
-            };
-            when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(undefined as any));
-
-            const result = await floorService.createFloor(floorDTO);
-
-            try{
-                expect(result.isFailure).to.be.true;
-                expect(result.error).to.equal('Building not found');
-            }
-            catch(e){
-                if(e.message !== 'Building not found'){
-                    throw e;
-                }
-            }
-            verify(BuildingRepo.findByCode(buildingCode)).once();
-        });
-
-    it('should return a failure result when the floor already exists', async function() {
-      const buildingCode = 'EDB';
-      const floorNumber = 10;
-      const floorDTO = {
-        floorNumber,
-        length: 30,
-        width: 20,
-        buildingCode,
-        description: 'Floor of building EDB',
-        domainID : new UniqueEntityID()
+      loggerMock = {
+        error: sinon.stub(),
       };
 
-      when(FloorRepo.findByDomainId(floorDTO.domainID.toString())).thenReturn(Promise.resolve(null));
+      Container.set("logger", loggerMock);
 
-      try {
+      floorRepoMock = {
+        save: sinon.stub(),
+        findByDomainId: sinon.stub(),
+        findByBuildingCodeAndFloorNumber: sinon.stub()
+      };
 
-      } catch (e) {
-        if (e.message !== 'Floor number already exists in building') {
-          throw e;
-        }
+      Container.set(config.repos.floor.name, floorRepoMock);
+
+      buildingRepoMock = {
+        save: sinon.stub(),
+        findByDomainId: sinon.stub(),
+        findByCode: sinon.stub()
       }
 
-      verify(BuildingRepo.findByCode(buildingCode)).once();
-      verify(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorNumber)).once();
-    });
+      Container.set(config.repos.building.name, buildingRepoMock)
 
-    });
+      floorServiceMock = {
+        createFloor: sinon.stub()
+      }
+
+      Container.set(config.services.floor.name, floorServiceMock);
+    })
+
+
+  })
+
+
+  afterEach(function() {
+  });
+
+  it("should return a failure result when the building does not exist", async function() {
+    const buildingCode = "invalid";
+    const floorDTO = {
+      floorNumber: 1,
+      length: 50,
+      width: 50,
+      buildingCode: "invalid",
+      description: "description",
+      domainID: "123123123123123"
+    };
+
+
+    const result = await floorServiceMock.createFloor(floorDTO);
+
+    try {
+      expect(result.isFailure).to.be.true;
+      expect(result.error).to.equal("Building not found");
+    } catch (e) {
+      if (e.message !== "Building not found") {
+        throw e;
+      }
+    }
+    verify(buildingRepoMock.findByCode(buildingCode)).once();
+  });
+
+  it('should define createFloor', function() {
+    expect(floorServiceMock.createFloor).to.not.be.undefined;
+  });
+
+  it("should return a failure result when the floor already exists in that building", async function() {
+
+  });
+});

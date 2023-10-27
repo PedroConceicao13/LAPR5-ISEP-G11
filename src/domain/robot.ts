@@ -78,9 +78,6 @@ export class Robot extends AggregateRoot<RobotProps> {
   }
 
   set status(value: RobotStatus) {
-    if(!Object.values(RobotStatus).includes(value)){
-      Result.fail<Robot>("Invalid status");
-    }
     this.props.status = value;
   }
 
@@ -103,35 +100,33 @@ export class Robot extends AggregateRoot<RobotProps> {
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
-    if(robotDTO.nickname.length > 30){
+    if (!guardResult.succeeded) {
+      return Result.fail<Robot>(guardResult.message);
+    }
+
+    if (robotDTO.nickname.length > 30) {
       return Result.fail<Robot>("Invalid nickname");
     }
 
-    if(robotDTO.serialNumber.length > 50){
+    if (robotDTO.serialNumber.length > 50) {
       return Result.fail<Robot>("Invalid serial number");
     }
 
-    if(robotDTO.code.length > 30){
+    if (robotDTO.code.length > 30) {
       return Result.fail<Robot>("Invalid code");
     }
 
-    if(robotDTO.description && robotDTO.description.length > 255){
+    if (robotDTO.description && robotDTO.description.length > 255) {
       return Result.fail<Robot>("Invalid description");
     }
 
-      if (!guardResult.succeeded) {
-        return Result.fail<Robot>(guardResult.message);
-      } else {
-        const robot = new Robot({
-          nickname: robotDTO.nickname,
-          serialNumber: robotDTO.serialNumber,
-          code: robotDTO.code,
-          status: RobotStatus.ENABLED,
-          robotTypeId: robotDTO.robotTypeId
-        }, id);
-
-        return Result.ok<Robot>(robot);
-      }
+    const robot = new Robot({
+      nickname: robotDTO.nickname,
+      serialNumber: robotDTO.serialNumber,
+      code: robotDTO.code,
+      status: RobotStatus.ENABLED,
+      robotTypeId: robotDTO.robotTypeId
+    }, id);
   }
 
   public static disable(robot: Robot): Result<Robot> {
