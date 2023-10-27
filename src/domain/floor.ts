@@ -23,7 +23,7 @@ export class Floor extends AggregateRoot<FloorProps> {
   }
 
   get floorId(): FloorId {
-    return new FloorId(this.floorId.toValue());
+    return new FloorId(this.id.toValue());
   }
 
   get floorNumber(): number {
@@ -90,7 +90,6 @@ export class Floor extends AggregateRoot<FloorProps> {
       { argument: floorDTO.width, argumentName: "width" },
       { argument: floorDTO.buildingCode, argumentName: "buildingCode" },
       { argument: floorDTO.description, argumentName: "description" },
-      { argument: floorDTO.domainID, argumentName: "domainID" }
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
