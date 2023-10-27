@@ -1,0 +1,24 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor " " as User
+participant "System" as Sys
+
+activate Sys
+
+User -> Sys: List buildings with between min and max floors
+User <-- Sys
+
+User -> Sys: Create a floor in a building
+User <-- Sys
+
+User -> Sys: Edit information of a floor
+User <-- Sys
+
+User -> Sys: List all floors of a building
+User <-- Sys
+
+User -> Sys: List floors from a building that have a passage
+User <-- Sys
+
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor " " as User
+participant "System" as Sys
+
+activate Sys
+User -> Sys: Create a passage between buildings
+User <-- Sys
+
+User -> Sys: Edit a passage between buildings
+User <-- Sys
+
+User -> Sys: List all passages between 2 buildings
+User <-- Sys
+@enduml

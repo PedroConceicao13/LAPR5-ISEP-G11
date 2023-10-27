@@ -1,0 +1,16 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+actor " " as User
+participant "System" as Sys
+
+activate Sys
+User -> Sys: Create a lift
+User <-- Sys
+
+User -> Sys: Edit a lift
+User <-- Sys
+
+User -> Sys: List all lifts
+User <-- Sys
+@enduml
