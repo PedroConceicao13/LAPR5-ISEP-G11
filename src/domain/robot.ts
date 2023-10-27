@@ -127,6 +127,8 @@ export class Robot extends AggregateRoot<RobotProps> {
       status: RobotStatus.ENABLED,
       robotTypeId: robotDTO.robotTypeId
     }, id);
+
+    return Result.ok<Robot>(robot);
   }
 
   public static disable(robot: Robot): Result<Robot> {
