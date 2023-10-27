@@ -53,28 +53,36 @@ export class Robot extends AggregateRoot<RobotProps> {
     if (value.length > 30) {
       Result.fail<Robot>("Invalid nickname");
     }
-    this.props.nickname = value;
+    else{
+      this.props.nickname = value;
+    }
   }
 
   set serialNumber(value: string) {
     if (value.length > 50) {
       Result.fail<Robot>("Invalid serial number");
     }
-    this.props.serialNumber = value;
+    else{
+      this.props.serialNumber = value;
+    }
   }
 
   set code(value: string) {
     if (value.length > 30) {
       Result.fail<Robot>("Invalid code");
     }
-    this.props.code = value;
+    else{
+      this.props.code = value;
+    }
   }
 
   set description(value: string) {
     if (value.length > 255) {
       Result.fail<Robot>("Invalid description");
     }
-    this.props.description = value;
+    else{
+      this.props.description = value;
+    }
   }
 
   set status(value: RobotStatus) {
@@ -125,7 +133,8 @@ export class Robot extends AggregateRoot<RobotProps> {
       serialNumber: robotDTO.serialNumber,
       code: robotDTO.code,
       status: RobotStatus.ENABLED,
-      robotTypeId: robotDTO.robotTypeId
+      robotTypeId: robotDTO.robotTypeId,
+      description: robotDTO.description
     }, id);
 
     return Result.ok<Robot>(robot);
