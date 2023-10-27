@@ -1,6 +1,6 @@
 import buildingSchema from "../persistence/schemas/buildingSchema";
 
-export default interface FloorDTO {
+export default interface IFloorDTO {
     floorNumber : number;
     length : number;
     width : number;
