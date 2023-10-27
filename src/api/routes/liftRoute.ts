@@ -19,7 +19,7 @@ route.post('',
     body: Joi.object({
       buildingCode: Joi.string().max(5).required(),
       floorIds: Joi.array().items(Joi.string().max(50)).required(),
-      brand: Joi.string().max(50).optional(), 
+      brand: Joi.string().max(50).optional(),
       model: Joi.string().max(50).optional(),
       serialNumber: Joi.string().max(50).regex(/^\S+$/).optional(),
       description: Joi.string().max(250).optional(),
@@ -33,7 +33,8 @@ route.post('',
   route.patch('/:domainID',
       celebrate({
         body: Joi.object({
-        brand: Joi.string().max(50).optional(), 
+        floorIds: Joi.array().items(Joi.string().max(50)).required(),
+        brand: Joi.string().max(50).optional(),
         model: Joi.string().max(50).optional(),
         serialNumber: Joi.string().max(50).regex(/^\S+$/).optional(),
         description: Joi.string().max(250).optional(),

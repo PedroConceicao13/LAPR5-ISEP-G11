@@ -111,6 +111,7 @@ export class Lift extends AggregateRoot<LiftProps> {
     }
 
     public static edit(lift: Lift, liftDTO: ILiftDTO): Result<Lift> {
+        lift.floorIds = liftDTO.floorIds ?? lift.floorIds;
         lift.brand = liftDTO.brand ?? lift.brand;
         lift.model = liftDTO.model ?? lift.model;
         lift.serialNumber = liftDTO.serialNumber ?? lift.serialNumber;
