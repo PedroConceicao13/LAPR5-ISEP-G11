@@ -29,7 +29,7 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
 
     set description(value: string) {
         if (value.length > 25) {
-            throw new Error("Description must be 25 characteres or less.");
+            throw new Error("Description must be 25 characters or less.");
         }
         this.props.description = value;
     }
@@ -40,7 +40,7 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
 
     set brand(value: string) {
         if (value.length > 50) {
-            throw new Error("Brand must be 50 characteres or less.");
+            throw new Error("Brand must be 50 characters or less.");
         }
         this.props.brand = value;
     }
@@ -51,7 +51,7 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
 
     set model(value: string) {
         if (value.length > 100) {
-            throw new Error("Model must be 100 characteres or less.");
+            throw new Error("Model must be 100 characters or less.");
         }
         this.props.model = value;
     }
@@ -79,13 +79,13 @@ export class RobotType extends AggregateRoot<RobotTypeProps>{
         const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
 
         if (robotTypeDTO.description.length > 25) {
-            return Result.fail<RobotType>("Description must be 25 characteres or less.");
+            return Result.fail<RobotType>("Description must be 25 characters or less.");
         }
         if (robotTypeDTO.brand.length > 50) {
-            return Result.fail<RobotType>("Brand must be 50 characteres or less.");
+            return Result.fail<RobotType>("Brand must be 50 characters or less.");
         }
         if (robotTypeDTO.model.length > 100) {
-            return Result.fail<RobotType>("Model must be 100 characteres or less.");
+            return Result.fail<RobotType>("Model must be 100 characters or less.");
         }
         if (!guardResult.succeeded) {
             return Result.fail<RobotType>(guardResult.message);

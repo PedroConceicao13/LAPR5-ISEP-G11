@@ -10,7 +10,7 @@ import { Guard } from "../core/logic/Guard";
 interface LiftProps {
     buildingCode : string;
     liftCode : string;
-    floorIds: string[]; 
+    floorIds: string[];
     brand: string;
     model: string;
     serialNumber: string;
@@ -22,9 +22,9 @@ export class Lift extends AggregateRoot<LiftProps> {
         return this._id;
     }
     get liftId (): LiftId {
-        return new LiftId(this.liftId.toValue());
+        return new LiftId(this.id.toValue());
     }
-   
+
     get buildingCode(): string {
         return this.props.buildingCode;
     }
@@ -118,4 +118,4 @@ export class Lift extends AggregateRoot<LiftProps> {
         return Result.ok<Lift>(lift);
     }
 }
-    
+
