@@ -51,6 +51,7 @@ export class Room extends AggregateRoot<RoomProps> {
 
     set roomNumber(value: string){
         if(!value || value.length > 50 || !/^[\w\s]+$/.test(value)){
+          Result.fail<Room>("Invalid room number");
         }
         this.props.roomNumber = value;
     }
@@ -61,7 +62,7 @@ export class Room extends AggregateRoot<RoomProps> {
 
     set roomCategory(value: RoomCategory){
         if(!Object.values(RoomCategory).includes(value)){
-            Result.fail<Room>('Invalid room category');
+          Result.fail<Room>('Invalid room category');
         }
         this.props.roomCategory = value;
     }
@@ -106,13 +107,13 @@ export class Room extends AggregateRoot<RoomProps> {
 
         const roomCategories = Object.keys(RoomCategory).map(key => RoomCategory[key as any]);
 
-        if(!roomCategories.includes(roomDTO.roomCategory)){
-            return Result.fail<Room>('Invalid room category');
+        if(!roomCategories.includes(roomDTO.roomCategory)) {
+          return Result.fail<Room>('Invalid room category');
         }
 
-        if(!Object.values(RoomCategory).includes(roomDTO.roomCategory)){
+        /*if(!Object.values(RoomCategory).includes(roomDTO.roomCategory)){
             return Result.fail<Room>('Invalid room category');
-        }
+        } */
 
         if(roomDTO.length <= 0 || roomDTO.width <= 0){
             return Result.fail<Room>('Room length and width must be greater than 0');
