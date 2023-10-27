@@ -17,7 +17,7 @@ package Robot <<aggregate>> {
 
 package RobotType <<aggregate>> {
     class RobotType <<root>>{
-        - brand 
+        - brand
         - model
         - designation
         - taskType
@@ -107,23 +107,29 @@ package USER <<aggregate>>{
 
     class Employee{
     }
-    
+
 
     class TaskManager{
     }
 
 }
 
-package SurveillanceTask <<aggregate>>{
+package Tasks <<aggregate>>{
 
-    class SurveillanceTask <<root>>{
+    class Task <<root>>{
+        - taskCode
+        - taskType
+        - status
+        - description
+        - date
+        - time
+    }
+
+    class SurveillanceTask{
         - phoneNumberSOS
     }
-}
 
-    package DeliveryTask <<aggregate>>{
-
-    class DeliveryTask  <<root>>{
+    class DeliveryTask{
         - pickUpName
         - pickUpContact
         - deliveryName
@@ -131,26 +137,21 @@ package SurveillanceTask <<aggregate>>{
         - confirmationCode
         - description
     }
-
 }
 
-
-Building "1" --- "*" Floor : contains >
-Building "1" --- "1" Lift : has > 
-Lift "1" --- "*" Floor : has >
-Floor "1" --- "*" Room : has > 
-Floor "1" --- "1..*" BuildingConnection : has >
-SurveillanceTask "1" --- "1" Building : surveills >
-SurveillanceTask "1" --- "1..*" Floor : surveills >
-DeliveryTask "1" --- "2" Room : operates >
-FleetManager "1" --- "1..*" Robot : manages >
-CampusManager "1" --- "1..*" Building : manages >
-BuildingConnection "*" --- "2" Building : connects >
-
-TaskManager "1" --- "1..*" Tasks : manages >
-TaskManager "1" --- "1..*" DeliveryTask : manages >
-TaskManager "1" --- "1..*" SurveillanceTask : manages >
+TaskManager "1" --- "1..*" Task : manages >
 Robot "1" --- "1" RobotType : has >
+SurveillanceTask --|> Task
+DeliveryTask --|> Task
+Building "1" ---- "*" Floor : contains >
+Building "1" ---- "1" Lift : has >
+Lift "1" ---- "*" Floor : has >
+Floor "1" ---- "*" Room : has >
+Floor "1" ---- "1..*" BuildingConnection : has >
+FleetManager "1" ---- "1..*" Robot : manages >
+CampusManager "1" ---- "1..*" Building : manages >
+BuildingConnection "*" ---- "2" Building : connects >
+
 
 
 
