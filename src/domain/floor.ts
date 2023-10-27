@@ -42,7 +42,9 @@ export class Floor extends AggregateRoot<FloorProps> {
     if (value < 0) {
       Result.fail<Floor>("Length must be greater than 0");
     }
-    this.props.length = value;
+    else{
+      this.props.length = value;
+    }
   }
 
   get width(): number {
@@ -52,8 +54,9 @@ export class Floor extends AggregateRoot<FloorProps> {
   set width(value: number) {
     if (value < 0) {
       Result.fail<Floor>("Width must be greater than 0");
+    } else {
+      this.props.width = value;
     }
-    this.props.width = value;
   }
 
   get buildingCode(): string {
@@ -64,7 +67,9 @@ export class Floor extends AggregateRoot<FloorProps> {
     if (value.length > 5) {
       Result.fail<Floor>("Building code must be 5 characters or less");
     }
-    this.props.buildingCode = value;
+    else {
+      this.props.buildingCode = value;
+    }
   }
 
   get description(): string {
@@ -75,7 +80,9 @@ export class Floor extends AggregateRoot<FloorProps> {
     if (value.length > 250) {
       Result.fail<Floor>("Description must be 250 characters or less");
     }
-    this.props.description = value;
+    else{
+      this.props.description = value;
+    }
   }
 
   private constructor(props: FloorProps, id?: UniqueEntityID) {
