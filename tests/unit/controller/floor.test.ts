@@ -1,4 +1,5 @@
 import { Floor } from "../../../src/domain/floor";
+// @ts-ignore
 import assert from "assert";
 import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
 
