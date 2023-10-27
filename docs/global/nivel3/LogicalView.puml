@@ -1,0 +1,23 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+component RobDroneGo <<System>> {
+  port " " as apiPort
+
+  component MD {
+    port " " as mdPort
+
+    component DB {
+    }
+
+    component BE {
+    }
+  }
+}
+
+apiPort -u- API
+mdPort -u- apiPort
+BE -u- mdPort
+BE -r(0- DB
+
+@enduml
