@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+'https://plantuml.com/use-case-diagram
+
+" " as Nobody
+
+Nobody --> (Criar passagem entre edifícios)
+Nobody --> (Editar passagem entre edifícios)
+Nobody --> (Listar passagens entre 2 edifícios)
+
+@enduml

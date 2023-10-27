@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+'https://plantuml.com/use-case-diagram
+
+"Gestor de Frota" as GestorFrota
+
+GestorFrota --> (Adicionar um novo robot à frota)
+GestorFrota --> (Inibir um robot)
+GestorFrota --> (Consultar todos os robots da frota)
+GestorFrota --> (Adicionar um novo tipo de robot)
+
+@enduml

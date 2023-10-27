@@ -1,0 +1,9 @@
+@startuml
+left to right direction
+'https://plantuml.com/use-case-diagram
+
+" " as Nobody
+
+Nobody --> (Criar sala de piso de edifício)
+
+@enduml

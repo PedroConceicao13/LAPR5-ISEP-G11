@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+'https://plantuml.com/use-case-diagram
+
+" " as Nobody
+
+Nobody --> (Criar elevador em edifício)
+Nobody --> (Editar elevador em edifício)
+Nobody --> (Listar elevadores em edifício)
+
+@enduml

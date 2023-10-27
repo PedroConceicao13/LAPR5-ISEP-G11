@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+'https://plantuml.com/use-case-diagram
+
+" " as Nobody
+
+Nobody --> (Listar edifícios com min e max de pisos)
+Nobody --> (Criar piso de edifício)
+Nobody --> (Editar informação de piso de edifício)
+Nobody --> (Listar todos os pisos de um edifício)
+Nobody --> (Listar pisos de edifício com passagem para outros edifícios)
+
+@enduml
