@@ -10,7 +10,7 @@ import sinon from "sinon";
 import { Result } from "../../../src/core/logic/Result";
 
 
-describe("Robot Type Service", function() {
+describe("RobotTypeService", function() {
 
   let robotTypeRepo: IRobotTypeRepo;
   let robotTypeService: IRobotTypeService;
