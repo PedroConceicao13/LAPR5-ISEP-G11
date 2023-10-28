@@ -76,6 +76,18 @@ describe('Robot', () => {
     assert(robot.isSuccess);
   });
 
+  it('should return a fail when dto is null', async () => {
+    const robot = Robot.create(null);
+
+    assert(robot.isFailure);
+  })
+
+  it('should return a fail when dto is undefined', async () => {
+    const robot = Robot.create(undefined);
+
+    assert(robot.isFailure);
+  })
+
   it('should return a fail when nickname is null', async () => {
     const robotDTO = {
       nickname: null,
