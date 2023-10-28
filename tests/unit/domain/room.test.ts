@@ -173,7 +173,7 @@ it( 'should not alter room when setting width with invalid value', async () => {
       assert(room.getValue().width === 30);
 });
 
-it (' should return result fail when creating a room with invalid room number', async () => {
+it ('should return result fail when creating a room with invalid room number', async () => {
   const roomDTO = {
     roomNumber: 'olaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     floorId: new UniqueEntityID("123123123123123"),
@@ -188,7 +188,7 @@ it (' should return result fail when creating a room with invalid room number', 
 
 });
 
-it (' should return result fail when creating a room with invalid length', async () => {
+it ('should return result fail when creating a room with invalid length', async () => {
     const roomDTO = {
       roomNumber: 'ola',
       floorId: new UniqueEntityID("123123123123123"),
@@ -203,7 +203,7 @@ it (' should return result fail when creating a room with invalid length', async
 
 });
 
-it (' should return result fail when creating a room with invalid width', async () => {
+it ('should return result fail when creating a room with invalid width', async () => {
     const roomDTO = {
       roomNumber: 'ola',
       floorId: new UniqueEntityID("123123123123123"),
@@ -232,7 +232,7 @@ it ('should return a not null roomId', async () => {
     assert(room.getValue().roomId !== null);
 });
 
-it (' should set the floorID of a room', async () => {
+it ('should set the floorID of a room', async () => {
     const roomDTO = {
       roomNumber: 'ola',
       floorId: new UniqueEntityID("123123123123123"),
@@ -248,7 +248,7 @@ it (' should set the floorID of a room', async () => {
     assert(room.getValue().floorId === newFloorID);
 });
 
-it (' should not create with description over 250 characters', async () => {
+it ('should not create with description over 250 characters', async () => {
   const roomDTO = {
     roomNumber: 'ola',
     floorId: new UniqueEntityID("123123123123123"),
@@ -262,7 +262,7 @@ it (' should not create with description over 250 characters', async () => {
   assert(room.isFailure);
 });
 
-it (' should return fail if values are null', async () => {
+it ('should return fail if values are null', async () => {
   const roomDTO = {
     roomNumber: null,
     floorId: null,

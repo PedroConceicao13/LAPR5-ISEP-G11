@@ -1,94 +1,212 @@
-import 'reflect-metadata';
-
-import * as sinon from 'sinon';
-import { Response, Request, NextFunction } from 'express';
-import { Container } from 'typedi';
-import RoomService from "../../../src/services/roomService";
-import IRoomRepo from "../../../src/services/IRepos/IRoomRepo";
-import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
-import {RoomCategory} from "../../../src/domain/roomCategory";
-import {UniqueEntityID} from "../../../src/core/domain/UniqueEntityID";
-import {Result} from "../../../src/core/logic/Result";
+import { instance, mock, verify, when } from "ts-mockito";
+import { expect } from "chai";
+import  IRoomRepo  from "../../../src/services/IRepos/IRoomRepo";
+import  IFloorRepo  from "../../../src/services/IRepos/IFloorRepo";
+import  IRoomService  from "../../../src/services/roomService";
+import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
+import { RoomCategory } from "../../../src/domain/roomCategory";
+import { Floor } from "../../../src/domain/floor";
+import { Room } from "../../../src/domain/room";
 
 
-describe('room service', function () {
-  const sandbox = sinon.createSandbox();
+
+
+
+describe("RoomService", function() {
+
+  let RoomRepo: IRoomRepo;
+  let FloorRepo: IFloorRepo;
+  let RoomService: IRoomService;
 
   beforeEach(function() {
-    Container.reset();
-    let roomSchemaInstance = require("../../src/persistence/schemas/roomSchema").default;
-    Container.set("roomSchema", roomSchemaInstance);
-
-    let roomRepoClass = require("../../src/repos/roomRepo").default;
-    let roomRepoInstance = Container.get(roomRepoClass);
-    Container.set("RoomRepo", roomRepoInstance);
-
-    let floorRepoClass = require("../../src/repos/floorRepo").default;
-    let floorRepoInstance = Container.get(floorRepoClass);
-    Container.set("FloorRepo", floorRepoInstance);
-
-    let room = require("../../src/domain/room").default;
-    let roomInstance = Container.get(room);
-    Container.set("Room", roomInstance);
-
-    let roomMap = require("../../src/mappers/RoomMap").default;
-    let roomMapInstance = Container.get(roomMap);
-    Container.set("RoomMap", roomMapInstance);
+    RoomRepo = mock<IRoomRepo>();
+    FloorRepo = mock<IFloorRepo>();
+    RoomService = new IRoomService(instance(RoomRepo),instance( FloorRepo));
   });
 
   afterEach(function() {
-    sandbox.restore();
   });
 
-  it(' room service test using roomRepo stub', async function () {
-    const roomDTO = {
-        "roomNumber": "123",
-        "floorId": new UniqueEntityID("123333"),
-      "roomCategory" : RoomCategory.CLASSROOM,
-        "length": 10,
-        "width": 10,
-      "description": "test"
+  it ("should create a valid room with the floor repository mocked", async function() {
+    const id = new UniqueEntityID("123");
+    const roomDTO= {
+      roomNumber: "ola",
+      floorId: id,
+      roomCategory: RoomCategory.CLASSROOM,
+      length: 10,
+      width: 10,
+      description: "sala ola"
     }
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+    
+    when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
 
-    const floor = {
-        "id": "123",
-        "floorNumber": 1,
-        "length": 10,
-        "width": 10,
-        "buildingCode": "123",
-        "description": "test"
-    }
+    const room = await RoomService.createRoom(roomDTO);
 
-    let roomRepoInstance = Container.get("RoomRepo");
-    let floorRepoInstance = Container.get("FloorRepo");
-    let roomInstance = Container.get("Room");
-    let roomMapInstance = Container.get("RoomMap");
-
-    // @ts-ignore
-    sinon.stub(floorRepoInstance, "findByDomainId").returns( Promise.resolve(floor) );
-    // @ts-ignore
-    sinon.stub(roomInstance, "create").returns( Promise.resolve(roomInstance) );
-    // @ts-ignore
-    sinon.stub(roomRepoInstance, "save").returns( Promise.resolve(roomInstance) );
-    // @ts-ignore
-    sinon.stub(roomMapInstance, "toDTO").returns( Promise.resolve(roomDTO) );
-
-    const service = new RoomService(roomRepoInstance as IRoomRepo, floorRepoInstance as IFloorRepo);
-
-    const result = await service.createRoom(roomDTO);
-
-    sinon.assert.match(result,Result.ok);
-
-
+    expect(room.isSuccess).to.be.true;
+    expect(room.getValue().roomNumber).to.equal(roomDTO.roomNumber);
+    expect(room.getValue().floorId).to.equal(roomDTO.floorId);
+    expect(room.getValue().roomCategory).to.equal(roomDTO.roomCategory);
+    expect(room.getValue().length).to.equal(roomDTO.length);
+    expect(room.getValue().width).to.equal(roomDTO.width);
+    expect(room.getValue().description).to.equal(roomDTO.description);
+    verify(FloorRepo.findByDomainId(id.toString())).once();
 
   });
 
+  it ("should return result fail when the floor is not found", async function() {
+    const id = new UniqueEntityID("123");
+    const roomDTO= {
+      roomNumber: "ola",
+      floorId: id,
+      roomCategory: RoomCategory.CLASSROOM,
+      length: 10,
+      width: 10,
+      description: "sala ola"
+    }
+    when(FloorRepo.findByDomainId(id.toString())).thenResolve(null);
+
+    const room = await RoomService.createRoom(roomDTO);
+
+    expect(room.isFailure).to.be.true;
+    expect(room.errorValue()).to.equal("Floor not found");
+    verify(FloorRepo.findByDomainId(id.toString())).once();
+  });
+
+  it ("should return result fail when the room length is bigger than floors length", async function() {
+    const id = new UniqueEntityID("123");
+    const roomDTO= {
+      roomNumber: "ola",
+      floorId: id,
+      roomCategory: RoomCategory.CLASSROOM,
+      length: 100,
+      width: 10,
+      description: "sala ola"
+    }
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+    
+    when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
+
+    const room = await RoomService.createRoom(roomDTO);
+
+    expect(room.isFailure).to.be.true;
+    expect(room.errorValue()).to.equal("Room dimensions are bigger than floor dimensions");
+    verify(FloorRepo.findByDomainId(id.toString())).once();
+  });
+
+  it("should return result fail when the room width is bigger than floors width", async function() {
+    const id = new UniqueEntityID("123");
+    const roomDTO= {
+      roomNumber: "ola",
+      floorId: id,
+      roomCategory: RoomCategory.CLASSROOM,
+      length: 10,
+      width: 100,
+      description: "sala ola"
+    }
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+    
+    when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
+
+    const room = await RoomService.createRoom(roomDTO);
+
+    expect(room.isFailure).to.be.true;
+    expect(room.errorValue()).to.equal("Room dimensions are bigger than floor dimensions");
+    verify(FloorRepo.findByDomainId(id.toString())).once();
+  });
+
+  it ('should return result fail when the room creation fails', async function() {
+    const id = new UniqueEntityID("123");
+    const roomDTO= {
+      roomNumber: "ola",
+      floorId: id,
+      roomCategory: RoomCategory.CLASSROOM,
+      length: -1,
+      width: 10,
+      description: "sala ola"
+    }
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+    
+    
+    when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
+    
+
+    const room = await RoomService.createRoom(roomDTO);
+
+    expect(room.isFailure).to.be.true;
+    expect(room.errorValue()).to.equal("Room length and width must be greater than 0");
+    verify(FloorRepo.findByDomainId(id.toString())).once();
+  });
+
+  it ('should return all rooms with repo mocked', async function() {
+    const room1 = Room.create({
+      roomNumber: "ola",
+      floorId: new UniqueEntityID("123"),
+      roomCategory: RoomCategory.CLASSROOM,
+      length: 10,
+      width: 10,
+      description: "sala ola"
+    }).getValue();
+
+    const room2 = Room.create({
+      roomNumber: "ola2",
+      floorId: new UniqueEntityID("1232"),
+      roomCategory: RoomCategory.CLASSROOM,
+      length: 10,
+      width: 10,
+      description: "sala ola"
+    }).getValue();
+
+    const rooms = [room1, room2];
+
+    when(RoomRepo.findAll()).thenResolve(rooms);
+  
+    const result = await RoomService.getAllRooms();
+
+    expect(result.isSuccess).to.be.true;
+    expect(result.getValue().length).to.equal(2);
+    expect(result.getValue()[0].roomNumber).to.equal(room1.roomNumber);
+    expect(result.getValue()[1].roomNumber).to.equal(room2.roomNumber);
+    verify(RoomRepo.findAll()).once();
+  });
 
 
 
+  it ('should return an empty list when there is no rooms', async function() {
+    const rooms = [];
 
+    when(RoomRepo.findAll()).thenResolve(rooms);
+  
+    const result = await RoomService.getAllRooms();
 
-
+    expect(result.isSuccess).to.be.true;
+    expect(result.getValue().length).to.equal(0);
+    verify(RoomRepo.findAll()).once();
+  });
 
 
 
