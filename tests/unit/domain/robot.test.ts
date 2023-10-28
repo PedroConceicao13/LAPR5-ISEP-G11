@@ -20,8 +20,6 @@ describe('Robot', () => {
 
     const robot = Robot.create(robotDTO);
 
-    console.log(robot);
-
     assert(robot.isSuccess);
     assert(robot.getValue().nickname === nickname);
     assert(robot.getValue().serialNumber === serialNumber);
@@ -513,7 +511,6 @@ describe('Robot', () => {
 
     const robot = Robot.create(robotDTO)?.getValue();
     robot.nickname = undefined;
-    console.log(robot.nickname)
     assert(robot.nickname === 'robotTeste');
   });
 
