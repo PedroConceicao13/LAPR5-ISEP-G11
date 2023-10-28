@@ -30,9 +30,9 @@ export default class PassageService implements IPassageService {
         return Result.fail<PassageDTO>(passageOrError.errorValue());
       }
 
-      const savedPassage = await this.passageRepo.save(passageOrError.getValue());
+      await this.passageRepo.save(passageOrError.getValue());
 
-      const passageDTOResult = await PassageMap.toDTO(savedPassage) as PassageDTO;
+      const passageDTOResult = await PassageMap.toDTO(passageOrError.getValue()) as PassageDTO;
       return Result.ok<PassageDTO>(passageDTOResult);
     } catch (e) {
       console.log(e);

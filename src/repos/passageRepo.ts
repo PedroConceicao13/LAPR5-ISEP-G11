@@ -35,7 +35,7 @@ export default class PassageRepo implements IPassageRepo {
 
     if (passage.floorAId) passageDocument.floorAId = passage.floorAId;
     if (passage.floorBId) passageDocument.floorBId = passage.floorBId;
-    passageDocument.save();
+    await passageDocument.save();
     return passage;
   }
 

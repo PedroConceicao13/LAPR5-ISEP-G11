@@ -29,14 +29,12 @@ export default class RoomService implements IRoomService {
             }
 
             if(roomDTO.length > floor.length || roomDTO.width > floor.width){
-                console.log("Room dimensions are smaller than floor dimensions")
-                return Result.fail<IRoomDTO>("Room dimensions are smaller than floor dimensions");
+                return Result.fail<IRoomDTO>("Room dimensions are bigger than floor dimensions");
             }
 
             const roomOrError = await Room.create(roomDTO);
 
             if(roomOrError.isFailure){
-                console.log("Room creation failed")
                 return Result.fail<IRoomDTO>(roomOrError.errorValue());
             }
 
