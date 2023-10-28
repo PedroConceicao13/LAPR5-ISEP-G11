@@ -36,6 +36,7 @@ describe("BuildingService", function() {
 
     const result = await buildingService.createBuilding(buildingDTO);
 
+
     expect(result.isSuccess).to.be.true;
   });
 
