@@ -16,6 +16,7 @@ export default class BuildingService implements IBuildingService {
     ){}
 
     // For commit identification purposes only
+  /*
     public async getBuilding( buildingId: string): Promise<Result<IBuildingDTO>> {
         try{
             const building = await this.buildingRepo.findByDomainId(buildingId);
@@ -30,7 +31,7 @@ export default class BuildingService implements IBuildingService {
         } catch (e){
             throw e;
         }
-    }
+    }*/
 
     public async createBuilding(buildingDTO: IBuildingDTO): Promise<Result<IBuildingDTO>> {
         try{
@@ -55,7 +56,7 @@ export default class BuildingService implements IBuildingService {
         try{
             const buildings = await this.buildingRepo.findAll();
 
-            if(!buildings){
+            if(!buildings || buildings.length === 0){
                 return Result.fail<Array<IBuildingDTO>>("No buildings found");
             }
 
@@ -79,27 +80,21 @@ export default class BuildingService implements IBuildingService {
             const buildingResult = await this.buildingRepo.findByCode(buildingCode);
 
             if(buildingResult === null){
-                console.log("Building not found");
                 return Result.fail<IBuildingDTO>("Building not found");
             }
 
             Building.edit(buildingResult, buildingDTO);
+            const saveResult = await this.buildingRepo.save(buildingResult);
 
-            if(await this.buildingRepo.save(buildingResult) === null){
-                console.log("Error saving the changes");
+            if( saveResult === null){
                 return Result.fail<IBuildingDTO>("Error saving the changes");
-            }
-            else{
-                console.log("sucesso");
-                console.log(await this.buildingRepo.save(buildingResult));
             }
 
             const buildingDTOResult = BuildingMap.toDTO(buildingResult) as IBuildingDTO;
             return Result.ok<IBuildingDTO>(buildingDTOResult);
+        } catch (e){
+            throw e;
         }
-            catch (e){
-                throw e;
-            }
     }
 
     public async listBuildingsWithMinAndMaxFloors(minFloors: number, maxFloors: number): Promise<Result<IBuildingDTO[]>>{
@@ -123,9 +118,6 @@ export default class BuildingService implements IBuildingService {
                 if ( minFloors <= cont && cont <= maxFloors) {
                     buildingsDTO.push(BuildingMap.toDTO(buildings[i]) as IBuildingDTO);
                 }
-            }
-            if (buildingsDTO.length === 0) {
-                return Result.fail<IBuildingDTO[]>("No buildings found");
             }
             return Result.ok<IBuildingDTO[]>(buildingsDTO);
         } catch (e){
