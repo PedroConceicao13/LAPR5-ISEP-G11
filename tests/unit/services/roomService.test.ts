@@ -8,10 +8,6 @@ import { RoomCategory } from "../../../src/domain/roomCategory";
 import { Floor } from "../../../src/domain/floor";
 import { Room } from "../../../src/domain/room";
 
-
-
-
-
 describe("RoomService", function() {
 
   let RoomRepo: IRoomRepo;
@@ -44,7 +40,7 @@ describe("RoomService", function() {
       buildingCode: "EDB",
       description: "description"
     }, id).getValue();
-    
+
     when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
 
     const room = await RoomService.createRoom(roomDTO);
@@ -96,7 +92,7 @@ describe("RoomService", function() {
       buildingCode: "EDB",
       description: "description"
     }, id).getValue();
-    
+
     when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
 
     const room = await RoomService.createRoom(roomDTO);
@@ -123,7 +119,7 @@ describe("RoomService", function() {
       buildingCode: "EDB",
       description: "description"
     }, id).getValue();
-    
+
     when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
 
     const room = await RoomService.createRoom(roomDTO);
@@ -150,10 +146,10 @@ describe("RoomService", function() {
       buildingCode: "EDB",
       description: "description"
     }, id).getValue();
-    
-    
+
+
     when(FloorRepo.findByDomainId(id.toString())).thenResolve(floor);
-    
+
 
     const room = await RoomService.createRoom(roomDTO);
 
@@ -184,7 +180,7 @@ describe("RoomService", function() {
     const rooms = [room1, room2];
 
     when(RoomRepo.findAll()).thenResolve(rooms);
-  
+
     const result = await RoomService.getAllRooms();
 
     expect(result.isSuccess).to.be.true;
@@ -200,7 +196,7 @@ describe("RoomService", function() {
     const rooms = [];
 
     when(RoomRepo.findAll()).thenResolve(rooms);
-  
+
     const result = await RoomService.getAllRooms();
 
     expect(result.isSuccess).to.be.true;
