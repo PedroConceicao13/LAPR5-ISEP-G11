@@ -21,7 +21,7 @@ export default class roomController implements IRoomController {
             const roomOrError = await this.roomServiceInstance.createRoom(req.body as IRoomDTO) as Result<IRoomDTO>;
 
             if(roomOrError.isFailure){
-                return res.status(404).send(roomOrError.errorValue());
+                return res.status(400).send(roomOrError.errorValue());
             }
 
             const roomDTO = roomOrError.getValue();
@@ -41,7 +41,7 @@ export default class roomController implements IRoomController {
             }
 
             const roomDTO = roomOrError.getValue();
-            return res.status(201).json( roomDTO );
+            return res.status(200).json( roomDTO );
         } catch (e){
             return next(e);
         }

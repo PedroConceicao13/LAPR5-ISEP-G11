@@ -16,7 +16,7 @@ export default class RobotController implements IRobotController {
     try {
       const robotOrError = await this.robotServiceInstance.createRobot(req.body as IRobotDTO) as Result<IRobotDTO>;
       if(robotOrError.isFailure){
-        return res.status(404).send(robotOrError.errorValue());
+        return res.status(400).send(robotOrError.errorValue());
       }
 
       const robotDTO = robotOrError.getValue();
@@ -35,7 +35,7 @@ export default class RobotController implements IRobotController {
       }
 
       const robotDTO = robotOrError.getValue();
-      return res.status(201).json(robotDTO);
+      return res.status(200).json(robotDTO);
     } catch (e){
       return next(e);
     }
@@ -45,7 +45,7 @@ export default class RobotController implements IRobotController {
     try {
       const robotsOrError = await this.robotServiceInstance.listAllRobots();
       if (robotsOrError.isFailure){
-        return res.status(400).send(robotsOrError.errorValue());
+        return res.status(404).send(robotsOrError.errorValue());
       }
 
       const robotDTOs = robotsOrError.getValue();

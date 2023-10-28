@@ -5,6 +5,6 @@ actor " " as User
 participant "System" as Sys
 
 activate Sys
-User -> Sys: Import floor map
-User <-- Sys
+User -> Sys: Carregar mapa de piso
+User <-- Sys: 201 | 400
 @enduml

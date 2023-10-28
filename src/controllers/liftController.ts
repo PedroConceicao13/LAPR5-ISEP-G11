@@ -19,11 +19,11 @@ export default class LiftController implements ILiftController {
             const liftOrError = await this.liftServiceInstance.createLift(req.body as ILiftDTO) as Result<ILiftDTO>;
 
             if(liftOrError.isFailure){
-                return res.status(402).send();
+                return res.status(400).send();
             }
 
             const liftDTO = liftOrError.getValue();
-            return res.json( liftDTO ).status(201);
+            return res.status(201).json( liftDTO );
         } catch (e){
             return next(e);
         }
@@ -33,10 +33,10 @@ export default class LiftController implements ILiftController {
         try {
             const liftOrError = await this.liftServiceInstance.editLift(req.body as ILiftDTO, req.params.domainID) as Result<ILiftDTO>;
             if(liftOrError.isFailure){
-                return res.status(404).send();
+                return res.status(400).send();
             }
             const liftDTO = liftOrError.getValue();
-            return res.json( liftDTO ).status(200);
+            return res.status(200).json( liftDTO );
         } catch (e){
             return next(e);
         }
@@ -49,7 +49,7 @@ export default class LiftController implements ILiftController {
                 return res.status(404).send();
             }
             const liftDTO = liftOrError.getValue();
-            return res.json( liftDTO ).status(200);
+            return res.status(200).json( liftDTO );
         } catch (e){
             return next(e);
         }

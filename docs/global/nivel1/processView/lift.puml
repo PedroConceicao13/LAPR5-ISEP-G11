@@ -5,12 +5,12 @@ actor " " as User
 participant "System" as Sys
 
 activate Sys
-User -> Sys: Create a lift
-User <-- Sys
+User -> Sys: Criar elevador em edifício
+User <-- Sys: 201 | 400
 
-User -> Sys: Edit a lift
-User <-- Sys
+User -> Sys: Editar elevador em edifício
+User <-- Sys: 200 | 400
 
-User -> Sys: List all lifts
-User <-- Sys
+User -> Sys: Listar elevadores em edifício
+User <-- Sys: 200 | 404
 @enduml

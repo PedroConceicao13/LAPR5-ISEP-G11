@@ -48,7 +48,7 @@ export default class PassageController implements IPassageController {
       const passagesOrError = await this.passageServiceInstance.listPassagesBetweenBuildings(req.params.buildingCodeA, req.params.buildingCodeB) as Result<PassageDTO[]>;
 
       if (passagesOrError.isFailure) {
-        return res.status(400).send(passagesOrError.errorValue());
+        return res.status(404).send(passagesOrError.errorValue());
       }
 
       return res.status(200).json(passagesOrError.getValue());
