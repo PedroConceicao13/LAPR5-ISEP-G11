@@ -5,9 +5,9 @@ import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import IPassageRepo from "../../../src/services/IRepos/IPassageRepo";
 import IPassageService from "../../../src/services/passageService";
 import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
-import { Floor } from "../../../src/domain/floor";import { Passage } from "../../../src/domain/passage";
+import { Floor } from "../../../src/domain/floor";
+import { Passage } from "../../../src/domain/passage";
 import { Building } from "../../../src/domain/building";
-~
 
 
 
@@ -58,13 +58,13 @@ describe("PassageService", function() {
         when(FloorRepo.findByDomainId(id2.toString())).thenResolve(floor2);
 
         const passage = await PassageService.createPassage(passageDTO);
-    
+
         expect(passage.isSuccess).to.be.true;
         expect(passage.getValue().floorAId).to.equal(passageDTO.floorAId);
         expect(passage.getValue().floorBId).to.equal(passageDTO.floorBId);
         verify(FloorRepo.findByDomainId(id.toString())).once();
         verify(FloorRepo.findByDomainId(id2.toString())).once();
-        
+
     });
 
     it ("should return a result ok when editing a passage", async function() {
