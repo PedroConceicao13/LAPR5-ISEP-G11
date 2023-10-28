@@ -1,8 +1,10 @@
 import {Robot} from "../../../src/domain/robot";
 import IRobotDTO from "../../../src/dto/IRobotDTO";
 import assert from "assert";
+import {RobotStatus} from "../../../src/domain/RobotStatus";
 
 describe('Robot', () => {
+  // create testing
   it('should return a valid robot', async () => {
     const nickname = 'robotTeste';
     const serialNumber = '123456789';
@@ -231,5 +233,343 @@ describe('Robot', () => {
     const robot = Robot.create(robotDTO);
 
     assert(robot.isFailure);
+  });
+
+  it ('should return fail when nickname is empty', async () => {
+    const robotDTO = {
+      nickname: '',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id',
+      description: '123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO);
+
+    assert(robot.isFailure);
+  });
+
+  it ('should return fail when serialNumber is empty', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '',
+      code: '123456789',
+      robotTypeId: 'Type id',
+      description: '123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO);
+
+    assert(robot.isFailure);
+  });
+
+  it ('should return fail when code is empty', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '',
+      robotTypeId: 'Type id',
+      description: '123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO);
+
+    assert(robot.isFailure);
+  });
+
+  it ('should return fail when robotTypeId is empty', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: '',
+      description: '123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO);
+
+    assert(robot.isFailure);
+  });
+
+  it ('should return a valid robot when description is empty', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id',
+      description: ''
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO);
+
+    assert(robot.isSuccess);
+  });
+
+  // disable testing
+  it ('should disable a robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+
+    assert(robot.status === RobotStatus.ENABLED);
+    robot.disable();
+    // @ts-ignore
+    assert(robot.status === RobotStatus.DISABLED);
+  });
+
+  // id testing
+  it ('should return a valid robot with id', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+
+    assert(robot.id !== null);
+  });
+
+  // set testing
+  it ('should set the nickname of the robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.nickname = 'newNickname';
+    assert(robot.nickname === 'newNickname');
+  });
+
+  it ('should set the serialNumber of the robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.serialNumber = 'newSerialNumber';
+    assert(robot.serialNumber === 'newSerialNumber');
+  });
+
+  it ('should set the code of the robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'Type id',
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.code = 'newCode';
+    assert(robot.code === 'newCode');
+  });
+
+  it ('should set the typeId of the robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeId: 'typeId'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.robotTypeId = 'newTypeId';
+    assert(robot.robotTypeId === 'newTypeId');
+  });
+
+  it ('should set the description of the robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.description = 'newDescription';
+    assert(robot.description === 'newDescription');
+  });
+
+  it ('should set the status of the robot', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    assert(robot.status !== RobotStatus.DISABLED);
+    robot.status = RobotStatus.DISABLED;
+    assert(robot.status === RobotStatus.DISABLED);
+  });
+
+  it ('should not set the nickname of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.nickname = null;
+    assert(robot.nickname === 'robotTeste');
+  });
+
+  it ('should not set the serialNumber of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.serialNumber = null;
+    assert(robot.serialNumber === '123456789');
+  });
+
+  it ('should not set the code of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.code = null;
+    assert(robot.code === '123456789');
+  });
+
+  it ('should not set the typeId of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'typeId'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.robotTypeId = null;
+    assert(robot.robotTypeId === 'typeId');
+  });
+
+  it ('should not set the description of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.description = null;
+    assert(robot.description === 'description');
+  });
+
+  it ('should not set the status of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.status = null;
+    assert(robot.status !== null);
+  });
+
+  it ('should not set the nickname of the robot as undefined', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.nickname = undefined;
+    console.log(robot.nickname)
+    assert(robot.nickname === 'robotTeste');
+  });
+
+  it ('should not set the serialNumber of the robot as undefined', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.serialNumber = undefined;
+    assert(robot.serialNumber === '123456789');
+  });
+
+  it ('should not set the code of the robot as undefined', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.code = undefined;
+    assert(robot.code === '123456789');
+  });
+
+  it ('should not set the typeId of the robot as undefined', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'typeId'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.robotTypeId = undefined;
+    assert(robot.robotTypeId === 'typeId');
+  });
+
+  it ('should not set the description of the robot as undefined', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.description = undefined;
+    assert(robot.description === 'description');
   });
 });
