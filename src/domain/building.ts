@@ -21,7 +21,7 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     get buildingId (): BuildingId {
-        return new BuildingId(this.buildingId.toValue());
+        return new BuildingId(this.id.toValue());
     }
 
     get buildingCode (): string {
@@ -29,10 +29,9 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     set buildingCode ( value: string) {
-        if(!value || value.length > 5 || !/^[\w\s]+$/.test(value)){
-            Result.fail<Building>('Invalid building code');
-        }
+      if(value && value.length <= 5 && /^[\w\s]+$/.test(value)) {
         this.props.buildingCode = value;
+      }
     }
 
     get name (): string | undefined {
@@ -40,10 +39,10 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     set name ( value: string | undefined) {
-        if(value && (value.length > 50 || !/^[\w\s]+$/.test(value))){
-            Result.fail<Building>('Invalid name');
+        if(value && value.length <= 50 && /^[\w\s]+$/.test(value)){
+          this.props.name = value;
         }
-        this.props.name = value;
+
     }
 
     get maxLength (): number {
@@ -67,10 +66,10 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
 
     set description ( value: string) {
-        if(!value || value.length > 255){
-            Result.fail<Building>('Invalid description');
+        if(value && value.length <= 255){
+          this.props.description = value;
         }
-        this.props.description = value;
+
     }
 
     private constructor (props: BuildingProps, id?: UniqueEntityID) {
@@ -86,12 +85,14 @@ export class Building extends AggregateRoot<BuildingProps> {
         ];
 
         const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
-
+        if (!guardResult.succeeded) {
+          return Result.fail<Building>(guardResult.message);
+        }
         if(buildingDTO.buildingCode.length > 5 || !/^[\w\s]+$/.test(buildingDTO.buildingCode)){
             return Result.fail<Building>('Invalid building code');
         }
 
-        if(buildingDTO.name.length > 50 || !/^[\w\s]+$/.test(buildingDTO.name)){
+        if(buildingDTO.name && buildingDTO.name.length > 50 || !/^[\w\s]+$/.test(buildingDTO.name)){
             return Result.fail<Building>('Invalid name');
         }
 
@@ -99,19 +100,16 @@ export class Building extends AggregateRoot<BuildingProps> {
             return Result.fail<Building>('Invalid description');
         }
 
-        if (!guardResult.succeeded) {
-            return Result.fail<Building>(guardResult.message);
-        } else {
-            const building = new Building({
-                buildingCode: buildingDTO.buildingCode,
-                name: buildingDTO.name,
-                maxLength: buildingDTO.maxLength,
-                maxWidth: buildingDTO.maxWidth,
-                description: buildingDTO.description
-            }, id);
+        const building = new Building({
+            buildingCode: buildingDTO.buildingCode,
+            name: buildingDTO.name,
+            maxLength: buildingDTO.maxLength,
+            maxWidth: buildingDTO.maxWidth,
+            description: buildingDTO.description
+        }, id);
 
-            return Result.ok<Building>(building);
-        }
+        return Result.ok<Building>(building);
+
     }
 
     public static edit(buildingResult: Building, buildingDTO: IBuildingDTO): Result<Building> {
