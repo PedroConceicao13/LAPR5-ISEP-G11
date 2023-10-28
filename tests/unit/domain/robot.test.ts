@@ -499,7 +499,7 @@ describe('Robot', () => {
 
     const robot = Robot.create(robotDTO)?.getValue();
     robot.status = null;
-    assert(robot.status !== null);
+    assert(robot.status === RobotStatus.ENABLED);
   });
 
   it ('should not set the nickname of the robot as undefined', async () => {
@@ -557,6 +557,20 @@ describe('Robot', () => {
     const robot = Robot.create(robotDTO)?.getValue();
     robot.robotTypeId = undefined;
     assert(robot.robotTypeId === 'typeId');
+  });
+
+  it ('should not set the status of the robot as null', async () => {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      description: 'description',
+      robotTypeId: 'Type id'
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+    robot.status = undefined;
+    assert(robot.status === RobotStatus.ENABLED);
   });
 
   it ('should not set the description of the robot as undefined', async () => {

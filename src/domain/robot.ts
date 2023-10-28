@@ -69,7 +69,7 @@ export class Robot extends AggregateRoot<RobotProps> {
   }
 
   set status(value: RobotStatus) {
-    if (value !== null) {
+    if (value) {
       this.props.status = value;
     }
   }
@@ -99,23 +99,23 @@ export class Robot extends AggregateRoot<RobotProps> {
       return Result.fail<Robot>(guardResult.message);
     }
 
-    if (Robot.validateRobotTypeId(robotDTO.robotTypeId) === false) {
-    return Result.fail<Robot>("Invalid robot type id");
+    if (!Robot.validateRobotTypeId(robotDTO.robotTypeId)) {
+      return Result.fail<Robot>("Invalid robot type id");
     }
 
-    if (Robot.validateNickname(robotDTO.nickname) === false) {
+    if (!Robot.validateNickname(robotDTO.nickname)) {
       return Result.fail<Robot>("Invalid nickname");
     }
 
-    if (Robot.validateSerialNumber(robotDTO.serialNumber) === false) {
+    if (!Robot.validateSerialNumber(robotDTO.serialNumber)) {
       return Result.fail<Robot>("Invalid serial number");
     }
 
-    if (Robot.validateCode(robotDTO.code) === false) {
+    if (!Robot.validateCode(robotDTO.code)) {
       return Result.fail<Robot>("Invalid code");
     }
 
-    if (robotDTO.description && Robot.validateDescription(robotDTO.description) === false) {
+    if (robotDTO.description && !Robot.validateDescription(robotDTO.description)) {
       return Result.fail<Robot>("Invalid description");
     }
 
@@ -137,22 +137,22 @@ export class Robot extends AggregateRoot<RobotProps> {
   }
 
   private static validateRobotTypeId(robotTypeId: string): boolean {
-    return robotTypeId !== null && robotTypeId?.trim().length !== 0;
+    return robotTypeId && robotTypeId.trim().length != 0;
   }
 
   private static validateNickname(nickname: string): boolean {
-    return nickname !== null && nickname?.length <= 30 && nickname?.trim().length !== 0;
+    return nickname && nickname.length <= 30 && nickname.trim().length != 0;
   }
 
   private static validateSerialNumber(serialNumber: string): boolean {
-    return serialNumber !== null && serialNumber?.length <= 50 && serialNumber?.trim().length !== 0;
+    return serialNumber && serialNumber.length <= 50 && serialNumber.trim().length != 0;
   }
 
   private static validateCode(code: string): boolean {
-    return code !== null && code?.length <= 30 && code?.trim().length !== 0;
+    return code && code.length <= 30 && code.trim().length != 0;
   }
 
   private static validateDescription(description: string): boolean {
-    return description !== null && description?.length <= 255 && description?.trim().length !== 0;
+    return description && description.length <= 255 && description.trim().length != 0;
   }
 }
