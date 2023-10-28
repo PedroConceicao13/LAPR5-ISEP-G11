@@ -118,7 +118,6 @@ package Tasks <<aggregate>>{
 
     class Task <<root>>{
         - taskCode
-        - taskType
         - status
         - description
         - date

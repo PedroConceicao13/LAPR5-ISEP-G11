@@ -1,12 +1,11 @@
-import {Service , Inject} from 'typedi';
+import {Inject, Service} from 'typedi';
 import config from "../../config";
 import ILiftDTO from '../dto/ILiftDTO';
-import { Lift } from "../domain/lift";
+import {Lift} from "../domain/lift";
 import ILiftRepo from '../services/IRepos/ILiftRepo';
 import ILiftService from './IServices/ILiftService';
-import { Result } from "../core/logic/Result";
-import { LiftMap } from "../mappers/LiftMap";
-import { emit } from 'process';
+import {Result} from "../core/logic/Result";
+import {LiftMap} from "../mappers/LiftMap";
 import IBuildingRepo from './IRepos/IBuildingRepo';
 import IFloorRepo from './IRepos/IFloorRepo';
 
@@ -37,16 +36,16 @@ export default class LiftService implements ILiftService {
 
     public async createLift(liftDTO: ILiftDTO): Promise<Result<ILiftDTO>> {
         try {
-            const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode); 
+            const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode);
             if (buildingOrError === null) {
-                throw new Error("Building not found");
+                return Result.fail("Building not found");
             }
-            
+
             for (let i = 0; i < liftDTO.floorIds.length; i++) {
                 const floorOrError = await this.floorRepo.findByDomainId(liftDTO.floorIds[i]);
                 console.log(floorOrError);
                 if (floorOrError === null) {
-                    throw new Error("Floor not found");
+                    return Result.fail("Floor not found");
                 }
             }
 
@@ -75,11 +74,11 @@ export default class LiftService implements ILiftService {
                 return Result.fail<ILiftDTO>("Lift not found");
             }
             else{
-                Lift.edit(lift, liftDTO);
+                lift.edit(liftDTO);
                 await this.liftRepo.save(lift);
 
                 const liftDTOResult = LiftMap.toDTO( lift ) as ILiftDTO;
-            
+
                 return Result.ok<ILiftDTO>(liftDTOResult)
             }
         } catch (e){

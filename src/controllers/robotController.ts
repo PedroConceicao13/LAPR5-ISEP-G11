@@ -15,7 +15,6 @@ export default class RobotController implements IRobotController {
   public async createRobot(req: Request, res: Response, next: NextFunction) {
     try {
       const robotOrError = await this.robotServiceInstance.createRobot(req.body as IRobotDTO) as Result<IRobotDTO>;
-      console.log(robotOrError);
       if(robotOrError.isFailure){
         return res.status(404).send(robotOrError.errorValue());
       }
