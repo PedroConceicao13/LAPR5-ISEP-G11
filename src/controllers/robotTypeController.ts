@@ -26,7 +26,7 @@ export default class RobotTypeController implements IRobotTypeController{
             const robotTypeDTO = robotTypeOrError.getValue();
             return res.status(201).json(robotTypeDTO);
         } catch (e){
-            return next(e);
+            throw e;
         }
     }
 
