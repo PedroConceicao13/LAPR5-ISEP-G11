@@ -1,38 +1,19 @@
-import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
-import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
+import { Request, Response } from "express";
 import IFloorService from "../../../src/services/IServices/IFloorService";
-import { instance, mock, when } from "ts-mockito";
-import FloorService from "../../../src/services/floorService";
-
-import { expect } from "chai";
-import { NextFunction, Request, Response } from "express";
-import sinon from "sinon";
 import FloorController from "../../../src/controllers/floorController";
-import { Floor } from "../../../src/domain/floor";
-import sinonChai from "sinon-chai";
-import chai from "chai";
-
-chai.use(sinonChai);
+import sinon from "sinon";
+import FloorService from "../../../src/services/floorService";
+import { Result } from "../../../src/core/logic/Result";
+import IFloorDTO from "../../../src/dto/IFloorDTO";
 
 describe("FloorService", function() {
 
-  let BuildingRepo: IBuildingRepo;
-  let FloorRepo: IFloorRepo;
-  let floorService: IFloorService;
+  let floorService: FloorService;
   let floorController: FloorController;
 
   beforeEach(function() {
-    BuildingRepo = mock<IBuildingRepo>();
-    FloorRepo = mock<IFloorRepo>();
-    floorService = mock<FloorService>();
-    floorController = new FloorController(instance(floorService));
-  });
-
-  afterEach(function() {
-    BuildingRepo = null;
-    FloorRepo = null;
-    floorService = null;
-    floorController = null;
+    floorService = sinon.createStubInstance(FloorService);
+    floorController = new FloorController(floorService as any);
   });
 
   it("should create a valid floor using floorService stub results", async function() {
@@ -51,12 +32,10 @@ describe("FloorService", function() {
     };
 
     let res: Partial<Response> = {
-      json: sinon.spy(),
+      json: sinon.stub(),
       status: sinon.stub().returnsThis(),
-      send: sinon.spy()
+      send: sinon.stub()
     }
-
-    let next: Partial<NextFunction> = (err?: any): void => {};
 
     const floorDTO = {
       floorNumber: 1,
@@ -66,16 +45,53 @@ describe("FloorService", function() {
       description: "description"
     };
 
-    const floor = Floor.create(floorDTO);
-
-    when(floorService.createFloor(floorDTO)).thenReturn(Promise.resolve(floor));
+    (floorService.createFloor as sinon.SinonStub).resolves(Result.ok<IFloorDTO>(floorDTO));
 
     // Act
-    await floorController.createFloor(req as Request, res as Response, next as NextFunction);
+    await floorController.createFloor(req as Request, res as Response, () => {});
 
     // Assert
-    expect(res.status(201));
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+  });
 
+  it("should return a 404 status code when creating a floor with invalid data", async function() {
+
+    // Arrange
+    let requestBody = {
+      "floorNumber": 1,
+      "length": 50,
+      "width": 50,
+      "buildingCode": "EDB",
+      "description": "description"
+    };
+
+    let req: Partial<Request> = {
+      body: requestBody
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    }
+
+    const floorDTO = {
+      floorNumber: 1,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    };
+
+    (floorService.createFloor as sinon.SinonStub).resolves(Result.fail<IFloorDTO>("Floor not found"));
+
+    // Act
+    await floorController.createFloor(req as Request, res as Response, () => {});
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
   });
 
 
