@@ -315,6 +315,7 @@ describe('Robot', () => {
     const robot = Robot.create(robotDTO)?.getValue();
 
     assert(robot.status === RobotStatus.ENABLED);
+    // @ts-ignore
     robot.disable();
     // @ts-ignore
     assert(robot.status === RobotStatus.DISABLED);
