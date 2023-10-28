@@ -1,5 +1,4 @@
 import { Floor } from "../../../src/domain/floor";
-// @ts-ignore
 import assert from "assert";
 import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
 
@@ -245,7 +244,7 @@ describe("Floor", () => {
       length: 20,
       width: 20,
       buildingCode: "EDB",
-      description: "This is the building description.",
+      description: "This is the building description."
     };
 
     const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
@@ -256,17 +255,17 @@ describe("Floor", () => {
 
   it("should return the domainID of the floor", async () => {
 
-      const floorDTO = {
-        floorNumber: 3,
-        length: 20,
-        width: 20,
-        buildingCode: "EDB",
-        description: "This is the building description.",
-      };
+    const floorDTO = {
+      floorNumber: 3,
+      length: 20,
+      width: 20,
+      buildingCode: "EDB",
+      description: "This is the building description."
+    };
 
-      const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
+    const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-      assert(floor.getValue().floorId.toValue() !== null);
+    assert(floor.getValue().floorId.toValue() !== null);
   });
 
   it("should change the properties of the floor after creation", async () => {
@@ -276,7 +275,7 @@ describe("Floor", () => {
       length: 20,
       width: 20,
       buildingCode: "EDB",
-      description: "This is the building description.",
+      description: "This is the building description."
     };
 
     const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
@@ -292,102 +291,102 @@ describe("Floor", () => {
     assert(floor.getValue().width === 30);
     assert(floor.getValue().buildingCode === "EDC");
     assert(floor.getValue().description === "This is the new building description.");
-  })
+  });
 
   it("should edit the floor", async () => {
 
-      const floorDTO = {
-        floorNumber: 3,
-        length: 20,
-        width: 20,
-        buildingCode: "EDB",
-        description: "This is the building description.",
-      };
+    const floorDTO = {
+      floorNumber: 3,
+      length: 20,
+      width: 20,
+      buildingCode: "EDB",
+      description: "This is the building description."
+    };
 
-      const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
+    const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-      const newFloorDTO = {
-        floorNumber: 4,
-        length: 30,
-        width: 30,
-        buildingCode: "EDB",
-        description: "This is the new building description.",
-      };
+    const newFloorDTO = {
+      floorNumber: 4,
+      length: 30,
+      width: 30,
+      buildingCode: "EDB",
+      description: "This is the new building description."
+    };
 
-      Floor.edit(floor.getValue(), newFloorDTO);
+    Floor.edit(floor.getValue(), newFloorDTO);
 
-      assert(floor.getValue().floorNumber === 4);
-      assert(floor.getValue().length === 30);
-      assert(floor.getValue().width === 30);
-      assert(floor.getValue().description === "This is the new building description.");
+    assert(floor.getValue().floorNumber === 4);
+    assert(floor.getValue().length === 30);
+    assert(floor.getValue().width === 30);
+    assert(floor.getValue().description === "This is the new building description.");
   });
 
   it("should not change after setting length to negative number", async () => {
 
-      const floorDTO = {
-        floorNumber: 3,
-        length: 20,
-        width: 20,
-        buildingCode: "EDB",
-        description: "This is the building description.",
-      };
+    const floorDTO = {
+      floorNumber: 3,
+      length: 20,
+      width: 20,
+      buildingCode: "EDB",
+      description: "This is the building description."
+    };
 
-      const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
+    const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-      floor.getValue().length = -1;
+    floor.getValue().length = -1;
 
-      assert(floor.getValue().length === floorDTO.length);
+    assert(floor.getValue().length === floorDTO.length);
   });
 
   it("should not change after setting width to negative number", async () => {
 
-        const floorDTO = {
-          floorNumber: 3,
-          length: 20,
-          width: 20,
-          buildingCode: "EDB",
-          description: "This is the building description.",
-        };
+    const floorDTO = {
+      floorNumber: 3,
+      length: 20,
+      width: 20,
+      buildingCode: "EDB",
+      description: "This is the building description."
+    };
 
-        const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
+    const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-        floor.getValue().width = -1;
+    floor.getValue().width = -1;
 
-        assert(floor.getValue().width === floorDTO.width);
+    assert(floor.getValue().width === floorDTO.width);
   });
 
   it("should not change after setting building code to longer than 5 characters", async () => {
 
-        const floorDTO = {
-          floorNumber: 3,
-          length: 20,
-          width: 20,
-          buildingCode: "EDB",
-          description: "This is the building description.",
-        };
+    const floorDTO = {
+      floorNumber: 3,
+      length: 20,
+      width: 20,
+      buildingCode: "EDB",
+      description: "This is the building description."
+    };
 
-        const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
+    const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-        floor.getValue().buildingCode = "ABCDEF";
+    floor.getValue().buildingCode = "ABCDEF";
 
-        assert(floor.getValue().buildingCode === floorDTO.buildingCode);
+    assert(floor.getValue().buildingCode === floorDTO.buildingCode);
   });
 
   it("should not change after setting description to longer than 250 characters", async () => {
 
-          const floorDTO = {
-            floorNumber: 3,
-            length: 20,
-            width: 20,
-            buildingCode: "EDB",
-            description: "This is the building description.",
-          };
+    const floorDTO = {
+      floorNumber: 3,
+      length: 20,
+      width: 20,
+      buildingCode: "EDB",
+      description: "This is the building description."
+    };
 
-          const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
+    const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-          floor.getValue().description = "The third floor of the building is a bustling hub of activity. As you step out of the elevator, you’re greeted by a long, wide corridor lined with doors on both sides. Each door leads to an office, each a world of its own. The offices vary in size, but each is designed to provide a comfortable and productive environment for its occupant.";
+    floor.getValue().description = "The third floor of the building is a bustling hub of activity. As you step out of the elevator, you’re greeted by a long, wide corridor lined with doors on both sides. Each door leads to an office, each a world of its own. The offices vary in size, but each is designed to provide a comfortable and productive environment for its occupant.";
 
-          assert(floor.getValue().description === floorDTO.description);
+    assert(floor.getValue().description === floorDTO.description);
   });
 
 

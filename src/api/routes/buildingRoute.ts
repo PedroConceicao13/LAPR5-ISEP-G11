@@ -19,7 +19,7 @@ export default (app: Router) => {
         celebrate({
             body: Joi.object({
                 buildingCode: Joi.string().max(5).required(),
-                name: Joi.string().max(50).required(),
+                name: Joi.string().max(50).optional(),
                 maxLength: Joi.number().required(),
                 maxWidth: Joi.number().required(),
                 description: Joi.string().max(255).optional()

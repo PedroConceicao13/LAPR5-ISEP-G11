@@ -1,10 +1,9 @@
-import { AggregateRoot } from "../core/domain/AggregateRoot";
-import { UniqueEntityID } from "../core/domain/UniqueEntityID";
-import { RobotStatus } from "./RobotStatus";
-import { Guard } from "../core/logic/Guard";
-import { Result } from "../core/logic/Result";
+import {AggregateRoot} from "../core/domain/AggregateRoot";
+import {UniqueEntityID} from "../core/domain/UniqueEntityID";
+import {RobotStatus} from "./RobotStatus";
+import {Guard} from "../core/logic/Guard";
+import {Result} from "../core/logic/Result";
 import IRobotDTO from "../dto/IRobotDTO";
-import { RobotId } from "./RobotId";
 
 interface RobotProps {
   nickname: string;
@@ -19,10 +18,6 @@ export class Robot extends AggregateRoot<RobotProps> {
 
   get id(): UniqueEntityID {
     return this._id;
-  }
-
-  get robotId(): RobotId {
-    return this.id;
   }
 
   get nickname(): string {
@@ -50,39 +45,39 @@ export class Robot extends AggregateRoot<RobotProps> {
   }
 
   set nickname(value: string) {
-    if (value.length > 30) {
-      Result.fail<Robot>("Invalid nickname");
+    if (Robot.validateNickname(value)) {
+      this.props.nickname = value;
     }
-    this.props.nickname = value;
   }
 
   set serialNumber(value: string) {
-    if (value.length > 50) {
-      Result.fail<Robot>("Invalid serial number");
+    if (Robot.validateSerialNumber(value)) {
+      this.props.serialNumber = value;
     }
-    this.props.serialNumber = value;
   }
 
   set code(value: string) {
-    if (value.length > 30) {
-      Result.fail<Robot>("Invalid code");
+    if (Robot.validateCode(value)) {
+      this.props.code = value;
     }
-    this.props.code = value;
   }
 
   set description(value: string) {
-    if (value.length > 255) {
-      Result.fail<Robot>("Invalid description");
+    if (Robot.validateDescription(value)) {
+      this.props.description = value;
     }
-    this.props.description = value;
   }
 
   set status(value: RobotStatus) {
-    this.props.status = value;
+    if (value) {
+      this.props.status = value;
+    }
   }
 
   set robotTypeId(value: string) {
-    this.props.robotTypeId = value;
+    if (Robot.validateRobotTypeId(value)) {
+      this.props.robotTypeId = value;
+    }
   }
 
   private constructor(props: RobotProps, id?: UniqueEntityID) {
@@ -104,19 +99,23 @@ export class Robot extends AggregateRoot<RobotProps> {
       return Result.fail<Robot>(guardResult.message);
     }
 
-    if (robotDTO.nickname.length > 30) {
+    if (!Robot.validateRobotTypeId(robotDTO.robotTypeId)) {
+      return Result.fail<Robot>("Invalid robot type id");
+    }
+
+    if (!Robot.validateNickname(robotDTO.nickname)) {
       return Result.fail<Robot>("Invalid nickname");
     }
 
-    if (robotDTO.serialNumber.length > 50) {
+    if (!Robot.validateSerialNumber(robotDTO.serialNumber)) {
       return Result.fail<Robot>("Invalid serial number");
     }
 
-    if (robotDTO.code.length > 30) {
+    if (!Robot.validateCode(robotDTO.code)) {
       return Result.fail<Robot>("Invalid code");
     }
 
-    if (robotDTO.description && robotDTO.description.length > 255) {
+    if (robotDTO.description && !Robot.validateDescription(robotDTO.description)) {
       return Result.fail<Robot>("Invalid description");
     }
 
@@ -125,17 +124,35 @@ export class Robot extends AggregateRoot<RobotProps> {
       serialNumber: robotDTO.serialNumber,
       code: robotDTO.code,
       status: RobotStatus.ENABLED,
-      robotTypeId: robotDTO.robotTypeId
+      robotTypeId: robotDTO.robotTypeId,
+      description: robotDTO.description
     }, id);
 
     return Result.ok<Robot>(robot);
   }
 
-  public static disable(robot: Robot): Result<Robot> {
-    robot.props.status = RobotStatus.DISABLED;
-    return Result.ok<Robot>(robot);
+  public disable(): Result<Robot> {
+    this.props.status = RobotStatus.DISABLED;
+    return Result.ok<Robot>(this);
+  }
+
+  private static validateRobotTypeId(robotTypeId: string): boolean {
+    return robotTypeId && robotTypeId.trim().length != 0;
+  }
+
+  private static validateNickname(nickname: string): boolean {
+    return nickname && nickname.length <= 30 && nickname.trim().length != 0;
+  }
+
+  private static validateSerialNumber(serialNumber: string): boolean {
+    return serialNumber && serialNumber.length <= 50 && serialNumber.trim().length != 0;
+  }
+
+  private static validateCode(code: string): boolean {
+    return code && code.length <= 30 && code.trim().length != 0;
+  }
+
+  private static validateDescription(description: string): boolean {
+    return description && description.length <= 255 && description.trim().length != 0;
   }
 }
-
-
-

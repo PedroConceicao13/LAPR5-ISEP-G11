@@ -21,7 +21,7 @@ export default class RobotService implements IRobotService {
   public async createRobot(robotDTO: IRobotDTO): Promise<Result<IRobotDTO>> {
     try{
       const robotOrError= await Robot.create(robotDTO);
-      
+
       if(robotOrError.isFailure){
         return Result.fail<IRobotDTO>("Error creating robot.");
       }
@@ -44,7 +44,7 @@ export default class RobotService implements IRobotService {
         return Result.fail<IRobotDTO>("Robot not found.");
       }
 
-      const robotOrError = Robot.disable(robot);
+      const robotOrError = robot.disable();
 
       if(robotOrError.isFailure){
         return Result.fail<IRobotDTO>("Error disabling robot.");
