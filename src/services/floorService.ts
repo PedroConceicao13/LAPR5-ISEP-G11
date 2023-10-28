@@ -18,21 +18,21 @@ export default class FloorService implements IFloorService {
         @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo
     ){}
 
-    public async getFloor( floorId: string): Promise<Result<IFloorDTO>> {
-        try{
-            const floor = await this.floorRepo.findByDomainId(floorId);
-
-            if(floor === null){
-                return Result.fail<IFloorDTO>("Floor not found");
-            }
-            else{
-                const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;
-                return Result.ok<IFloorDTO>(floorDTOResult)
-            }
-        } catch (e){
-            throw e;
-        }
-    }
+    // public async getFloor( floorId: string): Promise<Result<IFloorDTO>> {
+    //     try{
+    //         const floor = await this.floorRepo.findByDomainId(floorId);
+    //
+    //         if(floor === null){
+    //             return Result.fail<IFloorDTO>("Floor not found");
+    //         }
+    //         else{
+    //             const floorDTOResult = FloorMap.toDTO( floor ) as IFloorDTO;
+    //             return Result.ok<IFloorDTO>(floorDTOResult)
+    //         }
+    //     } catch (e){
+    //         throw e;
+    //     }
+    // }
 
     public async createFloor(floorDTO: IFloorDTO): Promise<Result<IFloorDTO>> {
         try{
