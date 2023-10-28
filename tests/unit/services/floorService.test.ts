@@ -23,6 +23,9 @@ describe("FloorService", function() {
   });
 
   afterEach(function() {
+    BuildingRepo = null;
+    FloorRepo = null;
+    floorService = null;
   });
 
   it("should create a valid floor with Service mocked results", async function() {
@@ -487,5 +490,52 @@ describe("FloorService", function() {
 
   });
 
+  it("should handle the errors during floor creation", async function() {
 
+    const floorDTO = {
+      floorNumber: 1,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    };
+
+    when(BuildingRepo.findByCode("EDB")).thenThrow(new Error("Test error"));
+
+    try {
+      const result = await floorService.createFloor(floorDTO);
+    } catch (e) {
+      expect(e.message).to.equal('Test error');
+    }
+  });
+
+  it("should handle the errors during floor edition", async function() {
+
+    const floorDTO = {
+      floorNumber: 1,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    };
+
+    when(FloorRepo.findByDomainId("1234567890")).thenThrow(new Error("Test error"));
+
+    try {
+      const result = await floorService.editFloor(floorDTO, "1234567890");
+    } catch (e) {
+      expect(e.message).to.equal('Test error');
+    }
+  });
+
+  it("should handle the errors during floor listing", async function() {
+
+    when(FloorRepo.findByBuildingCode("EDB")).thenThrow(new Error("Test error"));
+
+    try {
+      const result = await floorService.listFloorsOfABuilding("EDB");
+    } catch (e) {
+      expect(e.message).to.equal('Test error');
+    }
+  });
 });

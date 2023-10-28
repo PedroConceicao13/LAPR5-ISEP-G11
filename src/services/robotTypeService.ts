@@ -9,10 +9,6 @@ import { RobotType } from "../domain/robotType";
 import { RobotTypeMap } from "../mappers/RobotTypeMap";
 
 
-
-
-
-
 @Service()
 export default class RobotTypeService implements IRobotTypeService{
     constructor(
