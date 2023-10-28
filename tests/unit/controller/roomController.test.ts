@@ -179,6 +179,75 @@ describe("RoomController", function() {
         });
 
 
+        it('should return error when creating room while throwing an error', async function() {
+            // Arrange
+            let req: Partial<Request> = {
+                body: {
+                    "roomNumber": "2373443",
+                    "length": 50,
+                    "width": 50,
+                    "floorNumber": 1,
+                    "buildingCode": "EDB",
+                    "description": "description"
+                }
+            };
+        
+            let res: Partial<Response> = {
+            json: sinon.stub(),
+            status: sinon.stub().returnsThis(),
+            send: sinon.stub()
+            }
+        
+            const roomDTO : IRoomDTO ={
+            roomNumber: "adhu",
+            floorId: new UniqueEntityID("212323"),
+            roomCategory: RoomCategory.CLASSROOM,
+            length: 50,
+            width: 50,
+            description: "description"
+            };
+        
+            const room = Room.create(roomDTO);
+        
+            (roomService.createRoom as sinon.SinonStub).rejects(new Error("Error"));
+        
+            try{
+            await roomController.createRoom(req as Request, res as Response, () => {});
+            }catch(e){
+                expect(e).to.equal("Error");
+            }
+        });
+
+        it ('should return error when getting all rooms while throwing an error', async function() {
+            // Arrange
+            let req: Partial<Request> = {};
+        
+            let res: Partial<Response> = {
+            json: sinon.stub(),
+            status: sinon.stub().returnsThis(),
+            send: sinon.stub()
+            }
+        
+            const roomDTO : IRoomDTO ={
+            roomNumber: "adhu",
+            floorId: new UniqueEntityID("212323"),
+            roomCategory: RoomCategory.CLASSROOM,
+            length: 50,
+            width: 50,
+            description: "description"
+            };
+        
+            const room = Room.create(roomDTO);
+        
+            (roomService.getAllRooms as sinon.SinonStub).rejects(new Error("Error"));
+        
+            try{
+            await roomController.getAllRooms(req as Request, res as Response, () => {});
+            }catch(e){
+                expect(e).to.equal("Error");
+            }
+        });
+
 
 
 
