@@ -66,7 +66,6 @@ export default class FloorService implements IFloorService {
         try{
             const floor = await this.floorRepo.findByDomainId(domainID);
             if(floor === null){
-                console.log("Floor not found");
                 return Result.fail<IFloorDTO>("Floor not found");
             }
             else{
@@ -91,7 +90,6 @@ export default class FloorService implements IFloorService {
                 }
                 else{
                     const floorDTOResult = FloorMap.listToDTO( floors ) as IFloorDTO[];
-                    console.log(floorDTOResult);
                     return Result.ok<IFloorDTO[]>(floorDTOResult)
                 }
             } catch (e){
