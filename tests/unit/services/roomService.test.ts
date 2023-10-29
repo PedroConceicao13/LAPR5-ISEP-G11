@@ -192,16 +192,55 @@ describe("RoomService", function() {
 
 
 
-  it ('should return an empty list when there is no rooms', async function() {
+  it ('should return a result fail when list is empty', async function() {
     const rooms = [];
 
     when(RoomRepo.findAll()).thenResolve(rooms);
 
     const result = await RoomService.getAllRooms();
 
-    expect(result.isSuccess).to.be.true;
-    expect(result.getValue().length).to.equal(0);
+    expect(result.isFailure).to.be.true;
     verify(RoomRepo.findAll()).once();
+  });
+
+  it ("should return an error when find all returns an error", async function() {
+
+
+    when(RoomRepo.findAll()).thenReject(new Error("Error"));
+
+    try {
+      const result = await RoomService.getAllRooms();
+    } catch (error) {
+      expect(error.message).to.equal("Error");
+    }
+  });
+
+
+  it("should return a result fail when the room creation fails", async function() {
+    const id = new UniqueEntityID("123");
+    const roomDTO= {
+      roomNumber: "ola",
+      floorId: id,
+      roomCategory: RoomCategory.CLASSROOM,
+      length: -1,
+      width: 10,
+      description: "sala ola"
+    }
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+
+    when(FloorRepo.findByDomainId(id.toString())).thenReject(new Error("Error"));
+
+    try {
+      const room = await RoomService.createRoom(roomDTO);
+    } catch (error) {
+      expect(error.message).to.equal("Error");
+    }
   });
 
 
