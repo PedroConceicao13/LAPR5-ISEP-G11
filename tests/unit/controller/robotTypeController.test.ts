@@ -83,7 +83,7 @@ describe("RobotTypeController", function() {
     await robotTypeController.createRobotType(req as Request, res as Response, () => {});
 
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it("should handle the error when robotType creation fails", async function() {

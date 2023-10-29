@@ -133,7 +133,7 @@ describe("Robot Type Test Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it("should not create a floor when provided with invalid floor data", async function() {
@@ -176,7 +176,7 @@ describe("Robot Type Test Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
 
   });
 
@@ -238,7 +238,7 @@ describe("Robot Type Test Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
 
   });
 
@@ -280,7 +280,7 @@ describe("Robot Type Test Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
 
   });
 
@@ -322,7 +322,7 @@ describe("Robot Type Test Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
 
   });
 
@@ -356,7 +356,7 @@ describe("Robot Type Test Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
 
   });
 
