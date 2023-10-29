@@ -10,7 +10,7 @@ import RobotTypeController from "../../src/controllers/robotTypeController";
 import assert from "assert";
 
 
-describe("Floor Integration Test", function() {
+describe("Robot Type Integration Test", function() {
 
   let robotTypeRepo: IRobotTypeRepo;
   let robotTypeService: IRobotTypeService;
