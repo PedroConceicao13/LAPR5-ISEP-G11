@@ -22,7 +22,7 @@ DB -->> BE:
 
 deactivate DB
 
-?o<<-- BE : Response status code - 201
+?o<<-- BE : Response status code - 200
 
 else PATCH data invalid
 
