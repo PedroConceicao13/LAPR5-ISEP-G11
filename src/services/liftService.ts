@@ -12,95 +12,81 @@ import IFloorRepo from './IRepos/IFloorRepo';
 
 @Service()
 export default class LiftService implements ILiftService {
-    constructor(
-        @Inject(config.repos.lift.name) private liftRepo : ILiftRepo,
-        @Inject(config.repos.building.name) private buildingRepo : IBuildingRepo,
-        @Inject(config.repos.floor.name) private floorRepo : IFloorRepo
-    ){}
+  constructor(
+    @Inject(config.repos.lift.name) private liftRepo: ILiftRepo,
+    @Inject(config.repos.building.name) private buildingRepo: IBuildingRepo,
+    @Inject(config.repos.floor.name) private floorRepo: IFloorRepo
+  ) {
+  }
 
-    public async getLift( liftId: string): Promise<Result<ILiftDTO>> {
-        try{
-            const lift = await this.liftRepo.findByDomainId(liftId);
+  public async createLift(liftDTO: ILiftDTO): Promise<Result<ILiftDTO>> {
+    try {
+      if (!liftDTO) return Result.fail<ILiftDTO>("LiftDTO is null/undefined");
 
-            if(lift === null){
-                return Result.fail<ILiftDTO>("Lift not found");
-            }
-            else{
-                const liftDTOResult = LiftMap.toDTO( lift ) as ILiftDTO;
-                return Result.ok<ILiftDTO>(liftDTOResult)
-            }
-        } catch (e){
-            throw e;
+      const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode);
+      if (!buildingOrError) {
+        return Result.fail("Building not found");
+      }
+
+      for (let i = 0; i < liftDTO.floorIds.length; i++) {
+        const floorOrError = await this.floorRepo.findByDomainId(liftDTO.floorIds[i]);
+        console.log(floorOrError);
+        if (!floorOrError) {
+          return Result.fail("Floor not found");
         }
+      }
+
+      const liftOrError = await Lift.create(liftDTO);
+
+      if (liftOrError.isFailure) {
+        return Result.fail<ILiftDTO>(liftOrError.errorValue());
+      }
+
+      const liftResult = liftOrError.getValue();
+      console.log(liftResult);
+      await this.liftRepo.save(liftResult);
+
+      const liftDTOResult = LiftMap.toDTO(liftResult) as ILiftDTO;
+      return Result.ok<ILiftDTO>(liftDTOResult)
+    } catch (e) {
+      return Result.fail<ILiftDTO>(e);
     }
+  }
 
-    public async createLift(liftDTO: ILiftDTO): Promise<Result<ILiftDTO>> {
-        try {
-            const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode);
-            if (buildingOrError === null) {
-                return Result.fail("Building not found");
-            }
+  public async editLift(liftDTO: ILiftDTO, domainID: string): Promise<Result<ILiftDTO>> {
+    try {
+      if (!liftDTO) return Result.fail<ILiftDTO>("LiftDTO is null/undefined")
 
-            for (let i = 0; i < liftDTO.floorIds.length; i++) {
-                const floorOrError = await this.floorRepo.findByDomainId(liftDTO.floorIds[i]);
-                console.log(floorOrError);
-                if (floorOrError === null) {
-                    return Result.fail("Floor not found");
-                }
-            }
+      const lift = await this.liftRepo.findByDomainId(domainID);
+      if (!lift) {
+        return Result.fail<ILiftDTO>("Lift not found");
+      }
 
-            const liftOrError = await Lift.create(liftDTO);
+      lift.edit(liftDTO);
+      await this.liftRepo.save(lift);
 
-            if (liftOrError.isFailure) {
-                return Result.fail<ILiftDTO>(liftOrError.errorValue());
-            }
+      const liftDTOResult = LiftMap.toDTO(lift) as ILiftDTO;
 
-            const liftResult = liftOrError.getValue();
-            console.log(liftResult);
-            await this.liftRepo.save(liftResult);
-
-            const liftDTOResult = LiftMap.toDTO(liftResult) as ILiftDTO;
-            return Result.ok<ILiftDTO>(liftDTOResult)
-        } catch (e) {
-            throw e;
-        }
+      return Result.ok<ILiftDTO>(liftDTOResult)
+    } catch (e) {
+      return Result.fail<ILiftDTO>(e);
     }
+  }
 
-    public async editLift(liftDTO: ILiftDTO, domainID: string): Promise<Result<ILiftDTO>> {
-        try{
-            const lift = await this.liftRepo.findByDomainId(domainID);
-            if(lift === null){
-                console.log("Lift not found");
-                return Result.fail<ILiftDTO>("Lift not found");
-            }
-            else{
-                lift.edit(liftDTO);
-                await this.liftRepo.save(lift);
+  public async listLiftsOfABuilding(buildingCode: string): Promise<Result<ILiftDTO[]>> {
+    try {
+      if (!buildingCode) return Result.fail<ILiftDTO[]>("Building code is null/undefined")
 
-                const liftDTOResult = LiftMap.toDTO( lift ) as ILiftDTO;
+      const lifts = await this.liftRepo.findByBuildingCode(buildingCode);
 
-                return Result.ok<ILiftDTO>(liftDTOResult)
-            }
-        } catch (e){
-            throw e;
-        }
+      if (!lifts) {
+        return Result.fail<ILiftDTO[]>("Building not found");
+      }
+
+      const liftDTOResult = LiftMap.listToDTO(lifts) as ILiftDTO[];
+      return Result.ok<ILiftDTO[]>(liftDTOResult)
+    } catch (e) {
+      return Result.fail<ILiftDTO[]>(e);
     }
-
-    public async listLiftsOfABuilding(buildingCode: string): Promise<Result<ILiftDTO[]>> {
-        try{
-            const lifts = await this.liftRepo.findByBuildingCode(buildingCode);
-
-            if(lifts === null){
-                return Result.fail<ILiftDTO[]>("Building not found");
-            }
-            else{
-                const liftDTOResult = LiftMap.listToDTO( lifts ) as ILiftDTO[];
-                console.log(liftDTOResult);
-                return Result.ok<ILiftDTO[]>(liftDTOResult)
-            }
-        } catch (e){
-            throw e;
-        }
-    }
-
+  }
 }
