@@ -20,7 +20,7 @@ export default class FloorController implements IFloorController {
       const floorOrError = await this.floorServiceInstance.createFloor(req.body as IFloorDTO) as Result<IFloorDTO>;
 
       if (floorOrError.isFailure) {
-        return res.status(404).send(floorOrError.errorValue());
+        return res.status(400).send(floorOrError.errorValue());
       }
 
       const floorDTO = floorOrError.getValue();
@@ -34,10 +34,10 @@ export default class FloorController implements IFloorController {
     try {
       const floorOrError = await this.floorServiceInstance.editFloor(req.body as IFloorDTO, req.params.domainID) as Result<IFloorDTO>;
       if (floorOrError.isFailure) {
-        return res.status(404).send(floorOrError.errorValue());
+        return res.status(400).send(floorOrError.errorValue());
       }
       const floorDTO = floorOrError.getValue();
-      return res.status(201).json(floorDTO);
+      return res.status(200).json(floorDTO);
     } catch (e) {
       return next(e);
     }
@@ -50,7 +50,7 @@ export default class FloorController implements IFloorController {
         return res.status(404).send(floorOrError.errorValue());
       }
       const floorDTO = floorOrError.getValue();
-      return res.status(201).json(floorDTO);
+      return res.status(200).json(floorDTO);
     } catch (e) {
       return next(e);
     }

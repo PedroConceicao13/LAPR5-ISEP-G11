@@ -20,7 +20,7 @@ export default class BuildingController implements IBuildingController {
             const buildingOrError = await this.buildingServiceInstance.createBuilding(req.body as IBuildingDTO) as Result<IBuildingDTO>;
 
             if(buildingOrError.isFailure){
-                return res.status(404).send(buildingOrError.errorValue());
+                return res.status(400).send(buildingOrError.errorValue());
             }
 
             const buildingDTO = buildingOrError.getValue();
@@ -51,7 +51,7 @@ export default class BuildingController implements IBuildingController {
             const buildingOrError = await this.buildingServiceInstance.editBuilding(req.params.buildingCode, req.body as IBuildingDTO) as Result<IBuildingDTO>;
             console.log(buildingOrError);
             if(buildingOrError.isFailure){
-                return res.status(404).send(buildingOrError.errorValue());
+                return res.status(400).send(buildingOrError.errorValue());
             }
 
             const buildingDTO = buildingOrError.getValue();

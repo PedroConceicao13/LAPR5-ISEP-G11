@@ -5,6 +5,6 @@ actor " " as User
 participant "System" as Sys
 
 activate Sys
-User -> Sys: Create a room in a floor
-User <-- Sys
+User -> Sys: Criar sala de piso de edifício
+User <-- Sys: 201 | 400
 @enduml

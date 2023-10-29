@@ -33,12 +33,16 @@ export default class RobotService implements IRobotService {
       const robotDTOResult = RobotMap.toDTO(robotResult) as IRobotDTO;
       return Result.ok<IRobotDTO>(robotDTOResult)
     } catch (e){
-      throw e;
+      return Result.fail<IRobotDTO>(e.message);
     }
   }
 
   public async disableRobot(code: string): Promise<Result<IRobotDTO>> {
     try{
+      if (!code) {
+        return Result.fail<IRobotDTO>("Code must be provided.");
+      }
+
       const robot = await this.robotRepo.findByCode(code);
       if(!robot){
         return Result.fail<IRobotDTO>("Robot not found.");
@@ -57,7 +61,7 @@ export default class RobotService implements IRobotService {
       const robotDTOResult = RobotMap.toDTO(robotResult) as IRobotDTO;
       return Result.ok<IRobotDTO>(robotDTOResult)
     } catch (e){
-      throw e;
+      return Result.fail<IRobotDTO>(e.message);
     }
   }
 
@@ -73,5 +77,4 @@ export default class RobotService implements IRobotService {
       return Result.fail<IRobotDTO[]>(e.message);
     }
   }
-
 }

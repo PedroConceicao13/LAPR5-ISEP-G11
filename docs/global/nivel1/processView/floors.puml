@@ -6,19 +6,19 @@ participant "System" as Sys
 
 activate Sys
 
-User -> Sys: List buildings with between min and max floors
-User <-- Sys
+User -> Sys: Listar edifícios com min e max de pisos
+User <-- Sys: 200 | 404
 
-User -> Sys: Create a floor in a building
-User <-- Sys
+User -> Sys: Criar piso de edifício
+User <-- Sys: 201 | 400
 
-User -> Sys: Edit information of a floor
-User <-- Sys
+User -> Sys: Editar informação de piso de edifício
+User <-- Sys: 200 | 400
 
-User -> Sys: List all floors of a building
-User <-- Sys
+User -> Sys: Listar todos os pisos de um edifício
+User <-- Sys: 200 | 404
 
-User -> Sys: List floors from a building that have a passage
-User <-- Sys
+User -> Sys: Listar pisos de edifício com passagem para outros edifícios
+User <-- Sys: 200 | 404
 
 @enduml

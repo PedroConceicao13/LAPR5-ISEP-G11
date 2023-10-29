@@ -85,6 +85,7 @@ export class Robot extends AggregateRoot<RobotProps> {
   }
 
   public static create(robotDTO: IRobotDTO, id?: UniqueEntityID): Result<Robot> {
+    if (!robotDTO) return Result.fail<Robot>("RobotDTO can't be null or undefined");
 
     const guardedProps = [
       { argument: robotDTO.nickname, argumentName: "nickname" },

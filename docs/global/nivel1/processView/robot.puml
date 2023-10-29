@@ -5,15 +5,15 @@ actor " " as User
 participant "System" as Sys
 
 activate Sys
-User -> Sys: Add a new robot to the fleet
-User <-- Sys
+User -> Sys: Adicionar um novo robot à frota
+User <-- Sys: 201 | 400
 
-User -> Sys: Inhibit a robot
-User <-- Sys
+User -> Sys: Inibir um robot
+User <-- Sys: 200 | 404
 
-User -> Sys: Consult all robots from a fleet
-User <-- Sys
+User -> Sys: Consultar todos os robots da frota
+User <-- Sys: 200 | 404
 
-User -> Sys: Add a new robot type
-User <-- Sys
+User -> Sys: Adicionar um novo tipo de robot
+User <-- Sys: 201 | 400
 @enduml
