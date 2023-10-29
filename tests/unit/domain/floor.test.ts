@@ -142,7 +142,7 @@ describe("Floor", () => {
     assert(floor.isFailure);
   });
 
-  it("should return a failure when the description is null or undefined", async () => {
+  it("should return a valid floor when the description is null or undefined", async () => {
 
     const floorDTO = {
       floorNumber: 3,
@@ -154,7 +154,7 @@ describe("Floor", () => {
 
     const floor = Floor.create(floorDTO);
 
-    assert(floor.isFailure);
+    assert(floor.isSuccess);
   });
 
   it("should return the floor number of the floor", async () => {

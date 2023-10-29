@@ -96,7 +96,6 @@ export class Floor extends AggregateRoot<FloorProps> {
       { argument: floorDTO.length, argumentName: "length" },
       { argument: floorDTO.width, argumentName: "width" },
       { argument: floorDTO.buildingCode, argumentName: "buildingCode" },
-      { argument: floorDTO.description, argumentName: "description" },
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
@@ -117,7 +116,7 @@ export class Floor extends AggregateRoot<FloorProps> {
       return Result.fail<Floor>("Width must be greater than 0");
     }
 
-    if (floorDTO.description.length > 250) {
+    if (floorDTO.description && floorDTO.description.length > 250) {
       return Result.fail<Floor>("Description must be 250 characters or less");
     }
 
