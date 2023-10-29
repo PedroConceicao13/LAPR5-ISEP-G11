@@ -11,7 +11,7 @@ alt building 1 and 2 exist
   be ->> db : select passages between building 1 and building 2
   activate db
 
-  db -->> be : found passages
+  db -->> be :
   deactivate db
 
   ?o<<-- be : Response status code - 200

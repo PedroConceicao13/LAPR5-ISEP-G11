@@ -14,7 +14,7 @@ activate BE
 
 alt GET data valid
 
-BE ->> DB: selects
+BE ->> DB: selects all buildings
 
 activate DB
 
