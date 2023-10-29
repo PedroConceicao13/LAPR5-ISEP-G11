@@ -201,4 +201,92 @@ describe('liftController', () => {
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
     sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
   })
+
+  it('should run the next function and return the result if service throws an error when creating a lift', async () => {
+    const liftDTO = {
+      domainID: "test",
+      buildingCode: "123",
+      liftCode: "123",
+      liftType: "123"
+    };
+
+    let req: Partial<Request> = {
+      body: liftDTO
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+      sendStatus: sinon.stub()
+    };
+
+    // stub setup
+    (liftService.createLift as sinon.SinonStub).throws(new Error("test"));
+
+    let next = sinon.fake();
+
+    await liftController.createLift(req as Request, res as Response, next);
+
+    // Assert
+    sinon.assert.calledOnce(next as sinon.SinonStub);
+  })
+
+  it('should run the next function and return the result if service throws an error when editing a lift', async () => {
+    const liftDTO = {
+      domainID: "test",
+      buildingCode: "123",
+      liftCode: "123",
+      liftType: "123"
+    };
+
+    let req: Partial<Request> = {
+      body: liftDTO,
+      params: {
+        domainID: "test"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+      sendStatus: sinon.stub()
+    };
+
+    // stub setup
+    (liftService.editLift as sinon.SinonStub).throws(new Error("test"));
+
+    let next = sinon.fake();
+
+    await liftController.editLift(req as Request, res as Response, next);
+
+    // Assert
+    sinon.assert.calledOnce(next as sinon.SinonStub);
+  })
+
+  it('should run the next function and return the result if service throws an error when listing lifts of a building', async () => {
+    let req: Partial<Request> = {
+      params: {
+        buildingCode: "test"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+      sendStatus: sinon.stub()
+    };
+
+    // stub setup
+    (liftService.listLiftsOfABuilding as sinon.SinonStub).throws(new Error("test"));
+
+    let next = sinon.fake();
+
+    await liftController.listLiftsOfABuilding(req as Request, res as Response, next);
+
+    // Assert
+    sinon.assert.calledOnce(next as sinon.SinonStub);
+  })
 })

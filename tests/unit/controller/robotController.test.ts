@@ -177,4 +177,78 @@ describe('robotController', () => {
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
     sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
   })
+
+  it('should run a next function and return the result if service throws an error when create robot', async () => {
+    const robotDTO = {
+      nickname: "test",
+      serialNumber: "123",
+      code: "123",
+      robotTypeId: "123"
+    } as IRobotDTO;
+
+    let req: Partial<Request> = {
+      body: robotDTO
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    // stub setup
+    (robotService.createRobot as sinon.SinonStub).withArgs().throws(new Error("a lot of errors"));
+
+    let next = sinon.fake();
+
+    await robotController.createRobot(req as Request, res as Response, next);
+
+    // Assert
+    sinon.assert.calledOnce(next as sinon.SinonStub);
+  })
+
+  it('should run a next function and return the result if service throws an error when disable', async () => {
+    let req: Partial<Request> = {
+      params: {
+        code: "123"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    // stub setup
+    (robotService.disableRobot as sinon.SinonStub).withArgs().throws(new Error("a lot of errors"));
+
+    let next = sinon.fake();
+
+    await robotController.disableRobot(req as Request, res as Response, next);
+
+    // Assert
+    sinon.assert.calledOnce(next as sinon.SinonStub);
+  })
+
+  it('should run a next function and return the result if service throws an error when list all', async () => {
+    let req: Partial<Request> = {
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    // stub setup
+    (robotService.listAllRobots as sinon.SinonStub).withArgs().throws(new Error("a lot of errors"));
+
+    let next = sinon.fake();
+
+    await robotController.listAllRobots(req as Request, res as Response, next);
+
+    // Assert
+    sinon.assert.calledOnce(next as sinon.SinonStub);
+  })
 });
