@@ -54,7 +54,9 @@ export default class RoomService implements IRoomService {
             const rooms = await this.roomRepo.findAll();
 
             const roomsDTO: Array<IRoomDTO> = [];
-
+            if (rooms.length === 0){
+                return Result.fail<Array<IRoomDTO>>("No rooms found");
+            }
             rooms.forEach(room => {
                 roomsDTO.push(RoomMap.toDTO(room) as IRoomDTO);
             });
