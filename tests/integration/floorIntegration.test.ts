@@ -13,7 +13,7 @@ import { Floor } from "../../src/domain/floor";
 import BuildingRepo from "../../src/repos/buildingRepo";
 import { expect } from "chai";
 
-describe("Robot Type Test Integration Test", function() {
+describe("Floor Integration Test", function() {
 
   let floorRepo: IFloorRepo;
   let buildingRepo: IBuildingRepo;

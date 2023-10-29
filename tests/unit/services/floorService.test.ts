@@ -6,8 +6,6 @@ import IFloorService from "../../../src/services/IServices/IFloorService";
 import FloorService from "../../../src/services/floorService";
 import { Building } from "../../../src/domain/building";
 import { Floor } from "../../../src/domain/floor";
-import { FloorMap } from "../../../src/mappers/FloorMap";
-import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
 
 
 describe("FloorService", function() {
