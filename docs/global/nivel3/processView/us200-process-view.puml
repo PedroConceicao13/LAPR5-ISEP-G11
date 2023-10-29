@@ -3,18 +3,18 @@
 autonumber
 skinparam packageStyle rect
 
-title List all Buildings
+title Edit Floor
 
 participant "Back-End" as BE <<component>>
 database "DataBase" as DB <<component>>
 
-?o->> BE: GET
+?o->> BE: PATCH
 
 activate BE
 
-alt GET data valid
+alt PATCH data valid
 
-BE ->> DB: selects
+BE ->> DB: persists
 
 activate DB
 
@@ -23,6 +23,10 @@ DB -->> BE:
 deactivate DB
 
 ?o<<-- BE : Response status code - 200
+
+else PATCH data invalid
+
+?o<<-- BE : Response status code - 400
 
 else DATABASE not available
 

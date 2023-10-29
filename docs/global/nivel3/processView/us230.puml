@@ -10,6 +10,9 @@ activate be
 alt POST data valid\nand floor exists
   be ->> db : persist map from floor
   activate db
+
+  db -->> be :
+
   deactivate db
 
   ?o<<-- be : Response status code - 201
