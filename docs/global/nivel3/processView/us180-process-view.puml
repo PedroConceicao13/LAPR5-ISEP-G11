@@ -1,0 +1,26 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+participant "Back-End" as be <<component>>
+database "Database" as db <<component>>
+
+title Get buildings with max and min floors
+
+activate be
+?o->> be : GET buildings with max and min floors
+
+alt buildings exist
+  be ->> db : select buildings
+  activate db
+
+  db -->> be :
+  deactivate db
+
+  ?o<<-- be : Response status code - 200
+else buildings not found
+  ?o<<-- be : Response status code - 404
+else any service unavailable
+  ?o<<-- be : Response status code - 503
+end
+
+@enduml
