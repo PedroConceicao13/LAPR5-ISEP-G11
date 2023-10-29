@@ -40,7 +40,7 @@ export default class BuildingController implements IBuildingController {
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.status(201).json(buildingDTO);
+            return res.status(200).json(buildingDTO);
         } catch (e){
             return next(e);
         }
@@ -49,7 +49,7 @@ export default class BuildingController implements IBuildingController {
     public async editBuilding(req: Request, res: Response, next: NextFunction){
         try{
             const buildingOrError = await this.buildingServiceInstance.editBuilding(req.params.buildingCode, req.body as IBuildingDTO) as Result<IBuildingDTO>;
-
+            console.log(buildingOrError);
             if(buildingOrError.isFailure){
                 return res.status(404).send(buildingOrError.errorValue());
             }
@@ -70,7 +70,7 @@ export default class BuildingController implements IBuildingController {
             }
 
             const buildingDTO = buildingOrError.getValue();
-            return res.status(201).json(buildingDTO);
+            return res.status(200).json(buildingDTO);
         } catch(e){
             return next(e);
         }

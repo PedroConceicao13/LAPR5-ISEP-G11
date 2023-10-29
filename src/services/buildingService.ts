@@ -79,13 +79,14 @@ export default class BuildingService implements IBuildingService {
 
             const buildingResult = await this.buildingRepo.findByCode(buildingCode);
 
-            if(buildingResult === null){
+            if(!buildingResult){
                 return Result.fail<IBuildingDTO>("Building not found");
+
             }
-
+            console.log(buildingResult)
             Building.edit(buildingResult, buildingDTO);
+            console.log(buildingResult)
             const saveResult = await this.buildingRepo.save(buildingResult);
-
             if( saveResult === null){
                 return Result.fail<IBuildingDTO>("Error saving the changes");
             }
