@@ -1,0 +1,25 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+title List building floors with passage to other building
+participant "Back-End" as be <<component>>
+database "Database" as db <<component>>
+
+activate be
+?o->> be : GET building floors with passage to other building
+
+alt building floors with passage to other building exist
+  be ->> db : select building floors with passage to other building
+  activate db
+
+  db -->> be :
+  deactivate db
+
+  ?o<<-- be : Response status code - 200
+else invalid building floors
+  ?o<<-- be : Response status code - 404
+else any service unavailable
+  ?o<<-- be : Response status code - 503
+end
+
+@enduml

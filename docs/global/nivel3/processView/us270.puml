@@ -1,0 +1,39 @@
+@startuml Process View - Level 3
+
+autonumber
+skinparam packageStyle rect
+
+title Create Lift
+
+participant "Back-End" as BE <<component>>
+database "DataBase" as DB <<component>>
+
+?o->> BE: POST
+
+activate BE
+
+alt POST data valid
+
+BE ->> DB: persists
+
+activate DB
+
+DB -->> BE:
+
+deactivate DB
+
+?o<<-- BE : Response status code - 201
+
+else POST data invalid
+
+?o<<-- BE : Response status code - 400
+
+else DATABASE not available
+
+?o<<-- BE : Response status code - 503
+
+end
+
+@enduml
+
+

@@ -1,0 +1,24 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+title Disabled Robot
+
+participant "Back-End" as be <<component>>
+database "Database" as db <<component>>
+
+activate be
+?o->> be : PATCH
+
+alt PATCH data valid
+  be ->> db : persist disabled robot
+  activate db
+  deactivate db
+
+  ?o<<-- be : Response status code - 200
+else PATCH data invalid
+  ?o<<-- be : Response status code - 400
+else any service unavailable
+  ?o<<-- be : Response status code - 503
+end
+
+@enduml
