@@ -461,14 +461,6 @@ it ("should return 404 while listing floors with passages with invalid building 
 
           let next: Partial<NextFunction> = {};
 
-          const floor = Floor.create({
-            floorNumber: 3,
-            length: 50,
-            width: 50,
-            buildingCode: "EDA",
-            description: "description"
-          }, id).getValue();
-
           const floor2 = Floor.create({
             floorNumber: 3,
             length: 50,
@@ -476,11 +468,6 @@ it ("should return 404 while listing floors with passages with invalid building 
             buildingCode: "EDG",
             description: "description"
           }, id2).getValue();
-
-          const passage = Passage.create({
-            floorAId: id.toString(),
-            floorBId: id2.toString()
-          },id).getValue();
 
 
           (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).rejects("Error");
