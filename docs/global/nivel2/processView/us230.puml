@@ -1,0 +1,17 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+participant "MasterData" as md <<component>>
+
+activate md
+?o->> md : POST map from floor
+
+alt POST data valid\nand floor exists
+  ?o<<-- md : Response status code - 201
+else POST data invalid\nor floor does not exist
+  ?o<<-- md : Response status code - 400
+else any service unavailable
+  ?o<<-- md : Response status code - 503
+end
+
+@enduml

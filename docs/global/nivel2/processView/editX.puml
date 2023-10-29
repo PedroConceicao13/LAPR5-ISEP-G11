@@ -1,0 +1,17 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+participant "MasterData" as md <<component>>
+
+activate md
+?o-> md : PATCH X
+
+alt PATCH data valid
+  ?o<-- md : Response status code - 200
+else X not found or PATCH data invalid
+  ?o<-- md : Response status code - 400
+else any service unavailable
+  ?o<-- md : Response status code - 503
+end
+
+@enduml

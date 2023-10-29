@@ -1,0 +1,22 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+participant "Back-End" as be <<component>>
+database "Database" as db <<component>>
+
+activate be
+?o->> be : POST X
+
+alt Post data valid
+  be ->> db : persist X
+  activate db
+  deactivate db
+
+  ?o<<-- be : Response status - 201
+else POST data invalid
+  ?o<<-- be : Response status - 400
+else any service unavailable
+  ?o<<-- be : Response status - 503
+end
+
+@enduml
