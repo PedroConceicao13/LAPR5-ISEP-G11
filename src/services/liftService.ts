@@ -30,7 +30,6 @@ export default class LiftService implements ILiftService {
 
       for (let i = 0; i < liftDTO.floorIds.length; i++) {
         const floorOrError = await this.floorRepo.findByDomainId(liftDTO.floorIds[i]);
-        console.log(floorOrError);
         if (!floorOrError) {
           return Result.fail("Floor not found");
         }
@@ -43,7 +42,6 @@ export default class LiftService implements ILiftService {
       }
 
       const liftResult = liftOrError.getValue();
-      console.log(liftResult);
       await this.liftRepo.save(liftResult);
 
       const liftDTOResult = LiftMap.toDTO(liftResult) as ILiftDTO;
