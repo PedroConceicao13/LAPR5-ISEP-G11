@@ -35,7 +35,6 @@ export default class PassageService implements IPassageService {
       const passageDTOResult = await PassageMap.toDTO(passageOrError.getValue()) as PassageDTO;
       return Result.ok<PassageDTO>(passageDTOResult);
     } catch (e) {
-      console.log(e);
       return Result.fail<PassageDTO>(e);
     }
   }
