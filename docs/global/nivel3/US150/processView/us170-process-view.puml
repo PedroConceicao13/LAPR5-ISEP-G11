@@ -1,0 +1,33 @@
+@startuml Process View - Level 3
+
+autonumber
+skinparam packageStyle rect
+
+title List all Buildings
+
+participant "Back-End" as BE <<component>>
+database "DataBase" as DB <<component>>
+
+?o->> BE: GET
+
+activate BE
+
+alt GET data valid
+
+BE ->> DB: selects
+
+activate DB
+
+DB -->> BE:
+
+deactivate DB
+
+?o<<-- BE : Response status code - 201
+
+else DATABASE not available
+
+?o<<-- BE : Response status code - 503
+
+end
+
+@enduml
