@@ -50,15 +50,6 @@ describe("FloorService", function() {
 
     building.buildingCode = buildingCode;
 
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
-
-
     // this method returns the building mock when the building code is 'EDB'
     when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(building));
     when(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).thenReturn(Promise.resolve(null));

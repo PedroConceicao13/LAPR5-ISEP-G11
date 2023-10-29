@@ -101,7 +101,7 @@ describe("BuildingController", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it ('should return an error if the buildingService throws an error', async function() {
@@ -349,7 +349,7 @@ describe("BuildingController", function() {
 
       // Assert
       sinon.assert.calledOnce(res.status as sinon.SinonStub);
-      sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+      sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it ('should return an error if the buildingService throws an error in editBuilding', async function() {

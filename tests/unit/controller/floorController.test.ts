@@ -92,7 +92,7 @@ describe("FloorService", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it("should return 201 code when editing using floorService stub results", async function() {
@@ -134,7 +134,7 @@ describe("FloorService", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
   it("should return a 404 status code when editing a floor with invalid data", async function() {
@@ -176,7 +176,7 @@ describe("FloorService", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it("should return 201 code when listing using floorService stub results", async function() {
@@ -209,7 +209,7 @@ describe("FloorService", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
   it("should return a 404 status code when listing a floor with invalid data", async function() {

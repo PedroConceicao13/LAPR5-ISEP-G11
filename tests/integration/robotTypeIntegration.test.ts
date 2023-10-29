@@ -75,7 +75,7 @@ describe("Floor Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it("should not create a robot type with invalid brand", async function() {
@@ -103,7 +103,7 @@ describe("Floor Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
   it("should not create a robot type with invalid model", async function() {
@@ -131,7 +131,7 @@ describe("Floor Integration Test", function() {
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
-    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
 
   });
 

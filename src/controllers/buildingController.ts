@@ -49,7 +49,7 @@ export default class BuildingController implements IBuildingController {
     public async editBuilding(req: Request, res: Response, next: NextFunction){
         try{
             const buildingOrError = await this.buildingServiceInstance.editBuilding(req.params.buildingCode, req.body as IBuildingDTO) as Result<IBuildingDTO>;
-
+            console.log(buildingOrError);
             if(buildingOrError.isFailure){
                 return res.status(400).send(buildingOrError.errorValue());
             }

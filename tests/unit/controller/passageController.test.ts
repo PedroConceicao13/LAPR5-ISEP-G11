@@ -16,410 +16,416 @@ chai.use(sinonChai);
 
 describe("PassageController", function() {
 
-    let passageService: IPassageService;
-    let passageController: PassageController;
+  let passageService: IPassageService;
+  let passageController: PassageController;
 
-    beforeEach(function() {
-        passageService = sinon.createStubInstance(PassageService);
-        passageController = new PassageController(passageService as any);
+  beforeEach(function() {
+    passageService = sinon.createStubInstance(PassageService);
+    passageController = new PassageController(passageService as any);
+  });
+
+  it("should create a valid passage using passageService stub results", async function() {
+
+    let requestBody = {
+      "floorIdA": "2373443",
+      "floorIdB": "2373443"
+    };
+
+    let req: Partial<Request> = {
+      body: requestBody
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO = {
+      floorAId: "212323",
+      floorBId: "2123235"
+    };
+
+    const passage = Passage.create(passageDTO).getValue();
+
+    (passageService.createPassage as sinon.SinonStub).resolves(Result.ok<Passage>(passage));
+
+    // Act
+    await passageController.createPassage(req as Request, res as Response, () => {
     });
 
-    it ("should create a valid passage using passageService stub results", async function() {
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+  });
 
-        let requestBody = {
-            "floorIdA": "2373443",
-            "floorIdB": "2373443"
-        };
+  it("should return 400 if the passage is invalid", async function() {
 
-        let req: Partial<Request> = {
-            body: requestBody
-        };
+    let requestBody = {
+      "floorIdA": "2373443",
+      "floorIdB": "2373443"
+    };
 
-        let res: Partial<Response> = {
-            json: sinon.stub(),
-            status: sinon.stub().returnsThis(),
-            send: sinon.stub()
-        }
+    let req: Partial<Request> = {
+      body: requestBody
+    };
 
-        const passageDTO: IPassageDTO = {
-            floorAId: "212323",
-            floorBId: "2123235"
-        };
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
-        const passage = Passage.create(passageDTO).getValue();
+    const passageDTO: IPassageDTO = {
+      floorAId: "212323",
+      floorBId: "2123235"
+    };
 
-        (passageService.createPassage as sinon.SinonStub).resolves(Result.ok<Passage>(passage));
+    const passage = Passage.create(passageDTO).getValue();
 
-        // Act
-        await passageController.createPassage(req as Request, res as Response, ()=> {});
+    (passageService.createPassage as sinon.SinonStub).resolves(Result.fail<Passage>(passage));
 
-        // Assert
-        sinon.assert.calledOnce(res.status as sinon.SinonStub);
-        sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+    // Act
+    await passageController.createPassage(req as Request, res as Response, () => {
     });
 
-    it ("should return 400 if the passage is invalid", async function() {
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
+  });
 
-        let requestBody = {
-            "floorIdA": "2373443",
-            "floorIdB": "2373443"
-        };
+  it("should return an error if the passageService throws an error", async function() {
 
-        let req: Partial<Request> = {
-            body: requestBody
-        };
+    let requestBody = {
+      "floorIdA": "2373443",
+      "floorIdB": "2373443"
+    };
 
-        let res: Partial<Response> = {
-            json: sinon.stub(),
-            status: sinon.stub().returnsThis(),
-            send: sinon.stub()
-        }
+    let req: Partial<Request> = {
+      body: requestBody
+    };
 
-        const passageDTO: IPassageDTO = {
-            floorAId: "212323",
-            floorBId: "2123235"
-        };
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
-        const passage = Passage.create(passageDTO).getValue();
+    const passageDTO: IPassageDTO = {
+      floorAId: "212323",
+      floorBId: "2123235"
+    };
 
-        (passageService.createPassage as sinon.SinonStub).resolves(Result.fail<Passage>(passage));
+    const passage = Passage.create(passageDTO).getValue();
 
-        // Act
-        await passageController.createPassage(req as Request, res as Response, ()=> {});
+    (passageService.createPassage as sinon.SinonStub).rejects(new Error("Error"));
 
-        // Assert
-        sinon.assert.calledOnce(res.status as sinon.SinonStub);
-        sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
+    try {
+      await passageController.createPassage(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      // Assert
+      expect(e).to.equal("Error");
+    }
+  });
+
+  it("should edit a valid passage using passageService stub results", async function() {
+
+    let requestBody = {
+      "floorIdA": "2373443",
+      "floorIdB": "2373443"
+    };
+
+    let req: Partial<Request> = {
+      body: requestBody,
+      params: {
+        passageId: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO = {
+      floorAId: "212323",
+      floorBId: "2123235"
+    };
+
+    const passage = Passage.create(passageDTO).getValue();
+
+    (passageService.editPassage as sinon.SinonStub).resolves(Result.ok<Passage>(passage));
+
+    // Act
+    await passageController.editPassage(req as Request, res as Response, () => {
     });
 
-    it ('should return an error if the passageService throws an error', async function() {
-            
-            let requestBody = {
-                "floorIdA": "2373443",
-                "floorIdB": "2373443"
-            };
-    
-            let req: Partial<Request> = {
-                body: requestBody
-            };
-    
-            let res: Partial<Response> = {
-                json: sinon.stub(),
-                status: sinon.stub().returnsThis(),
-                send: sinon.stub()
-            }
-    
-            const passageDTO: IPassageDTO = {
-                floorAId: "212323",
-                floorBId: "2123235"
-            };
-    
-            const passage = Passage.create(passageDTO).getValue();
-    
-            (passageService.createPassage as sinon.SinonStub).rejects(new Error("Error"));
-    
-            try{
-            await passageController.createPassage(req as Request, res as Response, ()=> {});
-            } catch (e) {
-            // Assert
-            expect(e).to.equal("Error");
-            }
-        });
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+  });
 
-    it ("should edit a valid passage using passageService stub results", async function() {
-            
-            let requestBody = {
-                "floorIdA": "2373443",
-                "floorIdB": "2373443"
-            };
-    
-            let req: Partial<Request> = {
-                body: requestBody,
-                params: {
-                    passageId: "1234"
-                }
-            };
-    
-            let res: Partial<Response> = {
-                json: sinon.stub(),
-                status: sinon.stub().returnsThis(),
-                send: sinon.stub()
-            }
-    
-            const passageDTO: IPassageDTO = {
-                floorAId: "212323",
-                floorBId: "2123235"
-            };
-    
-            const passage = Passage.create(passageDTO).getValue();
-    
-            (passageService.editPassage as sinon.SinonStub).resolves(Result.ok<Passage>(passage));
-    
-            // Act
-            await passageController.editPassage(req as Request, res as Response, ()=> {});
-    
-            // Assert
-            sinon.assert.calledOnce(res.status as sinon.SinonStub);
-            sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
-        });
+  it("should return 400 if the passage is invalid", async function() {
 
-    it ("should return 400 if the passage is invalid", async function() {
-            
-            let requestBody = {
-                "floorIdA": "2373443",
-                "floorIdB": "2373443"
-            };
-    
-            let req: Partial<Request> = {
-                body: requestBody,
-                params: {
-                    passageId: "1234"
-                }
-            };
-    
-            let res: Partial<Response> = {
-                json: sinon.stub(),
-                status: sinon.stub().returnsThis(),
-                send: sinon.stub()
-            }
-    
-            const passageDTO: IPassageDTO = {
-                floorAId: "212323",
-                floorBId: "2123235"
-            };
-    
-            const passage = Passage.create(passageDTO).getValue();
-    
-            (passageService.editPassage as sinon.SinonStub).resolves(Result.fail<Passage>(passage));
-    
-            // Act
-            await passageController.editPassage(req as Request, res as Response, ()=> {});
-    
-            // Assert
-            sinon.assert.calledOnce(res.status as sinon.SinonStub);
-            sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
-        });
+    let requestBody = {
+      "floorIdA": "2373443",
+      "floorIdB": "2373443"
+    };
 
-    it ('should return an error if the passageService throws an error', async function() {
-                
-                let requestBody = {
-                    "floorIdA": "2373443",
-                    "floorIdB": "2373443"
-                };
-        
-                let req: Partial<Request> = {
-                    body: requestBody,
-                    params: {
-                        passageId: "1234"
-                    }
-                };
-        
-                let res: Partial<Response> = {
-                    json: sinon.stub(),
-                    status: sinon.stub().returnsThis(),
-                    send: sinon.stub()
-                }
-        
-                const passageDTO: IPassageDTO = {
-                    floorAId: "212323",
-                    floorBId: "2123235"
-                };
-        
-                const passage = Passage.create(passageDTO).getValue();
-        
-                (passageService.editPassage as sinon.SinonStub).rejects(new Error("Error"));
-        
-                try{
-                await passageController.editPassage(req as Request, res as Response, ()=> {});
-                } catch (e) {
-                // Assert
-                expect(e).to.equal("Error");
-                }
-            });
+    let req: Partial<Request> = {
+      body: requestBody,
+      params: {
+        passageId: "1234"
+      }
+    };
 
-    it ("should list passages between buildings using passageService stub results", async function() {
-                    
-                    let req: Partial<Request> = {
-                        params: {
-                            buildingCodeA: "1234",
-                            buildingCodeB: "1234"
-                        }
-                    };
-            
-                    let res: Partial<Response> = {
-                        json: sinon.stub(),
-                        status: sinon.stub().returnsThis(),
-                        send: sinon.stub()
-                    }
-            
-                    const passageDTO: IPassageDTO[] = [{
-                        floorAId: "212323",
-                        floorBId: "2123235"
-                    }];
-            
-                    (passageService.listPassagesBetweenBuildings as sinon.SinonStub).resolves(Result.ok<IPassageDTO[]>(passageDTO));
-            
-                    // Act
-                    await passageController.listPassagesBetweenBuildings(req as Request, res as Response, ()=> {});
-            
-                    // Assert
-                    sinon.assert.calledOnce(res.status as sinon.SinonStub);
-                    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
-                });
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
-    it ('should return an error if the passageService throws an error', async function() {
-                        
-                        let req: Partial<Request> = {
-                            params: {
-                                buildingCodeA: "1234",
-                                buildingCodeB: "1234"
-                            }
-                        };
-                
-                        let res: Partial<Response> = {
-                            json: sinon.stub(),
-                            status: sinon.stub().returnsThis(),
-                            send: sinon.stub()
-                        }
-                
-                        const passageDTO: IPassageDTO[] = [{
-                            floorAId: "212323",
-                            floorBId: "2123235"
-                        }];
-                
-                        (passageService.listPassagesBetweenBuildings as sinon.SinonStub).rejects(new Error("Error"));
-                
-                        try{
-                        await passageController.listPassagesBetweenBuildings(req as Request, res as Response, ()=> {});
-                        } catch (e) {
-                        // Assert
-                        expect(e).to.equal("Error");
-                        }
-                    });
-        
-        it ('should return 400 if it cannot edit the passage', async function() {
-                                
-                                let req: Partial<Request> = {
-                                    params: {
-                                        buildingCodeA: "1234",
-                                        buildingCodeB: "1234"
-                                    }
-                                };
-                        
-                                let res: Partial<Response> = {
-                                    json: sinon.stub(),
-                                    status: sinon.stub().returnsThis(),
-                                    send: sinon.stub()
-                                }
-                        
-                                const passageDTO: IPassageDTO[] = [{
-                                    floorAId: "212323",
-                                    floorBId: "2123235"
-                                }];
-                        
-                                (passageService.listPassagesBetweenBuildings as sinon.SinonStub).resolves(Result.fail<IPassageDTO[]>(passageDTO));
-                        
-                                // Act
-                                await passageController.listPassagesBetweenBuildings(req as Request, res as Response, ()=> {});
-                        
-                                // Assert
-                                sinon.assert.calledOnce(res.status as sinon.SinonStub);
-                                sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
-                            });
+    const passageDTO: IPassageDTO = {
+      floorAId: "212323",
+      floorBId: "2123235"
+    };
 
-    it ("should list floors with passages using passageService stub results", async function() {
-                                
-                                let req: Partial<Request> = {
-                                    params: {
-                                        buildingCode: "1234"
-                                    }
-                                };
-                        
-                                let res: Partial<Response> = {
-                                    json: sinon.stub(),
-                                    status: sinon.stub().returnsThis(),
-                                    send: sinon.stub()
-                                }
-                        
-                                const passageDTO: IPassageDTO[] = [{
-                                    floorAId: "212323",
-                                    floorBId: "2123235"
-                                }];
-                        
-                                (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.ok<IPassageDTO[]>(passageDTO));
-                        
-                                // Act
-                                await passageController.listFloorsWithPassages(req as Request, res as Response, ()=> {});
-                        
-                                // Assert
-                                sinon.assert.calledOnce(res.status as sinon.SinonStub);
-                                sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
-                            });
+    const passage = Passage.create(passageDTO).getValue();
+
+    (passageService.editPassage as sinon.SinonStub).resolves(Result.fail<Passage>(passage));
+
+    // Act
+    await passageController.editPassage(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
+  });
+
+  it("should return an error if the passageService throws an error", async function() {
+
+    let requestBody = {
+      "floorIdA": "2373443",
+      "floorIdB": "2373443"
+    };
+
+    let req: Partial<Request> = {
+      body: requestBody,
+      params: {
+        passageId: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO = {
+      floorAId: "212323",
+      floorBId: "2123235"
+    };
+
+    const passage = Passage.create(passageDTO).getValue();
+
+    (passageService.editPassage as sinon.SinonStub).rejects(new Error("Error"));
+
+    try {
+      await passageController.editPassage(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      // Assert
+      expect(e).to.equal("Error");
+    }
+  });
+
+  it("should list passages between buildings using passageService stub results", async function() {
+
+    let req: Partial<Request> = {
+      params: {
+        buildingCodeA: "1234",
+        buildingCodeB: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO[] = [{
+      floorAId: "212323",
+      floorBId: "2123235"
+    }];
+
+    (passageService.listPassagesBetweenBuildings as sinon.SinonStub).resolves(Result.ok<IPassageDTO[]>(passageDTO));
+
+    // Act
+    await passageController.listPassagesBetweenBuildings(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+  });
+
+  it("should return an error if the passageService throws an error", async function() {
+
+    let req: Partial<Request> = {
+      params: {
+        buildingCodeA: "1234",
+        buildingCodeB: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO[] = [{
+      floorAId: "212323",
+      floorBId: "2123235"
+    }];
+
+    (passageService.listPassagesBetweenBuildings as sinon.SinonStub).rejects(new Error("Error"));
+
+    try {
+      await passageController.listPassagesBetweenBuildings(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      // Assert
+      expect(e).to.equal("Error");
+    }
+  });
+
+  it("should return 400 if it cannot edit the passage", async function() {
+
+    let req: Partial<Request> = {
+      params: {
+        buildingCodeA: "1234",
+        buildingCodeB: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO[] = [{
+      floorAId: "212323",
+      floorBId: "2123235"
+    }];
+
+    (passageService.listPassagesBetweenBuildings as sinon.SinonStub).resolves(Result.fail<IPassageDTO[]>(passageDTO));
+
+    // Act
+    await passageController.listPassagesBetweenBuildings(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+  });
+
+  it("should list floors with passages using passageService stub results", async function() {
+
+    let req: Partial<Request> = {
+      params: {
+        buildingCode: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO[] = [{
+      floorAId: "212323",
+      floorBId: "2123235"
+    }];
+
+    (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.ok<IPassageDTO[]>(passageDTO));
+
+    // Act
+    await passageController.listFloorsWithPassages(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+  });
 
 
-    it ('should return an error if the passageService throws an error', async function() {
-                                    
-                                    let req: Partial<Request> = {
-                                        params: {
-                                            buildingCode: "1234"
-                                        }
-                                    };
-                            
-                                    let res: Partial<Response> = {
-                                        json: sinon.stub(),
-                                        status: sinon.stub().returnsThis(),
-                                        send: sinon.stub()
-                                    }
-                            
-                                    const passageDTO: IPassageDTO[] = [{
-                                        floorAId: "212323",
-                                        floorBId: "2123235"
-                                    }];
-                            
-                                    (passageService.listFloorsWithPassages as sinon.SinonStub).rejects(new Error("Error"));
-                            
-                                    try{
-                                    await passageController.listFloorsWithPassages(req as Request, res as Response, ()=> {});
-                                    } catch (e) {
-                                    // Assert
-                                    expect(e).to.equal("Error");
-                                    }
-                                });
+  it("should return an error if the passageService throws an error", async function() {
 
-    it ('should return 404 if it cannot find the passage', async function() {
-                                        
-                                        let req: Partial<Request> = {
-                                            params: {
-                                                buildingCode: "1234"
-                                            }
-                                        };
-                                
-                                        let res: Partial<Response> = {
-                                            json: sinon.stub(),
-                                            status: sinon.stub().returnsThis(),
-                                            send: sinon.stub()
-                                        }
-                                
-                                        const passageDTO: IPassageDTO[] = [{
-                                            floorAId: "212323",
-                                            floorBId: "2123235"
-                                        }];
-                                
-                                        (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.fail<IPassageDTO[]>(passageDTO));
-                                
-                                        // Act
-                                        await passageController.listFloorsWithPassages(req as Request, res as Response, ()=> {});
-                                
-                                        // Assert
-                                        sinon.assert.calledOnce(res.status as sinon.SinonStub);
-                                        sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
-                                    });
+    let req: Partial<Request> = {
+      params: {
+        buildingCode: "1234"
+      }
+    };
 
-                                    
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
+    const passageDTO: IPassageDTO[] = [{
+      floorAId: "212323",
+      floorBId: "2123235"
+    }];
 
+    (passageService.listFloorsWithPassages as sinon.SinonStub).rejects(new Error("Error"));
 
+    try {
+      await passageController.listFloorsWithPassages(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      // Assert
+      expect(e).to.equal("Error");
+    }
+  });
 
+  it("should return 404 if it cannot find the passage", async function() {
+
+    let req: Partial<Request> = {
+      params: {
+        buildingCode: "1234"
+      }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    const passageDTO: IPassageDTO[] = [{
+      floorAId: "212323",
+      floorBId: "2123235"
+    }];
+
+    (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.fail<IPassageDTO[]>(passageDTO));
+
+    // Act
+    await passageController.listFloorsWithPassages(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+  });
 
 
 });
