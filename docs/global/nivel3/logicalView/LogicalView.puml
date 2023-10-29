@@ -4,20 +4,20 @@
 component RobDroneGo <<System>> {
   port " " as apiPort
 
-  component MD {
+  component MasterData <<component>> {
     port " " as mdPort
 
-    component DB {
+    component "DataBase" <<component>> as db {
     }
 
-    component BE {
+    component "Backend" <<component>> as be {
     }
   }
 }
 
 apiPort -u- API
 mdPort -u- apiPort
-BE -u- mdPort
-BE -r(0- DB
+be -u- mdPort
+be -r(0- db
 
 @enduml

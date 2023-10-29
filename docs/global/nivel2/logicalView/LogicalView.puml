@@ -5,7 +5,7 @@
 component RobDroneGo <<System>> {
   port " " as apiPort
 
-  component MD {
+  component MasterData <<component>> {
     port " " as mdPort
   }
 }
