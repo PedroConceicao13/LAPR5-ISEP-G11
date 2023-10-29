@@ -33,7 +33,6 @@ export default class roomController implements IRoomController {
 
     public async getAllRooms(req: Request, res: Response, next: NextFunction) {
         try {
-
             const roomOrError = await this.roomServiceInstance.getAllRooms() as Result<Array<IRoomDTO>>;
 
             if(roomOrError.isFailure){

@@ -48,7 +48,7 @@ describe("Building Test Integration Test", function() {
     };
 
     // Execução
-    (buildingRepo.findByCode as sinon.SinonStub).withArgs(buildingDTO.buildingCode).resolves(Result.ok<IBuildingDTO>(buildingDTO))  ;
+    (buildingRepo.findByCode as sinon.SinonStub).resolves(Promise.resolve(null));
     await buildingController.createBuilding(req as Request, res as Response, ()=> {});
 
 
