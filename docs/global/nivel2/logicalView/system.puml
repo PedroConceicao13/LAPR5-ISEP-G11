@@ -1,0 +1,47 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+
+component RobDroneGo <<component>> <<system (C4)>> {
+  port " " as apiPort
+  port " " as uiPort
+
+  component Planing <<component>> <<container (C4)>> {
+    port " " as plPort
+    portout " " as plTmPort
+    portout " " as plDmPort
+  }
+
+  component DM <<component>> <<container (C4)>> {
+    port " " as dmVisPort
+    port " " as dmPlPort
+  }
+
+  component TM <<component>> <<container (C4)>> {
+    port " " as tmVisPort
+    port " " as tmPlPort
+  }
+
+  component Visualisation <<component>> <<container (C4)>> {
+    port " " as visPort
+    portout " " as visDmPort
+    portout " " as visTmPort
+  }
+}
+
+apiPort -u- API
+apiPort -d- plPort
+
+uiPort -u- "UI System Admin"
+uiPort -u- "UI Fleet Manager"
+uiPort -u- "UI Campus Manager"
+uiPort -u- "UI User"
+uiPort -d- visPort
+
+visDmPort -d(0- dmVisPort : **DM API**
+plDmPort -d(0- dmPlPort : **DM API**
+
+visTmPort --d(0--- tmVisPort : **TM API**
+plTmPort --d0)--- tmPlPort : **TM API**
+
+@enduml
