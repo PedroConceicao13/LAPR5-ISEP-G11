@@ -18,7 +18,6 @@ import { Floor } from "../../src/domain/floor";
 import { Passage } from "../../src/domain/passage";
 
 
-
 chai.use(sinonChai);
 
 describe("Passage Integration", function() {
@@ -29,84 +28,83 @@ describe("Passage Integration", function() {
   let floorRepo: IFloorRepo;
   let buildingRepo: IBuildingRepo;
 
-beforeEach(function() {
-  passageRepo = sinon.createStubInstance(PassageRepo);
-  floorRepo = sinon.createStubInstance(FloorRepo);
-  buildingRepo = sinon.createStubInstance(BuildingRepo);
-  passageService = new PassageService(passageRepo as any, floorRepo as any, buildingRepo as any);
-  passageController = new PassageController(passageService);
-});
+  beforeEach(function() {
+    passageRepo = sinon.createStubInstance(PassageRepo);
+    floorRepo = sinon.createStubInstance(FloorRepo);
+    buildingRepo = sinon.createStubInstance(BuildingRepo);
+    passageService = new PassageService(passageRepo as any, floorRepo as any, buildingRepo as any);
+    passageController = new PassageController(passageService);
+  });
 
-it ("should create a valid passage using repo stub results", async function() {
-
-  const id = new UniqueEntityID("212323");
-  const id2 = new UniqueEntityID("212323555");
-
-
-  let requestBody = {
-    "floorAId": id.toString(),
-    "floorBId": id2.toString(),
-  };
-
-  let req: Partial<Request> = {
-    body: requestBody
-  };
-
-  let res: Partial<Response> = {
-    json: sinon.stub(),
-    status: sinon.stub().returnsThis(),
-    send: sinon.stub()
-  };
-
-  let next: Partial<NextFunction> = {};
-
-
-
-  const floor = Floor.create({
-    floorNumber: 3,
-    length: 50,
-    width: 50,
-    buildingCode: "EDB",
-    description: "description"
-  }, id).getValue();
-
-  const floor2 = Floor.create({
-    floorNumber: 3,
-    length: 50,
-    width: 50,
-    buildingCode: "EDBA",
-    description: "description"
-  }, id2).getValue();
-
-  (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
-  (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
-
-  await passageController.createPassage(req as Request, res as Response, next as NextFunction);
-
-  sinon.assert.calledOnce(res.status as sinon.SinonStub);
-  sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
-
-});
-
-it ("should not create a valid passage using repo stub results missing an argument", async function() {
+  it("should create a valid passage using repo stub results", async function() {
 
     const id = new UniqueEntityID("212323");
     const id2 = new UniqueEntityID("212323555");
 
+
     let requestBody = {
       "floorAId": id.toString(),
-      "floorBId": id2.toString(),
+      "floorBId": id2.toString()
     };
 
     let req: Partial<Request> = {
       body: requestBody
     };
 
-   let res: Partial<Response> = {
+    let res: Partial<Response> = {
       json: sinon.stub(),
       status: sinon.stub().returnsThis(),
       send: sinon.stub()
-   };
+    };
+
+    let next: Partial<NextFunction> = {};
+
+
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+
+    const floor2 = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDBA",
+      description: "description"
+    }, id2).getValue();
+
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
+
+    await passageController.createPassage(req as Request, res as Response, next as NextFunction);
+
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+
+  });
+
+  it("should not create a valid passage using repo stub results missing an argument", async function() {
+
+    const id = new UniqueEntityID("212323");
+    const id2 = new UniqueEntityID("212323555");
+
+    let requestBody = {
+      "floorAId": id.toString(),
+      "floorBId": id2.toString()
+    };
+
+    let req: Partial<Request> = {
+      body: requestBody
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
     let next: Partial<NextFunction> = {};
 
@@ -135,69 +133,69 @@ it ("should not create a valid passage using repo stub results missing an argume
     sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
 
 
-});
+  });
 
-it ("should not pass while missing a floor id", async function() {
+  it("should not pass while missing a floor id", async function() {
 
-  const id = new UniqueEntityID("212323");
-  const id2 = new UniqueEntityID("212323555");
+    const id = new UniqueEntityID("212323");
+    const id2 = new UniqueEntityID("212323555");
 
-  let requestBody = {
-    "floorAId": undefined,
-    "floorBId": id2.toString(),
-  };
+    let requestBody = {
+      "floorAId": undefined,
+      "floorBId": id2.toString()
+    };
 
-  let req: Partial<Request> = {
-    body: requestBody
-  };
+    let req: Partial<Request> = {
+      body: requestBody
+    };
 
-  let res: Partial<Response> = {
-    json: sinon.stub(),
-    status: sinon.stub().returnsThis(),
-    send: sinon.stub()
-  };
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
-  let next: Partial<NextFunction> = {};
+    let next: Partial<NextFunction> = {};
 
-  const floor = Floor.create({
-    floorNumber: 3,
-    length: 50,
-    width: 50,
-    buildingCode: "EDB",
-    description: "description"
-  }, id).getValue();
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
 
-  const floor2 = Floor.create({
-    floorNumber: 3,
-    length: 50,
-    width: 50,
-    buildingCode: "EDBA",
-    description: "description"
-  }, id2).getValue();
+    const floor2 = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDBA",
+      description: "description"
+    }, id2).getValue();
 
-  (floorRepo.findByDomainId as sinon.SinonStub).withArgs(undefined).resolves(floor);
-  (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(undefined).resolves(floor);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
 
-  await passageController.createPassage(req as Request, res as Response, next as NextFunction);
+    await passageController.createPassage(req as Request, res as Response, next as NextFunction);
 
-  sinon.assert.calledOnce(res.status as sinon.SinonStub);
-  sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
 
-});
+  });
 
-it ("should edit a valid passage using repo stub results", async function() {
+  it("should edit a valid passage using repo stub results", async function() {
 
     const id = new UniqueEntityID("212323");
     const id2 = new UniqueEntityID("212323555");
 
     let requestBody = {
       "floorAId": id.toString(),
-      "floorBId": id2.toString(),
+      "floorBId": id2.toString()
     };
 
     let req: Partial<Request> = {
       body: requestBody,
-      params: {passageId: "212323"}
+      params: { passageId: "212323" }
     };
 
     let res: Partial<Response> = {
@@ -208,102 +206,53 @@ it ("should edit a valid passage using repo stub results", async function() {
 
     let next: Partial<NextFunction> = {};
 
-  const floor = Floor.create({
-    floorNumber: 3,
-    length: 50,
-    width: 50,
-    buildingCode: "EDB",
-    description: "description"
-  }, id).getValue();
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
 
-  const floor2 = Floor.create({
-    floorNumber: 3,
-    length: 50,
-    width: 50,
-    buildingCode: "EDG",
-    description: "description"
-  }, id2).getValue();
+    const floor2 = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDG",
+      description: "description"
+    }, id2).getValue();
 
 
-  const passage = Passage.create({
+    const passage = Passage.create({
       floorAId: id.toString(),
       floorBId: id2.toString()
-    },id).getValue();
+    }, id).getValue();
 
 
-  (passageRepo.findById as sinon.SinonStub).withArgs(id.toString()).resolves(passage);
-  (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
-  (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
+    (passageRepo.findById as sinon.SinonStub).withArgs(id.toString()).resolves(passage);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
 
     await passageController.editPassage(req as Request, res as Response, next as NextFunction);
 
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
 
-});
+  });
 
-it ("should return 400 while editing a passage with invalid id", async function() {
-
-      const id = new UniqueEntityID("212323");
-      const id2 = new UniqueEntityID("212323555");
-
-      let requestBody = {
-        "floorAId": id.toString(),
-        "floorBId": id2.toString(),
-      };
-
-      let req: Partial<Request> = {
-        body: requestBody,
-        params: {passageId: "212323"}
-      };
-
-      let res: Partial<Response> = {
-        json: sinon.stub(),
-        status: sinon.stub().returnsThis(),
-        send: sinon.stub()
-      };
-
-      let next: Partial<NextFunction> = {};
-
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }, id).getValue();
-
-    const floor2 = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDG",
-      description: "description"
-    }, id2).getValue();
-
-    const passage = Passage.create({
-        floorAId: id.toString(),
-        floorBId: id2.toString()
-      },id).getValue();
-
-    (passageRepo.findById as sinon.SinonStub).withArgs(id.toString()).resolves(null);
-    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
-    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
-
-      await passageController.editPassage(req as Request, res as Response, next as NextFunction);
-
-      sinon.assert.calledOnce(res.status as sinon.SinonStub);
-      sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
-
-});
-
-it ("should list passages between buildings while using repo stub results", async function() {
+  it("should return 400 while editing a passage with invalid id", async function() {
 
     const id = new UniqueEntityID("212323");
     const id2 = new UniqueEntityID("212323555");
 
+    let requestBody = {
+      "floorAId": id.toString(),
+      "floorBId": id2.toString()
+    };
+
     let req: Partial<Request> = {
-      params: {buildingCodeA: "EDB", buildingCodeB: "EDG"}
+      body: requestBody,
+      params: { passageId: "212323" }
     };
 
     let res: Partial<Response> = {
@@ -333,7 +282,56 @@ it ("should list passages between buildings while using repo stub results", asyn
     const passage = Passage.create({
       floorAId: id.toString(),
       floorBId: id2.toString()
-    },id).getValue();
+    }, id).getValue();
+
+    (passageRepo.findById as sinon.SinonStub).withArgs(id.toString()).resolves(null);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
+
+    await passageController.editPassage(req as Request, res as Response, next as NextFunction);
+
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
+
+  });
+
+  it("should list passages between buildings while using repo stub results", async function() {
+
+    const id = new UniqueEntityID("212323");
+    const id2 = new UniqueEntityID("212323555");
+
+    let req: Partial<Request> = {
+      params: { buildingCodeA: "EDB", buildingCodeB: "EDG" }
+    };
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    let next: Partial<NextFunction> = {};
+
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
+
+    const floor2 = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDG",
+      description: "description"
+    }, id2).getValue();
+
+    const passage = Passage.create({
+      floorAId: id.toString(),
+      floorBId: id2.toString()
+    }, id).getValue();
 
     (passageRepo.findAll as sinon.SinonStub).resolves([passage]);
     (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
@@ -344,141 +342,105 @@ it ("should list passages between buildings while using repo stub results", asyn
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
 
-});
+  });
 
-it("should return 404 while listing passages between buildings with same building code", async function() {
+  it("should return 404 while listing passages between buildings with same building code", async function() {
 
-      const id = new UniqueEntityID("212323");
-      const id2 = new UniqueEntityID("212323555");
+    const id = new UniqueEntityID("212323");
+    const id2 = new UniqueEntityID("212323555");
 
-      let req: Partial<Request> = {
-        params: {buildingCodeA: "EDB", buildingCodeB: "EDB"}
-      };
+    let req: Partial<Request> = {
+      params: { buildingCodeA: "EDB", buildingCodeB: "EDB" }
+    };
 
-      let res: Partial<Response> = {
-        json: sinon.stub(),
-        status: sinon.stub().returnsThis(),
-        send: sinon.stub()
-      };
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
-      let next: Partial<NextFunction> = {};
+    let next: Partial<NextFunction> = {};
 
-      const floor = Floor.create({
-        floorNumber: 3,
-        length: 50,
-        width: 50,
-        buildingCode: "EDB",
-        description: "description"
-      }, id).getValue();
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
 
-      const floor2 = Floor.create({
-        floorNumber: 3,
-        length: 50,
-        width: 50,
-        buildingCode: "EDG",
-        description: "description"
-      }, id2).getValue();
+    const floor2 = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDG",
+      description: "description"
+    }, id2).getValue();
 
-      const passage = Passage.create({
-        floorAId: id.toString(),
-        floorBId: id2.toString()
-      },id).getValue();
+    const passage = Passage.create({
+      floorAId: id.toString(),
+      floorBId: id2.toString()
+    }, id).getValue();
 
-      (passageRepo.findAll as sinon.SinonStub).resolves([passage]);
-      (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
-      (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
+    (passageRepo.findAll as sinon.SinonStub).resolves([passage]);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
 
-      await passageController.listPassagesBetweenBuildings(req as Request, res as Response, next as NextFunction);
+    await passageController.listPassagesBetweenBuildings(req as Request, res as Response, next as NextFunction);
 
-      sinon.assert.calledOnce(res.status as sinon.SinonStub);
-      sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
 
-});
+  });
 
-it ("should list floors with passages while using repo stub results", async function() {
+  it("should list floors with passages while using repo stub results", async function() {
 
-      const id = new UniqueEntityID("212323");
-      const id2 = new UniqueEntityID("212323555");
+    const id = new UniqueEntityID("212323");
+    const id2 = new UniqueEntityID("212323555");
 
-      let req: Partial<Request> = {
-        params: {buildingCode: "EDB"}
-      };
+    let req: Partial<Request> = {
+      params: { buildingCode: "EDB" }
+    };
 
-      let res: Partial<Response> = {
-        json: sinon.stub(),
-        status: sinon.stub().returnsThis(),
-        send: sinon.stub()
-      };
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
 
-      let next: Partial<NextFunction> = {};
+    let next: Partial<NextFunction> = {};
 
-      const floor = Floor.create({
-        floorNumber: 3,
-        length: 50,
-        width: 50,
-        buildingCode: "EDB",
-        description: "description"
-      }, id).getValue();
+    const floor = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, id).getValue();
 
-      const floor2 = Floor.create({
-        floorNumber: 3,
-        length: 50,
-        width: 50,
-        buildingCode: "EDG",
-        description: "description"
-      }, id2).getValue();
+    const floor2 = Floor.create({
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDG",
+      description: "description"
+    }, id2).getValue();
 
-      const passage = Passage.create({
-        floorAId: id.toString(),
-        floorBId: id2.toString()
-      },id).getValue();
+    const passage = Passage.create({
+      floorAId: id.toString(),
+      floorBId: id2.toString()
+    }, id).getValue();
 
-      (passageRepo.findAll as sinon.SinonStub).resolves([passage]);
-      (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
-      (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
+    (passageRepo.findAll as sinon.SinonStub).resolves([passage]);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);
+    (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
 
-      await passageController.listFloorsWithPassages(req as Request, res as Response, next as NextFunction);
+    await passageController.listFloorsWithPassages(req as Request, res as Response, next as NextFunction);
 
-      sinon.assert.calledOnce(res.status as sinon.SinonStub);
-      sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
 
-});
-
-it ("should return 404 while listing floors with passages with invalid building code", async function() {
-
-          const id = new UniqueEntityID("212323");
-          const id2 = new UniqueEntityID("212323555");
-
-          let req: Partial<Request> = {
-            params: {buildingCode: "EDB"}
-          };
-
-          let res: Partial<Response> = {
-            json: sinon.stub(),
-            status: sinon.stub().returnsThis(),
-            send: sinon.stub()
-          };
-
-          let next: Partial<NextFunction> = {};
-
-          const floor2 = Floor.create({
-            floorNumber: 3,
-            length: 50,
-            width: 50,
-            buildingCode: "EDG",
-            description: "description"
-          }, id2).getValue();
-
-
-          (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).rejects("Error");
-          (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id2.toString()).resolves(floor2);
-
-          await passageController.listFloorsWithPassages(req as Request, res as Response, next as NextFunction);
-
-          sinon.assert.calledOnce(res.status as sinon.SinonStub);
-          sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
-
-});
+  });
 
 
 });

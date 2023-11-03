@@ -1,0 +1,182 @@
+"@startuml"
+
+'https://plantuml.com/class-diagram
+
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam NoteBackgroundColor #FFA500 /' Orange '/
+hide methods
+
+package Robot <<aggregate>> {
+
+    enum RobotStatus {
+        - Enabled
+        - Disabled
+    }
+
+    entity Robot <<root>>{
+        - designation
+        - serialNumber
+ }
+}
+
+package RobotType <<aggregate>> {
+    entity RobotType <<root>>{
+        - brand
+        - model
+        - designation
+        - taskType
+    }
+
+}
+
+package Building <<aggregate>>{
+
+    entity Building <<root>>{
+        - buildingCode
+        - name
+        - lengthMax
+        - widthMax
+        - description
+        - minFloors
+        - maxFloors
+    }
+
+}
+
+package Floor <<aggregate>>{
+
+    entity Floor <<root>> {
+    - number
+    - length
+    - width
+    - description
+    }
+
+}
+
+package Lift <<aggregate>>{
+
+    entity Lift <<root>> {
+        - liftCode
+        - brand
+        - model
+        - serialNumber
+        - description
+}
+}
+
+package Passage <<aggregate>>{
+
+    entity Passage <<root>> {
+    }
+}
+
+package Room <<aggregate>>{
+
+    entity Room <<root>> {
+    - roomNumber
+    /' positionCantoNO '/
+    - length
+    - width
+    - description
+    }
+
+    enum RoomCategory {
+      - Classroom
+      - Laboratory
+      - Office
+      - Amphitheater
+      - Other
+    }
+
+}
+
+package User <<aggregate>>{
+
+    class SystemAdmin{
+    }
+
+    class FleetManager{
+    }
+
+    class CampusManager{
+    }
+
+    class Utente{
+    }
+
+    /'enum TipoUtente{
+        + aluno
+        + docente
+        + funcionario
+    } '/
+
+    class Student{
+    }
+
+    class Teacher{
+    }
+
+    class Employee{
+    }
+
+
+    class TaskManager{
+    }
+
+}
+
+package Task <<aggregate>>{
+
+    interface Task <<root>>{
+        - taskCode
+        - status
+        - description
+        - date
+        - time
+    }
+
+    entity SurveillanceTask{
+        - phoneNumberSOS
+    }
+
+    entity DeliveryTask{
+        - pickUpName
+        - pickUpContact
+        - deliveryName
+        - deliveryContact
+        - confirmationCode
+        - description
+    }
+}
+
+note left of Robot.Robot : Can have multiple tasks
+
+User.TaskManager ---> Task.Task : manages >
+Task.SurveillanceTask --|> Task.Task
+Task.DeliveryTask --|> Task.Task
+Building.Building "1" ----> "*" Floor.Floor : is on <
+Building.Building "1" ----> "1" Lift.Lift : is on >
+Lift.Lift "1" ----> "*" Floor.Floor : has a list of >
+Floor.Floor "1" ---> "*" Room.Room : is on <
+Floor.Floor "1" ---> "1..*" Passage.Passage : has >
+User.FleetManager "1" ----> "1..*" Robot.Robot : manages >
+User.CampusManager "1" ---> "1..*" Building.Building : manages >
+Passage.Passage "*" ---> "2" Building.Building : connects >
+Room.Room "1" --> "1" Room.RoomCategory : is of a >
+Robot.Robot "1" ----> "1" RobotType.RobotType : is of a >
+Robot.Robot "1..*" --- "1..*" Floor.Floor : surveils >
+Robot.Robot "1..*" --- "1..*" Room.Room : picks up/delivers to >
+Robot.Robot "1" ---> "1" Robot.RobotStatus : has a >
+
+
+
+
+
+
+
+
+
+
+@enduml

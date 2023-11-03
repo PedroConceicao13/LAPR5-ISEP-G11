@@ -1,0 +1,124 @@
+@startuml Domain Model
+
+title "Domain Model"
+skinparam groupInheritance 1
+skinparam NoteBackgroundColor #FFA500 /' Orange '/
+skinparam PackageStyle rectangle
+
+hide circle
+hide methods
+
+     entity Building {
+        - buildingCode
+        - name
+        - lengthMax
+        - widthMax
+        - description
+        - minFloors
+        - maxFloors
+     }
+
+     entity Floor {
+         - floorNr
+         - length
+         - width
+         - description
+     }
+
+     entity Lift {
+        - liftCode
+        - brand
+        - model
+        - serialNumber
+        - description
+     }
+
+     entity Room {
+         - roomNumber
+          /' positionCantoNO '/
+         - length
+         - width
+         - description
+     }
+
+    entity Robot {
+      - code
+      - serialNumber
+      - status
+      - nickname
+      - description
+    }
+
+    entity RobotType {
+      - brand
+      - model
+      - designation
+      - taskType
+    }
+
+    enum TaskType {}
+
+    note right of TaskType {
+       - Vigilance
+       - PickupDelivery
+       - (Can have more in the future)
+    }
+
+    interface Task {
+        - code
+        - description
+
+    }
+
+    entity VigilanceTask {
+        - emergencyNumber
+    }
+
+    entity PickupDeliveryTask {
+        - senderName
+        - receiverName
+        - senderContact
+        - receiverContact
+        - confirmationCode
+    }
+
+    enum RoomCategory {}
+
+    note right of RoomCategory {
+            - Amphitheater
+            - Classroom
+            - Office
+            - Laboratory
+            - Other
+    }
+
+    entity Passage {
+    }
+
+VigilanceTask .|> Task: extends
+PickupDeliveryTask .|> Task: extends
+Task ---> TaskType : is of a
+
+Room ---> RoomCategory: is of a
+Room ---> Building : is in
+
+RobotType --> "*" TaskType: executes
+
+Floor -> Building: is on
+Floor "*" <--- Lift : operates on
+Floor <-- Room: is on
+
+Building "1" --> "1" Lift : has
+
+PickupDeliveryTask --> Room: delivers to
+PickupDeliveryTask --> Room: picks up from
+
+VigilanceTask --> Floor: is executed on
+
+Passage "1" --> "2" Floor: connects
+
+Robot --> RobotType : has a
+
+Robot ..> "*" Task : executes
+
+@enduml
