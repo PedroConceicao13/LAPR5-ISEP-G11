@@ -15,5 +15,3 @@ pipelines:
             script:
               - npm install
               - npm test
-            caches:
-              - node
