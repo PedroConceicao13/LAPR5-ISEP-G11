@@ -5,33 +5,67 @@ skinparam packageStyle rect
 
 title Create Floor
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+
+participant "MDD" as BE <<component>>
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
+
 
 ?o->> BE: POST
 
 activate BE
 
-alt POST data valid
+BE ->> ROUTING: POST
 
-BE ->> DB: persists
+activate ROUTING
 
-activate DB
+ROUTING ->> CONTROLLER: createFloor
 
-DB -->> BE:
+activate CONTROLLER
 
-deactivate DB
+note over CONTROLLER: validate floor
 
-?o<<-- BE : Response status code - 201
+CONTROLLER ->> SERVICE: createFloor
 
-else POST data invalid
+activate SERVICE
 
-?o<<-- BE : Response status code - 400
+note over SERVICE: validate building
 
-else DATABASE not available
+SERVICE ->> REPOSITORY: save
 
-?o<<-- BE : Response status code - 503
+activate REPOSITORY
 
-end
+REPOSITORY ->> PERSISTENCE: save
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE
+
+deactivate REPOSITORY
+
+SERVICE -->> CONTROLLER
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 201/400/503
+
+deactivate CONTROLLER
+
+ROUTING -->> BE: status: 201/400/503
+
+deactivate ROUTING
+
+
+
+?o<<-- BE : status: 201/400/503
+
+
 
 @enduml
