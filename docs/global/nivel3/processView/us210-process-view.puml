@@ -1,26 +1,69 @@
-@startuml
-'https://plantuml.com/sequence-diagram
+@startuml Process View - Level 3
 
-participant "Back-End" as be <<component>>
-database "Database" as db <<component>>
+autonumber
+skinparam packageStyle rect
 
-title Get all floors of building
+title List all floors of a building
 
-activate be
-?o->> be : GET all floors of building
 
-alt building exists
-  be ->> db : select all floors
-  activate db
 
-  db -->> be :
-  deactivate db
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "Floor" as FLOOR
+participant "DTO List" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-  ?o<<-- be : Response status code - 200
-else floors not found
-  ?o<<-- be : Response status code - 404
-else any service unavailable
-  ?o<<-- be : Response status code - 503
-end
+
+?o->> ROUTING: GET
+
+activate ROUTING
+
+ROUTING ->> CONTROLLER: get floors
+
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: get floors
+
+activate SERVICE
+
+SERVICE ->> REPOSITORY: find by building code
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by building code
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : floors
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : floors
+
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: List To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO List
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO List
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
+
 
 @enduml
