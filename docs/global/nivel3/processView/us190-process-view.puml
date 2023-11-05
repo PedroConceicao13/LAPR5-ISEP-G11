@@ -6,33 +6,54 @@ skinparam packageStyle rect
 title Create Floor
 
 
-participant "MDD" as BE <<component>>
+
 participant "Routing" as ROUTING <<component>>
 participant "Controller" as CONTROLLER <<component>>
 participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "Floor" as FLOOR
+participant "DTO" as DTO
 participant "Repository" as REPOSITORY <<component>>
 participant "Persistence" as PERSISTENCE <<component>>
 
 
-?o->> BE: POST
-
-activate BE
-
-BE ->> ROUTING: POST
+?o->> ROUTING: POST
 
 activate ROUTING
 
-ROUTING ->> CONTROLLER: createFloor
+ROUTING ->> CONTROLLER: create floor
 
 activate CONTROLLER
 
-note over CONTROLLER: validate floor
-
-CONTROLLER ->> SERVICE: createFloor
+CONTROLLER ->> SERVICE: create floor
 
 activate SERVICE
 
-note over SERVICE: validate building
+SERVICE ->> REPOSITORY: find by code
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by code
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : building
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : building
+
+deactivate REPOSITORY
+
+SERVICE ->> FLOOR**: create
+
+activate FLOOR
+
+FLOOR ->> FLOOR: validate itself
+
+FLOOR -->> SERVICE: floor
+
+deactivate FLOOR
 
 SERVICE ->> REPOSITORY: save
 
@@ -42,15 +63,25 @@ REPOSITORY ->> PERSISTENCE: save
 
 activate PERSISTENCE
 
-PERSISTENCE -->> REPOSITORY
+PERSISTENCE -->> REPOSITORY : floor
 
 deactivate PERSISTENCE
 
-REPOSITORY -->> SERVICE
+REPOSITORY -->> SERVICE : floor
 
 deactivate REPOSITORY
 
-SERVICE -->> CONTROLLER
+SERVICE ->> MAPPER: To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
 
 deactivate SERVICE
 
@@ -58,14 +89,7 @@ CONTROLLER -->> ROUTING: status: 201/400/503
 
 deactivate CONTROLLER
 
-ROUTING -->> BE: status: 201/400/503
-
-deactivate ROUTING
-
-
-
-?o<<-- BE : status: 201/400/503
-
+?o<<-- ROUTING : status: 201/400/503
 
 
 @enduml
