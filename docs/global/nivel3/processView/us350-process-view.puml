@@ -5,33 +5,74 @@ skinparam packageStyle rect
 
 title Create Robot Type
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
 
-?o->> BE: POST
 
-activate BE
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "Robot Type" as ROBOT_TYPE
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-alt POST data valid
 
-BE ->> DB: persists
+?o->> ROUTING: POST
 
-activate DB
+activate ROUTING
 
-DB -->> BE:
+ROUTING ->> CONTROLLER: create robot type
 
-deactivate DB
+activate CONTROLLER
 
-?o<<-- BE : Response status code - 201
+CONTROLLER ->> SERVICE: create robot type
 
-else POST data invalid
+activate SERVICE
 
-?o<<-- BE : Response status code - 400
+SERVICE ->> ROBOT_TYPE**: create
 
-else DATABASE not available
+activate ROBOT_TYPE
 
-?o<<-- BE : Response status code - 503
+ROBOT_TYPE ->> ROBOT_TYPE: validate itself
 
-end
+ROBOT_TYPE -->> SERVICE: robot type
+
+deactivate ROBOT_TYPE
+
+SERVICE ->> REPOSITORY: save
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: save
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : robot type
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : robot type
+
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 201/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 201/400/503
 
 @enduml
