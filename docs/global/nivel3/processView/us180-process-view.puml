@@ -1,26 +1,71 @@
-@startuml
-'https://plantuml.com/sequence-diagram
+@startuml Process View - Level 3
 
-participant "Back-End" as be <<component>>
-database "Database" as db <<component>>
+autonumber
+skinparam packageStyle rect
 
-title Get buildings with max and min floors
+title List buildings with max and min floors
 
-activate be
-?o->> be : GET buildings with max and min floors
 
-alt buildings exist
-  be ->> db : select buildings
-  activate db
 
-  db -->> be :
-  deactivate db
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "Floor" as FLOOR
+participant "DTO List" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-  ?o<<-- be : Response status code - 200
-else buildings not found
-  ?o<<-- be : Response status code - 404
-else any service unavailable
-  ?o<<-- be : Response status code - 503
-end
+
+?o->> ROUTING: GET
+
+activate ROUTING
+
+ROUTING ->> CONTROLLER: get buildings
+
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: get buildings
+
+activate SERVICE
+
+SERVICE ->> REPOSITORY: find all buildings
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find all buildings
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : buildings
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : buildings
+
+deactivate REPOSITORY
+
+SERVICE ->> SERVICE: filter buildings
+
+SERVICE ->> MAPPER: List To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO List
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO List
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
+
 
 @enduml
