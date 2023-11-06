@@ -2,7 +2,7 @@
 'https://plantuml.com/sequence-diagram
 
 actor " " as User
-participant "System" as Sys
+participant "System (C4)" as Sys
 
 activate Sys
 User -> Sys: Carregar mapa de piso
