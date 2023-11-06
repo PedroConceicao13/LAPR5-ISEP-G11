@@ -5,33 +5,54 @@ skinparam packageStyle rect
 
 title Create Robot
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+participant "<<component>>\nRouting" as Routing
+participant "<<component>>\nController" as Controller
+participant "<<component>>\nService" as Service
+participant "<<component>>\nRepository" as Repository
+participant "<<component>>\nRobotMap" as RobotMap
+participant "<<component>>\nRobotDTO" as RobotDTO
+participant "<<component>>\nRobot" as Robot
+participant "<<component>>\nPersistence" as DB
 
-?o->> BE: POST
-
-activate BE
-
-alt POST data valid
-
-BE ->> DB: persists
-
+?o-> Routing : POST /robots
+note right of Routing : Some validations occur here with Joi
+activate Routing
+Routing -> Controller : create Robot
+activate Controller
+Controller -> Service : create Robot
+activate Service
+alt Robot already exists
+Service -> Repository : find by code
+activate Repository
+Repository -> DB : find by code
 activate DB
-
-DB -->> BE:
-
+DB --> Repository : Robot / null
 deactivate DB
-
-?o<<-- BE : Response status code - 201
-
-else POST data invalid
-
-?o<<-- BE : Response status code - 400
-
-else DATABASE not available
-
-?o<<-- BE : Response status code - 503
-
+Repository --> Service : Robot / null
+deactivate Repository
+Service --> Controller : Robot / null
+Controller --> Routing : send 400 error
+?o<-- Routing : 400 Bad Request
 end
+Service -> Robot** : create
+Robot -> Robot : create
+activate Robot
+Robot -> Robot : validate
+Robot --> Service : Robot
+deactivate Robot
+Service -> Repository : save Robot
+activate Repository
+Repository -> DB : save Robot
+activate DB
+DB --> Repository : Robot
+deactivate DB
+Repository --> Service : Robot
+deactivate Repository
+Service --> Controller : Robot
+deactivate Service
+Controller --> Routing : send 201
+deactivate Controller
+?o<-- Routing : 201 Created
+deactivate Routing
 
 @enduml

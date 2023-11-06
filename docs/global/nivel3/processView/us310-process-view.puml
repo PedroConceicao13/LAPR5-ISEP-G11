@@ -3,35 +3,66 @@
 autonumber
 skinparam packageStyle rect
 
-title Create Floor Room
+title Create floor Room
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+participant "<<component>>\nRouting" as Routing
+participant "<<component>>\nController" as Controller
+participant "<<component>>\nService" as Service
+participant "<<component>>\nRepository" as Repository
+participant "<<component>>\nRoomMap" as RoomMap
+participant "<<component>>\nRoomDTO" as RoomDTO
+participant "<<component>>\nRoom" as Room
+participant "<<component>>\nPersistence" as DB
 
-?o->> BE: POST
-
-activate BE
-
-alt POST data valid
-
-BE ->> DB: persists
-
+?o-> Routing : POST /rooms
+note right of Routing : Some validations occur here with Joi
+activate Routing
+Routing -> Controller : create Room
+activate Controller
+Controller -> Service : create Room
+activate Service
+alt if the floor does not exist
+Service -> Repository : find by floorCode
+activate Repository
+Repository -> DB : find by floorCode
 activate DB
-
-DB -->> BE:
-
+DB --> Repository : floor / null
 deactivate DB
-
-?o<<-- BE : Response status code - 201
-
-else POST data invalid
-
-?o<<-- BE : Response status code - 400
-
-else DATABASE not available
-
-?o<<-- BE : Response status code - 503
-
+Repository --> Service : floor / null
+deactivate Repository
+Service --> Controller : floor / null
+Controller --> Routing : 400 Bad Request
+?o<--Routing : 400 error code
 end
+Service -> Room** : create
+Room -> Room : create
+activate Room
+Room -> Room : validate
+Room --> Service : room
+deactivate Room
+Service -> Repository : save room
+activate Repository
+Repository -> DB : save room
+activate DB
+DB --> Repository : room
+deactivate DB
+Repository --> Service : room
+deactivate Repository
+Service -> RoomMap : to DTO
+activate RoomMap
+RoomMap -> RoomMap : to DTO
+RoomMap --> Service : roomDTO
+deactivate RoomMap
+deactivate Repository
+Service --> Controller : roomDTO
+deactivate Service
+Controller --> Routing : send 201 Created
+deactivate Controller
+?o<--Routing : 201 Created
+deactivate Routing
+
+
+
+
 
 @enduml

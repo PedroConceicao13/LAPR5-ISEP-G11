@@ -5,33 +5,60 @@ skinparam packageStyle rect
 
 title Edit Building
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+participant "<<component>>\nRouting" as Routing
+participant "<<component>>\nController" as Controller
+participant "<<component>>\nService" as Service
+participant "<<component>>\nRepository" as Repository
+participant "<<component>>\nBuildingMap" as BuildingMap
+participant "<<component>>\nBuildingDTO" as BuildingDTO
+participant "<<component>>\nBuilding" as Building
+participant "<<component>>\nPersistence" as DB
 
-?o->> BE: PATCH
-
-activate BE
-
-alt PATCH data valid
-
-BE ->> DB: persists
-
+?o-> Routing : PATCH /buildings
+note right of Routing : Some validations occur here with Joi
+activate Routing
+Routing -> Controller : edit Building
+activate Controller
+Controller -> Service : edit Building
+activate Service
+note right of Service : check if building exists
+Service -> Repository : find Building by code
+activate Repository
+alt Building does not exit
+Repository -> DB : find Building by code
 activate DB
-
-DB -->> BE:
-
+DB --> Repository : Building / null
 deactivate DB
-
-?o<<-- BE : Response status code - 200
-
-else PATCH data invalid
-
-?o<<-- BE : Response status code - 400
-
-else DATABASE not available
-
-?o<<-- BE : Response status code - 503
-
+Repository --> Service : Building / null
+deactivate Repository
+Service --> Controller : fail
+Controller --> Routing : send 400 code
+?o<-- Routing : 400 Bad Request
 end
+Service -> Building : edit
+activate Building
+Building -> Building : validate
+Building --> Service : Building
+deactivate Building
+Service -> Repository : save Building
+activate Repository
+Repository -> DB : save Building
+activate DB
+DB -> DB : save
+DB --> Repository : Building
+deactivate DB
+Repository --> Service : Building
+deactivate Repository
+Service --> BuildingMap : convert to BuildingDTO
+activate BuildingMap
+BuildingMap -> BuildingDTO** : convert
+BuildingMap --> Service : BuildingDTO
+deactivate BuildingMap
+Service --> Controller : BuildingDTO
+deactivate Service
+Controller --> Routing : Success
+deactivate Controller
+?o<-- Routing : 200 edited
+deactivate Routing
 
 @enduml

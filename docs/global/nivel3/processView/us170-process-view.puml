@@ -3,31 +3,53 @@
 autonumber
 skinparam packageStyle rect
 
-title List all Buildings
+title Edit Building
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+participant "<<component>>\nRouting" as Routing
+participant "<<component>>\nController" as Controller
+participant "<<component>>\nService" as Service
+participant "<<component>>\nRepository" as Repository
+participant "<<component>>\nBuildingMap" as BuildingMap
+participant "<<component>>\nBuildingDTO" as BuildingDTO
+participant "<<component>>\nBuilding" as Building
+participant "<<component>>\nPersistence" as DB
 
-?o->> BE: GET
-
-activate BE
-
-alt GET data valid
-
-BE ->> DB: selects all buildings
-
+?o-> Routing : GET /buildings
+note right of Routing : Some validations occur here with Joi
+activate Routing
+Routing -> Controller : get buildings
+activate Controller
+Controller -> Service : get buildings
+activate Service
+Service -> Repository : find all buildings
+alt No buildings found
+activate Repository
+Repository -> DB : find buildings
 activate DB
-
-DB -->> BE:
-
+DB --> Repository : buildings / null
 deactivate DB
-
-?o<<-- BE : Response status code - 200
-
-else DATABASE not available
-
-?o<<-- BE : Response status code - 503
-
+Repository --> Service : buildings / null
+deactivate Repository
+Service --> Controller : buildings / null
+Controller --> Routing : send 400 error code
+?o<-- Routing : 400 error code
 end
+activate Repository
+note right of Service : convert each building to DTO
+Service -> BuildingMap : convert buildings to DTO
+activate BuildingMap
+BuildingMap -> BuildingMap : convert building to DTO
+BuildingMap --> Service : buildings DTO
+deactivate BuildingMap
+Service --> Controller : buildings DTO
+deactivate Service
+Controller --> Routing : send 200 code
+deactivate Controller
+?o<-- Routing : 200 code
+deactivate Routing
+
+
+
+
 
 @enduml
