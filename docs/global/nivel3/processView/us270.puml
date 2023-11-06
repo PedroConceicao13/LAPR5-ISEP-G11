@@ -5,35 +5,107 @@ skinparam packageStyle rect
 
 title Create Lift
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant ":Lift" as LIFT
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-?o->> BE: POST
+?o->> ROUTING: POST
 
-activate BE
+activate ROUTING
 
-alt POST data valid
+ROUTING ->> CONTROLLER: create lift
 
-BE ->> DB: persists
+activate CONTROLLER
 
-activate DB
+CONTROLLER ->> SERVICE: create lift
 
-DB -->> BE:
+activate SERVICE
 
-deactivate DB
+SERVICE ->> REPOSITORY: find by code
 
-?o<<-- BE : Response status code - 201
+activate REPOSITORY
 
-else POST data invalid
+REPOSITORY ->> PERSISTENCE: find by code
 
-?o<<-- BE : Response status code - 400
+activate PERSISTENCE
 
-else DATABASE not available
+PERSISTENCE -->> REPOSITORY : building
 
-?o<<-- BE : Response status code - 503
+deactivate PERSISTENCE
 
-end
+REPOSITORY -->> SERVICE : building
+
+deactivate REPOSITORY
+
+loop for each floor in the lift
+
+    SERVICE ->> REPOSITORY: find by domain id
+
+    activate REPOSITORY
+
+    REPOSITORY ->> PERSISTENCE: find by domain id
+
+    activate PERSISTENCE
+
+    PERSISTENCE -->> REPOSITORY : floor
+
+    deactivate PERSISTENCE
+
+    REPOSITORY -->> SERVICE : floor
+
+    deactivate REPOSITORY
+
+end loop
+
+SERVICE ->> LIFT**: create
+
+activate LIFT
+
+LIFT ->> LIFT: validate itself
+
+LIFT -->> SERVICE: lift
+
+deactivate LIFT
+
+SERVICE ->> REPOSITORY: save
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: save
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : lift
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : lift
+
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 201/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 201/400/503
 
 @enduml
-
-
