@@ -5,33 +5,89 @@ skinparam packageStyle rect
 
 title Edit Lift
 
-participant "Back-End" as BE <<component>>
-database "DataBase" as DB <<component>>
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant ":Lift" as LIFT
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-?o->> BE: PATCH
+?o->> ROUTING: PATCH
 
-activate BE
+activate ROUTING
 
-alt PATCH data valid
+ROUTING ->> CONTROLLER: edit lift
 
-BE ->> DB: persists edited lift
+activate CONTROLLER
 
-activate DB
+CONTROLLER ->> SERVICE: edit lift
 
-DB -->> BE:
+activate SERVICE
 
-deactivate DB
+SERVICE ->> REPOSITORY: find by domain id
 
-?o<<-- BE : Response status code - 200
+activate REPOSITORY
 
-else PATCH data invalid
+REPOSITORY ->> PERSISTENCE: find by domain id
 
-?o<<-- BE : Response status code - 400
+activate PERSISTENCE
 
-else DATABASE not available
+PERSISTENCE -->> REPOSITORY : lift
 
-?o<<-- BE : Response status code - 503
+deactivate PERSISTENCE
 
-end
+REPOSITORY -->> SERVICE : lift
+
+deactivate REPOSITORY
+
+SERVICE ->> LIFT**: edit
+
+activate LIFT
+
+LIFT ->> LIFT: validate itself
+
+LIFT -->> SERVICE: lift
+
+deactivate LIFT
+
+SERVICE ->> REPOSITORY: save
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: save
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : lift
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : lift
+
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
 
 @enduml
+
+
