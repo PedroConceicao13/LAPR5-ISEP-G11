@@ -1,25 +1,86 @@
-@startuml
-'https://plantuml.com/sequence-diagram
+@startuml Process View - Level 3
 
-title List building floors with passage to other building
-participant "Back-End" as be <<component>>
-database "Database" as db <<component>>
+autonumber
+skinparam packageStyle rect
 
-activate be
-?o->> be : GET building floors with passage to other building
+title List Floors With Passages
 
-alt building floors with passage to other building exist
-  be ->> db : select building floors with passage to other building
-  activate db
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-  db -->> be :
-  deactivate db
+?o->> ROUTING: GET
 
-  ?o<<-- be : Response status code - 200
-else invalid building floors
-  ?o<<-- be : Response status code - 404
-else any service unavailable
-  ?o<<-- be : Response status code - 503
-end
+activate ROUTING
+
+ROUTING ->> CONTROLLER: get floors with passages
+
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: get floors with passages
+
+activate SERVICE
+
+SERVICE ->> SERVICE: get all passages
+
+loop for each passage in list all passages
+
+    SERVICE ->> REPOSITORY: find by domain id
+
+    activate REPOSITORY
+
+    REPOSITORY ->> PERSISTENCE: find by domain id
+
+    activate PERSISTENCE
+
+    PERSISTENCE -->> REPOSITORY : floorA
+
+    deactivate PERSISTENCE
+
+    REPOSITORY -->> SERVICE : floorA
+
+    deactivate REPOSITORY
+
+    SERVICE ->> REPOSITORY: find by domain id
+
+    activate REPOSITORY
+
+    REPOSITORY ->> PERSISTENCE: find by domain id
+
+    activate PERSISTENCE
+
+    PERSISTENCE -->> REPOSITORY : floorB
+
+    deactivate PERSISTENCE
+
+    REPOSITORY -->> SERVICE : floorB
+
+    deactivate REPOSITORY
+
+    SERVICE ->> MAPPER: To DTO
+
+    activate MAPPER
+
+    MAPPER ->> DTO**: create
+
+    MAPPER -->> SERVICE : DTO
+
+    deactivate MAPPER
+
+end loop
+
+SERVICE -->> CONTROLLER : DTO
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
 
 @enduml
