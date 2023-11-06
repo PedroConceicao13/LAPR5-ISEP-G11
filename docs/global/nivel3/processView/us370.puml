@@ -1,24 +1,91 @@
-@startuml
-'https://plantuml.com/sequence-diagram
+@startuml Process View - Level 3
 
-title Disabled Robot
+autonumber
+skinparam packageStyle rect
 
-participant "Back-End" as be <<component>>
-database "Database" as db <<component>>
+title Disable Robot
 
-activate be
-?o->> be : PATCH
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant ":Robot" as ROBOT
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
 
-alt PATCH data valid
-  be ->> db : persist disabled robot
-  activate db
-  deactivate db
+?o->> ROUTING: PATCH
 
-  ?o<<-- be : Response status code - 200
-else PATCH data invalid
-  ?o<<-- be : Response status code - 400
-else any service unavailable
-  ?o<<-- be : Response status code - 503
-end
+activate ROUTING
+
+ROUTING ->> CONTROLLER: disable robot
+
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: disable robot
+
+activate SERVICE
+
+SERVICE ->> REPOSITORY: find by code
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by code
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : robot
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : robot
+
+deactivate REPOSITORY
+
+SERVICE ->> ROBOT**: disable
+
+activate ROBOT
+
+ROBOT ->> ROBOT: validate itself
+
+ROBOT -->> SERVICE: robot
+
+deactivate ROBOT
+
+SERVICE ->> REPOSITORY: save
+
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: save
+
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : robot
+
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : robot
+
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: To DTO
+
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
+
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
 
 @enduml
