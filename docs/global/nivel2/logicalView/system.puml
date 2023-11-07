@@ -3,34 +3,29 @@
 
 
 component RobDroneGo <<component>> <<system (C4)>> {
-  port " " as apiPort
   port " " as uiPort
 
-  component Planning <<component>> <<container (C4)>> {
-    port " " as plPort
+  component Planing <<component>> <<container (C4)>> {
     portout " " as plTmPort
     portout " " as plDmPort
   }
 
-  component MDD <<component>> <<container (C4)>> {
+  component DM <<component>> <<container (C4)>> {
     port " " as dmVisPort
     port " " as dmPlPort
   }
 
-  component MDT <<component>> <<container (C4)>> {
+  component TM <<component>> <<container (C4)>> {
     port " " as tmVisPort
     port " " as tmPlPort
   }
 
-  component Visualisation(UI) <<component>> <<container (C4)>> {
+  component Visualisation <<component>> <<container (C4)>> {
     port " " as visPort
     portout " " as visDmPort
     portout " " as visTmPort
   }
 }
-
-apiPort -u- API_RDG
-apiPort -d- plPort
 
 uiPort -u- "UI System Admin"
 uiPort -u- "UI Fleet Manager"
@@ -38,10 +33,10 @@ uiPort -u- "UI Campus Manager"
 uiPort -u- "UI User"
 uiPort -d- visPort
 
-visDmPort -d(0- dmVisPort : **MDD API**
-plDmPort -d(0- dmPlPort : **MDD API**
+visDmPort -d(0- dmVisPort : **DM API**
+plDmPort -d(0- dmPlPort : **DM API**
 
-visTmPort --d(0--- tmVisPort : **MDT API**
-plTmPort --d0)--- tmPlPort : **MDT API**
+visTmPort --d(0--- tmVisPort : **TM API**
+plTmPort --d0)--- tmPlPort : **TM API**
 
 @enduml
