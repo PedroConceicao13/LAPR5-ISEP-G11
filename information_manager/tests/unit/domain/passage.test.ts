@@ -1,8 +1,7 @@
-import 'reflect-metadata';
+import "reflect-metadata";
 // @ts-ignore
-import assert from 'assert';
-import {Passage} from '../../../src/domain/passage/passage';
-import {UniqueEntityID} from '../../../src/core/domain/UniqueEntityID';
+import assert from "assert";
+import { Passage } from "../../../src/domain/passage/passage";
 
 
 describe('Passage', () => {

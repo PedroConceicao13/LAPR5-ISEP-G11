@@ -114,22 +114,6 @@ describe("PassageService", function() {
         const id = new UniqueEntityID("123");
         const id2 = new UniqueEntityID("1234");
 
-        const floor = Floor.create({
-            floorNumber: 3,
-            length: 50,
-            width: 50,
-            buildingCode: "EDB",
-            description: "description"
-          }, id).getValue();
-
-        const floor2 = Floor.create({
-            floorNumber: 3,
-            length: 50,
-            width: 50,
-            buildingCode: "EDG",
-            description: "description"
-          }, id2).getValue();
-
         const passageDTO = {
             floorAId: id.toString(),
             floorBId: id2.toString()
@@ -297,14 +281,6 @@ describe("PassageService", function() {
             floorBId: id2.toString()
         }
 
-        const buildingA = Building.create({
-            buildingCode: "EDB",
-            name: "Edificio B",
-            maxLength: 100,
-            maxWidth: 100,
-            description: "description"
-        }, id).getValue();
-
         const buildingB = Building.create({
             buildingCode: "EDG",
             name: "Edificio G",
@@ -359,14 +335,6 @@ describe("PassageService", function() {
             maxWidth: 100,
             description: "description"
         }, id).getValue();
-
-        const buildingB = Building.create({
-            buildingCode: "EDG",
-            name: "Edificio G",
-            maxLength: 100,
-            maxWidth: 100,
-            description: "description"
-        }, id2).getValue();
 
         const passage = Passage.create(passageDTO, id).getValue();
 
@@ -438,8 +406,6 @@ describe("PassageService", function() {
     });
 
     it('should return a result fail when an error occurs', async function() {
-        const id = new UniqueEntityID("123");
-        const id2 = new UniqueEntityID("1234");
         const error = new Error("error");
 
         when(BuildingRepo.findByCode("EDB")).thenReject(error);

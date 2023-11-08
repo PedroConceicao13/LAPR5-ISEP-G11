@@ -1,9 +1,7 @@
-import { expect } from "chai";
+import chai from "chai";
 import { NextFunction, Request, Response } from "express";
 import sinon from "sinon";
-import { instance, mock, when } from "ts-mockito";
 import sinonChai from "sinon-chai";
-import chai from "chai";
 import IPassageService from "../../src/services/IServices/IPassageService";
 import PassageController from "../../src/controllers/passageController";
 import IPassageRepo from "../../src/services/IRepos/IPassageRepo";
@@ -107,14 +105,6 @@ describe("Passage Integration", function() {
     };
 
     let next: Partial<NextFunction> = {};
-
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }, id).getValue();
 
     const floor2 = Floor.create({
       floorNumber: 3,
@@ -278,11 +268,6 @@ describe("Passage Integration", function() {
       buildingCode: "EDG",
       description: "description"
     }, id2).getValue();
-
-    const passage = Passage.create({
-      floorAId: id.toString(),
-      floorBId: id2.toString()
-    }, id).getValue();
 
     (passageRepo.findById as sinon.SinonStub).withArgs(id.toString()).resolves(null);
     (floorRepo.findByDomainId as sinon.SinonStub).withArgs(id.toString()).resolves(floor);

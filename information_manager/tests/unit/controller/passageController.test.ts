@@ -1,10 +1,7 @@
-import { expect } from "chai";
-import { NextFunction, Request, Response } from "express";
+import chai, { expect } from "chai";
+import { Request, Response } from "express";
 import sinon from "sinon";
-import { instance, mock, when } from "ts-mockito";
 import sinonChai from "sinon-chai";
-import chai from "chai";
-import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
 import { Result } from "../../../src/core/logic/Result";
 import { Passage } from "../../../src/domain/passage/passage";
 import PassageService from "../../../src/services/passageService";
@@ -115,8 +112,6 @@ describe("PassageController", function() {
       floorAId: "212323",
       floorBId: "2123235"
     };
-
-    const passage = Passage.create(passageDTO).getValue();
 
     (passageService.createPassage as sinon.SinonStub).rejects(new Error("Error"));
 
@@ -230,8 +225,6 @@ describe("PassageController", function() {
       floorBId: "2123235"
     };
 
-    const passage = Passage.create(passageDTO).getValue();
-
     (passageService.editPassage as sinon.SinonStub).rejects(new Error("Error"));
 
     try {
@@ -288,11 +281,6 @@ describe("PassageController", function() {
       status: sinon.stub().returnsThis(),
       send: sinon.stub()
     };
-
-    const passageDTO: IPassageDTO[] = [{
-      floorAId: "212323",
-      floorBId: "2123235"
-    }];
 
     (passageService.listPassagesBetweenBuildings as sinon.SinonStub).rejects(new Error("Error"));
 
@@ -380,11 +368,6 @@ describe("PassageController", function() {
       status: sinon.stub().returnsThis(),
       send: sinon.stub()
     };
-
-    const passageDTO: IPassageDTO[] = [{
-      floorAId: "212323",
-      floorBId: "2123235"
-    }];
 
     (passageService.listFloorsWithPassages as sinon.SinonStub).rejects(new Error("Error"));
 
