@@ -123,17 +123,7 @@ describe("BuildingController", function() {
       json: sinon.stub(),
       status: sinon.stub().returnsThis(),
       send: sinon.stub()
-    }
-
-    const buildingDTO: IBuildingDTO = {
-      buildingCode: "B123",
-      name: "Building",
-      maxLength: 50,
-      maxWidth: 50,
-      description: "description"
     };
-
-    const building = Building.create(buildingDTO).getValue();
 
     (buildingService.createBuilding as sinon.SinonStub).rejects(new Error("Error"));
 
@@ -203,17 +193,7 @@ describe("BuildingController", function() {
       json: sinon.stub(),
       status: sinon.stub().returnsThis(),
       send: sinon.stub()
-    }
-
-    const buildingDTO: IBuildingDTO = {
-      buildingCode: "B123",
-      name: "Building",
-      maxLength: 50,
-      maxWidth: 50,
-      description: "description"
     };
-
-    const building = Building.create(buildingDTO).getValue();
 
     (buildingService.getBuildings as sinon.SinonStub).rejects(new Error("Error"));
 
@@ -373,17 +353,7 @@ describe("BuildingController", function() {
         json: sinon.stub(),
         status: sinon.stub().returnsThis(),
         send: sinon.stub()
-      }
-
-      const buildingDTO: IBuildingDTO = {
-        buildingCode: "B123",
-        name: "Building 123",
-        maxLength: 50,
-        maxWidth: 50,
-        description: "description"
       };
-
-      const building = Building.create(buildingDTO).getValue();
 
       (buildingService.editBuilding as sinon.SinonStub).rejects(new Error("Error"));
 
@@ -500,28 +470,7 @@ describe("BuildingController", function() {
             json: sinon.stub(),
             status: sinon.stub().returnsThis(),
             send: sinon.stub()
-          }
-
-          const buildingDTOs: IBuildingDTO[] = [
-            {
-              buildingCode: "B123",
-              name: "Building 123",
-              maxLength: 50,
-              maxWidth: 50,
-              description: "description"
-
-            },
-            {
-              buildingCode: "B456",
-              name: "Building 456",
-              maxLength: 50,
-              maxWidth: 50,
-              description: "description"
-
-            }
-          ];
-
-          const buildings = buildingDTOs.map(dto => Building.create(dto).getValue());
+          };
 
           (buildingService.listBuildingsWithMinAndMaxFloors as sinon.SinonStub).rejects(new Error("Error"));
 

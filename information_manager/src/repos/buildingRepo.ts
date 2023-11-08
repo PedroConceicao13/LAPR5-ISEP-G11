@@ -9,21 +9,13 @@ import { IBuildingPersistence } from "../dataschema/IBuildingPersistence";
 
 @Service()
 export default class BuildingRepo implements IBuildingRepo {
-  private models: any;
-
   constructor(
-    @Inject('buildingSchema') private buildingSchema: Model<IBuildingPersistence & Document>,
+    @Inject("buildingSchema") private buildingSchema: Model<IBuildingPersistence & Document>
   ) {
   }
 
-  private createBaseQuery(): any {
-    return {
-      where: {},
-    }
-  }
-
   public async exists(building: Building): Promise<boolean> {
-    const query = {domainId: building.id.toString()};
+    const query = { domainId: building.id.toString() };
     const buildingDocument = await this.buildingSchema.findOne(query as FilterQuery<IBuildingPersistence & Document>);
 
     return !!buildingDocument === true;
@@ -31,7 +23,7 @@ export default class BuildingRepo implements IBuildingRepo {
   }
 
   public async save(building: Building): Promise<Building> {
-    const query = {domainId: building.id.toString()};
+    const query = { domainId: building.id.toString() };
 
     const buildingDocument = await this.buildingSchema.findOne(query);
 
@@ -39,7 +31,7 @@ export default class BuildingRepo implements IBuildingRepo {
       if (buildingDocument === null) {
         const rawBuilding: any = BuildingMap.toPersistence(building);
 
-        console.log(rawBuilding)
+        console.log(rawBuilding);
 
         const buildingCreated = await this.buildingSchema.create(rawBuilding);
 
@@ -60,7 +52,7 @@ export default class BuildingRepo implements IBuildingRepo {
   }
 
   public async findByDomainId(buildingId: string): Promise<Building> {
-    const query = {domainId: buildingId};
+    const query = { domainId: buildingId };
     const buildingRecord = await this.buildingSchema.findOne(query as FilterQuery<IBuildingPersistence & Document>);
 
     if (buildingRecord === null) {
@@ -83,7 +75,7 @@ export default class BuildingRepo implements IBuildingRepo {
   }
 
   public async findByCode(buildingCode: string): Promise<Building> {
-    const query = {buildingCode: buildingCode};
+    const query = { buildingCode: buildingCode };
     const buildingRecord = await this.buildingSchema.findOne(query as FilterQuery<IBuildingPersistence & Document>);
     if (buildingRecord === null) {
       return null;

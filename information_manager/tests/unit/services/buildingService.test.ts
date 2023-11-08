@@ -6,8 +6,6 @@ import IBuildingService from "../../../src/services/IServices/IBuildingService";
 import BuildingService from "../../../src/services/buildingService";
 import { expect } from "chai";
 import { Floor } from "../../../src/domain/floor";
-import { Result } from "../../../src/core/logic/Result";
-import { once } from "lodash";
 
 
 describe("BuildingService", function() {
@@ -244,22 +242,6 @@ describe("BuildingService", function() {
   it("should return an error when there are no buildings with floor count within the specified range", async function() {
     const minFloors = 1;
     const maxFloors = 3;
-    const buildings = [
-      Building.create({
-        buildingCode: "EDB",
-        name: "Building B",
-        maxLength: 100,
-        maxWidth: 100,
-        description: "description"
-      }).getValue(),
-      Building.create({
-        buildingCode: "EDC",
-        name: "Building C",
-        maxLength: 100,
-        maxWidth: 100,
-        description: "description"
-      }).getValue()
-    ];
     const floors = [
       Floor.create({
         floorNumber: 1,
@@ -314,7 +296,6 @@ describe("BuildingService", function() {
         description: "description"
       }).getValue()
     ];
-    const floors = [];
 
     when(BuildingRepo.findAll()).thenReturn(Promise.resolve(buildings));
     when(FloorRepo.findAll()).thenReturn(null);
@@ -330,45 +311,6 @@ describe("BuildingService", function() {
   it("should handle the errors during list buildings with min and max floors", async function() {
     const minFloors = 1;
     const maxFloors = 3;
-    const buildings = [
-      Building.create({
-        buildingCode: "EDB",
-        name: "Building B",
-        maxLength: 100,
-        maxWidth: 100,
-        description: "description"
-      }).getValue(),
-      Building.create({
-        buildingCode: "EDC",
-        name: "Building C",
-        maxLength: 100,
-        maxWidth: 100,
-        description: "description"
-      }).getValue()
-    ];
-    const floors = [
-      Floor.create({
-        floorNumber: 1,
-        length: 50,
-        width: 50,
-        buildingCode: "123",
-        description: "description"
-      }).getValue(),
-      Floor.create({
-        floorNumber: 2,
-        length: 50,
-        width: 50,
-        buildingCode: "123",
-        description: "description"
-      }).getValue(),
-      Floor.create({
-        floorNumber: 3,
-        length: 50,
-        width: 50,
-        buildingCode: "123",
-        description: "description"
-      }).getValue()
-    ];
 
     when(BuildingRepo.findAll()).thenThrow(new Error("Error"));
     when(FloorRepo.findAll()).thenThrow(new Error("Error"));
@@ -376,7 +318,7 @@ describe("BuildingService", function() {
     try {
       await buildingService.listBuildingsWithMinAndMaxFloors(minFloors, maxFloors);
     } catch (e) {
-      expect(e.message).to.equal('Error');
+      expect(e.message).to.equal("Error");
     }
   });
 });

@@ -144,14 +144,6 @@ describe("FloorService", function() {
 
     building.buildingCode = buildingCode;
 
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
-
     when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(building));
     when(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).thenReturn(Promise.resolve(null));
 
@@ -184,14 +176,6 @@ describe("FloorService", function() {
 
     building.buildingCode = buildingCode;
 
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
-
     when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(building));
     when(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).thenReturn(Promise.resolve(null));
 
@@ -223,14 +207,6 @@ describe("FloorService", function() {
     }).getValue();
 
     building.buildingCode = buildingCode;
-
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
 
     when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(building));
     when(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).thenReturn(Promise.resolve(null));
@@ -287,7 +263,6 @@ describe("FloorService", function() {
   });
 
   it("should return a failure result when the floor does not exist", async function() {
-    const buildingCode = "EDB";
     const floorDTO = {
       floorNumber: 1,
       length: 50,
@@ -492,7 +467,7 @@ describe("FloorService", function() {
     when(BuildingRepo.findByCode("EDB")).thenThrow(new Error("Test error"));
 
     try {
-      const result = await floorService.createFloor(floorDTO);
+      await floorService.createFloor(floorDTO);
     } catch (e) {
       expect(e.message).to.equal('Test error');
     }
@@ -511,7 +486,7 @@ describe("FloorService", function() {
     when(FloorRepo.findByDomainId("1234567890")).thenThrow(new Error("Test error"));
 
     try {
-      const result = await floorService.editFloor(floorDTO, "1234567890");
+      await floorService.editFloor(floorDTO, "1234567890");
     } catch (e) {
       expect(e.message).to.equal('Test error');
     }
@@ -522,7 +497,7 @@ describe("FloorService", function() {
     when(FloorRepo.findByBuildingCode("EDB")).thenThrow(new Error("Test error"));
 
     try {
-      const result = await floorService.listFloorsOfABuilding("EDB");
+      await floorService.listFloorsOfABuilding("EDB");
     } catch (e) {
       expect(e.message).to.equal('Test error');
     }

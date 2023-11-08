@@ -68,14 +68,6 @@ describe("Floor Integration Test", function() {
 
     building.buildingCode = buildingCode;
 
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
-
     (buildingRepo.findByCode as sinon.SinonStub).withArgs(floorDTO.buildingCode).resolves(Result.ok<Building>(building));
     (floorRepo.findByBuildingCodeAndFloorNumber as sinon.SinonStub).resolves(null);
 
@@ -115,14 +107,6 @@ describe("Floor Integration Test", function() {
       buildingCode: "invalid",
       description: "description"
     };
-
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
 
     (buildingRepo.findByCode as sinon.SinonStub).withArgs(floorDTO.buildingCode).resolves(null);
     (floorRepo.findByBuildingCodeAndFloorNumber as sinon.SinonStub).resolves(null);
@@ -306,14 +290,6 @@ describe("Floor Integration Test", function() {
       send: sinon.stub()
     };
 
-    const floorDTO = {
-      floorNumber: 1,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    };
-
     (floorRepo.findByDomainId as sinon.SinonStub).withArgs('123').resolves(null);
 
     // Act
@@ -489,14 +465,6 @@ describe("Floor Integration Test", function() {
     }).getValue();
 
     building.buildingCode = buildingCode;
-
-    const floor = Floor.create({
-      floorNumber: 3,
-      length: 50,
-      width: 50,
-      buildingCode: "EDB",
-      description: "description"
-    }).getValue();
 
     (buildingRepo.findByCode as sinon.SinonStub).withArgs(floorDTO.buildingCode).throwsException("Error");
     (floorRepo.findByBuildingCodeAndFloorNumber as sinon.SinonStub).throwsException("Error");
