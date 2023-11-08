@@ -14,7 +14,7 @@ import LiftController from "../../src/controllers/liftController";
 import {Floor} from "../../src/domain/floor";
 import IFloorDTO from "../../src/dto/IFloorDTO";
 import LiftDTO from "../../src/dto/ILiftDTO";
-import {Building} from "../../src/domain/building";
+import {Building} from "../../src/domain/building/building";
 import IBuildingDTO from "../../src/dto/IBuildingDTO";
 import {Lift} from "../../src/domain/lift";
 

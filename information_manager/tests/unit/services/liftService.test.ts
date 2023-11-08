@@ -4,7 +4,7 @@ import ILiftRepo from "../../../src/services/IRepos/ILiftRepo";
 import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
 import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import {anything, instance, mock, when} from "ts-mockito";
-import {Building} from "../../../src/domain/building";
+import {Building} from "../../../src/domain/building/building";
 import {Floor} from "../../../src/domain/floor";
 import LiftDTO from "../../../src/dto/ILiftDTO";
 import assert from "assert";

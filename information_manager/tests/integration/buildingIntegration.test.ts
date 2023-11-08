@@ -9,7 +9,7 @@ import BuildingService from "../../src/services/buildingService";
 import IBuildingDTO from "../../src/dto/IBuildingDTO";
 import { Result } from "../../src/core/logic/Result";
 import { Request, Response } from "express";
-import { Building } from "../../src/domain/building";
+import { Building } from "../../src/domain/building/building";
 import { expect } from "chai";
 
 

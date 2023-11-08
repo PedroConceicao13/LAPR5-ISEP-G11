@@ -6,7 +6,7 @@ import sinon from "sinon";
 import chai from "chai";
 import { Request, Response } from "express";
 import IBuildingDTO from "../../../src/dto/IBuildingDTO";
-import { Building } from "../../../src/domain/building";
+import { Building } from "../../../src/domain/building/building";
 import { Result } from "../../../src/core/logic/Result";
 import { expect } from "chai";
 

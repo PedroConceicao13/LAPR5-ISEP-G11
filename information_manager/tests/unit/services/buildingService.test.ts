@@ -1,5 +1,5 @@
 import { anything, instance, mock, verify, when } from "ts-mockito";
-import { Building } from "../../../src/domain/building";
+import { Building } from "../../../src/domain/building/building";
 import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
 import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import IBuildingService from "../../../src/services/IServices/IBuildingService";

@@ -4,7 +4,7 @@ import { Document, Model } from 'mongoose';
 import { IBuildingPersistence } from '../dataschema/IBuildingPersistence';
 
 import IBuildingDTO from "../dto/IBuildingDTO";
-import { Building } from "../domain/building";
+import { Building } from "../domain/building/building";
 
 import { UniqueEntityID} from "../core/domain/UniqueEntityID";
 

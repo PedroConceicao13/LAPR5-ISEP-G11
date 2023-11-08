@@ -4,7 +4,7 @@ import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
 import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import IFloorService from "../../../src/services/IServices/IFloorService";
 import FloorService from "../../../src/services/floorService";
-import { Building } from "../../../src/domain/building";
+import { Building } from "../../../src/domain/building/building";
 import { Floor } from "../../../src/domain/floor";
 
 

@@ -1,9 +1,7 @@
-import 'reflect-metadata';
+import "reflect-metadata";
 // @ts-ignore
-import assert from 'assert';
-import {Building} from '../../../src/domain/building';
-import {UniqueEntityID} from '../../../src/core/domain/UniqueEntityID';
-import { BuildingId } from "../../../src/domain/buildingId";
+import assert from "assert";
+import { Building } from "../../../src/domain/building/building";
 
 describe('Building', () => {
 
@@ -132,19 +130,6 @@ describe('Building', () => {
         const building = Building.create(buildingDTO);
         assert(building.getValue().id !== undefined);
     });
-
-  it('should return buildingId of building', async () => {
-    const buildingDTO = {
-      buildingCode: 'B123',
-      name: 'Building 1',
-      maxLength: 20,
-      maxWidth: 30,
-      description: 'description',
-    };
-
-    const building = Building.create(buildingDTO);
-    assert(building.getValue().buildingId !== undefined);
-  });
 
     it ('should return buildingCode of building', async () => {
         const buildingDTO = {

@@ -1,6 +1,6 @@
 import { IFloorPersistence } from "../../dataschema/IFloorPersistence";
 import mongoose from "mongoose";
-import { Building } from "../../domain/building";
+import { Building } from "../../domain/building/building";
 import buildingSchema from "./buildingSchema";
 
 const FloorSchema = new mongoose.Schema(

@@ -1,12 +1,11 @@
-import {Inject, Service} from 'typedi';
+import { Inject, Service } from "typedi";
 
-import IBuildingRepo from '../services/IRepos/IBuildingRepo';
-import {Building} from '../domain/building';
-import {BuildingId} from '../domain/buildingId';
-import {BuildingMap} from '../mappers/BuildingMap';
+import IBuildingRepo from "../services/IRepos/IBuildingRepo";
+import { Building } from "../domain/building/building";
+import { BuildingMap } from "../mappers/BuildingMap";
 
-import {Document, FilterQuery, Model} from 'mongoose';
-import {IBuildingPersistence} from '../dataschema/IBuildingPersistence';
+import { Document, FilterQuery, Model } from "mongoose";
+import { IBuildingPersistence } from "../dataschema/IBuildingPersistence";
 
 @Service()
 export default class BuildingRepo implements IBuildingRepo {
@@ -24,9 +23,7 @@ export default class BuildingRepo implements IBuildingRepo {
   }
 
   public async exists(building: Building): Promise<boolean> {
-    const idX = building.id instanceof BuildingId ? (<BuildingId>building.id).toValue() : building.id;
-
-    const query = {domainId: idX};
+    const query = {domainId: building.id.toString()};
     const buildingDocument = await this.buildingSchema.findOne(query as FilterQuery<IBuildingPersistence & Document>);
 
     return !!buildingDocument === true;
@@ -62,7 +59,7 @@ export default class BuildingRepo implements IBuildingRepo {
     }
   }
 
-  public async findByDomainId(buildingId: BuildingId | string): Promise<Building> {
+  public async findByDomainId(buildingId: string): Promise<Building> {
     const query = {domainId: buildingId};
     const buildingRecord = await this.buildingSchema.findOne(query as FilterQuery<IBuildingPersistence & Document>);
 
