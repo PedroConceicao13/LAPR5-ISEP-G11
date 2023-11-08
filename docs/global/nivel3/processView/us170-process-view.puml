@@ -3,7 +3,7 @@
 autonumber
 skinparam packageStyle rect
 
-title Edit Building
+title List Buildings
 
 participant "<<component>>\nRouting" as Routing
 participant "<<component>>\nController" as Controller
