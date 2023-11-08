@@ -1,4 +1,4 @@
-import {Passage} from "../../domain/passage";
+import {Passage} from "../../domain/passage/passage";
 import {Repo} from "../../core/infra/Repo";
 
 export default interface IPassageRepo extends Repo<Passage> {

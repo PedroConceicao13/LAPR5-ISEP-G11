@@ -1,4 +1,4 @@
-import {Passage} from "../domain/passage";
+import {Passage} from "../domain/passage/passage";
 import {Mapper} from "../core/infra/Mapper";
 import PassageDTO from "../dto/IPassageDTO";
 import {Document, Model} from "mongoose";

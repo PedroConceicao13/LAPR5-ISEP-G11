@@ -15,7 +15,7 @@ import FloorRepo from "../../src/repos/floorRepo";
 import BuildingRepo from "../../src/repos/buildingRepo";
 import { UniqueEntityID } from "../../src/core/domain/UniqueEntityID";
 import { Floor } from "../../src/domain/floor";
-import { Passage } from "../../src/domain/passage";
+import { Passage } from "../../src/domain/passage/passage";
 
 
 chai.use(sinonChai);

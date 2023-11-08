@@ -2,8 +2,8 @@ import IPassageRepo from "../services/IRepos/IPassageRepo";
 import {Inject, Service} from "typedi";
 import {Document, FilterQuery, Model} from "mongoose";
 import {IPassagePersistence} from "../dataschema/IPassagePersistence";
-import {Passage} from "../domain/passage";
-import {PassageId} from "../domain/passageId";
+import {Passage} from "../domain/passage/passage";
+import {PassageId} from "../domain/passage/passageId";
 import {PassageMap} from "../mappers/PassageMap";
 
 @Service()

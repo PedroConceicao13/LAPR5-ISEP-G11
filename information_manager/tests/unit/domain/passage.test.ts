@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 // @ts-ignore
 import assert from 'assert';
-import {Passage} from '../../../src/domain/passage';
+import {Passage} from '../../../src/domain/passage/passage';
 import {UniqueEntityID} from '../../../src/core/domain/UniqueEntityID';
 
 

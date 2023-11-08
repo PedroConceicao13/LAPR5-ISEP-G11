@@ -6,8 +6,8 @@ import IPassageRepo from "../../../src/services/IRepos/IPassageRepo";
 import IPassageService from "../../../src/services/passageService";
 import IBuildingRepo from "../../../src/services/IRepos/IBuildingRepo";
 import { Floor } from "../../../src/domain/floor";
-import { Passage } from "../../../src/domain/passage";
-import { Building } from "../../../src/domain/building";
+import { Passage } from "../../../src/domain/passage/passage";
+import { Building } from "../../../src/domain/building/building";
 
 
 

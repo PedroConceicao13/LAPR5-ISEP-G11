@@ -5,7 +5,7 @@ import IFloorRepo from "./IRepos/IFloorRepo";
 import IPassageRepo from "./IRepos/IPassageRepo";
 import PassageDTO from "../dto/IPassageDTO";
 import {Result} from "../core/logic/Result";
-import {Passage} from "../domain/passage";
+import {Passage} from "../domain/passage/passage";
 import {PassageMap} from "../mappers/PassageMap";
 import FloorDTO from "../dto/IFloorDTO";
 import IFloorDTO from "../dto/IFloorDTO";

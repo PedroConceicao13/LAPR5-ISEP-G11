@@ -6,7 +6,7 @@ import sinonChai from "sinon-chai";
 import chai from "chai";
 import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
 import { Result } from "../../../src/core/logic/Result";
-import { Passage } from "../../../src/domain/passage";
+import { Passage } from "../../../src/domain/passage/passage";
 import PassageService from "../../../src/services/passageService";
 import IPassageService from "../../../src/services/IServices/IPassageService";
 import PassageController from "../../../src/controllers/passageController";
