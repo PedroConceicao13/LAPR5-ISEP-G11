@@ -1,0 +1,18 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+node server
+
+node server2
+
+node "System Admin Client" as adm
+node "client view1"
+node "client view1"
+node "client view1"
+
+server <--> server2
+server --> adm
+
+
+
+@enduml

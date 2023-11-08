@@ -1,0 +1,49 @@
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  template: `
+    <div id="wave"></div>
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <img src="assets/pngimg.com - robot_PNG82.png" alt="ROBOT" class="robot_style">
+    </div>
+
+    <form>
+      <h2>RobDroneGo</h2>
+      <h3>Login Here</h3>
+
+      <label for="username">Username</label>
+      <input type="text" placeholder="Email or Phone" id="username">
+
+
+      <label for="password">Password</label>
+      <input type="password" placeholder="Password" id="password">
+      <button (click)="onclick()">Log In</button>
+      <div class="social">
+
+        <div class="go"><i class="fab fa-google"></i>Google</div>
+        <div class="fb"><i class="fab fa-facebook"></i>Facebook</div>
+      </div>
+    </form>
+  `,
+  styleUrls: ['./login.component.css']
+})
+
+export class LoginComponent {
+  constructor() { }
+
+  onclick() {
+    if (document.getElementsByTagName("input")[0].value == "admin" && document.getElementsByTagName("input")[1].value == "admin"){
+      alert("Login Successful");
+      window.location.href = "http://localhost:4200/home";
+    } else {
+      alert("Login Failed");
+    }
+  }
+}
