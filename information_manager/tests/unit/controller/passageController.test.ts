@@ -108,11 +108,6 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO = {
-      floorAId: "212323",
-      floorBId: "2123235"
-    };
-
     (passageService.createPassage as sinon.SinonStub).rejects(new Error("Error"));
 
     try {
@@ -218,11 +213,6 @@ describe("PassageController", function() {
       json: sinon.stub(),
       status: sinon.stub().returnsThis(),
       send: sinon.stub()
-    };
-
-    const passageDTO: IPassageDTO = {
-      floorAId: "212323",
-      floorBId: "2123235"
     };
 
     (passageService.editPassage as sinon.SinonStub).rejects(new Error("Error"));
