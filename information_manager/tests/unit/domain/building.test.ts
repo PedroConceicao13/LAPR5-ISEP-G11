@@ -21,15 +21,14 @@ describe('Building', () => {
 
   it('should fail when buildingCode is undefined', async () => {
     const buildingDTO = {
-      buildingCode: 'edb',
+      buildingCode: undefined,
       name: 'Building 1',
       maxLength: 20,
       maxWidth: 30,
       description: 'description',
     };
     const building = Building.create(buildingDTO);
-    building.getValue().buildingCode = null;
-    assert(building.getValue().buildingCode === buildingDTO.buildingCode);
+    assert(building.isFailure);
   });
 
   it('should return an invalid building', async () => {
@@ -226,6 +225,24 @@ describe('Building', () => {
     const building = Building.create(buildingDTO);
 
     assert(building.isFailure);
+  });
+
+  it('should create a valid building with spaces on the name', async () => {
+    const buildingDTO = {
+      buildingCode: 'EDP',
+      name: 'Building P',
+      maxLength: 20,
+      maxWidth: 30,
+      description: 'description'
+    }
+
+    const building = Building.create(buildingDTO);
+
+    assert(building.isSuccess);
+    assert(building.getValue().buildingCode === buildingDTO.buildingCode);
+    assert(building.getValue().maxLength === buildingDTO.maxLength);
+    assert(building.getValue().description === buildingDTO.description);
+    assert(building.getValue().name === buildingDTO.name);
   });
 
 

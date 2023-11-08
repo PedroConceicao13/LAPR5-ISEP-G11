@@ -12,6 +12,8 @@ export class Size extends ValueObject<SizeProps> {
   public static valueOf(value: number): Size {
     if (value < 0) throw new Error("Size cannot be negative");
     if (value == 0) throw new Error("Size cannot be zero");
+    if (value == null) throw new Error("Size cannot be undefined");
+    if (value == undefined) throw new Error("Size cannot be undefined")
 
     return new Size({ value });
   }
