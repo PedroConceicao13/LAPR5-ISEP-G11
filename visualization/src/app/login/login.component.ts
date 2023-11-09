@@ -17,23 +17,22 @@ import { RouterLink } from '@angular/router';
       <div class="shape"></div>
       <img src="assets/pngimg.com - robot_PNG82.png" alt="ROBOT" class="robot_style">
     </div>
-    <form>
+    <div class="form" onclick="onclick">
       <h2>RobDroneGo</h2>
       <h3>Login Here</h3>
 
       <label for="username">Username</label>
       <input type="text" placeholder="Email or Phone" id="username">
 
-
       <label for="password">Password</label>
       <input type="password" placeholder="Password" id="password">
       <button (click)="onclick()">Log In</button>
       <div class="social">
-
-        <div class="go"><i class="fab fa-google"></i>Google</div>
-        <div class="fb"><i class="fab fa-facebook"></i>Facebook</div>
+        <div class="go"><i class="fa-brands fa-google"></i></div>
+        <div class="fb"><i class="fa-brands fa-facebook"></i></div>
       </div>
-    </form>
+    </div>
+
   `,
   styleUrls: ['./login.component.css']
 })
@@ -44,11 +43,12 @@ export class LoginComponent {
   onclick() {
     if (document.getElementsByTagName("input")[0].value == "admin" && document.getElementsByTagName("input")[1].value == "admin"){
       alert("Login Successful");
-      window.location.href = "http://localhost:4200/home";
+      window.location.href = "/home";
     } else {
       alert("Login Failed");
     }
   }
+
 
   onClickRightMenu(){
 

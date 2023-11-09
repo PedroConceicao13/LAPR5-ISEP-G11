@@ -59,11 +59,7 @@ export class HomeComponent {
     this.housingLocationList = this.housingService.housingLocationList;
     this.filteredLocationList = this.housingLocationList;
   }
-
-
-
-
-
+  
 
   filterResults(text: string) {
     if (!text) {
