@@ -1,11 +1,10 @@
 import IRobotTypeRepo from "../../../src/services/IRepos/IRobotTypeRepo";
-import { instance, mock, when } from "ts-mockito";
+import { instance, mock } from "ts-mockito";
 import { expect } from "chai";
-import { TaskType } from "../../../src/domain/taskType";
+import { TaskType } from "../../../src/domain/robot_type/taskType";
 import IRobotTypeService from "../../../src/services/IServices/IRobotTypeService";
 import RobotTypeService from "../../../src/services/robotTypeService";
-import { RobotType } from "../../../src/domain/robotType";
-import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
+import { RobotType } from "../../../src/domain/robot_type/robotType";
 import sinon from "sinon";
 import { Result } from "../../../src/core/logic/Result";
 
@@ -27,7 +26,7 @@ describe("RobotTypeService", function() {
   it("should create a robot type with mocked results", async function() {
 
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -42,7 +41,7 @@ describe("RobotTypeService", function() {
   it("should not create a robot type with invalid description", async function() {
 
     const robotTypeDTO = {
-      description: "type description type description type description",
+      code: "type description type description type description",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -57,7 +56,7 @@ describe("RobotTypeService", function() {
   it("should not create a robot type with invalid brand", async function() {
 
     const robotTypeDTO = {
-      description: "type description type description type description",
+      code: "type description type description type description",
       brand: "type brand type brand type brand type brand type brand type brand type brand type brand",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -72,7 +71,7 @@ describe("RobotTypeService", function() {
   it("should not create a robot type with invalid model", async function() {
 
     const robotTypeDTO = {
-      description: "type description type description type description",
+      code: "type description type description type description",
       brand: "test",
       model: "model model model model model model model model model model model model model model model model model",
       taskType: [TaskType.DELIVERY]
@@ -86,20 +85,14 @@ describe("RobotTypeService", function() {
 
   it("should handle errors during robot type creation", async function() {
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
     };
 
-
-
-    const robotType = RobotType.create(robotTypeDTO);
-    const id = new UniqueEntityID("1234567890");
-
-
     try {
-      const result = await robotTypeService.createRobotType(robotTypeDTO);
+      await robotTypeService.createRobotType(robotTypeDTO);
     } catch (e) {
       expect(e.message).to.equal('Test error');
     }
@@ -109,7 +102,7 @@ describe("RobotTypeService", function() {
   it("should handle errors during robot type creation", async function() {
 
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -129,7 +122,7 @@ describe("RobotTypeService", function() {
   it("should throw the error", async function() {
 
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -138,10 +131,9 @@ describe("RobotTypeService", function() {
     sinon.stub(RobotType, 'create').throws(new Error('Test error'));
 
     try {
-      const result = await robotTypeService.createRobotType(robotTypeDTO);
+      await robotTypeService.createRobotType(robotTypeDTO);
     } catch (e) {
       expect(e.message).to.equal('Test error');
     }
   });
-
 });

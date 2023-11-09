@@ -7,7 +7,7 @@ import IRoomRepo from "./IRepos/IRoomRepo";
 import IRoomService from './IServices/IRoomService';
 import IRoomDTO from '../dto/IRoomDTO';
 import { Result } from '../core/logic/Result';
-import { Room } from '../domain/room';
+import { Room } from '../domain/room/room';
 import { RoomMap } from '../mappers/RoomMap';
 import IFloorRepo from './IRepos/IFloorRepo';
 

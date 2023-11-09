@@ -1,5 +1,5 @@
 import { IRoomPersistence } from "../../dataschema/IRoomPersistence";
-import { RoomCategory } from "../../domain/roomCategory";
+import { RoomCategory } from "../../domain/room/roomCategory";
 import mongoose from "mongoose";
 
 

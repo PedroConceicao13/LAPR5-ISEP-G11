@@ -7,7 +7,7 @@ import IBuildingDTO from "../../dto/IBuildingDTO";
 import { BuildingCode } from "./buildingCode";
 import { BuildingName } from "./buildingName";
 import { BuildingDescription } from "./buildingDescription";
-import { Size } from "./size";
+import { Size } from "../value_objects/size";
 
 interface BuildingProps {
   buildingCode: BuildingCode;
@@ -23,7 +23,7 @@ export class Building extends AggregateRoot<BuildingProps> {
   }
 
   get buildingCode(): string {
-    return this.props.buildingCode.value();
+    return this.props.buildingCode.value;
   }
 
   set buildingCode(value: string) {
@@ -31,7 +31,7 @@ export class Building extends AggregateRoot<BuildingProps> {
   }
 
   get name(): string {
-    return this.props.name.value();
+    return this.props.name.value;
   }
 
   set name(value: string) {
@@ -39,7 +39,7 @@ export class Building extends AggregateRoot<BuildingProps> {
   }
 
   get maxLength(): number {
-    return this.props.maxLength.value();
+    return this.props.maxLength.value;
   }
 
   set maxLength(value: number) {
@@ -47,7 +47,7 @@ export class Building extends AggregateRoot<BuildingProps> {
   }
 
   get maxWidth(): number {
-    return this.props.maxWidth.value();
+    return this.props.maxWidth.value;
   }
 
   set maxWidth(value: number) {
@@ -55,7 +55,7 @@ export class Building extends AggregateRoot<BuildingProps> {
   }
 
   get description(): string {
-    return this.props.description.value();
+    return this.props.description.value;
   }
 
   set description(value: string) {
@@ -82,12 +82,16 @@ export class Building extends AggregateRoot<BuildingProps> {
     }
   }
 
-  public static edit(buildingResult: Building, buildingDTO: IBuildingDTO): Result<Building> {
-    buildingResult.name = buildingDTO.name ?? buildingResult.name;
-    buildingResult.maxLength = buildingDTO.maxLength ?? buildingResult.maxLength;
-    buildingResult.maxWidth = buildingDTO.maxWidth ?? buildingResult.maxWidth;
-    buildingResult.description = buildingDTO.description ?? buildingResult.description;
+  public edit(buildingDTO: IBuildingDTO): Result<Building> {
+    try {
+      if (buildingDTO.name != null) this.name = buildingDTO.name;
+      if (buildingDTO.maxLength != null) this.maxLength = buildingDTO.maxLength;
+      if (buildingDTO.maxWidth != null) this.maxWidth = buildingDTO.maxWidth;
+      if (buildingDTO.description != null) this.description = buildingDTO.description;
 
-    return Result.ok<Building>(buildingResult);
+      return Result.ok<Building>(this);
+    } catch (e) {
+      return Result.fail<Building>(e);
+    }
   }
 }

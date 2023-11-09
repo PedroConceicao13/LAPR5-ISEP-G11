@@ -1,4 +1,4 @@
-import { TaskType } from "../domain/taskType";
+import { TaskType } from "../domain/robot_type/taskType";
 
 export interface IRobotTypePersistence {
     domainId: string;

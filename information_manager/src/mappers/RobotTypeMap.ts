@@ -1,4 +1,4 @@
-import { RobotType } from "../domain/robotType";
+import { RobotType } from "../domain/robot_type/robotType";
 import IRobotTypeDTO from "../dto/IRobotTypeDTO";
 import { Mapper } from "../core/infra/Mapper";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
@@ -6,7 +6,7 @@ import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 export class RobotTypeMap extends Mapper<RobotType> {
     public static toDTO(robotType: RobotType): IRobotTypeDTO {
         return {
-            description: robotType.description,
+            code: robotType.code,
             brand: robotType.brand,
             model: robotType.model,
             taskType: robotType.taskType
@@ -24,7 +24,7 @@ export class RobotTypeMap extends Mapper<RobotType> {
     public static toPersistence(robotType: RobotType): any {
         return {
             domainId: robotType.id.toString(),
-            description: robotType.description,
+            description: robotType.code,
             brand: robotType.brand,
             model: robotType.model,
             taskType: robotType.taskType

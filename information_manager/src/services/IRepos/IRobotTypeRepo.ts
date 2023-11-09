@@ -1,4 +1,4 @@
-import {RobotType} from '../../domain/robotType';
+import {RobotType} from '../../domain/robot_type/robotType';
 
 export default interface IRobotTypeRepo {
     save (robotType: RobotType): Promise<RobotType>;

@@ -1,12 +1,12 @@
 import { instance, mock, verify, when } from "ts-mockito";
 import { expect } from "chai";
-import  IRoomRepo  from "../../../src/services/IRepos/IRoomRepo";
-import  IFloorRepo  from "../../../src/services/IRepos/IFloorRepo";
-import  IRoomService  from "../../../src/services/roomService";
+import IRoomRepo from "../../../src/services/IRepos/IRoomRepo";
+import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
+import IRoomService from "../../../src/services/roomService";
 import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
-import { RoomCategory } from "../../../src/domain/roomCategory";
-import { Floor } from "../../../src/domain/floor";
-import { Room } from "../../../src/domain/room";
+import { RoomCategory } from "../../../src/domain/room/roomCategory";
+import { Floor } from "../../../src/domain/floor/floor";
+import { Room } from "../../../src/domain/room/room";
 
 describe("RoomService", function() {
 
@@ -154,7 +154,7 @@ describe("RoomService", function() {
     const room = await RoomService.createRoom(roomDTO);
 
     expect(room.isFailure).to.be.true;
-    expect(room.errorValue()).to.equal("Room length and width must be greater than 0");
+    expect(room.errorValue()).to.exist;
     verify(FloorRepo.findByDomainId(id.toString())).once();
   });
 

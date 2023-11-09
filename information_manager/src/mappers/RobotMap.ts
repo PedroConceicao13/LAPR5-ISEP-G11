@@ -3,7 +3,7 @@ import { Mapper } from "../core/infra/Mapper";
 import { Document, Model } from 'mongoose';
 
 import { UniqueEntityID} from "../core/domain/UniqueEntityID";
-import { Robot } from "../domain/robot";
+import { Robot } from "../domain/robot/robot";
 import IRobotDTO from "../dto/IRobotDTO";
 import { IRobotPersistence } from "../dataschema/IRobotPersistence";
 
@@ -25,8 +25,6 @@ export class RobotMap extends Mapper<Robot> {
       robot,
       new UniqueEntityID(robot.domainId)
     );
-
-    robotOrError.isFailure ? console.log(robotOrError.error) : '';
 
     return robotOrError.isSuccess ? robotOrError.getValue() : null;
   }

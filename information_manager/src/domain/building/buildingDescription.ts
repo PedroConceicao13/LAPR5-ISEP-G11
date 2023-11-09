@@ -10,12 +10,14 @@ export class BuildingDescription extends ValueObject<BuildingDescriptionProps> {
   }
 
   public static valueOf(value: string): BuildingDescription {
-    if (value?.length > 255) throw new Error("Building description cannot be longer than 255 characters");
+    value = value?.trim();
+    if (!value) return new BuildingDescription({ value: "" });
+    if (value.length > 255) throw new Error("Description cannot be longer than 255 characters");
 
     return new BuildingDescription({ value });
   }
 
-  public value(): string {
+  get value(): string {
     return this.props.value;
   }
 }

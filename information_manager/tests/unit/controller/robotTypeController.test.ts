@@ -4,7 +4,7 @@ import { expect } from "chai";
 import { Result } from "../../../src/core/logic/Result";
 import RobotTypeService from "../../../src/services/robotTypeService";
 import RobotTypeController from "../../../src/controllers/robotTypeController";
-import { TaskType } from "../../../src/domain/taskType";
+import { TaskType } from "../../../src/domain/robot_type/taskType";
 import IRobotTypeDTO from "../../../src/dto/IRobotTypeDTO";
 
 describe("RobotTypeController", function() {
@@ -21,7 +21,7 @@ describe("RobotTypeController", function() {
 
 
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -38,7 +38,7 @@ describe("RobotTypeController", function() {
     };
 
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -55,7 +55,7 @@ describe("RobotTypeController", function() {
   it("should return a 404 status code when creating a robotType with invalid data", async function() {
 
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -72,7 +72,7 @@ describe("RobotTypeController", function() {
     };
 
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -89,7 +89,7 @@ describe("RobotTypeController", function() {
   it("should handle the error when robotType creation fails", async function() {
 
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]
@@ -106,7 +106,7 @@ describe("RobotTypeController", function() {
     };
 
     const robotTypeDTO = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: [TaskType.DELIVERY]

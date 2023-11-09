@@ -11,12 +11,12 @@ import BuildingRepo from "../../src/repos/buildingRepo";
 import FloorRepo from "../../src/repos/floorRepo";
 import LiftService from "../../src/services/liftService";
 import LiftController from "../../src/controllers/liftController";
-import {Floor} from "../../src/domain/floor";
+import {Floor} from "../../src/domain/floor/floor";
 import IFloorDTO from "../../src/dto/IFloorDTO";
 import LiftDTO from "../../src/dto/ILiftDTO";
 import {Building} from "../../src/domain/building/building";
 import IBuildingDTO from "../../src/dto/IBuildingDTO";
-import {Lift} from "../../src/domain/lift";
+import {Lift} from "../../src/domain/lift/lift";
 
 describe('Lift Integration', () => {
   let liftRepo: ILiftRepo;

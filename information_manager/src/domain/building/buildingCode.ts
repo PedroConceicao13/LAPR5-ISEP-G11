@@ -10,6 +10,7 @@ export class BuildingCode extends ValueObject<BuildingCodeProps> {
   }
 
   public static valueOf (value: string): BuildingCode {
+    value = value?.trim();
     if (!value) throw new Error("Building code cannot be empty");
     if (value.length > 5) throw new Error("Building code cannot be longer than 5 characters");
     if (!/^[\w\s]+$/.test(value)) throw new Error("Building code cannot contain special characters");
@@ -17,7 +18,7 @@ export class BuildingCode extends ValueObject<BuildingCodeProps> {
     return new BuildingCode({ value });
   }
 
-  public value (): string {
+  get value (): string {
     return this.props.value;
   }
 }

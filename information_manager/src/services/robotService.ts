@@ -6,23 +6,23 @@ import IRobotTypeRepo from "./IRepos/IRobotTypeRepo";
 
 import { Result } from "../core/logic/Result";
 import IRobotDTO from "../dto/IRobotDTO";
-import { Robot } from "../domain/robot";
+import { Robot } from "../domain/robot/robot";
 import { RobotMap } from "../mappers/RobotMap";
-
 
 
 @Service()
 export default class RobotService implements IRobotService {
   constructor(
-    @Inject(config.repos.robot.name) private robotRepo : IRobotRepo,
-    @Inject(config.repos.robotType.name) private robotTypeRepo : IRobotTypeRepo
-  ){}
+    @Inject(config.repos.robot.name) private robotRepo: IRobotRepo,
+    @Inject(config.repos.robotType.name) private robotTypeRepo: IRobotTypeRepo
+  ) {
+  }
 
   public async createRobot(robotDTO: IRobotDTO): Promise<Result<IRobotDTO>> {
-    try{
-      const robotOrError= await Robot.create(robotDTO);
+    try {
+      const robotOrError = await Robot.create(robotDTO);
 
-      if(robotOrError.isFailure){
+      if (robotOrError.isFailure) {
         return Result.fail<IRobotDTO>("Error creating robot.");
       }
 
@@ -31,26 +31,26 @@ export default class RobotService implements IRobotService {
       await this.robotRepo.save(robotResult);
 
       const robotDTOResult = RobotMap.toDTO(robotResult) as IRobotDTO;
-      return Result.ok<IRobotDTO>(robotDTOResult)
-    } catch (e){
+      return Result.ok<IRobotDTO>(robotDTOResult);
+    } catch (e) {
       return Result.fail<IRobotDTO>(e.message);
     }
   }
 
   public async disableRobot(code: string): Promise<Result<IRobotDTO>> {
-    try{
+    try {
       if (!code) {
         return Result.fail<IRobotDTO>("Code must be provided.");
       }
 
       const robot = await this.robotRepo.findByCode(code);
-      if(!robot){
+      if (!robot) {
         return Result.fail<IRobotDTO>("Robot not found.");
       }
 
       const robotOrError = robot.disable();
 
-      if(robotOrError.isFailure){
+      if (robotOrError.isFailure) {
         return Result.fail<IRobotDTO>("Error disabling robot.");
       }
 
@@ -59,8 +59,8 @@ export default class RobotService implements IRobotService {
       await this.robotRepo.save(robotResult);
 
       const robotDTOResult = RobotMap.toDTO(robotResult) as IRobotDTO;
-      return Result.ok<IRobotDTO>(robotDTOResult)
-    } catch (e){
+      return Result.ok<IRobotDTO>(robotDTOResult);
+    } catch (e) {
       return Result.fail<IRobotDTO>(e.message);
     }
   }
