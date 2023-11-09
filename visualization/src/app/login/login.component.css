@@ -128,12 +128,41 @@ body{
   border-radius: 50%;
 }
 
+nav {
+  display: flex;
+  justify-content: left;
+  background-color: #d04409;
+  padding: 10px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+nav a:hover {
+  background-color: #973407;
+  border-radius: 15px;
+}
+
+.isep{
+  height: 40px;
+  margin-left: auto;
+  margin-left: auto;
+  margin-top: 10px; /* Adjust the top margin as needed */
+  margin-bottom: 23px; /* Adjust the bottom margin as needed */
+}
+
 .robot_style {
-  height: 500px;
-  width: 700px;
+  height: 460px;
+  width: 560px;
   position: absolute; /* Posição absoluta para controlar a localização */
-  top: 60px; /* Ajuste a posição vertical conforme necessário */
-  left: -515px; /* Ajuste a posição horizontal conforme necessário */
+  top: 90px; /* Ajuste a posição vertical conforme necessário */
+  left: -410px; /* Ajuste a posição horizontal conforme necessário */
   z-index: -1; /* Define uma camada z para que o robô fique na frente do fundo */
 }
 
@@ -154,7 +183,23 @@ shape:last-child{
   right: -30px;
   bottom: -80px;
 }
-form{
+
+input{
+  display: block;
+  height: 50px;
+  width: 100%;
+  background-color: rgba(255,255,255,0.4);
+  padding: 0 10px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 550;
+  position: relative;
+  z-index: 2;
+  border-radius: 25px;
+  color: black;
+}
+
+.form{
   height: 580px;
   width: 400px;
   background-color: rgba(255,255,255,0.05); /* aumente a transparência aqui */
@@ -169,59 +214,51 @@ form{
   padding: 50px 35px;
   z-index: 3;
 }
-form *{
-  font-family: 'Poppins',sans-serif;
-  color: #ffffff;
+.form *{
   letter-spacing: 0.5px;
   outline: none;
   border: none;
 }
-form h3{
+.form h3{
   font-size: 20px;
   font-weight: 500;
   line-height: 42px;
   text-align: center;
+  color: #ffffff;
 }
 
-form h2{
+.form h2{
+  font-family: "SFMono-Regular", sans-serif;
   font-size: 40px;
   font-weight: 600;
   line-height: 42px;
   text-align: center;
+  color: white;
 }
 
 label{
   display: block;
   margin-top: 30px;
-  font-size: 16px;
-  font-weight: 500;
-}
-input{
-  display: block;
-  height: 50px;
-  width: 100%;
-  background-color: rgba(255,255,255,0.4);
-  border-radius: 3px;
-  padding: 0 10px;
-  margin-top: 8px;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 550;
-  position: relative;
-  z-index: 2;
+  color: white;
 }
+
 ::placeholder{
+  font-size: 15px;
   color: #0a162c;
 }
 button{
   margin-top: 50px;
   width: 100%;
   background-color: #d04409;
-  color: #3d31ae;
+  color: #ffffff;
   padding: 15px 0;
   font-size: 18px;
   font-weight: 600;
   border-radius: 5px;
   cursor: pointer;
+  border-radius: 25px;
 }
 
 .social{
@@ -242,8 +279,15 @@ button{
 }
 .social .fb{
   margin-left: 25px;
+  border-radius: 20px;
 }
+
+.social .go{
+  border-radius: 20px;
+}
+
 .social i{
   margin-right: 4px;
+  border-radius: 20px;
 }
 
