@@ -7,13 +7,16 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <div id="wave"></div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#about">About Us</a>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
     <div class="background">
       <div class="shape"></div>
       <div class="shape"></div>
       <img src="assets/pngimg.com - robot_PNG82.png" alt="ROBOT" class="robot_style">
     </div>
-
     <form>
       <h2>RobDroneGo</h2>
       <h3>Login Here</h3>
@@ -45,5 +48,9 @@ export class LoginComponent {
     } else {
       alert("Login Failed");
     }
+  }
+
+  onClickRightMenu(){
+
   }
 }

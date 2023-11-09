@@ -128,12 +128,41 @@ body{
   border-radius: 50%;
 }
 
+nav {
+  display: flex;
+  justify-content: left;
+  background-color: #d04409;
+  padding: 10px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+nav a:hover {
+  background-color: #973407;
+  border-radius: 15px;
+}
+
+.isep{
+  height: 40px;
+  margin-left: auto;
+  margin-left: auto;
+  margin-top: 10px; /* Adjust the top margin as needed */
+  margin-bottom: 23px; /* Adjust the bottom margin as needed */
+}
+
 .robot_style {
-  height: 500px;
-  width: 700px;
+  height: 460px;
+  width: 560px;
   position: absolute; /* Posição absoluta para controlar a localização */
-  top: 60px; /* Ajuste a posição vertical conforme necessário */
-  left: -515px; /* Ajuste a posição horizontal conforme necessário */
+  top: 90px; /* Ajuste a posição vertical conforme necessário */
+  left: -410px; /* Ajuste a posição horizontal conforme necessário */
   z-index: -1; /* Define uma camada z para que o robô fique na frente do fundo */
 }
 
@@ -168,6 +197,7 @@ form{
   box-shadow: 0 0 40px rgba(8,7,16,0.6);
   padding: 50px 35px;
   z-index: 3;
+  border-radius: 10px;
 }
 form *{
   font-family: 'Poppins',sans-serif;
@@ -201,13 +231,13 @@ input{
   height: 50px;
   width: 100%;
   background-color: rgba(255,255,255,0.4);
-  border-radius: 3px;
   padding: 0 10px;
   margin-top: 8px;
   font-size: 16px;
   font-weight: 550;
   position: relative;
   z-index: 2;
+  border-radius: 25px;
 }
 ::placeholder{
   color: #0a162c;
@@ -222,6 +252,7 @@ button{
   font-weight: 600;
   border-radius: 5px;
   cursor: pointer;
+  border-radius: 25px;
 }
 
 .social{
@@ -242,8 +273,15 @@ button{
 }
 .social .fb{
   margin-left: 25px;
+  border-radius: 20px;
 }
+
+.social .go{
+  border-radius: 20px;
+}
+
 .social i{
   margin-right: 4px;
+  border-radius: 20px;
 }
 
