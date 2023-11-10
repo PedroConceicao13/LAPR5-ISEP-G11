@@ -14,7 +14,7 @@ import {RouterLink} from '@angular/router';
 
         <nav>
           <ul class="menuItems">
-            <li><a [routerLink]="['/']">
+            <li><a [routerLink]="['/home']">
               <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
             </a></li>
             <li><a [routerLink]="['/']" data-item='Campus'>Campus</a></li>
@@ -59,7 +59,7 @@ export class HomeComponent {
     this.housingLocationList = this.housingService.housingLocationList;
     this.filteredLocationList = this.housingLocationList;
   }
-  
+
 
   filterResults(text: string) {
     if (!text) {
