@@ -4,55 +4,68 @@ import {RouterLink} from '@angular/router';
 import {HousingLocationComponent} from "../housing-location/housing-location.component";
 import {HousingLocation} from "../houselocation";
 import {HousingService} from "../housing.service";
+import routes from "../routes";
+import { BuildingService } from "../service/building-service.service";
 
 @Component({
-  selector: 'app-building',
-   standalone: true,
-    imports: [CommonModule, RouterLink],
+  selector: 'app-building-list',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   template: `
-      <section>
-          <header class="brand-name">
-
-              <nav>
-                  <ul class="menuItems">
-                      <li><a [routerLink]="['/home']">
-                          <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-                      </a></li>
-                      <li><a [routerLink]="['/buildingCreate']" data-item='Create'>Create</a></li>
-                      <li><a [routerLink]="['/buildingEdit']" data-item='Edit'>Edit</a></li>
-                      <li><a [routerLink]="['/buildingList']" data-item='List'>List</a></li>
-
-                  </ul>
-              </nav>
-          </header>
-
-      </section>
-      <section class="cd-intro">
-        <div class="cd-intro-content bouncy">
-          <h1>Building</h1>
-          <p>With this feature you can: Create, edit and list  building</p>
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
+    <div class="card-container">
+      <div *ngFor="let building of buildingList" class="card">
+        <div class="card-body">
+          <i class="fas fa-building"></i>
+          <h5 class="card-title">{{ building.buildingCode }}</h5>
+          <div class="details">
+            <p *ngIf="building.name"><strong>Name:</strong> {{ building.name }}</p>
+            <p><strong>Max Length:</strong> {{ building.maxLength }}</p>
+            <p><strong>Max Width:</strong> {{ building.maxWidth }}</p>
+            <p *ngIf="building.description"><strong>Description:</strong> {{ building.description }}</p>
+          </div>
+          <a [routerLink]="['/buildingEdit', building.buildingCode]">
+            <button class="btn btn-primary">
+              <i class="fas fa-pencil"></i> Edit
+            </button>
+          </a>
         </div>
-      </section>
+      </div>
+      <div class="card">
+          <a [routerLink]="['/buildingCreate']" data-item="Create">
+            <div class="createIcon">
+              <i class="fa fa-plus"></i>
+            </div>
+          </a>
+      </div>
+    </div>
+
+
   `,
-  styleUrls: ["./building.component.css"]
+  styleUrls: ["./buildingList.component.css"]
 
 })
 
 export class BuildingComponent{
-    housingLocationList: HousingLocation[] = [];
-    housingService: HousingService = inject(HousingService);
-    filteredLocationList: HousingLocation[] = [];
+  buildingList: any[] = [];
 
-    constructor() {
-        this.housingLocationList = this.housingService.housingLocationList;
-        this.filteredLocationList = this.housingLocationList;
-    }
+  constructor(private buildingService: BuildingService){
+    this.listBuildings();
+  }
 
-
-
-
-
-
-
-
+  listBuildings() {
+    this.buildingService.listBuildings()
+      .then((buildingList: any) => {
+        this.buildingList = buildingList;
+      })
+      .catch((err: any) => {
+        console.error(err);
+      });
+  }
 }

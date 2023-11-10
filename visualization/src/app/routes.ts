@@ -1,154 +1,147 @@
-import { Routes } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { DetailsComponent } from './details/details.component';
-import { LoginComponent } from './login/login.component';
-import { BuildingComponent } from './Building/building.component';
-import {BuildingCreateComponent} from "./Building/buildingCreate.component";
-import {BuildingListComponent} from "./Building/buildList.component";
-import {BuildingEditComponent} from "./Building/buildingEdit.component";
-import {FloorComponent} from "./Floor/floor.component";
-import {FloorCreateComponent} from "./Floor/floorCreate.component";
-import {FloorListComponent} from "./Floor/floorList.component";
-import {FloorEditComponent} from "./Floor/floorEdit.component";
-import {LiftComponent} from "./Lift/lift.component";
-import {LiftCreateComponent} from "./Lift/liftCreate.component";
-import {LiftEditComponent} from "./Lift/liftEdit.component";
-import {LiftListComponent} from "./Lift/liftList.component";
-import {PassagewayComponent} from "./PassageWay/passageway.component";
-import {RoomComponent} from "./Room/room.component";
-import {PassagewayCreateComponent} from "./PassageWay/passagewayCreate.component";
-import {PassagewayListComponent} from "./PassageWay/passagewayList.component";
-import {PassagewayEditComponent} from "./PassageWay/passagewayEdit.component";
-import {RoomCreateComponent} from "./Room/roomCreate.component";
-import {RoomEditComponent} from "./Room/roomEdit.component";
-import {RoomListComponent} from "./Room/roomList.component";
-
+import { Routes } from "@angular/router";
+import { HomeComponent } from "./home/home.component";
+import { DetailsComponent } from "./details/details.component";
+import { LoginComponent } from "./login/login.component";
+import { BuildingCreateComponent } from "./Building/buildingCreate.component";
+import { BuildingComponent } from "./Building/building.component";
+import { BuildingEditComponent } from "./Building/buildingEdit.component";
+import { FloorComponent } from "./Floor/floor.component";
+import { FloorCreateComponent } from "./Floor/floorCreate.component";
+import { FloorListComponent } from "./Floor/floorList.component";
+import { FloorEditComponent } from "./Floor/floorEdit.component";
+import { LiftComponent } from "./Lift/lift.component";
+import { LiftCreateComponent } from "./Lift/liftCreate.component";
+import { LiftEditComponent } from "./Lift/liftEdit.component";
+import { LiftListComponent } from "./Lift/liftList.component";
+import { PassagewayComponent } from "./PassageWay/passageway.component";
+import { RoomComponent } from "./Room/room.component";
+import { PassagewayCreateComponent } from "./PassageWay/passagewayCreate.component";
+import { PassagewayListComponent } from "./PassageWay/passagewayList.component";
+import { PassagewayEditComponent } from "./PassageWay/passagewayEdit.component";
+import { RoomCreateComponent } from "./Room/roomCreate.component";
+import { RoomEditComponent } from "./Room/roomEdit.component";
+import { RoomListComponent } from "./Room/roomList.component";
 
 
 const routeConfig: Routes = [
   {
-    path:'',
+    path: "",
     component: LoginComponent,
-    title: 'Login page'
+    title: "RobDroneGo - LogIn"
   },
   {
-    path:'lift',
+    path: "lift",
     component: LiftComponent,
-    title: 'lift page'
+    title: "lift page"
 
   },
   {
-    path:'passageway',
+    path: "passageway",
     component: PassagewayComponent,
-    title: 'passageway page'
+    title: "passageway page"
 
   },
   {
-    path:'room',
+    path: "room",
     component: RoomComponent,
-    title: 'room page'
+    title: "room page"
 
   },
   {
-    path:'passagewayCreate',
+    path: "passagewayCreate",
     component: PassagewayCreateComponent,
-    title: 'passageway create page'
+    title: "passageway create page"
 
   },
   {
-    path:'passagewayEdit',
+    path: "passagewayEdit",
     component: PassagewayEditComponent,
-    title: 'passageway edit page'
+    title: "passageway edit page"
 
   },
   {
-    path:'passagewayList',
+    path: "passagewayList",
     component: PassagewayListComponent,
-    title: 'passageway list page'
+    title: "passageway list page"
   },
   {
-    path:'roomCreate',
+    path: "roomCreate",
     component: RoomCreateComponent,
-    title: 'room create page'
+    title: "room create page"
 
   },
   {
-    path:'roomEdit',
+    path: "roomEdit",
     component: RoomEditComponent,
-    title: 'lift edit page'
+    title: "lift edit page"
 
   },
   {
-    path:'roomList',
+    path: "roomList",
     component: RoomListComponent,
-    title: 'room list page'
+    title: "room list page"
   },
   {
-    path:'liftCreate',
+    path: "liftCreate",
     component: LiftCreateComponent,
-    title: 'lift create page'
+    title: "lift create page"
 
   },
   {
-    path:'liftEdit',
+    path: "liftEdit",
     component: LiftEditComponent,
-    title: 'lift edit page'
+    title: "lift edit page"
 
   },
   {
-    path:'liftList',
+    path: "liftList",
     component: LiftListComponent,
-    title: 'lift list page'
+    title: "lift list page"
   },
   {
-    path:'floor',
+    path: "floor",
     component: FloorComponent,
-    title: 'Floor page'
+    title: "Floor page"
   },
   {
-    path:'floorCreate',
+    path: "floorCreate",
     component: FloorCreateComponent,
-    title: 'Floor create page'
+    title: "Floor create page"
   },
   {
-    path:'floorEdit',
+    path: "floorEdit",
     component: FloorEditComponent,
-    title: 'Floor edit page'
+    title: "Floor edit page"
   },
   {
-    path:'floorList',
+    path: "floorList",
     component: FloorListComponent,
-    title: 'Floor list page'
+    title: "Floor list page"
   },
   {
-    path:'building',
+    path: "building",
     component: BuildingComponent,
-    title: 'building page'
+    title: "RobDroneGo - Buildings"
   },
-    {
-        path:'buildingCreate',
-        component: BuildingCreateComponent,
-        title: 'building create page'
-    },
-    {
-      path:'buildingEdit',
-        component: BuildingEditComponent,
-        title: 'building edit page'
-    },
-    {
-        path:'buildingList',
-        component: BuildingListComponent,
-        title: 'building list page'
-    },
   {
-    path: 'home',
+    path: "buildingCreate",
+    component: BuildingCreateComponent,
+    title: "building create page"
+  },
+  {
+    path: "buildingEdit/:id",
+    component: BuildingEditComponent,
+    title: "building edit page"
+  },
+  {
+    path: "home",
     component: HomeComponent,
-    title: 'Home page'
+    title: "Home page"
   },
   {
-    path: 'details/:id',
+    path: "details/:id",
     component: DetailsComponent,
-    title: 'Home details'
+    title: "Home details"
   }
 ];
 

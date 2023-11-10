@@ -1,14 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from "@angular/core";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root"
 })
 export class BuildingService {
 
   constructor() {
   }
 
-  createBuilding(buildingCode: string, name: string, maxLength: number, maxWidth: number, description: string){
+  createBuilding(buildingCode: string, name: string, maxLength: number, maxWidth: number, description: string) {
 
     return new Promise((resolve, reject) => {
 
@@ -22,18 +22,68 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open('POST', 'http://localhost:4000/api/buildings', true);
-      httpRequest.setRequestHeader('Content-Type', 'application/json');
+      httpRequest.open("POST", "http://localhost:4000/api/buildings", true);
+      httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
         if (httpRequest.status === 201) {
-          resolve(JSON.parse(httpRequest.response));
+          resolve(httpRequest.status);
         } else {
           reject(httpRequest.status);
         }
       };
       httpRequest.send(jsonMessage);
     });
+  }
+
+  listBuildings() {
+
+    return new Promise((resolve, reject) => {
+
+      const httpRequest = new XMLHttpRequest();
+
+      httpRequest.open("GET", "http://localhost:4000/api/buildings", true);
+      httpRequest.setRequestHeader("Content-Type", "application/json");
+
+      httpRequest.onload = () => {
+        if (httpRequest.status === 200) {
+          resolve(JSON.parse(httpRequest.response));
+        } else {
+          reject(httpRequest.status);
+        }
+      };
+      httpRequest.send();
+    });
+  }
+
+  editBuilding(buildingCode: string | null, name: string, maxLength: number, maxWidth: number, description: string) {
+
+    return new Promise((resolve, reject) => {
+
+      const jsonMessage = JSON.stringify({
+        name: name,
+        maxLength: maxLength,
+        maxWidth: maxWidth,
+        description: description
+      });
+
+      console.log(buildingCode);
+
+      const httpRequest = new XMLHttpRequest();
+
+      httpRequest.open("PATCH", "http://localhost:4000/api/buildings/" + buildingCode, true);
+      httpRequest.setRequestHeader("Content-Type", "application/json");
+
+      httpRequest.onload = () => {
+        if (httpRequest.status === 200) {
+          resolve(httpRequest.status);
+        } else {
+          reject(httpRequest.status);
+        }
+      };
+      httpRequest.send(jsonMessage);
+    });
+
   }
 
 }
