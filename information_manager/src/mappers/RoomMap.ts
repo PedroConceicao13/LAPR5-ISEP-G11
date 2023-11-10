@@ -3,7 +3,7 @@ import { Mapper } from "../core/infra/Mapper";
 import { Document, Model } from "mongoose";
 import { IRoomPersistence } from "../dataschema/IRoomPersistence";
 
-import { Room } from "../domain/room";
+import { Room } from "../domain/room/room";
 
 import IRoomDTO from "../dto/IRoomDTO";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";

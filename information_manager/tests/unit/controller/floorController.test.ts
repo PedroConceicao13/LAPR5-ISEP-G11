@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import IFloorService from "../../../src/services/IServices/IFloorService";
 import FloorController from "../../../src/controllers/floorController";
 import sinon from "sinon";
 import { expect } from "chai";
@@ -7,7 +6,7 @@ import FloorService from "../../../src/services/floorService";
 import { Result } from "../../../src/core/logic/Result";
 import IFloorDTO from "../../../src/dto/IFloorDTO";
 
-describe("FloorService", function() {
+describe("FloorController", function() {
 
   let floorService: FloorService;
   let floorController: FloorController;
@@ -56,7 +55,7 @@ describe("FloorService", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
   });
 
-  it("should return a 404 status code when creating a floor with invalid data", async function() {
+  it("should return a 404 status description when creating a floor with invalid data", async function() {
 
     // Arrange
     let requestBody = {
@@ -95,7 +94,7 @@ describe("FloorService", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
-  it("should return 201 code when editing using floorService stub results", async function() {
+  it("should return 201 description when editing using floorService stub results", async function() {
 
     // Arrange
     let requestBody = {
@@ -137,7 +136,7 @@ describe("FloorService", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
-  it("should return a 404 status code when editing a floor with invalid data", async function() {
+  it("should return a 404 status description when editing a floor with invalid data", async function() {
 
     // Arrange
     let requestBody = {
@@ -179,7 +178,7 @@ describe("FloorService", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
-  it("should return 201 code when listing using floorService stub results", async function() {
+  it("should return 201 description when listing using floorService stub results", async function() {
 
     // Arrange
     let req: Partial<Request> = {
@@ -212,7 +211,7 @@ describe("FloorService", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
-  it("should return a 404 status code when listing a floor with invalid data", async function() {
+  it("should return a 404 status description when listing a floor with invalid data", async function() {
 
     // Arrange
     let req: Partial<Request> = {

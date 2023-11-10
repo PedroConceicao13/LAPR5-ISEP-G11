@@ -1,5 +1,4 @@
-import { UniqueEntityID } from "../../core/domain/UniqueEntityID";
-import {Result} from "../../core/logic/Result";
+import { Result } from "../../core/logic/Result";
 import IFloorDTO from "../../dto/IFloorDTO";
 
 export default interface IFloorService {

@@ -1,29 +1,21 @@
-import {Inject, Service} from 'typedi';
+import { Inject, Service } from "typedi";
 
-import {Document, FilterQuery, Model} from 'mongoose';
-import {IRobotPersistence} from "../dataschema/IRobotPersistence";
-import {RobotId} from "../domain/RobotId";
-import {Robot} from "../domain/robot";
+import { Document, FilterQuery, Model } from "mongoose";
+import { IRobotPersistence } from "../dataschema/IRobotPersistence";
+import { Robot } from "../domain/robot/robot";
 import IRobotRepo from "../services/IRepos/IRobotRepo";
-import {RobotMap} from "../mappers/RobotMap";
+import { RobotMap } from "../mappers/RobotMap";
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
 @Service()
 export default class RobotRepo implements IRobotRepo {
   constructor(
-    @Inject('robotSchema') private robotSchema: Model<IRobotPersistence & Document>,
+    @Inject("robotSchema") private robotSchema: Model<IRobotPersistence & Document>
   ) {
   }
 
-  private createBaseQuery(): any {
-    return {
-      where: {},
-    }
-  }
-
   public async exists(robot: Robot): Promise<boolean> {
-    const idX = robot.id instanceof RobotId ? (<RobotId>robot.id).toValue() : robot.id;
-
-    const query = {domainId: idX};
+    const query = { domainId: robot.id };
     const robotDocument = await this.robotSchema.findOne(query as FilterQuery<IRobotPersistence & Document>);
 
     return !!robotDocument === true;
@@ -31,7 +23,7 @@ export default class RobotRepo implements IRobotRepo {
   }
 
   public async save(robot: Robot): Promise<Robot> {
-    const query = {domainId: robot.id.toString()};
+    const query = { domainId: robot.id.toString() };
 
     const robotDocument = await this.robotSchema.findOne(query);
 
@@ -39,7 +31,7 @@ export default class RobotRepo implements IRobotRepo {
       if (robotDocument === null) {
         const rawRobot: any = RobotMap.toPersistence(robot);
 
-        console.log(rawRobot)
+        console.log(rawRobot);
 
         const robotCreated = await this.robotSchema.create(rawRobot);
 
@@ -48,7 +40,7 @@ export default class RobotRepo implements IRobotRepo {
         robotDocument.nickname = robot.nickname;
         robotDocument.serialNumber = robot.serialNumber;
         robotDocument.code = robot.code;
-        robotDocument.description = robot.description;
+        robotDocument.description = robot.code;
         robotDocument.status = robot.status;
         robotDocument.robotTypeId = robot.robotTypeId;
         await robotDocument.save();
@@ -60,15 +52,11 @@ export default class RobotRepo implements IRobotRepo {
     }
   }
 
-  public async findByDomainId(robotId: RobotId | string): Promise<Robot> {
-    const query = {domainId: robotId};
+  public async findByDomainId(robotId: UniqueEntityID | string): Promise<Robot> {
+    const query = { domainId: robotId };
     const robotRecord = await this.robotSchema.findOne(query as FilterQuery<IRobotPersistence & Document>);
 
-    if (robotRecord === null) {
-      return RobotMap.toDomain(robotRecord);
-    } else {
-      return null;
-    }
+    return RobotMap.toDomain(robotRecord);
   }
 
   public async findAll(): Promise<Array<Robot>> {
@@ -79,13 +67,10 @@ export default class RobotRepo implements IRobotRepo {
   }
 
   public async findByCode(code: string): Promise<Robot> {
-    const query = {code: code};
+    const query = { code: code };
     const robotRecord = await this.robotSchema.findOne(query as FilterQuery<IRobotPersistence & Document>);
-    if (robotRecord === null) {
-      return null;
-    } else {
-      return RobotMap.toDomain(robotRecord);
-    }
+
+    return RobotMap.toDomain(robotRecord);
   }
 
 }

@@ -8,7 +8,7 @@ import IFloorRepo from "../../src/services/IRepos/IFloorRepo";
 import FloorRepo from "../../src/repos/floorRepo";
 import IBuildingRepo from "../../src/services/IRepos/IBuildingRepo";
 import { Building } from "../../src/domain/building/building";
-import { Floor } from "../../src/domain/floor";
+import { Floor } from "../../src/domain/floor/floor";
 import BuildingRepo from "../../src/repos/buildingRepo";
 import { expect } from "chai";
 
@@ -35,7 +35,7 @@ describe("Floor Integration Test", function() {
       "length": 50,
       "width": 50,
       "buildingCode": "EDB",
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -54,7 +54,7 @@ describe("Floor Integration Test", function() {
       length: 50,
       width: 50,
       buildingCode: "EDB",
-      description: "description"
+      code: "description"
     };
 
     // This is a mock of a building with the building code 'EDB'
@@ -87,7 +87,7 @@ describe("Floor Integration Test", function() {
       "length": 50,
       "width": 50,
       "buildingCode": "EDB",
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -105,7 +105,7 @@ describe("Floor Integration Test", function() {
       length: 50,
       width: 50,
       buildingCode: "invalid",
-      description: "description"
+      code: "description"
     };
 
     (buildingRepo.findByCode as sinon.SinonStub).withArgs(floorDTO.buildingCode).resolves(null);
@@ -127,7 +127,7 @@ describe("Floor Integration Test", function() {
       "length": 50,
       "width": -10,
       "buildingCode": "EDB",
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -172,7 +172,7 @@ describe("Floor Integration Test", function() {
       "length": 50,
       "width": 50,
       "buildingCode": "EDB",
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -191,7 +191,7 @@ describe("Floor Integration Test", function() {
       length: 50,
       width: 50,
       buildingCode: "EDB",
-      description: "description"
+      code: "description"
     };
 
     const floor = Floor.create({
@@ -232,7 +232,7 @@ describe("Floor Integration Test", function() {
       "floorNumber": 1,
       "length": 50,
       "width": 50,
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -274,7 +274,7 @@ describe("Floor Integration Test", function() {
       "floorNumber": 1,
       "length": 50,
       "width": 50,
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -396,7 +396,7 @@ describe("Floor Integration Test", function() {
       "floorNumber": 1,
       "length": 50,
       "width": 50,
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -433,7 +433,7 @@ describe("Floor Integration Test", function() {
       "length": 50,
       "width": 50,
       "buildingCode": "EDB",
-      "description": "description"
+      "code": "description"
     };
 
     let req: Partial<Request> = {
@@ -452,7 +452,7 @@ describe("Floor Integration Test", function() {
       length: 50,
       width: 50,
       buildingCode: "EDB",
-      description: "description"
+      code: "description"
     };
 
     // This is a mock of a building with the building code 'EDB'

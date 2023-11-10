@@ -1,7 +1,7 @@
 import {Inject, Service} from 'typedi';
 import config from "../../config";
 import ILiftDTO from '../dto/ILiftDTO';
-import {Lift} from "../domain/lift";
+import {Lift} from "../domain/lift/lift";
 import ILiftRepo from './IRepos/ILiftRepo';
 import ILiftService from './IServices/ILiftService';
 import {Result} from "../core/logic/Result";

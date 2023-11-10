@@ -1,33 +1,22 @@
-import { Service , Inject } from 'typedi';
-import ILiftRepo from '../services/IRepos/ILiftRepo';
-import { Lift } from "../domain/lift";
-import { LiftId } from '../domain/liftId';
-import { LiftMap } from '../mappers/LiftMap';
+import { Inject, Service } from "typedi";
+import ILiftRepo from "../services/IRepos/ILiftRepo";
+import { Lift } from "../domain/lift/lift";
+import { LiftMap } from "../mappers/LiftMap";
 
-import { Document, FilterQuery, Model } from 'mongoose';
-import { ILiftPersistence } from '../dataschema/ILiftPersistence';
-import { Filter } from 'mongodb';
+import { Document, FilterQuery, Model } from "mongoose";
+import { ILiftPersistence } from "../dataschema/ILiftPersistence";
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
 @Service()
 export default class LiftRepo implements ILiftRepo{
-    private models: any;
-
     constructor(
         @Inject('liftSchema') private liftSchema : Model<ILiftPersistence & Document>,
     ){}
 
-    private createBaseQuery (): any {
-        return{
-            where: {},
-        }
-    }
     public async exists(lift: Lift): Promise<boolean> {
-            
-            const idX = lift.id instanceof LiftId ? (<LiftId>lift.id).toValue() : lift.id;
-        
-            const query = { domainId: idX};
+            const query = { domainId: lift.id};
             const liftDocument = await this.liftSchema.findOne(query as FilterQuery<ILiftPersistence & Document>);
-        
+
             return !!liftDocument === true;
     }
 
@@ -54,14 +43,14 @@ export default class LiftRepo implements ILiftRepo{
                 liftDocument.serialNumber = lift.serialNumber;
                 liftDocument.description = lift.description;
                 await liftDocument.save();
-                
+
                 return lift;
             }
         } catch (err){
             throw err;
         }
     }
-    public async findByDomainId(liftId: LiftId | string): Promise<Lift> {
+    public async findByDomainId(liftId: UniqueEntityID | string): Promise<Lift> {
         const query = { domainId: liftId};
         const liftRecord = await this.liftSchema.findOne(query as FilterQuery<ILiftPersistence & Document>);
 

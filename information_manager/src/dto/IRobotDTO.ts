@@ -1,5 +1,4 @@
-import { RobotStatus } from "../domain/RobotStatus";
-import { RobotType } from "../domain/robotType";
+import { RobotStatus } from "../domain/robot/RobotStatus";
 
 export default interface IRobotDTO {
   nickname: string;

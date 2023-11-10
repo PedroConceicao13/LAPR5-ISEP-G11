@@ -1,4 +1,4 @@
-import { RoomCategory } from "../domain/roomCategory";
+import { RoomCategory } from "../domain/room/roomCategory";
 
 export interface IRoomPersistence {
     domainId: string;

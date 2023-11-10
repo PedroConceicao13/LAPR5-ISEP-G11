@@ -11,7 +11,7 @@ const LiftSchema = new mongoose.Schema(
         model: {type : String},
         serialNumber: {type : String},
         description: {type : String},
-        
+
     },
     {
         timestamps: true

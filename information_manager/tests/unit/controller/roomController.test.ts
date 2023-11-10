@@ -1,16 +1,14 @@
-import { expect } from "chai";
-import { NextFunction, Request, Response } from "express";
+import chai, { expect } from "chai";
+import { Request, Response } from "express";
 import sinon from "sinon";
-import { instance, mock, when } from "ts-mockito";
 import sinonChai from "sinon-chai";
-import chai from "chai";
 import RoomController from "../../../src/controllers/roomController";
-import { Room } from "../../../src/domain/room";
+import { Room } from "../../../src/domain/room/room";
 import RoomService from "../../../src/services/roomService";
 import IRoomService from "../../../src/services/IServices/IRoomService";
 import IRoomDTO from "../../../src/dto/IRoomDTO";
 import { UniqueEntityID } from "../../../src/core/domain/UniqueEntityID";
-import { RoomCategory } from "../../../src/domain/roomCategory";
+import { RoomCategory } from "../../../src/domain/room/roomCategory";
 import { Result } from "../../../src/core/logic/Result";
 
 chai.use(sinonChai);
@@ -69,7 +67,7 @@ describe("RoomController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
   });
 
-  it("should return a 404 status code when creating a room with invalid data", async function() {
+  it("should return a 404 status description when creating a room with invalid data", async function() {
 
     // Arrange
     let requestBody = {
@@ -113,7 +111,7 @@ describe("RoomController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
-  it("should return a 201 status code when getting all rooms", async function() {
+  it("should return a 201 status description when getting all rooms", async function() {
     // Arrange
     let req: Partial<Request> = {};
 
@@ -145,7 +143,7 @@ describe("RoomController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
-  it("should return a 404 status code when getting all rooms with invalid data", async function() {
+  it("should return a 404 status description when getting all rooms with invalid data", async function() {
     // Arrange
     let req: Partial<Request> = {};
 

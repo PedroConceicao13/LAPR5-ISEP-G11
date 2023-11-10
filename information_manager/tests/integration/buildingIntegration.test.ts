@@ -1,5 +1,6 @@
 import IFloorRepo from "../../src/services/IRepos/IFloorRepo";
 import IBuildingRepo from "../../src/services/IRepos/IBuildingRepo";
+// @ts-ignore
 import sinon from "sinon";
 import FloorRepo from "../../src/repos/floorRepo";
 import BuildingRepo from "../../src/repos/buildingRepo";

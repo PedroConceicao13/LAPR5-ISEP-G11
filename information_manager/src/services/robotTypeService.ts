@@ -5,7 +5,7 @@ import IRobotTypeRepo from "./IRepos/IRobotTypeRepo";
 import { Inject } from "typedi";
 import IRobotTypeDTO from "../dto/IRobotTypeDTO";
 import { Result } from "../core/logic/Result";
-import { RobotType } from "../domain/robotType";
+import { RobotType } from "../domain/robot_type/robotType";
 import { RobotTypeMap } from "../mappers/RobotTypeMap";
 
 

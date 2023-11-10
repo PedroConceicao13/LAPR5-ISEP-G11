@@ -1,5 +1,5 @@
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
-import { RoomCategory } from "../domain/roomCategory";
+import { RoomCategory } from "../domain/room/roomCategory";
 
 export default interface IRoomDTO {
     roomNumber: string;

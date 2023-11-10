@@ -1,14 +1,14 @@
-import { Container } from 'typedi';
+import { Container } from "typedi";
 
 import { Mapper } from "../core/infra/Mapper";
 
-import {IUserDTO} from "../dto/IUserDTO";
+import { IUserDTO } from "../dto/IUserDTO";
 
-import { User } from "../domain/user";
+import { User } from "../domain/user/user";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
-import { UserEmail } from "../domain/userEmail";
-import { UserPassword } from "../domain/userPassword";
+import { UserEmail } from "../domain/user/userEmail";
+import { UserPassword } from "../domain/user/userPassword";
 
 import RoleRepo from "../repos/roleRepo";
 
@@ -40,19 +40,18 @@ export class UserMap extends Mapper<User> {
     }, new UniqueEntityID(raw.domainId))
 
     userOrError.isFailure ? console.log(userOrError.error) : '';
-    
+
     return userOrError.isSuccess ? userOrError.getValue() : null;
   }
 
   public static toPersistence (user: User): any {
-    const a = {
+    return {
       domainId: user.id.toString(),
       email: user.email.value,
       password: user.password.value,
       firstName: user.firstName,
       lastName: user.lastName,
       role: user.role.id.toValue(),
-    }
-    return a;
+    };
   }
 }

@@ -5,7 +5,8 @@ import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import IBuildingService from "../../../src/services/IServices/IBuildingService";
 import BuildingService from "../../../src/services/buildingService";
 import { expect } from "chai";
-import { Floor } from "../../../src/domain/floor";
+import { Floor } from "../../../src/domain/floor/floor";
+import IBuildingDTO from "../../../src/dto/IBuildingDTO";
 
 
 describe("BuildingService", function() {
@@ -41,11 +42,9 @@ describe("BuildingService", function() {
   it("should return an error when building creation fails", async function() {
     const buildingDTO = {
       buildingCode: "EDB",
-      name: "",
-      maxLength: 100,
+      maxLength: -1,
       maxWidth: 100,
-      description: "description"
-    };
+    } as IBuildingDTO;
 
     const result = await buildingService.createBuilding(buildingDTO);
 

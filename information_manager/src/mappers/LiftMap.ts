@@ -4,7 +4,7 @@ import { Document, Model } from 'mongoose';
 import { ILiftPersistence } from '../dataschema/ILiftPersistence';
 
 import ILiftDTO from "../dto/ILiftDTO";
-import { Lift } from "../domain/lift";
+import { Lift } from "../domain/lift/lift";
 
 import { UniqueEntityID} from "../core/domain/UniqueEntityID";
 
@@ -43,7 +43,7 @@ export class LiftMap extends Mapper<Lift> {
             model: lift.model,
             serialNumber: lift.serialNumber,
             description: lift.description,
-            
+
         }
     }
 

@@ -7,7 +7,6 @@ import IRobotTypeController from "../../src/controllers/IControllers/IRobotTypeC
 import RobotTypeRepo from "../../src/repos/robotTypeRepo";
 import RobotTypeService from "../../src/services/robotTypeService";
 import RobotTypeController from "../../src/controllers/robotTypeController";
-import assert from "assert";
 
 
 describe("Robot Type Integration Test", function() {
@@ -26,7 +25,7 @@ describe("Robot Type Integration Test", function() {
 
     // Arrange
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "test",
       taskType: ["SURVEILLANCE", "DELIVERY"]
@@ -54,7 +53,7 @@ describe("Robot Type Integration Test", function() {
 
     // Arrange
     let requestBody = {
-      description: "type description type description type description",
+      code: "type description type description type description",
       brand: "test",
       model: "test",
       taskType: ["SURVEILLANCE", "DELIVERY"]
@@ -82,7 +81,7 @@ describe("Robot Type Integration Test", function() {
 
     // Arrange
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: "type brand type brand type brand type brand type brand type brand type brand type brand",
       model: "test",
       taskType: ["SURVEILLANCE", "DELIVERY"]
@@ -110,7 +109,7 @@ describe("Robot Type Integration Test", function() {
 
     // Arrange
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: "test",
       model: "model model model model model model model model model model model model model model model model model",
       taskType: ["SURVEILLANCE", "DELIVERY"]
@@ -140,7 +139,7 @@ describe("Robot Type Integration Test", function() {
 
     // Arrange
     let requestBody = {
-      description: "test",
+      code: "test",
       brand: null,
       model: "test",
       taskType: ["SURVEILLANCE", "DELIVERY"]
@@ -169,7 +168,7 @@ describe("Robot Type Integration Test", function() {
     // Arrange
     let req: Partial<Request> = {
       body: {
-        description: "test",
+        code: "test",
         brand: null,
         model: "test",
         taskType: ["SURVEILLANCE", "DELIVERY"]

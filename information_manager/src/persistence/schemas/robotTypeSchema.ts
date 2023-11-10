@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { TaskType } from "../../domain/taskType";
+import { TaskType } from "../../domain/robot_type/taskType";
 import { IRobotTypePersistence } from "../../dataschema/IRobotTypePersistence";
 
 

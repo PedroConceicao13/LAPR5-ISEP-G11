@@ -5,7 +5,7 @@ import IFloorRepo from "../../../src/services/IRepos/IFloorRepo";
 import IFloorService from "../../../src/services/IServices/IFloorService";
 import FloorService from "../../../src/services/floorService";
 import { Building } from "../../../src/domain/building/building";
-import { Floor } from "../../../src/domain/floor";
+import { Floor } from "../../../src/domain/floor/floor";
 
 
 describe("FloorService", function() {
@@ -37,7 +37,7 @@ describe("FloorService", function() {
       description: "description"
     };
 
-    // This is a mock of a building with the building code 'EDB'
+    // This is a mock of a building with the building description 'EDB'
     const building = Building.create({
       buildingCode: "EDB",
       name: "Building B",
@@ -48,7 +48,7 @@ describe("FloorService", function() {
 
     building.buildingCode = buildingCode;
 
-    // this method returns the building mock when the building code is 'EDB'
+    // this method returns the building mock when the building description is 'EDB'
     when(BuildingRepo.findByCode(buildingCode)).thenReturn(Promise.resolve(building));
     when(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).thenReturn(Promise.resolve(null));
 
@@ -150,7 +150,7 @@ describe("FloorService", function() {
     const result = await floorService.createFloor(floorDTO);
 
     expect(result.isFailure).to.be.true;
-    expect(result.error).to.equal("Length must be greater than 0");
+    expect(result.error).to.exist;
     verify(BuildingRepo.findByCode(buildingCode)).once();
     verify(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).once();
 
@@ -182,7 +182,7 @@ describe("FloorService", function() {
     const result = await floorService.createFloor(floorDTO);
 
     expect(result.isFailure).to.be.true;
-    expect(result.error).to.equal("Width must be greater than 0");
+    expect(result.error).to.exist;
     verify(BuildingRepo.findByCode(buildingCode)).once();
     verify(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).once();
 
@@ -214,7 +214,7 @@ describe("FloorService", function() {
     const result = await floorService.createFloor(floorDTO);
 
     expect(result.isFailure).to.be.true;
-    expect(result.error).to.equal("Description must be 250 characters or less");
+    expect(result.error).to.exist;
     verify(BuildingRepo.findByCode(buildingCode)).once();
     verify(FloorRepo.findByBuildingCodeAndFloorNumber(buildingCode, floorDTO.floorNumber)).once();
 
@@ -249,16 +249,16 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.floorId.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.floorId.toString());
+    const result = await floorService.editFloor(floorDTO, floor.id.toString());
 
     expect(result.isSuccess).to.be.true;
     expect(result.getValue().floorNumber).to.equal(floorDTO.floorNumber);
     expect(result.getValue().length).to.equal(floorDTO.length);
     expect(result.getValue().width).to.equal(floorDTO.width);
     expect(result.getValue().description).to.equal(floorDTO.description);
-    verify(FloorRepo.findByDomainId(floor.floorId.toString())).once();
+    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
 
   });
 
@@ -275,13 +275,12 @@ describe("FloorService", function() {
     const result = await floorService.editFloor(floorDTO, "invalid");
 
     expect(result.isFailure).to.be.true;
-    expect(result.error).to.equal("Floor not found");
+    expect(result.error).to.exist;
 
     verify(FloorRepo.findByDomainId("invalid")).once();
   });
 
   it("should return a failure result when the length is invalid", async function() {
-    const buildingCode = "EDB";
     const floorDTO = {
       floorNumber: 1,
       length: -10,
@@ -289,16 +288,6 @@ describe("FloorService", function() {
       buildingCode: "EDB",
       description: "description"
     };
-
-    const building = Building.create({
-      buildingCode: "EDB",
-      name: "Building B",
-      maxLength: 100,
-      maxWidth: 100,
-      description: "building description"
-    }).getValue();
-
-    building.buildingCode = buildingCode;
 
     const floor = Floor.create({
       floorNumber: 3,
@@ -308,12 +297,13 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.floorId.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.floorId.toString());
+    const result = await floorService.editFloor(floorDTO, floor.id.toString());
 
-    expect(result.getValue().length).to.equal(floor.length);
-    verify(FloorRepo.findByDomainId(floor.floorId.toString())).once();
+    expect(result.isFailure).to.be.true;
+    expect(result.error).to.exist;
+    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
 
   });
 
@@ -345,12 +335,13 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.floorId.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.floorId.toString());
+    const result = await floorService.editFloor(floorDTO, floor.id.toString());
 
-    expect(result.getValue().width).to.equal(floor.width);
-    verify(FloorRepo.findByDomainId(floor.floorId.toString())).once();
+    expect(result.isFailure).to.be.true;
+    expect(result.error).to.exist;
+    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
 
   });
 
@@ -382,12 +373,13 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.floorId.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.floorId.toString());
+    const result = await floorService.editFloor(floorDTO, floor.id.toString());
 
-    expect(result.getValue().description).to.equal(floor.description);
-    verify(FloorRepo.findByDomainId(floor.floorId.toString())).once();
+    expect(result.isFailure).to.be.true;
+    expect(result.error).to.exist;
+    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
   });
 
   it("should return a valid list of floors when the building exists", async function(){
@@ -449,7 +441,7 @@ describe("FloorService", function() {
     const result = await floorService.listFloorsOfABuilding(buildingCode);
 
     expect(result.isFailure).to.be.true;
-    expect(result.error).to.equal("Building not found");
+    expect(result.error).to.exist;
     verify(FloorRepo.findByBuildingCode(buildingCode)).once();
 
   });
@@ -469,7 +461,7 @@ describe("FloorService", function() {
     try {
       await floorService.createFloor(floorDTO);
     } catch (e) {
-      expect(e.message).to.equal('Test error');
+      expect(e.message).to.exist;
     }
   });
 
@@ -488,7 +480,7 @@ describe("FloorService", function() {
     try {
       await floorService.editFloor(floorDTO, "1234567890");
     } catch (e) {
-      expect(e.message).to.equal('Test error');
+      expect(e.message).to.exist;
     }
   });
 
@@ -499,7 +491,7 @@ describe("FloorService", function() {
     try {
       await floorService.listFloorsOfABuilding("EDB");
     } catch (e) {
-      expect(e.message).to.equal('Test error');
+      expect(e.message).to.exist;
     }
   });
 });

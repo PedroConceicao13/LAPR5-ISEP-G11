@@ -1,41 +1,31 @@
-import {Inject, Service} from "typedi";
+import { Inject, Service } from "typedi";
 
 import IRoomRepo from "../services/IRepos/IRoomRepo";
-import {IRoomPersistence} from "../dataschema/IRoomPersistence";
+import { IRoomPersistence } from "../dataschema/IRoomPersistence";
 
 
-import {Document, FilterQuery, Model} from "mongoose";
-import {Room} from "../domain/room";
-import {RoomId} from "../domain/roomId";
-import {RoomMap} from "../mappers/RoomMap";
+import { Document, FilterQuery, Model } from "mongoose";
+import { Room } from "../domain/room/room";
+import { RoomMap } from "../mappers/RoomMap";
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
 @Service()
 export default class RoomRepo implements IRoomRepo {
-  private models: any;
 
   constructor(
-    @Inject('roomSchema') private roomSchema: Model<IRoomPersistence & Document>,
+    @Inject("roomSchema") private roomSchema: Model<IRoomPersistence & Document>
   ) {
   }
 
-  private createBaseQuery(): any {
-    return {
-      where: {},
-    }
-  }
-
   public async exists(room: Room): Promise<boolean> {
-
-    const idX = room.id instanceof Room ? (<RoomId>room.id).toValue() : room.id;
-
-    const query = {domainId: idX};
+    const query = { domainId: room.id };
     const roomDocument = await this.roomSchema.findOne(query as FilterQuery<IRoomPersistence & Document>);
 
     return !!roomDocument === true;
   }
 
   public async save(room: Room): Promise<Room> {
-    const query = {domainId: room.id.toString()};
+    const query = { domainId: room.id.toString() };
 
     const roomDocument = await this.roomSchema.findOne(query);
 
@@ -58,8 +48,8 @@ export default class RoomRepo implements IRoomRepo {
     }
   }
 
-  public async findByDomainId(roomId: RoomId | string): Promise<Room> {
-    const query = {domainId: roomId};
+  public async findByDomainId(roomId: UniqueEntityID | string): Promise<Room> {
+    const query = { domainId: roomId };
     const roomRecord = await this.roomSchema.findOne(query as FilterQuery<IRoomPersistence & Document>);
 
     if (roomRecord === null) {
@@ -82,7 +72,7 @@ export default class RoomRepo implements IRoomRepo {
   }
 
   public async findByFloorId(floorId: string): Promise<Array<Room>> {
-    const query = {floorId: floorId};
+    const query = { floorId: floorId };
     const roomRecord = await this.roomSchema.find(query as FilterQuery<IRoomPersistence & Document>);
 
     if (roomRecord !== null) {

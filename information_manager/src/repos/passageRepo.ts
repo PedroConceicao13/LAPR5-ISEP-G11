@@ -1,10 +1,9 @@
 import IPassageRepo from "../services/IRepos/IPassageRepo";
-import {Inject, Service} from "typedi";
-import {Document, FilterQuery, Model} from "mongoose";
-import {IPassagePersistence} from "../dataschema/IPassagePersistence";
-import {Passage} from "../domain/passage/passage";
-import {PassageId} from "../domain/passage/passageId";
-import {PassageMap} from "../mappers/PassageMap";
+import { Inject, Service } from "typedi";
+import { Document, FilterQuery, Model } from "mongoose";
+import { IPassagePersistence } from "../dataschema/IPassagePersistence";
+import { Passage } from "../domain/passage/passage";
+import { PassageMap } from "../mappers/PassageMap";
 
 @Service()
 export default class PassageRepo implements IPassageRepo {
@@ -14,9 +13,7 @@ export default class PassageRepo implements IPassageRepo {
   }
 
   public async exists(passage: Passage): Promise<boolean> {
-    const idX = passage.id instanceof PassageId ? (<PassageId>passage.id).toValue() : passage.id;
-
-    const query = {domainId: idX};
+    const query = {domainId: passage.id.toString()};
     const passageDocument = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
 
     return !!passageDocument;

@@ -16,24 +16,6 @@ export default class BuildingService implements IBuildingService {
   ) {
   }
 
-  // For commit identification purposes only
-  /*
-    public async getBuilding( buildingId: string): Promise<Result<IBuildingDTO>> {
-        try{
-            const building = await this.buildingRepo.findByDomainId(buildingId);
-
-            if(building === null){
-                return Result.fail<IBuildingDTO>("Building not found");
-            }
-            else{
-                const buildingDTOResult = BuildingMap.toDTO( building ) as IBuildingDTO;
-                return Result.ok<IBuildingDTO>(buildingDTOResult)
-            }
-        } catch (e){
-            throw e;
-        }
-    }*/
-
   public async createBuilding(buildingDTO: IBuildingDTO): Promise<Result<IBuildingDTO>> {
     try {
 
@@ -54,7 +36,7 @@ export default class BuildingService implements IBuildingService {
       const buildingDTOResult = BuildingMap.toDTO(buildingResult) as IBuildingDTO;
       return Result.ok<IBuildingDTO>(buildingDTOResult);
     } catch (e) {
-      throw e;
+      return Result.fail<IBuildingDTO>(e);
     }
   }
 
@@ -74,7 +56,7 @@ export default class BuildingService implements IBuildingService {
 
       return Result.ok<Array<IBuildingDTO>>(buildingsDTO);
     } catch (e) {
-      throw e;
+      return Result.fail<Array<IBuildingDTO>>(e);
     }
   }
 
@@ -83,22 +65,20 @@ export default class BuildingService implements IBuildingService {
 
       const buildingResult = await this.buildingRepo.findByCode(buildingCode);
 
-      if (buildingResult === null) {
-        console.log("Não foi encontrado o edificio");
+      if (!buildingResult) {
         return Result.fail<IBuildingDTO>("Building not found");
-      }
 
-      Building.edit(buildingResult, buildingDTO);
+      }
+      buildingResult.edit(buildingDTO);
       const saveResult = await this.buildingRepo.save(buildingResult);
       if (saveResult === null) { //
-        console.log("Não foi possivel guardar as alterações");
         return Result.fail<IBuildingDTO>("Error saving the changes");
       }
 
       const buildingDTOResult = BuildingMap.toDTO(buildingResult) as IBuildingDTO;
       return Result.ok<IBuildingDTO>(buildingDTOResult);
     } catch (e) {
-      throw e;
+      return Result.fail<IBuildingDTO>(e);
     }
   }
 
@@ -126,7 +106,7 @@ export default class BuildingService implements IBuildingService {
       }
       return Result.ok<IBuildingDTO[]>(buildingsDTO);
     } catch (e) {
-      throw e;
+      return Result.fail<IBuildingDTO[]>(e);
     }
   }
 

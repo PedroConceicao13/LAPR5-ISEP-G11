@@ -20,7 +20,7 @@ export default (app: Router) => {
       body: Joi.object({
         nickname: Joi.string().max(30).required(),
         serialNumber: Joi.string().max(50).required(),
-        code: Joi.string().max(30).required(),
+        description: Joi.string().max(30).required(),
         description: Joi.string().max(255).optional(),
         robotTypeId: Joi.string().required()
       })
