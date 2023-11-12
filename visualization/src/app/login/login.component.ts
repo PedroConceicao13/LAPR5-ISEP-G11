@@ -8,8 +8,8 @@ import { RouterLink } from '@angular/router';
   imports: [CommonModule, RouterLink],
   template: `
     <nav>
-      <a href="#menu">Menu</a>
-      <a href="#about">About Us</a>
+      <a href="#menu">Welcome</a>
+      <a [routerLink]="['/aboutus']" data-item='AboutUs'>About Us</a>
       <img src="assets/isepinho.svg" alt="ISEP" class="isep">
     </nav>
     <div class="background">
@@ -47,10 +47,5 @@ export class LoginComponent {
     } else {
       alert("Login Failed");
     }
-  }
-
-
-  onClickRightMenu(){
-
   }
 }

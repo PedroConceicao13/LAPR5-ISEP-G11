@@ -12,67 +12,65 @@ import { BuildingService } from "../service/building-service.service";
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
     <section>
-      <header class="brand-name">
-
-        <nav>
-          <ul class="menuItems">
-            <li><a [routerLink]="['/building']">
-              <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-            </a></li>
-          </ul>
-        </nav>
-      </header>
-
     </section>
-    <section class="body">
-      <div class="container">
-        <div class="text">
-          Insert Data
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+    <!--  -->
+
+    <!-- ... your other HTML code ... -->
+
+    <div class="form" onclick="onclick">
+      <h2>Create a new Building</h2>
+      <h3>Insert your data</h3>
+
+      <div class="form-row">
+        <div class="input-field">
+          <label for="buildingCode">Building Code</label>
+          <input type="text" placeholder="Building Code" id="buildingCode">
         </div>
-        <form action="#">
-          <div class="form-row">
-            <div class="input-data">
-              <input type="text" required>
-              <div class="underline"></div>
-              <label for="">Building Code</label>
-            </div>
-            <div class="input-data">
-              <input type="text" required>
-              <div class="underline"></div>
-              <label for="">Building Name</label>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="input-data">
-              <input type="text" required>
-              <div class="underline"></div>
-              <label for="">Max length</label>
-            </div>
-            <div class="input-data">
-              <input type="text" required>
-              <div class="underline"></div>
-              <label for="">Max width</label>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="input-data textarea">
-              <textarea rows="8" cols="80" required></textarea>
-              <br />
-              <div class="underline"></div>
-              <label for="">Description</label>
-              <br />
-              <div class="form-row submit-btn">
-                <div class="input-data">
-                  <div class="inner"></div>
-                  <a [routerLink]="['/building']"><input type="submit" value="submit" (click)="createBuilding()"> </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
+
+        <div class="input-field">
+          <label for="buildingName">Building Name</label>
+          <input type="text" placeholder="Building Name" id="buildingName">
+        </div>
       </div>
-    </section>
+
+      <div class="form-row">
+        <div class="input-field">
+          <label for="length">Max Length</label>
+          <input type="text" placeholder="Max Length" id="length">
+        </div>
+
+        <div class="input-field">
+          <label for="width">Max Width</label>
+          <input type="text" placeholder="Max Width" id="width">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="description-field">
+          <label for="description">Description</label>
+          <textarea placeholder="Description" id="description"></textarea>
+        </div>
+      </div>
+      <button class="submit-button" type="button" (click)="createBuilding()">Submit</button>
+    </div>
+
+    <!-- ... your other HTML code ... -->
+
+
+    <!--  -->
+
   `,
   styleUrls: ["./buildingCreate.component.css"]
 
@@ -92,11 +90,11 @@ export class BuildingCreateComponent {
     const maxWidth = Number(document.getElementsByTagName("input")[3].value);
     const description = document.getElementsByTagName("textarea")[0].value;
 
-    if (buildingCode == "" || name == "" || maxLength == null || maxWidth == null || description == "") {
+    // Rest of your code
+    if (buildingCode == "" || name == "" || isNaN(maxLength) || isNaN(maxWidth) || description == "") {
       alert("Please fill in all fields");
       return;
     }
-
     this.buildingService.createBuilding(buildingCode, name, maxLength, maxWidth, description).then(result => {
       alert("Building created successfully with status: " + result);
     }).catch(error => {

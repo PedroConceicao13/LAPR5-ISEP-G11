@@ -126,12 +126,12 @@ const routeConfig: Routes = [
   {
     path: "buildingCreate",
     component: BuildingCreateComponent,
-    title: "building create page"
+    title: "RobDroneGo - Create Building"
   },
   {
     path: "buildingEdit/:id",
     component: BuildingEditComponent,
-    title: "building edit page"
+    title: "RobDroneGo - Edit Building"
   },
   {
     path: "home",

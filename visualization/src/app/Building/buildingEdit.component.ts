@@ -12,62 +12,54 @@ import { BuildingService } from "../service/building-service.service";
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-      <section>
-          <header class="brand-name">
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
+    <section>
+    </section>
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+    <!--  -->
 
-              <nav>
-                  <ul class="menuItems">
-                      <li><a [routerLink]="['/building']">
-                          <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-                      </a></li>
-                  </ul>
-              </nav>
-          </header>
+    <!-- ... your other HTML code ... -->
 
-      </section>
-      <section class="body">
-          <div class="container">
-              <div class="text">
-                  Insert Data
-              </div>
-              <form action="#">
-                  <div class="form-row">
-                      <div class="input-data">
-                          <input type="text" >
-                          <div class="underline"></div>
-                          <label for="">Building Name</label>
-                      </div>
-                  </div>
-                  <div class="form-row">
-                      <div class="input-data">
-                          <input type="text" >
-                          <div class="underline"></div>
-                          <label for="">Max length</label>
-                      </div>
-                      <div class="input-data">
-                          <input type="text" >
-                          <div class="underline"></div>
-                          <label for="">Max width</label>
-                      </div>
-                  </div>
-                  <div class="form-row">
-                      <div class="input-data textarea">
-                          <textarea rows="8" cols="80" ></textarea>
-                          <br />
-                          <div class="underline"></div>
-                          <label for="">Description</label>
-                          <br />
-                          <div class="form-row submit-btn">
-                              <div class="input-data">
-                                  <div class="inner"></div>
-                                  <a [routerLink]="['/building']"><input type="submit" value="submit" (click)="editBuilding()" > </a>
-                              </div>
-                          </div>
-                        </div>
-                    </div>
-              </form>
+    <div class="form" onclick="onclick">
+      <h2>Editing the Building {{buildingCode}}</h2>
+      <h3>Insert your data</h3>
+
+      <div class="form-row">
+          <div class="name-field">
+            <label for="buildingName">Building Name</label>
+            <input type="text" placeholder="Building Name" id="buildingName">
           </div>
-          </section>
+      </div>
+
+      <div class="form-row">
+        <div class="input-field">
+          <label for="length">Max Length</label>
+          <input type="text" placeholder="Max Length" id="length">
+        </div>
+
+        <div class="input-field">
+          <label for="width">Max Width</label>
+          <input type="text" placeholder="Max Width" id="width">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="description-field">
+          <label for="description">Description</label>
+          <textarea placeholder="Description" id="description"></textarea>
+        </div>
+      </div>
+      <button class="submit-button" type="button" (click)="editBuilding()">Submit</button>
+    </div>
   `,
   styleUrls: ["./buildingCreate.component.css"]
 

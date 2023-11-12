@@ -9,41 +9,42 @@ import {RouterLink} from '@angular/router';
   standalone: true,
   imports: [CommonModule, HousingLocationComponent, RouterLink],
   template: `
-    <section>
-      <header class="brand-name">
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> HOME
+      </a>
+      <a [routerLink]="['/aboutus']" data-item='AboutUs'>About Us</a>
+      <a [routerLink]="['/']" data-item='Campus'>Campus</a>
+      <a [routerLink]="['/building']" data-item='Building'>Building</a>
+      <a [routerLink]="['/floor']" data-item='Floor'>Floor</a>
+      <a [routerLink]="['/room']" data-item='Room'>Room</a>
+      <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
 
-        <nav>
-          <ul class="menuItems">
-            <li><a [routerLink]="['/home']">
-              <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-            </a></li>
-            <li><a [routerLink]="['/']" data-item='Campus'>Campus</a></li>
-            <li><a [routerLink]="['/building']" data-item='Buildings'>Buildings</a></li>
-            <li><a [routerLink]="['/floor']" data-item='Floors'>Floors</a></li>
-            <li><a [routerLink]="['/passageway']" data-item='Passageway'>Passageway</a></li>
-            <li><a [routerLink]="['/room']" data-item='Rooms'>Rooms</a></li>
-            <li><a [routerLink]="['/lift']" data-item='Lift'>Lift</a></li>
-            <li >
-              <div class="search-box">
-                <button class="btn-search" type="button" (click)="filterResults(filter.value)"><i class="fa fa-search" aria-hidden="true"></i></button>
-                <input type="text" class="input-search" placeholder="Filter by city" #filter   >
-              </div>
-            </li>
-          </ul>
-        </nav>
-      </header>
+    <!--
+    <div class="form" onclick="onclick">
+      <h2>RobDroneGo</h2>
+      <h3>Login Here</h3>
 
-    </section>
-    <section class="cd-intro">
-      <div class="cd-intro-content bouncy">
-        <h1>Campus Management App</h1>
-        <p>Manage your campus with ease</p>
-        <div class="action-wrapper">
-          <a href="#0" class="cd-btn main-action">About Us</a>
-          <a href="https://moodle.isep.ipp.pt/pluginfile.php/325421/mod_resource/content/1/LAPR5-regras-gerais-funcionamento.v2.pdf" target="_blank" class="cd-btn">Learn More</a>
-        </div>
+      <label for="username">Username</label>
+      <input type="text" placeholder="Email or Phone" id="username">
+
+      <label for="password">Password</label>
+      <input type="password" placeholder="Password" id="password">
+      <div class="social">
+        <div class="go"><i class="fa-brands fa-google"></i></div>
+        <div class="fb"><i class="fa-brands fa-facebook"></i></div>
       </div>
-    </section>
+    </div>
+
+    -->
+
+
   `,
   styleUrls: ['./home.component.css']
 })

@@ -54,6 +54,7 @@ import { BuildingService } from "../service/building-service.service";
 
 export class BuildingComponent{
   buildingList: any[] = [];
+  filteredBuildingList: any[] = [];
 
   constructor(private buildingService: BuildingService){
     this.listBuildings();
@@ -68,4 +69,15 @@ export class BuildingComponent{
         console.error(err);
       });
   }
+
+  /* filterResults(text: string) {
+    if (!text) {
+      this.filteredBuildingList = this.buildingList;
+    }
+
+    this.filteredBuildingList = this.buildingList.filter(
+      building => building?.name.toLowerCase().includes(text.toLowerCase())
+    );
+  } */
+
 }
