@@ -1,117 +1,106 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {RouterLink} from '@angular/router'
+import {ActivatedRoute, RouterLink} from '@angular/router'
 import {HousingLocationComponent} from "../housing-location/housing-location.component";
 import {HousingLocation} from "../houselocation";
 import {HousingService} from "../housing.service";
 import routes from "../routes";
+import {FloorService} from "../service/floor-service.service";
 
 @Component({
-  selector: 'app-building-edit',
+  selector: 'app-floor-edit',
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-      <section>
-          <header class="brand-name">
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
+    <section>
+    </section>
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
 
-              <nav>
-                  <ul class="menuItems">
-                      <li><a [routerLink]="['/floor']">
-                          <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-                      </a></li>
-                  </ul>
-              </nav>
-          </header>
+    <div class="form" onclick="onclick">
+      <h2>Editing the Floor</h2>
+      <h3>Insert your data</h3>
 
-      </section>
-      <section class="body">
-          <div class="container">
-              <div class="text">
-                  Insert Data
-              </div>
-              <form action="#">
-                <div class="form-row">
-                  <div class="input-data">
-                    <input type="text" required>
-                    <div class="underline"></div>
-                    <label for="">Floor Code to edit</label>
-                  </div>
-                  <div class="input-data">
-                    <input type="text" >
-                    <div class="underline"></div>
-                    <label for="">Floor Number</label>
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="input-data">
-                    <input type="text" >
-                    <div class="underline"></div>
-                    <label for="">Length</label>
-                  </div>
-                  <div class="input-data">
-                    <input type="text" >
-                    <div class="underline"></div>
-                    <label for="">Width</label>
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="input-data">
-                    <input type="text" >
-                    <div class="underline"></div>
-                    <label for="">Building Code</label>
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="input-data textarea">
-                    <textarea rows="8" cols="80" ></textarea>
-                    <br />
-                    <div class="underline"></div>
-                    <label for="">Description</label>
-                    <br />
-                    <div class="form-row submit-btn">
-                      <div class="input-data">
-                        <div class="inner"></div>
-                        <a [routerLink]="['/building']"><input type="submit" value="submit" (click)="editBuilding()" > </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </form>
-          </div>
-          </section>
+      <div class="form-row">
+        <div class="input-field">
+          <label for="floorNumber">Floor Number</label>
+          <input type="text" placeholder="Floor Number" id="floorNumber">
+        </div>
+
+        <div class="input-field">
+          <label for="description">Description</label>
+          <input type="text" placeholder="Description" id="description">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-field">
+          <label for="length">Length</label>
+          <input type="text" placeholder="Length" id="length">
+        </div>
+
+        <div class="input-field">
+          <label for="width">Width</label>
+          <input type="text" placeholder="Width" id="width">
+        </div>
+      </div>
+
+      <button class="submit-button" type="button" (click)="editFloor()">Submit</button>
+    </div>
   `,
   styleUrls: ["./floorCreate.component.css"]
 
 })
 
 export class FloorEditComponent {
-  housingLocationList: HousingLocation[] = [];
-  housingService: HousingService = inject(HousingService);
-  filteredLocationList: HousingLocation[] = [];
+  floorService: FloorService = inject(FloorService);
+  route: ActivatedRoute = inject(ActivatedRoute);
+  domain_id: string | null = "";
 
   constructor() {
-    this.housingLocationList = this.housingService.housingLocationList;
-    this.filteredLocationList = this.housingLocationList;
+    this.domain_id = this.route.snapshot.paramMap.get('domain_id');
   }
 
-  editBuilding(){
+  editFloor() {
 
-    const code = document.getElementsByTagName("input")[0].value;
-    const name = document.getElementsByTagName("input")[1].value;
-    const length = document.getElementsByTagName("input")[2].value;
-    const width = document.getElementsByTagName("input")[3].value;
-    const description = document.getElementsByTagName("textarea")[0].value;
+    let floorNumber: number = 0;
+    let description = "";
+    let length = 0;
+    let width = 0;
 
-
-    if (this.housingService.createBuilding(code , name , length , width , description)){
-
-      alert("Building edited successfully");
-
-    }else {
-      alert("Building Creation Failed");
+    if (document.getElementsByTagName("input")[0].value !== "") {
+      floorNumber = Number(document.getElementsByTagName("input")[0].value);
     }
 
+    if (document.getElementsByTagName("input")[1].value !== "") {
+      description = document.getElementsByTagName("input")[1].value;
+    }
 
+    if (document.getElementsByTagName("input")[2].value !== "") {
+      length = Number(document.getElementsByTagName("input")[2].value);
+    }
+
+    if (document.getElementsByTagName("input")[3].value !== "") {
+      width = Number(document.getElementsByTagName("input")[3].value);
+    }
+
+    this.floorService.editFloor(this.domain_id, floorNumber, length, width, description)
+      .then(result => {
+        alert("Floor edited successfully! " + result);
+      })
+      .catch((err: any) => {
+        console.error(err);
+        alert("Error editing floor");
+      });
 
 
   }

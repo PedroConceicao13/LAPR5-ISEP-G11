@@ -21,6 +21,7 @@ import { PassagewayEditComponent } from "./PassageWay/passagewayEdit.component";
 import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
+import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
 
 
 const routeConfig: Routes = [
@@ -109,7 +110,12 @@ const routeConfig: Routes = [
     title: "Floor create page"
   },
   {
-    path: "floorEdit",
+    path: "floorListBuildings",
+    component: FloorListBuildingsComponent,
+    title: "Building list page"
+  },
+  {
+    path: "floorEdit/:domain_id",
     component: FloorEditComponent,
     title: "Floor edit page"
   },
