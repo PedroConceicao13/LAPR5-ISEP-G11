@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import IFloorService from "../../src/services/IServices/IFloorService";
 import FloorController from "../../src/controllers/floorController";
+// @ts-ignore
 import sinon from "sinon";
 import FloorService from "../../src/services/floorService";
 import { Result } from "../../src/core/logic/Result";
@@ -195,6 +196,7 @@ describe("Floor Integration Test", function() {
     };
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -249,6 +251,7 @@ describe("Floor Integration Test", function() {
     };
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -317,6 +320,7 @@ describe("Floor Integration Test", function() {
     };
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
