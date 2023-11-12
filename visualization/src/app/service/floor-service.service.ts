@@ -84,4 +84,24 @@ export class FloorService {
       });
   }
 
+  listFloorsOfABuilding(buildingCode: string | null) {
+
+        return new Promise((resolve, reject) => {
+
+          const httpRequest = new XMLHttpRequest();
+
+          httpRequest.open("GET", "http://localhost:4000/api/floors/" + buildingCode, true);
+          httpRequest.setRequestHeader("Content-Type", "application/json");
+
+          httpRequest.onload = () => {
+            if (httpRequest.status === 200) {
+              resolve(JSON.parse(httpRequest.response));
+            } else {
+              reject(httpRequest.status);
+            }
+          };
+          httpRequest.send();
+        });
+  }
+
 }

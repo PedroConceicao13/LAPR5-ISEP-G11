@@ -22,6 +22,8 @@ import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
+import {ListFloorsOfBuildingComponent} from "./Floor/ListFloorsOfBuilding.component";
+import {ListBuildingToListFloorsComponent} from "./Floor/listBuildingToListFloors";
 
 
 const routeConfig: Routes = [
@@ -102,7 +104,7 @@ const routeConfig: Routes = [
   {
     path: "floor",
     component: FloorComponent,
-    title: "Floor page"
+    title: "RobDroneGo - Floors"
   },
   {
     path: "floorCreate",
@@ -118,6 +120,16 @@ const routeConfig: Routes = [
     path: "floorEdit/:domain_id",
     component: FloorEditComponent,
     title: "Floor edit page"
+  },
+  {
+    path:"floorListToBuildings/:buildingCode",
+    component: ListFloorsOfBuildingComponent,
+    title: "List floors of building"
+  },
+  {
+    path:"listBuildingToListFloors",
+    component: ListBuildingToListFloorsComponent,
+    title: "List building to list floors"
   },
   {
     path: "floorList",
