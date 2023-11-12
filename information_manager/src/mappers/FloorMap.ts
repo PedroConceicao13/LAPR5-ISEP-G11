@@ -12,6 +12,7 @@ import { UniqueEntityID} from "../core/domain/UniqueEntityID";
 export class FloorMap extends Mapper<Floor> {
     public static toDTO(floor: Floor): IFloorDTO{
         return{
+            domain_id: floor.domain_id.toString(),
             floorNumber: floor.floorNumber,
             length: floor.length,
             width: floor.width,
@@ -33,7 +34,7 @@ export class FloorMap extends Mapper<Floor> {
 
     public static toPersistence (floor: Floor): any {
         return{
-            domainId: floor.id.toString(),
+            domainId: floor.domain_id.toString(),
             floorNumber: floor.floorNumber,
             length: floor.length,
             width: floor.width,

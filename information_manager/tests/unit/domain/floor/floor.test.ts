@@ -250,7 +250,7 @@ describe("Floor", () => {
 
     const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
-    assert(floor.getValue().id.toValue() !== null);
+    assert(floor.getValue().domain_id.toValue() !== null);
 
   });
 

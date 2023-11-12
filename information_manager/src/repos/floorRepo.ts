@@ -14,14 +14,14 @@ export default class FloorRepo implements IFloorRepo {
   }
 
   public async exists(floor: Floor): Promise<boolean> {
-    const query = { domainId: floor.id };
+    const query = { domainId: floor.domain_id };
     const floorDocument = await this.floorSchema.findOne(query as FilterQuery<IFloorPersistence & Document>);
 
     return !!floorDocument === true;
   }
 
   public async save(floor: Floor): Promise<Floor> {
-    const query = { domainId: floor.id.toString() };
+    const query = { domainId: floor.domain_id.toString() };
 
     const floorDocument = await this.floorSchema.findOne(query);
 

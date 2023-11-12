@@ -5,4 +5,5 @@ export default interface IFloorService {
     createFloor(floorDTO: IFloorDTO): Promise<Result<IFloorDTO>>;
     editFloor( floorDTO : IFloorDTO, domainID : string): Promise<Result<IFloorDTO>>;
     listFloorsOfABuilding(buildingCode: string): Promise<Result<Array<IFloorDTO>>>;
+    listFloors(): Promise<Result<Array<IFloorDTO>>>;
 }

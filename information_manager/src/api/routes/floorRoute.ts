@@ -52,4 +52,11 @@ export default (app: Router) => {
       {
         ctrl.listFloorsOfABuilding(req,res,next);
       })
+
+  route.get('',
+      (req, res, next) =>
+
+      {
+        ctrl.listFloors(req,res,next);
+      })
 }

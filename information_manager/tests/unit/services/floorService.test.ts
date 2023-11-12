@@ -249,16 +249,16 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.domain_id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.id.toString());
+    const result = await floorService.editFloor(floorDTO, floor.domain_id.toString());
 
     expect(result.isSuccess).to.be.true;
     expect(result.getValue().floorNumber).to.equal(floorDTO.floorNumber);
     expect(result.getValue().length).to.equal(floorDTO.length);
     expect(result.getValue().width).to.equal(floorDTO.width);
     expect(result.getValue().description).to.equal(floorDTO.description);
-    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
+    verify(FloorRepo.findByDomainId(floor.domain_id.toString())).once();
 
   });
 
@@ -297,13 +297,13 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.domain_id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.id.toString());
+    const result = await floorService.editFloor(floorDTO, floor.domain_id.toString());
 
     expect(result.isFailure).to.be.true;
     expect(result.error).to.exist;
-    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
+    verify(FloorRepo.findByDomainId(floor.domain_id.toString())).once();
 
   });
 
@@ -335,13 +335,13 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.domain_id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.id.toString());
+    const result = await floorService.editFloor(floorDTO, floor.domain_id.toString());
 
     expect(result.isFailure).to.be.true;
     expect(result.error).to.exist;
-    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
+    verify(FloorRepo.findByDomainId(floor.domain_id.toString())).once();
 
   });
 
@@ -373,13 +373,13 @@ describe("FloorService", function() {
       description: "description"
     }).getValue();
 
-    when(FloorRepo.findByDomainId(floor.id.toString())).thenReturn(Promise.resolve(floor));
+    when(FloorRepo.findByDomainId(floor.domain_id.toString())).thenReturn(Promise.resolve(floor));
 
-    const result = await floorService.editFloor(floorDTO, floor.id.toString());
+    const result = await floorService.editFloor(floorDTO, floor.domain_id.toString());
 
     expect(result.isFailure).to.be.true;
     expect(result.error).to.exist;
-    verify(FloorRepo.findByDomainId(floor.id.toString())).once();
+    verify(FloorRepo.findByDomainId(floor.domain_id.toString())).once();
   });
 
   it("should return a valid list of floors when the building exists", async function(){

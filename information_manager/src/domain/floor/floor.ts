@@ -19,7 +19,7 @@ interface FloorProps {
 }
 
 export class Floor extends AggregateRoot<FloorProps> {
-  get id(): UniqueEntityID {
+  get domain_id(): UniqueEntityID {
     return this._id;
   }
 

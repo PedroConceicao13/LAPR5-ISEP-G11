@@ -78,4 +78,19 @@ export default class FloorService implements IFloorService {
       return Result.fail<IFloorDTO[]>(e);
     }
   }
+
+  public async listFloors(): Promise<Result<IFloorDTO[]>> {
+    try {
+      const floors = await this.floorRepo.findAll();
+
+      if (floors === null) {
+        return Result.fail<IFloorDTO[]>("No floors found");
+      } else {
+        const floorDTOResult = FloorMap.listToDTO(floors) as IFloorDTO[];
+        return Result.ok<IFloorDTO[]>(floorDTOResult);
+      }
+    } catch (e) {
+      return Result.fail<IFloorDTO[]>(e);
+    }
+  }
 }
