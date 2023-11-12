@@ -5,6 +5,7 @@ import { TaskType } from "../../../src/domain/robot_type/taskType";
 import IRobotTypeService from "../../../src/services/IServices/IRobotTypeService";
 import RobotTypeService from "../../../src/services/robotTypeService";
 import { RobotType } from "../../../src/domain/robot_type/robotType";
+// @ts-ignore
 import sinon from "sinon";
 import { Result } from "../../../src/core/logic/Result";
 

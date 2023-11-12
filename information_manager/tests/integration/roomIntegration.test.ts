@@ -62,6 +62,7 @@ describe("Room Integration", function() {
 
 
     const floor = Floor.create({
+      domain_id:"123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -103,6 +104,7 @@ describe("Room Integration", function() {
 
 
     const floor = Floor.create({
+      domain_id:"123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -177,6 +179,7 @@ describe("Room Integration", function() {
     };
 
     const floor = Floor.create({
+      domain_id:"123",
       floorNumber: 3,
       length: 50,
       width: 50,

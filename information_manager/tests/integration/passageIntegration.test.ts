@@ -1,6 +1,9 @@
+// @ts-ignore
 import chai from "chai";
 import { NextFunction, Request, Response } from "express";
+// @ts-ignore
 import sinon from "sinon";
+// @ts-ignore
 import sinonChai from "sinon-chai";
 import IPassageService from "../../src/services/IServices/IPassageService";
 import PassageController from "../../src/controllers/passageController";
@@ -59,6 +62,7 @@ describe("Passage Integration", function() {
 
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -67,6 +71,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -107,6 +112,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor2 = Floor.create({
+      domain_id: id2.toString(),
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -148,6 +154,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -156,6 +163,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -197,6 +205,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -205,6 +214,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -254,6 +264,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -262,6 +273,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -298,6 +310,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -306,6 +319,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -347,6 +361,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -355,6 +370,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -396,6 +412,7 @@ describe("Passage Integration", function() {
     let next: Partial<NextFunction> = {};
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -404,6 +421,7 @@ describe("Passage Integration", function() {
     }, id).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "1234",
       floorNumber: 3,
       length: 50,
       width: 50,

@@ -7,6 +7,7 @@ import {anything, instance, mock, when} from "ts-mockito";
 import {Building} from "../../../src/domain/building/building";
 import {Floor} from "../../../src/domain/floor/floor";
 import LiftDTO from "../../../src/dto/ILiftDTO";
+// @ts-ignore
 import assert from "assert";
 import {LiftMap} from "../../../src/mappers/LiftMap";
 

@@ -9,6 +9,7 @@ describe("Floor", () => {
   it("should return a valid floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -24,6 +25,7 @@ describe("Floor", () => {
   it("should return a failure when the length is negative or 0", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 2,
       length: -1,
       width: 50,
@@ -39,6 +41,7 @@ describe("Floor", () => {
   it("should return a failure when the width is negative or 0", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: -20,
@@ -54,6 +57,7 @@ describe("Floor", () => {
   it("should return a failure when the building description is longer than 5 characters", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -70,6 +74,7 @@ describe("Floor", () => {
   it("should return a failure when the building description is longer than 5 characters", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -86,6 +91,7 @@ describe("Floor", () => {
   it("should return a failure when the floorNumber is null or undefined", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: null,
       length: 20,
       width: 20,
@@ -101,6 +107,7 @@ describe("Floor", () => {
   it("should return a failure when the length is null or undefined", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 4,
       length: null,
       width: 20,
@@ -116,6 +123,7 @@ describe("Floor", () => {
   it("should return a failure when the width is null or undefined", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: null,
@@ -131,6 +139,7 @@ describe("Floor", () => {
   it("should return a failure when the buildingCode is null or undefined", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -146,6 +155,7 @@ describe("Floor", () => {
   it("should return a valid floor when the description is null or undefined", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -161,6 +171,7 @@ describe("Floor", () => {
   it("should return the floor number of the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -177,6 +188,7 @@ describe("Floor", () => {
   it("should return the length of the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -193,6 +205,7 @@ describe("Floor", () => {
   it("should return the width of the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -209,6 +222,7 @@ describe("Floor", () => {
   it("should return the building description of the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -225,6 +239,7 @@ describe("Floor", () => {
   it("should return the description of the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -241,6 +256,7 @@ describe("Floor", () => {
   it("should return the domainID of the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -257,6 +273,7 @@ describe("Floor", () => {
   it("should edit the floor", async () => {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 3,
       length: 20,
       width: 20,
@@ -267,6 +284,7 @@ describe("Floor", () => {
     const floor = Floor.create(floorDTO, new UniqueEntityID("id3edb"));
 
     const newFloorDTO = {
+      domain_id: "123",
       floorNumber: 4,
       length: 30,
       width: 30,

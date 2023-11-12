@@ -201,6 +201,7 @@ describe("BuildingService", function() {
     ];
     const floors = [
       Floor.create({
+        domain_id:"123",
         floorNumber: 1,
         length: 50,
         width: 50,
@@ -208,6 +209,7 @@ describe("BuildingService", function() {
         description: "description"
       }).getValue(),
       Floor.create({
+        domain_id:"123",
         floorNumber: 2,
         length: 50,
         width: 50,
@@ -215,6 +217,7 @@ describe("BuildingService", function() {
         description: "description"
       }).getValue(),
       Floor.create({
+        domain_id:"123",
         floorNumber: 3,
         length: 50,
         width: 50,
@@ -243,6 +246,7 @@ describe("BuildingService", function() {
     const maxFloors = 3;
     const floors = [
       Floor.create({
+        domain_id:"123",
         floorNumber: 1,
         length: 50,
         width: 50,
@@ -250,6 +254,7 @@ describe("BuildingService", function() {
         description: "description"
       }).getValue(),
       Floor.create({
+        domain_id:"123",
         floorNumber: 2,
         length: 50,
         width: 50,
@@ -257,6 +262,7 @@ describe("BuildingService", function() {
         description: "description"
       }).getValue(),
       Floor.create({
+        domain_id:"123",
         floorNumber: 3,
         length: 50,
         width: 50,

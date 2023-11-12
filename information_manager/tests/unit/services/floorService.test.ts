@@ -30,6 +30,7 @@ describe("FloorService", function() {
 
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -68,6 +69,7 @@ describe("FloorService", function() {
   it("should return a failure result when the building does not exist", async function() {
     const buildingCode = "invalid";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -87,6 +89,7 @@ describe("FloorService", function() {
   it("should return a failure result when the floor number already exists in the building", async function() {
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -105,6 +108,7 @@ describe("FloorService", function() {
     building.buildingCode = buildingCode;
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -127,6 +131,7 @@ describe("FloorService", function() {
   it("should return a failure result when the length is invalid", async function() {
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: -10,
       width: 50,
@@ -159,6 +164,7 @@ describe("FloorService", function() {
   it("should return a failure result when the width is invalid", async function() {
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: -10,
@@ -191,6 +197,7 @@ describe("FloorService", function() {
   it("should return a failure result when the description is invalid", async function() {
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -224,6 +231,7 @@ describe("FloorService", function() {
 
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -242,6 +250,7 @@ describe("FloorService", function() {
     building.buildingCode = buildingCode;
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -264,6 +273,7 @@ describe("FloorService", function() {
 
   it("should return a failure result when the floor does not exist", async function() {
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -282,6 +292,7 @@ describe("FloorService", function() {
 
   it("should return a failure result when the length is invalid", async function() {
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: -10,
       width: 50,
@@ -290,6 +301,7 @@ describe("FloorService", function() {
     };
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -310,6 +322,7 @@ describe("FloorService", function() {
   it("should return a failure result when the width is invalid", async function() {
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: -10,
@@ -328,6 +341,7 @@ describe("FloorService", function() {
     building.buildingCode = buildingCode;
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -348,6 +362,7 @@ describe("FloorService", function() {
   it("should return a failure result when the description is invalid", async function() {
     const buildingCode = "EDB";
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -366,6 +381,7 @@ describe("FloorService", function() {
     building.buildingCode = buildingCode;
 
     const floor = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -397,6 +413,7 @@ describe("FloorService", function() {
     building.buildingCode = buildingCode;
 
     const floor1 = Floor.create({
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -405,6 +422,7 @@ describe("FloorService", function() {
     }).getValue();
 
     const floor2 = Floor.create({
+      domain_id: "123",
       floorNumber: 2,
       length: 50,
       width: 50,
@@ -413,6 +431,7 @@ describe("FloorService", function() {
     }).getValue();
 
     const floor3 = Floor.create({
+      domain_id: "123",
       floorNumber: 3,
       length: 50,
       width: 50,
@@ -449,6 +468,7 @@ describe("FloorService", function() {
   it("should handle the errors during floor creation", async function() {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -468,6 +488,7 @@ describe("FloorService", function() {
   it("should handle the errors during floor edition", async function() {
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,

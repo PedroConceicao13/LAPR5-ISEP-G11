@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import FloorController from "../../../src/controllers/floorController";
+// @ts-ignore
 import sinon from "sinon";
 import { expect } from "chai";
 import FloorService from "../../../src/services/floorService";
@@ -38,6 +39,7 @@ describe("FloorController", function() {
     }
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -119,6 +121,7 @@ describe("FloorController", function() {
     }
 
     const floorDTO = {
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,
@@ -194,6 +197,7 @@ describe("FloorController", function() {
     }
 
     const floorDTO = [{
+      domain_id: "123",
       floorNumber: 1,
       length: 50,
       width: 50,

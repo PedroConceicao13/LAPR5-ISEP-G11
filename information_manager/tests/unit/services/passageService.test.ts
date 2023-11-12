@@ -33,6 +33,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -41,6 +42,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -72,6 +74,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -80,6 +83,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -147,6 +151,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -155,6 +160,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -206,6 +212,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -214,6 +221,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -261,6 +269,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -269,6 +278,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -308,6 +318,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -316,6 +327,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -355,6 +367,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -363,6 +376,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -422,6 +436,7 @@ describe("PassageService", function() {
         const id2 = new UniqueEntityID("1234");
 
         const floor = Floor.create({
+            domain_id: "123",
             floorNumber: 3,
             length: 50,
             width: 50,
@@ -430,6 +445,7 @@ describe("PassageService", function() {
           }, id).getValue();
 
         const floor2 = Floor.create({
+            domain_id: "1234",
             floorNumber: 3,
             length: 50,
             width: 50,
