@@ -1,58 +1,69 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
-import {HousingLocationComponent} from "../housing-location/housing-location.component";
-import {HousingLocation} from "../houselocation";
-import {HousingService} from "../housing.service";
+import { RoomService } from "../service/room-service.service";
 
 @Component({
-  selector: 'app-building',
-   standalone: true,
-    imports: [CommonModule, RouterLink],
+  selector: 'app-room-list',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   template: `
-      <section>
-          <header class="brand-name">
-
-              <nav>
-                  <ul class="menuItems">
-                      <li><a [routerLink]="['/home']">
-                          <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-                      </a></li>
-                      <li><a [routerLink]="['/roomCreate']" data-item='Create'>Create</a></li>
-                      <li><a [routerLink]="['/roomEdit']" data-item='Edit'>Edit</a></li>
-                      <li><a [routerLink]="['/roomList']" data-item='List'>List</a></li>
-
-                  </ul>
-              </nav>
-          </header>
-
-      </section>
-      <section class="cd-intro">
-        <div class="cd-intro-content bouncy">
-          <h1>Room</h1>
-          <p>With this feature you can: Create, edit and list  room</p>
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <div class="list-rooms">
+        <a [routerLink]="['/listBuildingToListFloorsForRoom']">
+          <i class="fa fa-door" aria-hidden="true"></i> List Rooms by Floors
+        </a>
+      </div>
+      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+    </nav>
+    <div class="card-container">
+      <div *ngFor="let room of roomList" class="card">
+        <div class="card-body">
+          <i class="fas fa-building"></i>
+          <h5 class="card-title">{{ room.roomNumber }}</h5>
+          <div class="details">
+            <p><strong>Floor: </strong>{{ room.floorId }}</p>
+            <p><strong>Length:</strong> {{ room.length }}</p>
+            <p><strong>Width:</strong> {{ room.width }}</p>
+            <p *ngIf="room.description"><strong>Description:</strong> {{ room.description }}</p>
+          </div>
         </div>
-      </section>
+      </div>
+      <div class="card">
+        <a [routerLink]="['/listBuildingToListFloorsForRoom']" data-item="Create">
+          <div class="createIcon">
+            <i class="fa fa-plus"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+
+
   `,
   styleUrls: ["./room.component.css"]
 
 })
 
-export class RoomComponent {
-    housingLocationList: HousingLocation[] = [];
-    housingService: HousingService = inject(HousingService);
-    filteredLocationList: HousingLocation[] = [];
+export class RoomComponent{
+  roomList: any[] = [];
+  filteredBuildingList: any[] = [];
 
-    constructor() {
-        this.housingLocationList = this.housingService.housingLocationList;
-        this.filteredLocationList = this.housingLocationList;
-    }
+  constructor(private roomService: RoomService){
+    this.listRooms();
+  }
 
-
-
-
-
-
-
+  listRooms() {
+    this.roomService.listRooms()
+      .then((roomList: any) => {
+        this.roomList = roomList;
+      })
+      .catch((err: any) => {
+        console.error(err);
+      });
+  }
 
 }
