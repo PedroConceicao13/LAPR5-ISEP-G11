@@ -15,14 +15,14 @@ import {FloorService} from "../service/floor-service.service";
       </a>
       <a href="#about">About Us</a>
       <a [routerLink]="['/listBuildingToListFloors']">
-      <i class="fa fa-plane" aria-hidden="true"></i> List Floors of Buildings
+      <i class="fa fa-door-open" aria-hidden="true"></i> List Floors of Buildings
       </a>
       <img src="assets/isepinho.svg" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <div *ngFor="let floor of floorList" class="card">
         <div class="card-body">
-          <i class="fas fa-building"></i>
+          <i class="fas fa-door-open"></i>
           <h5 class="card-title">{{ floor.buildingCode + floor.floorNumber }}</h5>
           <div class="details">
             <p><strong>Building Code: </strong>{{ floor.buildingCode }}</p>

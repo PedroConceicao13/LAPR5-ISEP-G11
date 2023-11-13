@@ -18,7 +18,7 @@ import { BuildingService } from "../service/building-service.service";
       </a>
       <a href="#about">About Us</a>
       <a [routerLink]="['/chooseMinAndMaxFloors']">
-        <i class="fa fa-plane" aria-hidden="true"></i> List Floors of Buildings
+        <i class="fa fa-building" aria-hidden="true"></i> List Buildings with Min and Max Floors
       </a>
       <img src="assets/isepinho.svg" alt="ISEP" class="isep">
     </nav>
