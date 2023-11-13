@@ -13,11 +13,16 @@ import {RouterLink} from '@angular/router';
       <a [routerLink]="['/homeFleet']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a [routerLink]="['/aboutus']" data-item='AboutUs'>About Us</a>
-      <a [routerLink]="['/']" data-item='Fleet'>Fleet</a>
-      <a [routerLink]="['/robot']" data-item='Robot'>Robot</a>
-      <a [routerLink]="['/robotType']" data-item='RobotType'>Robot Type</a>
+      <a [routerLink]="['/aboutus']" data-item="AboutUs">About Us</a>
+      <a [routerLink]="['/']" data-item="Fleet">Fleet</a>
+      <a [routerLink]="['/robotType']" data-item="RobotType">Robot Type</a>
+      <a [routerLink]="['/robot']" data-item="Robot">Robot</a>
       <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <div class="logout">
+        <a [routerLink]="['/']">
+          <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
+        </a>
+      </div>
     </nav>
     <div class="background">
       <div class="shape"></div>

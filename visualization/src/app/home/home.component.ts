@@ -20,6 +20,11 @@ import {RouterLink} from '@angular/router';
       <a [routerLink]="['/room']" data-item='Room'>Room</a>
       <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
       <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <div class="logout">
+        <a [routerLink]="['/']">
+          <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
+        </a>
+      </div>
     </nav>
     <div class="background">
       <div class="shape"></div>
