@@ -1,6 +1,6 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-login',
@@ -17,15 +17,15 @@ import { RouterLink } from '@angular/router';
       <div class="shape"></div>
       <img src="assets/pngimg.com - robot_PNG82.png" alt="ROBOT" class="robot_style">
     </div>
-    <div class="form" onclick="onclick">
+    <div class="form" onclick='onclick'>
       <h2>RobDroneGo</h2>
       <h3>Login Here</h3>
 
       <label for="username">Username</label>
-      <input type="text" placeholder="Email or Phone" id="username">
+      <input type="text" placeholder="Email or Phone" id="username" (keydown.enter)='onclick()'>
 
       <label for="password">Password</label>
-      <input type="password" placeholder="Password" id="password">
+      <input type="password" placeholder="Password" id="password" (keydown.enter)='onclick()'>
       <button (click)="onclick()">Log In</button>
       <div class="social">
         <div class="go"><i class="fa-brands fa-google"></i></div>
