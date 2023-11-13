@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 import { HousingLocationComponent } from "../housing-location/housing-location.component";
 import { HousingLocation } from "../houselocation";
 import { HousingService } from "../housing.service";
@@ -45,23 +45,31 @@ import {FormsModule} from "@angular/forms";
           <input type="text" placeholder="Max Floors" id="max" [(ngModel)]="maxFloors">
         </div>
       </div>
-      <a [routerLink]="['/listBuildingWithMinAndMax', minFloors, maxFloors]" >
-        <button class="btn btn-primary">
-          <i class="fas fa-pencil"></i> Submit
+        <button class="submit-button" (click)="submitForm()">
+          <i class="fas fa-check"></i> Submit
         </button>
-      </a>
     </div>
 
   `,
-  styleUrls: ["./buildingCreate.component.css"]
+  styleUrls: ["./chooseMinAndMaxFloors.component.css"]
 
 })
 
 export class ChooseMinAndMaxFloorsComponent {
-  buildingService: BuildingService = inject(BuildingService);
-  minFloors:number = 0;
-  maxFloors:number = 0;
+  minFloors:number | undefined;
+  maxFloors:number | undefined;
 
-  constructor() {
+  constructor(private router : Router) {
+  }
+
+  submitForm() {
+    // Check if minFloors and maxFloors have valid values
+    if (this.minFloors === undefined || this.maxFloors === undefined) {
+      // Show an alert to the user
+      alert('Please enter valid values for Min Floors and Max Floors.');
+    } else {
+      // Navigate to the next class with valid values
+      this.router.navigate(['/listBuildingWithMinAndMax', this.minFloors, this.maxFloors]);
+    }
   }
 }

@@ -19,7 +19,7 @@ import {FloorService} from "../service/floor-service.service";
     <div class="card-container">
       <div *ngFor="let floor of floorList" class="card">
         <div class="card-body">
-          <i class="fas fa-building"></i>
+          <i class="fas fa-door-open"></i>
           <h5 class="card-title">{{ floor.buildingCode + floor.floorNumber }}</h5>
           <div class="details">
             <p><strong>Building Code: </strong>{{ floor.buildingCode }}</p>

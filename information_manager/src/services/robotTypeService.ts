@@ -33,4 +33,17 @@ export default class RobotTypeService implements IRobotTypeService{
             throw e;
         }
     }
+    public async listRobotTypes(): Promise<Result<Array<IRobotTypeDTO>>> {
+        try{
+            const robotTypes = await this.robotTypeRepoInstance.findAll();
+            if (robotTypes == null){
+                return Result.fail<Array<IRobotTypeDTO>>("No robot types found");
+            } else {
+                const robotTypesDTO = robotTypes.map((robotType) => RobotTypeMap.toDTO(robotType) as IRobotTypeDTO);
+                return Result.ok<Array<IRobotTypeDTO>>(robotTypesDTO);
+            }
+        } catch (e){
+            throw e;
+        }
+    }
 }

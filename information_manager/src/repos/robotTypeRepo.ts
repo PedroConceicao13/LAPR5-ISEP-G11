@@ -32,7 +32,7 @@ export default class RobotTypeRepo implements IRobotTypeRepo {
 
         return RobotTypeMap.toDomain(robotTypeCreated);
       } else {
-        robotTypeDocument.description = robotType.code;
+        robotTypeDocument.code = robotType.code;
         robotTypeDocument.brand = robotType.brand;
         robotTypeDocument.model = robotType.model;
         robotTypeDocument.taskType = robotType.taskType;

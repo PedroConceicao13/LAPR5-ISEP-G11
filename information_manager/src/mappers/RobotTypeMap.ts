@@ -24,7 +24,7 @@ export class RobotTypeMap extends Mapper<RobotType> {
     public static toPersistence(robotType: RobotType): any {
         return {
             domainId: robotType.id.toString(),
-            description: robotType.code,
+            code: robotType.code,
             brand: robotType.brand,
             model: robotType.model,
             taskType: robotType.taskType

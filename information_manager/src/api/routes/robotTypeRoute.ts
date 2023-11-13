@@ -14,7 +14,7 @@ export default (app: Router) => {
     route.post('',
         celebrate({
             body: Joi.object({
-                description: Joi.string().required().max(25),
+                code: Joi.string().required().max(25),
                 brand: Joi.string().required().max(50),
                 model: Joi.string().required().max(100),
                 taskType: Joi.array().items(Joi.string().valid("SURVEILLANCE", "DELIVERY")).required()
@@ -26,4 +26,10 @@ export default (app: Router) => {
             console.log(req.body); // For debugging purposes
             ctrl.createRobotType(req,res,next);
         })
+  route.get('',
+    (req, res, next) =>
+
+    {
+      ctrl.listRobotTypes(req,res,next);
+    })
 }

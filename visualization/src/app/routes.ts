@@ -24,10 +24,12 @@ import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.componen
 import {ListFloorsOfBuildingComponent} from "./Floor/ListFloorsOfBuilding.component";
 import {ListBuildingToListFloorsComponent} from "./Floor/listBuildingToListFloors";
 import {ListBuildingWithMinAndMaxComponent} from "./Building/ListBuildingWithMinAndMax.component";
-import {ChooseMinAndMaxFloorsComponent} from "./Building/chooseMinAndMaxFloors";
+import {ChooseMinAndMaxFloorsComponent} from "./Building/chooseMinAndMaxFloors.component";
 import { ListBuildingToListFloorsForRoomComponent } from "./Room/listBuildingToListFloorsForRoom";
 import { ListFloorsOfBuildingForRoomComponent } from "./Room/ListFloorsOfBuildingForRoom.component";
 import { HomeFleetComponent } from "./home/home-fleet.component";
+import {RobotTypeComponent} from "./RobotType/robotType.component";
+import {RobotTypeCreateComponent} from "./RobotType/robotTypeCreate.component";
 
 
 const routeConfig: Routes = [
@@ -174,6 +176,16 @@ const routeConfig: Routes = [
     path: "home",
     component: HomeComponent,
     title: "RobDroneGo - Home Campus"
+  },
+  {
+    path:"robotType",
+    component: RobotTypeComponent,
+    title: "RobDroneGo - Robot Types"
+  },
+  {
+    path:"robotTypeCreate",
+    component: RobotTypeCreateComponent,
+    title: "RobDroneGo - Create Robot Type"
   },
   {
     path: "homeFleet",

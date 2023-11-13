@@ -92,7 +92,7 @@ export class BuildingService {
 
         const httpRequest = new XMLHttpRequest();
 
-        httpRequest.open("GET", "http://localhost:4000/api/buildings/min/" + min + "/max/" + max, true);
+        httpRequest.open("GET", "http://localhost:4000/api/buildings/" + min + "/" + max, true);
         httpRequest.setRequestHeader("Content-Type", "application/json");
 
         httpRequest.onload = () => {
