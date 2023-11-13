@@ -41,8 +41,13 @@ export class LoginComponent {
   constructor() { }
 
   onclick() {
-    if (document.getElementsByTagName("input")[0].value == "admin" && document.getElementsByTagName("input")[1].value == "admin"){
+    if (document.getElementsByTagName("input")[0].value == "admin" &&
+      document.getElementsByTagName("input")[1].value == "admin"){
       window.location.href = "/home";
+
+    } else if(document.getElementsByTagName("input")[0].value == "fleetadm" &&
+      document.getElementsByTagName("input")[1].value == "fleetadm"){
+      window.location.href = "/homeFleet";
     } else {
       alert("Login Failed");
     }

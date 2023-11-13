@@ -25,6 +25,9 @@ import {ListFloorsOfBuildingComponent} from "./Floor/ListFloorsOfBuilding.compon
 import {ListBuildingToListFloorsComponent} from "./Floor/listBuildingToListFloors";
 import {ListBuildingWithMinAndMaxComponent} from "./Building/ListBuildingWithMinAndMax.component";
 import {ChooseMinAndMaxFloorsComponent} from "./Building/chooseMinAndMaxFloors";
+import { ListBuildingToListFloorsForRoomComponent } from "./Room/listBuildingToListFloorsForRoom";
+import { ListFloorsOfBuildingForRoomComponent } from "./Room/ListFloorsOfBuildingForRoom.component";
+import { HomeFleetComponent } from "./home/home-fleet.component";
 
 
 const routeConfig: Routes = [
@@ -69,9 +72,9 @@ const routeConfig: Routes = [
     title: "passageway list page"
   },
   {
-    path: "roomCreate",
+    path: "roomCreate/:domain_id",
     component: RoomCreateComponent,
-    title: "room create page"
+    title: "RobDroneGo - Create Room"
 
   },
   {
@@ -133,6 +136,16 @@ const routeConfig: Routes = [
     title: "List building to list floors"
   },
   {
+    path:"listBuildingToListFloorsForRoom",
+    component: ListBuildingToListFloorsForRoomComponent,
+    title: "RobDroneGo - Choose a Building"
+  },
+  {
+    path:"floorListBuildingsForRoom/:buildingCode",
+    component: ListFloorsOfBuildingForRoomComponent,
+    title: "RobDroneGo - Choose a Floor"
+  },
+  {
     path: "building",
     component: BuildingComponent,
     title: "RobDroneGo - Buildings"
@@ -161,6 +174,11 @@ const routeConfig: Routes = [
     path: "home",
     component: HomeComponent,
     title: "Home page"
+  },
+  {
+    path: "homeFleet",
+    component: HomeFleetComponent,
+    title: "RobDroneGo - Home Fleet"
   },
   {
     path: "details/:id",
