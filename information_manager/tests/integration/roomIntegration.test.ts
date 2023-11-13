@@ -18,6 +18,7 @@ import IRoomDTO from "../../src/dto/IRoomDTO";
 import { Floor } from "../../src/domain/floor/floor";
 import RoomRepo from "../../src/repos/roomRepo";
 import FloorRepo from "../../src/repos/floorRepo";
+import { toString } from "lodash";
 
 
 chai.use(sinonChai);
@@ -207,9 +208,18 @@ describe("Room Integration", function() {
       send: sinon.stub()
     };
 
+    const floor = Floor.create({
+      domain_id:"123",
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, new UniqueEntityID("212323")).getValue();
+
     const room = Room.create({
       roomNumber: "2373443",
-      floorId: new UniqueEntityID("212323"),
+      floorId: floor.domain_id,
       roomCategory: RoomCategory.CLASSROOM,
       length: 50,
       width: 50,
@@ -217,6 +227,7 @@ describe("Room Integration", function() {
     }).getValue();
 
     (roomRepo.findAll as sinon.SinonStub).resolves(Promise.resolve([room]));
+    (floorRepo.findByDomainId as sinon.SinonStub).resolves(Promise.resolve(floor));
 
     await roomController.getAllRooms(req as Request, res as Response, () => {
     });

@@ -163,9 +163,29 @@ describe("RoomService", function() {
   });
 
   it ('should return all rooms with repo mocked', async function() {
+
+
+    const floor = Floor.create({
+      domain_id:"123",
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, new UniqueEntityID("212323")).getValue();
+
+    const floor2 = Floor.create({
+      domain_id:"1232",
+      floorNumber: 3,
+      length: 50,
+      width: 50,
+      buildingCode: "EDB",
+      description: "description"
+    }, new UniqueEntityID("212323")).getValue();
+
     const room1 = Room.create({
       roomNumber: "ola",
-      floorId: new UniqueEntityID("123"),
+      floorId: floor.domain_id,
       roomCategory: RoomCategory.CLASSROOM,
       length: 10,
       width: 10,
@@ -174,7 +194,7 @@ describe("RoomService", function() {
 
     const room2 = Room.create({
       roomNumber: "ola2",
-      floorId: new UniqueEntityID("1232"),
+      floorId: floor2.domain_id,
       roomCategory: RoomCategory.CLASSROOM,
       length: 10,
       width: 10,
@@ -184,6 +204,8 @@ describe("RoomService", function() {
     const rooms = [room1, room2];
 
     when(RoomRepo.findAll()).thenResolve(rooms);
+    when(FloorRepo.findByDomainId(floor.domain_id.toString())).thenResolve(floor);
+    when(FloorRepo.findByDomainId(floor2.domain_id.toString())).thenResolve(floor2);
 
     const result = await RoomService.getAllRooms();
 
@@ -247,10 +269,5 @@ describe("RoomService", function() {
       expect(error.message).to.equal("Error");
     }
   });
-
-
-
-
-
 
 });
