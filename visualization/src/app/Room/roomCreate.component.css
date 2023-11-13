@@ -247,6 +247,21 @@ label {
   width: 100%
 }
 
+.formit{
+  display: flex;
+  justify-content: space-between; /* Add space between fields */
+  margin-top: 0; /* Adjust the top margin as needed */
+  width: 100%;
+  align-items: end;
+}
+
+.forming{
+    display: flex;
+    justify-content: space-between; /* Add space between fields */
+    margin-top: 5px; /* Adjust the top margin as needed */
+    width: 100%
+}
+
 .room-field select{
   display: block;
   height: 40px;
@@ -263,4 +278,25 @@ label {
 
 .room-field label{
   text-align: left;
+}
+
+.choose-button {
+  margin-top: 30px;
+  width: 35%;
+  background-color: #d04409;
+  color: #ffffff;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 25px;
+  align-self: center;
+}
+
+.choose-button:hover {
+  background-color: #973407 /* Add a different color for hover state if desired */;
+}
+
+.empty {
+  height: 50px;
 }

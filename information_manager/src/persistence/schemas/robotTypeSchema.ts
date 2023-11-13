@@ -7,7 +7,7 @@ import { IRobotTypePersistence } from "../../dataschema/IRobotTypePersistence";
 const RobotTypeSchema = new mongoose.Schema(
     {
         domainId: {type : String, unique: true},
-        description: {type : String, unique: true},
+        code: {type : String, unique: true},
         brand: {type : String},
         model: {type : String},
         taskType: {type : [String], enum: Object.values(TaskType)},
