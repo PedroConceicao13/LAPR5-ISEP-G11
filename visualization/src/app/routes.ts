@@ -7,7 +7,6 @@ import { BuildingComponent } from "./Building/building.component";
 import { BuildingEditComponent } from "./Building/buildingEdit.component";
 import { FloorComponent } from "./Floor/floor.component";
 import { FloorCreateComponent } from "./Floor/floorCreate.component";
-import { FloorListComponent } from "./Floor/floorList.component";
 import { FloorEditComponent } from "./Floor/floorEdit.component";
 import { LiftComponent } from "./Lift/lift.component";
 import { LiftCreateComponent } from "./Lift/liftCreate.component";
@@ -24,6 +23,8 @@ import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
 import {ListFloorsOfBuildingComponent} from "./Floor/ListFloorsOfBuilding.component";
 import {ListBuildingToListFloorsComponent} from "./Floor/listBuildingToListFloors";
+import {ListBuildingWithMinAndMaxComponent} from "./Building/ListBuildingWithMinAndMax.component";
+import {ChooseMinAndMaxFloorsComponent} from "./Building/chooseMinAndMaxFloors";
 
 
 const routeConfig: Routes = [
@@ -132,11 +133,6 @@ const routeConfig: Routes = [
     title: "List building to list floors"
   },
   {
-    path: "floorList",
-    component: FloorListComponent,
-    title: "Floor list page"
-  },
-  {
     path: "building",
     component: BuildingComponent,
     title: "RobDroneGo - Buildings"
@@ -150,6 +146,16 @@ const routeConfig: Routes = [
     path: "buildingEdit/:id",
     component: BuildingEditComponent,
     title: "RobDroneGo - Edit Building"
+  },
+  {
+    path: "listBuildingWithMinAndMax/:min/:max",
+    component: ListBuildingWithMinAndMaxComponent,
+    title: "RobDroneGo - List Building With Min And Max"
+  },
+  {
+    path: "chooseMinAndMaxFloors",
+    component: ChooseMinAndMaxFloorsComponent,
+    title: "RobDroneGo - Choose Min And Max Floors"
   },
   {
     path: "home",

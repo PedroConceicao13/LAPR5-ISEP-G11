@@ -55,9 +55,4 @@ export class ListFloorsOfBuildingComponent {
     });
   }
 
-
-
-
-
-
 }
