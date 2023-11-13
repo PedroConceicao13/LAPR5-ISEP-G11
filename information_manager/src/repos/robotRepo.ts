@@ -40,7 +40,7 @@ export default class RobotRepo implements IRobotRepo {
         robotDocument.nickname = robot.nickname;
         robotDocument.serialNumber = robot.serialNumber;
         robotDocument.code = robot.code;
-        robotDocument.description = robot.code;
+        robotDocument.description = robot.description;
         robotDocument.status = robot.status;
         robotDocument.robotTypeId = robot.robotTypeId;
         await robotDocument.save();

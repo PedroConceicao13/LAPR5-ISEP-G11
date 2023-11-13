@@ -252,7 +252,7 @@ label {
   justify-content: space-between; /* Add space between fields */
   margin-top: 0; /* Adjust the top margin as needed */
   width: 100%;
-  align-items: end;
+  align-items: center;
 }
 
 .forming{

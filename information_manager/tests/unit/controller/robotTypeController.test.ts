@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+// @ts-ignore
 import sinon from "sinon";
 import { expect } from "chai";
 import { Result } from "../../../src/core/logic/Result";

@@ -30,6 +30,8 @@ import { ListFloorsOfBuildingForRoomComponent } from "./Room/ListFloorsOfBuildin
 import { HomeFleetComponent } from "./home/home-fleet.component";
 import {RobotTypeComponent} from "./RobotType/robotType.component";
 import {RobotTypeCreateComponent} from "./RobotType/robotTypeCreate.component";
+import { RobotComponent } from "./Robot/robot.component";
+import { RobotCreateComponent } from "./Robot/robotCreate.component";
 
 
 const routeConfig: Routes = [
@@ -171,6 +173,16 @@ const routeConfig: Routes = [
     path: "chooseMinAndMaxFloors",
     component: ChooseMinAndMaxFloorsComponent,
     title: "RobDroneGo - Choose Min And Max Floors"
+  },
+  {
+    path: "robot",
+    component: RobotComponent,
+    title: "RobDroneGo - Robots"
+  },
+  {
+    path: "robotCreate",
+    component: RobotCreateComponent,
+    title: "RobDroneGo - Create Robot"
   },
   {
     path: "home",
