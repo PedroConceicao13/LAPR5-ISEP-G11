@@ -1,4 +1,4 @@
-/*@import url("https://fonts.googleapis.com/css?family=Raleway:400,700");
+@import url("https://fonts.googleapis.com/css?family=Raleway:400,700");
 *, *:before, *:after {
   box-sizing: border-box;
 }
@@ -101,7 +101,7 @@ button{
 alert{
   color: red;
   font-weight: bold;
-} */
+}
 
 *,
 *:before,

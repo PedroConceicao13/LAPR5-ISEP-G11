@@ -42,7 +42,6 @@ export class LoginComponent {
 
   onclick() {
     if (document.getElementsByTagName("input")[0].value == "admin" && document.getElementsByTagName("input")[1].value == "admin"){
-      alert("Login Successful");
       window.location.href = "/home";
     } else {
       alert("Login Failed");
