@@ -39,19 +39,25 @@ export default class RobotService implements IRobotService {
 
   public async disableRobot(code: string): Promise<Result<IRobotDTO>> {
     try {
-      if (!code) {
+      if (code === null || code === undefined) {
         return Result.fail<IRobotDTO>("Code must be provided.");
       }
 
       const robot = await this.robotRepo.findByCode(code);
-      if (!robot) {
+      if (robot === null || robot === undefined) {
         return Result.fail<IRobotDTO>("Robot not found.");
       }
 
-      const robotOrError = robot.disable();
+      let robotOrError: Result<Robot>;
+
+      if(robot.status === "Disabled"){
+        robotOrError = robot.enable();
+      } else {
+        robotOrError = robot.disable();
+      }
 
       if (robotOrError.isFailure) {
-        return Result.fail<IRobotDTO>("Error disabling robot.");
+        return Result.fail<IRobotDTO>("Error disabling/enabling robot.");
       }
 
       const robotResult = robotOrError.getValue();

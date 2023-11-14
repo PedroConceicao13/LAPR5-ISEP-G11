@@ -5,7 +5,9 @@ import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
 export class RobotTypeMap extends Mapper<RobotType> {
     public static toDTO(robotType: RobotType): IRobotTypeDTO {
+      //@ts-ignore
         return {
+            domainId: robotType.domainId.toString(),
             code: robotType.code,
             brand: robotType.brand,
             model: robotType.model,

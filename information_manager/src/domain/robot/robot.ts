@@ -67,12 +67,14 @@ export class Robot extends AggregateRoot<RobotProps> {
 
     if (robotDTO.robotTypeId.trim() === "") return Result.fail<Robot>("Robot type id can't be empty");
 
+    if(robotDTO.status === undefined || robotDTO.status === null) robotDTO.status = RobotStatus.ENABLED;
+
     try {
       const robot = new Robot({
         nickname: RobotNickname.valueOf(robotDTO.nickname),
         serialNumber: RobotSerialNumber.valueOf(robotDTO.serialNumber),
         code: RobotCode.valueOf(robotDTO.code),
-        status: RobotStatus.ENABLED,
+        status: robotDTO.status as RobotStatus,
         robotTypeId: new UniqueEntityID(robotDTO.robotTypeId),
         description: Description.valueOf(robotDTO.description)
       }, id);
@@ -85,6 +87,11 @@ export class Robot extends AggregateRoot<RobotProps> {
 
   public disable(): Result<Robot> {
     this.props.status = RobotStatus.DISABLED;
+    return Result.ok<Robot>(this);
+  }
+
+  public enable(): Result<Robot> {
+    this.props.status = RobotStatus.ENABLED;
     return Result.ok<Robot>(this);
   }
 }

@@ -8,7 +8,7 @@ export class RobotService {
   constructor() {
   }
 
-  createRobot(nickname: string, serialNumber: string, code: string, description: string, robotTypeId: string) {
+  createRobot(nickname: string, serialNumber: string, code: string, description: string, robotTypeId: string | null) {
 
     return new Promise((resolve, reject) => {
 
@@ -19,6 +19,8 @@ export class RobotService {
         description: description,
         robotTypeId: robotTypeId
       });
+
+      console.log(jsonMessage);
 
       const httpRequest = new XMLHttpRequest();
 
@@ -56,5 +58,22 @@ export class RobotService {
     });
   }
 
+  disableRobot(code: string){
 
+    const httpRequest = new XMLHttpRequest();
+
+    httpRequest.open("PATCH", "http://localhost:4000/api/robots/" + code, true);
+    httpRequest.setRequestHeader("Content-Type", "application/json");
+
+    console.log(code);
+
+    httpRequest.onload = () => {
+      if (httpRequest.status === 200) {
+        return httpRequest.status;
+      } else {
+        return httpRequest.status;
+      }
+    };
+    httpRequest.send();
+  }
 }

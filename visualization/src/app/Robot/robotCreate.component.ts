@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { BuildingService } from "../service/building-service.service";
 import { RobotService } from "../service/robot-service.service";
 import { RobotComponent } from "./robot.component";
@@ -23,9 +23,6 @@ import { RobotComponent } from "./robot.component";
       <div class="shape"></div>
       <div class="shape"></div>
     </div>
-    <!--  -->
-
-    <!-- ... your other HTML code ... -->
 
     <div class="form" onclick="onclick">
       <h2>Create a new Robot</h2>
@@ -33,25 +30,20 @@ import { RobotComponent } from "./robot.component";
 
       <div class="form-row">
         <div class="input-field">
-          <label for="buildingCode">Building Code</label>
-          <input type="text" placeholder="Building Code" id="buildingCode">
+          <label for="nickname">Nickname: </label>
+          <input type="text" placeholder="Nickname" id="nickname">
         </div>
 
         <div class="input-field">
-          <label for="buildingName">Building Name</label>
-          <input type="text" placeholder="Building Name" id="buildingName">
+          <label for="serialNumber">Serial Number</label>
+          <input type="text" placeholder="Serial Number" id="serialNumber">
         </div>
       </div>
 
       <div class="form-row">
         <div class="input-field">
-          <label for="length">Max Length</label>
-          <input type="text" placeholder="Max Length" id="length">
-        </div>
-
-        <div class="input-field">
-          <label for="width">Max Width</label>
-          <input type="text" placeholder="Max Width" id="width">
+          <label for="code">Code</label>
+          <input type="text" placeholder="Code" id="code">
         </div>
       </div>
 
@@ -61,13 +53,8 @@ import { RobotComponent } from "./robot.component";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
-      <button class="submit-button" type="button" (click)="createBuilding()">Submit</button>
+      <button class="submit-button" type="button" (click)="createRobot()">Submit</button>
     </div>
-
-    <!-- ... your other HTML code ... -->
-
-
-    <!--  -->
 
   `,
   styleUrls: ["./robotCreate.component.css"]
@@ -76,27 +63,24 @@ import { RobotComponent } from "./robot.component";
 
 export class RobotCreateComponent {
   robotService: RobotService = inject(RobotService);
+  route: ActivatedRoute = inject(ActivatedRoute);
+  robotTypeId: string | null = "";
 
   constructor() {
+    this.robotTypeId = this.route.snapshot.paramMap.get('domainId');
   }
 
-  createBuilding() {
+  createRobot() {
 
-  /*  const buildingCode = document.getElementsByTagName("input")[0].value;
-    const name = document.getElementsByTagName("input")[1].value;
-    const maxLength = Number(document.getElementsByTagName("input")[2].value);
-    const maxWidth = Number(document.getElementsByTagName("input")[3].value);
+    const nickname = document.getElementsByTagName("input")[0].value;
+    const serialNumber = document.getElementsByTagName("input")[1].value;
+    const code = document.getElementsByTagName("input")[2].value;
     const description = document.getElementsByTagName("textarea")[0].value;
 
-    // Rest of your code
-    if (buildingCode == "" || name == "" || isNaN(maxLength) || isNaN(maxWidth) || description == "") {
-      alert("Please fill in all fields");
-      return;
-    }
-    this.buildingService.createBuilding(buildingCode, name, maxLength, maxWidth, description).then(result => {
-      alert("Building created successfully with status: " + result);
+    this.robotService.createRobot(nickname, serialNumber, code, description, this.robotTypeId).then(result => {
+      alert("Robot created successfully with status: " + result);
     }).catch(error => {
-      alert("Error creating building: " + error);
-    }); */
+      alert("Error creating robot: " + error);
+    });
   }
 }

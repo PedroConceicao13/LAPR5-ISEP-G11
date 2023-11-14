@@ -18,7 +18,7 @@ import { RobotService } from "../service/robot-service.service";
     <div class="card-container">
       <div *ngFor="let robot of robotList" class="card">
         <div class="card-body">
-          <i class="fas fa-building"></i>
+          <i class="fas fa-robot"></i>
           <h5 class="card-title">{{ robot.nickname }}</h5>
           <div class="details">
             <p><strong>Serial Number: </strong> {{ robot.serialNumber }}</p>
@@ -27,18 +27,22 @@ import { RobotService } from "../service/robot-service.service";
             <p><strong>Status:</strong> {{ robot.status }}</p>
             <p><strong>RobotType: </strong> {{ robot.robotTypeId }}</p>
           </div>
+          <div *ngIf="robot.status === 'Disabled'" class="power-off disabled">
+            <i class="fas fa-power-off" (click)="disableRobot(robot.code)"></i>
+          </div>
+          <div *ngIf="robot.status === 'Enabled'" class="power-off enabled">
+            <i class="fas fa-power-off" (click)="disableRobot(robot.code)"></i>
+          </div>
         </div>
       </div>
       <div class="card">
-        <a [routerLink]="['/robotCreate']" data-item="Create">
+        <a [routerLink]="['/listRobotType']" data-item="Create">
           <div class="createIcon">
             <i class="fa fa-plus"></i>
           </div>
         </a>
       </div>
     </div>
-
-
   `,
   styleUrls: ["./robot.component.css"]
 
@@ -60,5 +64,10 @@ export class RobotComponent {
       .catch((err: any) => {
         console.error(err);
       });
+  }
+
+  disableRobot(code: string) {
+    this.robotService.disableRobot(code);
+    window.location.reload();
   }
 }

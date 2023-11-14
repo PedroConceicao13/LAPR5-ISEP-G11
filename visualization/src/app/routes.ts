@@ -32,6 +32,7 @@ import {RobotTypeComponent} from "./RobotType/robotType.component";
 import {RobotTypeCreateComponent} from "./RobotType/robotTypeCreate.component";
 import { RobotComponent } from "./Robot/robot.component";
 import { RobotCreateComponent } from "./Robot/robotCreate.component";
+import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
 
 
 const routeConfig: Routes = [
@@ -175,12 +176,17 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Choose Min And Max Floors"
   },
   {
+    path: "listRobotType",
+    component: ListRobotTypeComponent,
+    title: "RobDroneGo - Choose a RobotType"
+  },
+  {
     path: "robot",
     component: RobotComponent,
     title: "RobDroneGo - Robots"
   },
   {
-    path: "robotCreate",
+    path: "robotCreate/:domainId",
     component: RobotCreateComponent,
     title: "RobDroneGo - Create Robot"
   },

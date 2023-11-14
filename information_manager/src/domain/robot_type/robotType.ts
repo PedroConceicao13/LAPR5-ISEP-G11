@@ -17,7 +17,7 @@ interface RobotTypeProps {
 }
 
 export class RobotType extends AggregateRoot<RobotTypeProps> {
-  get id(): UniqueEntityID {
+  get domainId(): UniqueEntityID {
     return this._id;
   }
 
