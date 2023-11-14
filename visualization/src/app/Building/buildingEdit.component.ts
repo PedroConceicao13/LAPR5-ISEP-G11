@@ -25,9 +25,6 @@ import { BuildingService } from "../service/building-service.service";
       <div class="shape"></div>
       <div class="shape"></div>
     </div>
-    <!--  -->
-
-    <!-- ... your other HTML code ... -->
 
     <div class="form" onclick="onclick">
       <h2>Editing the Building {{buildingCode}}</h2>

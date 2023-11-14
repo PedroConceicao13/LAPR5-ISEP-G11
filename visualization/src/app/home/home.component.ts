@@ -11,7 +11,7 @@ import {RouterLink} from '@angular/router';
   template: `
     <nav>
       <a [routerLink]="['/home']">
-        <i class="fa fa-home" aria-hidden="true"></i> HOME
+        <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a [routerLink]="['/aboutus']" data-item='AboutUs'>About Us</a>
       <a [routerLink]="['/']" data-item='Campus'>Campus</a>
