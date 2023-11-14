@@ -36,7 +36,7 @@ export class HousingService {
   submitApplication(firstName: string, lastName: string, email: string) {
     console.log(`Homes application received: firstName: ${firstName}, lastName: ${lastName}, email: ${email}.`);
   }
-  createBuilding(code: string, name: string, length: string, width: string, description: string):boolean {
+  createPassage(code: string, name: string, length: string, width: string, description: string):boolean {
     console.log(`Building created`);
     return true;
   }

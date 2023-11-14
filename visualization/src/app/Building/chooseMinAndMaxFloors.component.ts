@@ -1,12 +1,7 @@
-import { Component, inject } from "@angular/core";
+import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import {Router, RouterLink} from "@angular/router";
-import { HousingLocationComponent } from "../housing-location/housing-location.component";
-import { HousingLocation } from "../houselocation";
-import { HousingService } from "../housing.service";
-import routes from "../routes";
-import { BuildingService } from "../service/building-service.service";
-import {FormsModule} from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
+import { FormsModule } from "@angular/forms";
 
 @Component({
   selector: "app-building-create",
@@ -18,7 +13,7 @@ import {FormsModule} from "@angular/forms";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>
     </section>

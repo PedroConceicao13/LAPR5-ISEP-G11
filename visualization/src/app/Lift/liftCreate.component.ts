@@ -114,7 +114,7 @@ export class LiftCreateComponent {
 
         }
 
-       if (this.housingService.createBuilding(code , name , length , width , description)){
+       if (this.housingService.createPassage(code , name , length , width , description)){
 
               alert("Building Created");
 

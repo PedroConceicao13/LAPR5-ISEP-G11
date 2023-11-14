@@ -19,7 +19,8 @@ import {RouterLink} from '@angular/router';
       <a [routerLink]="['/floor']" data-item='Floor'>Floor</a>
       <a [routerLink]="['/room']" data-item='Room'>Room</a>
       <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
           <i class="fa fa-sign-out" aria-hidden="true"></i> Logout

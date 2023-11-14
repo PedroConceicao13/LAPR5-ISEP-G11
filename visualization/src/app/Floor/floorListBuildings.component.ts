@@ -1,10 +1,6 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
-import {HousingLocationComponent} from "../housing-location/housing-location.component";
-import {HousingLocation} from "../houselocation";
-import {HousingService} from "../housing.service";
-import routes from "../routes";
 import { BuildingService } from "../service/building-service.service";
 
 @Component({
@@ -17,7 +13,7 @@ import { BuildingService } from "../service/building-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <h2>Choose a Building to create a Floor for</h2>

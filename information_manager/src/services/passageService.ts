@@ -11,6 +11,7 @@ import FloorDTO from "../dto/IFloorDTO";
 import IFloorDTO from "../dto/IFloorDTO";
 import {FloorMap} from "../mappers/FloorMap";
 import IBuildingRepo from "./IRepos/IBuildingRepo";
+import InputPassageDTO from "../dto/IInputPassageDTO";
 
 @Service()
 export default class PassageService implements IPassageService {
@@ -21,7 +22,7 @@ export default class PassageService implements IPassageService {
   ) {
   }
 
-  public async createPassage(passageDTO: PassageDTO): Promise<Result<PassageDTO>> {
+  public async createPassage(passageDTO: InputPassageDTO): Promise<Result<PassageDTO>> {
     try {
       await this.globalValidation(passageDTO);
 
@@ -32,35 +33,51 @@ export default class PassageService implements IPassageService {
 
       await this.passageRepo.save(passageOrError.getValue());
 
-      const passageDTOResult = await PassageMap.toDTO(passageOrError.getValue()) as PassageDTO;
+      const floorA = await this.floorRepo.findByDomainId(passageDTO.floorAId);
+      const floorB = await this.floorRepo.findByDomainId(passageDTO.floorBId);
+
+      const passageDTOResult = await PassageMap.toDTO(passageOrError.getValue(), floorA, floorB) as PassageDTO;
       return Result.ok<PassageDTO>(passageDTOResult);
     } catch (e) {
-      return Result.fail<PassageDTO>(e);
+      return Result.fail<PassageDTO>(e.message);
     }
   }
 
-  public async editPassage(passageId: string, passageDTO: PassageDTO): Promise<Result<PassageDTO>> {
+  public async editPassage(passageId: string, passageDTO: InputPassageDTO): Promise<Result<PassageDTO>> {
     // check if passage exists
     const passage = await this.passageRepo.findById(passageId);
     if (passage === null) return Result.fail<PassageDTO>("Passage not found");
 
+    await this.globalValidation(passageDTO);
+
     const editedPassage = passage.edit(passageDTO);
     if (editedPassage.isFailure) {
       return Result.fail<PassageDTO>(editedPassage.errorValue());
-    }
 
-    await this.globalValidation(await PassageMap.toDTO(editedPassage.getValue()));
+    }
 
     await this.passageRepo.save(editedPassage.getValue());
 
-    const editedPassageDTO = await PassageMap.toDTO(editedPassage.getValue());
+    const floorA = await this.floorRepo.findByDomainId(passageDTO.floorAId);
+    const floorB = await this.floorRepo.findByDomainId(passageDTO.floorBId);
+
+    const editedPassageDTO = await PassageMap.toDTO(editedPassage.getValue(), floorA, floorB);
     return Result.ok<PassageDTO>(editedPassageDTO);
   }
 
   public async listAllPassages(): Promise<Result<PassageDTO[]>> {
     try {
       const passages = await this.passageRepo.findAll();
-      const passagesDTO = await Promise.all(passages.map((passage) => PassageMap.toDTO(passage)));
+
+      let passagesDTO: PassageDTO[] = [];
+      for (let passage of passages) {
+        const floorA = await this.floorRepo.findByDomainId(passage.floorAId);
+        const floorB = await this.floorRepo.findByDomainId(passage.floorBId);
+        if (floorA == null || floorB == null) continue;
+
+        passagesDTO.push(await PassageMap.toDTO(passage, floorA, floorB));
+      }
+
       return Result.ok<PassageDTO[]>(passagesDTO);
     } catch (e) {
       return Result.fail<PassageDTO[]>(e);
@@ -95,7 +112,11 @@ export default class PassageService implements IPassageService {
         }
       }
 
-      const passagesDTO = await Promise.all(result.map((passage) => PassageMap.toDTO(passage)));
+      const passagesDTO = await Promise.all(result.map(async (passage) => PassageMap.toDTO(
+        passage,
+        await this.floorRepo.findByDomainId(passage.floorAId),
+        await this.floorRepo.findByDomainId(passage.floorBId)
+      )));
       return Result.ok<PassageDTO[]>(passagesDTO);
     } catch (e) {
       return Result.fail<PassageDTO[]>(e);
@@ -106,10 +127,10 @@ export default class PassageService implements IPassageService {
 
     try {
       const floors: FloorDTO[] = [];
-      const listAllPassages = await this.listAllPassages();
-      for (let i = 0; i < listAllPassages.getValue().length; i++) {
+      const listAllPassages = await this.passageRepo.findAll();
+      for (let i = 0; i < listAllPassages.length; i++) {
 
-        const passage = listAllPassages.getValue()[i];
+        const passage = listAllPassages[i];
         const floorA = await this.floorRepo.findByDomainId(passage.floorAId);
         const floorB = await this.floorRepo.findByDomainId(passage.floorBId);
 
@@ -131,7 +152,7 @@ export default class PassageService implements IPassageService {
 
   }
 
-  private async globalValidation(passageDTO: PassageDTO): Promise<void> {
+  private async globalValidation(passageDTO: InputPassageDTO): Promise<void> {
     // check if floor A exists
     const floorAOrError = await this.floorRepo.findByDomainId(passageDTO.floorAId);
     if (floorAOrError === null) throw new Error("Floor A not found");

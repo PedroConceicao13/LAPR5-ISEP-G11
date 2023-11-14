@@ -18,7 +18,7 @@ import { RoomService } from "../service/room-service.service";
           <i class="fa fa-door" aria-hidden="true"></i> List Rooms by Floors
         </a>
       </div>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <div *ngFor="let room of roomList" class="card">

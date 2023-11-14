@@ -16,7 +16,7 @@ import { BuildingService } from "../service/building-service.service";
       <a [routerLink]="['/chooseMinAndMaxFloors']">
         <i class="fa fa-building" aria-hidden="true"></i> List Buildings with Min and Max Floors
       </a>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <div *ngFor="let building of buildingList" class="card">

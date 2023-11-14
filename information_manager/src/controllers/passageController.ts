@@ -4,9 +4,9 @@ import IPassageController from "./IControllers/IPassageController";
 import {Inject, Service} from "typedi";
 import IPassageService from "../services/IServices/IPassageService";
 import config from "../../config";
-import PassageDTO from "../dto/IPassageDTO";
 import {Result} from "../core/logic/Result";
 import IFloorDTO from "../dto/IFloorDTO";
+import InputPassageDTO from "../dto/IInputPassageDTO";
 
 
 @Service()
@@ -18,7 +18,7 @@ export default class PassageController implements IPassageController {
 
   public async createPassage(req: Request, res: Response, next: NextFunction) {
     try {
-      const passageOrError = await this.passageServiceInstance.createPassage(req.body as PassageDTO) as Result<PassageDTO>;
+      const passageOrError = await this.passageServiceInstance.createPassage(req.body as InputPassageDTO);
 
       if (passageOrError.isFailure) {
         return res.status(400).send(passageOrError.errorValue());
@@ -32,7 +32,7 @@ export default class PassageController implements IPassageController {
 
   public async editPassage(req: Request, res: Response, next: NextFunction) {
     try {
-      const passageOrError = await this.passageServiceInstance.editPassage(req.params.passageId, req.body as PassageDTO) as Result<PassageDTO>;
+      const passageOrError = await this.passageServiceInstance.editPassage(req.params.passageId, req.body as InputPassageDTO);
       if (passageOrError.isFailure) {
         return res.status(400).send(passageOrError.errorValue());
       }
@@ -45,7 +45,7 @@ export default class PassageController implements IPassageController {
 
   public async listPassagesBetweenBuildings(req: Request, res: Response, next: NextFunction) {
     try {
-      const passagesOrError = await this.passageServiceInstance.listPassagesBetweenBuildings(req.params.buildingCodeA, req.params.buildingCodeB) as Result<PassageDTO[]>;
+      const passagesOrError = await this.passageServiceInstance.listPassagesBetweenBuildings(req.params.buildingCodeA, req.params.buildingCodeB);
 
       if (passagesOrError.isFailure) {
         return res.status(404).send(passagesOrError.errorValue());
@@ -60,11 +60,22 @@ export default class PassageController implements IPassageController {
   public async listFloorsWithPassages(req: Request, res: Response, next: NextFunction) {
     try {
       const floorOrError = await this.passageServiceInstance.listFloorsWithPassages(req.params.buildingCode) as Result<IFloorDTO[]>;
-      if (floorOrError.isFailure) {
-        return res.status(404).send();
-      }
+      if (floorOrError.isFailure) return res.status(404).send();
+
       const floorDTO = floorOrError.getValue();
       return res.status(200).json(floorDTO);
+    } catch (e) {
+      return next(e);
+    }
+  }
+
+  public async listPassages(req: Request, res: Response, next: NextFunction) {
+    try {
+      const passagesOrError = await this.passageServiceInstance.listAllPassages();
+      if (passagesOrError.isFailure) return res.status(404);
+
+      const passagesDTO = passagesOrError.getValue();
+      return res.status(200).json(passagesDTO);
     } catch (e) {
       return next(e);
     }

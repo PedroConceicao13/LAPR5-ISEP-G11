@@ -49,4 +49,10 @@ export default (app: Router) => {
       ctrl.listFloorsWithPassages(req,res,next);
     }
   )
+
+  route.get('',
+    (req, res, next) => {
+      ctrl.listPassages(req, res, next);
+    }
+  )
 }

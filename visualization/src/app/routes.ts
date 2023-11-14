@@ -12,11 +12,11 @@ import { LiftComponent } from "./Lift/lift.component";
 import { LiftCreateComponent } from "./Lift/liftCreate.component";
 import { LiftEditComponent } from "./Lift/liftEdit.component";
 import { LiftListComponent } from "./Lift/liftList.component";
-import { PassagewayComponent } from "./PassageWay/passageway.component";
+import { PassageComponent } from "./Passage/passage.component";
 import { RoomComponent } from "./Room/room.component";
-import { PassagewayCreateComponent } from "./PassageWay/passagewayCreate.component";
-import { PassagewayListComponent } from "./PassageWay/passagewayList.component";
-import { PassagewayEditComponent } from "./PassageWay/passagewayEdit.component";
+import { PassageCreateComponent } from "./Passage/passageCreate.component";
+import { PassageListComponent } from "./Passage/passageList.component";
+import { PassageEditComponent } from "./Passage/passageEdit.component";
 import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
@@ -47,9 +47,9 @@ const routeConfig: Routes = [
 
   },
   {
-    path: "passageway",
-    component: PassagewayComponent,
-    title: "passageway page"
+    path: "passage",
+    component: PassageComponent,
+    title: "passage page"
 
   },
   {
@@ -59,20 +59,20 @@ const routeConfig: Routes = [
 
   },
   {
-    path: "passagewayCreate",
-    component: PassagewayCreateComponent,
-    title: "passageway create page"
+    path: "passageCreate",
+    component: PassageCreateComponent,
+    title: "passage create page"
 
   },
   {
     path: "passagewayEdit",
-    component: PassagewayEditComponent,
+    component: PassageEditComponent,
     title: "passageway edit page"
 
   },
   {
     path: "passagewayList",
-    component: PassagewayListComponent,
+    component: PassageListComponent,
     title: "passageway list page"
   },
   {

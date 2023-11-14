@@ -1,16 +1,20 @@
-import {Passage} from "../domain/passage/passage";
-import {Mapper} from "../core/infra/Mapper";
+import { Passage } from "../domain/passage/passage";
+import { Mapper } from "../core/infra/Mapper";
 import PassageDTO from "../dto/IPassageDTO";
-import {Document, Model} from "mongoose";
-import {IPassagePersistence} from "../dataschema/IPassagePersistence";
-import {UniqueEntityID} from "../core/domain/UniqueEntityID";
+import { Document, Model } from "mongoose";
+import { IPassagePersistence } from "../dataschema/IPassagePersistence";
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { Floor } from "../domain/floor/floor";
 
 export class PassageMap extends Mapper<Passage> {
-  public static async toDTO(passage: Passage): Promise<PassageDTO> {
+  public static async toDTO(passage: Passage, floorA: Floor, floorB: Floor): Promise<PassageDTO> {
     return {
-      floorAId: passage.floorAId,
-      floorBId: passage.floorBId
-    } as PassageDTO;
+      passageId: passage.id.toString(),
+      buildingCodeA: floorA.buildingCode,
+      floorNumberA: floorA.floorNumber,
+      buildingCodeB: floorB.buildingCode,
+      floorNumberB: floorB.floorNumber,
+    };
   }
 
   public static toDomain(passage: any | Model<IPassagePersistence & Document>): Passage {

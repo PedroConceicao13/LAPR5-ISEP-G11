@@ -16,7 +16,7 @@ import routes from "../routes";
 
               <nav>
                   <ul class="menuItems">
-                      <li><a [routerLink]="['/passageway']">
+                      <li><a [routerLink]="['/passage']">
                           <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
                       </a></li>
                   </ul>
@@ -28,11 +28,11 @@ import routes from "../routes";
         <app-housing-location *ngFor="let housingLocation of filteredLocationList" [housingLocation]="housingLocation"></app-housing-location>
           </section>
   `,
-  styleUrls: ["./passagewayCreate.component.css"]
+  styleUrls: ["./passageCreate.component.css"]
 
 })
 
-export class PassagewayListComponent {
+export class PassageListComponent {
   housingLocationList: HousingLocation[] = [];
   housingService: HousingService = inject(HousingService);
   filteredLocationList: HousingLocation[] = [];

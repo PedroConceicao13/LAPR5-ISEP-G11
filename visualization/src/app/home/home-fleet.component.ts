@@ -17,7 +17,7 @@ import {RouterLink} from '@angular/router';
       <a [routerLink]="['/']" data-item="Fleet">Fleet</a>
       <a [routerLink]="['/robotType']" data-item="RobotType">Robot Type</a>
       <a [routerLink]="['/robot']" data-item="Robot">Robot</a>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
           <i class="fa fa-sign-out" aria-hidden="true"></i> Logout

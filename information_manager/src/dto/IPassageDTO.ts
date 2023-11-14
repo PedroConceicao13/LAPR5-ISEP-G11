@@ -1,4 +1,7 @@
 export default interface PassageDTO {
-  floorAId: string;
-  floorBId: string;
+  passageId: string;
+  buildingCodeA: string;
+  buildingCodeB: string;
+  floorNumberA: number;
+  floorNumberB: number;
 }

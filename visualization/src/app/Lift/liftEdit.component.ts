@@ -108,7 +108,7 @@ export class LiftEditComponent {
     const description = document.getElementsByTagName("textarea")[0].value;
 
 
-    if (this.housingService.createBuilding(code , name , length , width , description)){
+    if (this.housingService.createPassage(code , name , length , width , description)){
 
       alert("Building edited successfully");
 

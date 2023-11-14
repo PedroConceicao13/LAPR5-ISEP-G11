@@ -13,7 +13,7 @@ import {RobotTypeService} from "../service/robotType-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <img src="assets/isepinho.svg" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <div *ngFor="let robotType of robotTypeList" class="card">

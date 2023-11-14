@@ -17,12 +17,10 @@ body {
   color: #d04409;
 }
 
-.createIcon:hover{
-  & i {
-    color: #a93a07;
-    font-size: 4.5em;
-    transition: font-size 0.4s ease-in-out;
-  }
+.createIcon:hover i {
+  color: #a93a07;
+  font-size: 4.5em;
+  transition: font-size 0.4s ease-in-out;
 }
 
 a{
