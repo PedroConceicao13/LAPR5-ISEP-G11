@@ -53,6 +53,12 @@ import { RobotComponent } from "./robot.component";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
+      <div class="error-box" [ngClass]="{'show': showError}">
+        <p>{{ errorText }}</p>
+      </div>
+      <div class="success-box" [ngClass]="{'show': showSuccess}">
+        <p>Robot created successfully!</p>
+      </div>
       <button class="submit-button" type="button" (click)="createRobot()">Submit</button>
     </div>
 
@@ -64,10 +70,14 @@ import { RobotComponent } from "./robot.component";
 export class RobotCreateComponent {
   robotService: RobotService = inject(RobotService);
   route: ActivatedRoute = inject(ActivatedRoute);
-  robotTypeId: string | null = "";
+  robotTypeCode: string | null = "";
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
 
   constructor() {
-    this.robotTypeId = this.route.snapshot.paramMap.get('domainId');
+    this.robotTypeCode = this.route.snapshot.paramMap.get('robotTypeCode');
   }
 
   createRobot() {
@@ -77,10 +87,26 @@ export class RobotCreateComponent {
     const code = document.getElementsByTagName("input")[2].value;
     const description = document.getElementsByTagName("textarea")[0].value;
 
-    this.robotService.createRobot(nickname, serialNumber, code, description, this.robotTypeId).then(result => {
-      alert("Robot created successfully with status: " + result);
-    }).catch(error => {
-      alert("Error creating robot: " + error);
+    this.robotService.createRobot(nickname, serialNumber, code, description, this.robotTypeCode).then((result: any) => {
+      this.showSuccess = true;
+      setTimeout(() => {
+        window.location.href = "/robot"
+      }, 2000);
+    }).catch((error: any) => {
+      this.showErrorMessage(error.error.message);
     });
+  }
+
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
+
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
   }
 }
