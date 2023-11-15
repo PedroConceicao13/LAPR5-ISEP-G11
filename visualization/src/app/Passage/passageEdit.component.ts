@@ -53,7 +53,7 @@ import { HousingService } from "../housing.service";
       <button class="submit-button" type="button" (click)="editBuilding()">Submit</button>
     </div>
   `,
-  styleUrls: ["./passageCreate.component.css"]
+  styleUrls: ["./passage.component.css"]
 
 })
 
