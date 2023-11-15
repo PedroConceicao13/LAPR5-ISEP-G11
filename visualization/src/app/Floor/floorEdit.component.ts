@@ -53,7 +53,12 @@ import {FloorService} from "../service/floor-service.service";
           <input type="text" placeholder="Width" id="width">
         </div>
       </div>
-
+      <div class="error-box" [ngClass]="{'show': showError}">
+        <p>{{ errorText }}</p>
+      </div>
+      <div class="success-box" [ngClass]="{'show': showSuccess}">
+        <p>Floor edited successfully!</p>
+      </div>
       <button class="submit-button" type="button" (click)="editFloor()">Submit</button>
     </div>
   `,
@@ -65,6 +70,11 @@ export class FloorEditComponent {
   floorService: FloorService = inject(FloorService);
   route: ActivatedRoute = inject(ActivatedRoute);
   domain_id: string | null = "";
+  // Error box variables
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
 
   constructor() {
     this.domain_id = this.route.snapshot.paramMap.get('domain_id');
@@ -94,15 +104,31 @@ export class FloorEditComponent {
     }
 
     this.floorService.editFloor(this.domain_id, floorNumber, length, width, description)
-      .then(result => {
-        alert("Floor edited successfully! " + result);
-      })
-      .catch((err: any) => {
-        console.error(err);
-        alert("Error editing floor");
+      .then(
+        (result: any) => {
+          this.showSuccess = true;
+          setTimeout(() => {
+            window.location.href = "/floor";
+          }, 2000);
+        }
+      ).catch(
+      (err: any) => {
+        this.showErrorMessage(err);
       });
 
+  }
 
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
+
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
   }
 
 }

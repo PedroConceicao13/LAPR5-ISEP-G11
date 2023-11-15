@@ -16,10 +16,10 @@ import { BuildingService } from "../service/building-service.service";
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
-      <h2>Choose a Building to create a Floor for</h2>
+      <h2>Select a Building to create a Floor for</h2>
       <div *ngFor="let building of buildingList" class="card">
         <div class="card-body">
-          <i class="fas fa-door-open"></i>
+          <i class="fas fa-table-cells"></i>
           <h5 class="card-title">{{ building.buildingCode }}</h5>
           <div class="details">
             <p *ngIf="building.name"><strong>Name:</strong> {{ building.name }}</p>
@@ -29,7 +29,7 @@ import { BuildingService } from "../service/building-service.service";
           </div>
           <a [routerLink]="['/floorCreate', { buildingCode: building.buildingCode }]" >
             <button class="btn btn-primary">
-              <i class="fas fa-pencil"></i> Choose
+              <i class="fas fa-hand-pointer"></i> Select
             </button>
           </a>
         </div>

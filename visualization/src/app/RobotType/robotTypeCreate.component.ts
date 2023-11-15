@@ -21,9 +21,6 @@ import {RobotTypeService} from "../service/robotType-service.service";
       <div class="shape"></div>
       <div class="shape"></div>
     </div>
-    <!--  -->
-
-    <!-- ... your other HTML code ... -->
 
     <div class="form" onclick="onclick">
       <h2>Create a new Robot Type</h2>
@@ -60,10 +57,6 @@ import {RobotTypeService} from "../service/robotType-service.service";
       <button class="submit-button" type="button" (click)="createRobotType()">Submit</button>
     </div>
 
-    <!-- ... your other HTML code ... -->
-
-
-    <!--  -->
 
   `,
   styleUrls: ["../Room/roomCreate.component.css"]

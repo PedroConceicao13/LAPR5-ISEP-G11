@@ -1,10 +1,49 @@
-/* building-list.component.css */
-body {
-  background: #0b2141; /* Set the background color of the page */
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+/* generic css */
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  font-family: 'Poppins', sans-serif;
 }
 
+a{
+  text-decoration: none;
+}
+
+*,
+*:before,
+*:after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0f0a33;
+}
+
+.background {
+  width: 430px;
+  height: 520px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+}
+
+.background .shape {
+  height: 210px;
+  width: 200px;
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Icon */
+
 .createIcon{
-  background-color: #ffffff;
   align-items: center;
   justify-content: center;
   display: flex;
@@ -23,52 +62,37 @@ body {
   transition: font-size 0.4s ease-in-out;
 }
 
-a{
-  text-decoration: none;
-}
+/* Navigation bar */
 
-.card-container {
-  text-align: center;
-  background: #0b2141; /* Set the background color of the card container */
-  padding: 20px; /* Add padding to the card container */
-}
-
-.card {
-  position: relative;
-  width: calc(20% - 20px);
-  margin: 10px;
+nav {
+  display: flex;
+  justify-content: left;
+  background-color: #d04409;
   padding: 10px;
-  border: 3px solid #d04409;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease-in-out;
-  background-color: rgb(255, 255, 255);
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
   display: inline-block;
-  height: 250px;
-  overflow: hidden;
+  margin-bottom: 15px;
+  margin-top: 15px;
 }
 
-.card:hover {
-  transform: scale(1.05);
+nav a:hover {
+  background-color: #973407;
+  border-radius: 15px;
 }
 
-.card-title {
-  font-size: 1.2em;
-  font-weight: bold;
-  color: #0b2141;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.isep {
+  height: 40px;
+  margin-left: auto;
+  margin-top: 10px; /* Adjust the top margin as needed */
+  margin-bottom: 23px; /* Adjust the bottom margin as needed */
 }
 
-.card-text {
-  margin-bottom: 5px;
-  color: #0b2141;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
+/* Button */
 .btn-primary {
   position: absolute;
   bottom: 10px;
@@ -87,117 +111,315 @@ a{
   background-color: #a93a07;
 }
 
-.details {
-  margin-top: 10px;
-}
+/* Submit button */
+.submit-button {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
 
-.details p {
-  margin-bottom: 5px;
-}
-
-nav {
-  display: flex;
-  justify-content: left;
+  width: 25%;
   background-color: #d04409;
-  padding: 10px;
-  transition: background-color 0.3s ease-in-out;
-}
-
-nav a {
-  color: #fff;
-  text-decoration: none;
-  padding: 10px 20px;
-  display: inline-block;
-  margin-bottom: 15px;
-  margin-top: 15px;
-}
-
-nav a:hover {
-  background-color: #973407;
-  border-radius: 20px;
-}
-
-.isep {
-  height: 40px;
-  margin-left: auto;
-  margin-top: 10px; /* Adjust the top margin as needed */
-  margin-bottom: 23px; /* Adjust the bottom margin as needed */
-}
-
-body {
-  background: #0b2141; /* Set the background color of the page */
-}
-
-.search-box{
-  width: fit-content;
-  height: fit-content;
-  position: relative;
-}
-.input-search{
-  height: 10px;
-  width: 10px;
-  border-style: none;
-  padding: 10px;
+  color: #ffffff;
+  padding: 15px 0;
   font-size: 18px;
-  letter-spacing: 2px;
-  outline: none;
-  border-radius: 25px;
-  transition: all .5s ease-in-out;
-  background-color: transparent;
-  padding-right: 40px;
-  color: transparent;
-}
-
-.input-search::placeholder{
-  color:  rgba(255,255,255,.5);
-  font-size: 18px;
-  letter-spacing: 2px;
-  font-weight: 100;
-}
-.btn-search{
-  height: 30px;
-  width: 40px;
-  border-style: none;
-  font-size: 20px;
-  font-weight: bold;
-  outline: none;
+  font-weight: 600;
   cursor: pointer;
   border-radius: 25px;
-  position: absolute;
-  right: 0px;
-  color: #f3eded;
-  background-color: #8254ff;
-  pointer-events: painted;
+  align-self: center;
+  border: none; /* Remove the border */
+  box-shadow: none; /* Remove the box-shadow */
 }
 
-.btn-search:focus ~ .input-search{
-  width: 200px;
-  border-radius: 0px;
-  background-color: transparent;
-  border-bottom:1px solid #8254ff;
-  transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
-}
-.input-search:focus{
-  width: 150px;
-  color : #ad84ec;
-  border-radius: 0px;
-  background-color: transparent;
-  border-bottom:1px solid #8254ff;
-  transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
-}
-.btn-search:hover{
-  background-color: #5016f4;
-  transition: all 500ms cubic-bezier(0, 0.110, 0.35, 2);
+.submit-button:disabled {
+  opacity: 0.5; /* Set the desired opacity for the disabled state */
+  cursor: not-allowed; /* Change the cursor for better user feedback */
 }
 
-.search {
-  width: 100%;
-  height: 100%;
+.submit-button:hover {
+  background-color: #973407 /* Add a different color for hover state if desired */;
+}
+
+
+/* Card */
+.card-container {
+  text-align: center;
+  background: #0b2141; /* Set the background color of the card container */
+  padding: 20px; /* Add padding to the card container */
+}
+
+.card {
+  color: white;
+  position: relative;
+  display: inline-block;
+  height: 250px;
+  width: calc(20% - 20px);
+  margin: 10px;
+  padding: 10px;
+  transition: transform 0.3s ease-in-out;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;  /* makes text unselectable */
+
+  /* round edges */
+  border-radius: 45px;
+  border: none;
+
+  /* shadow and transparency */
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+  z-index: 3;
+  /*backdrop-filter: blur(10px);*/
+}
+
+.card-body {
   display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.card.selected {
+  background-color: #cb4f1c;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-text {
+  margin-bottom: 5px;
+  color: #0b2141;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  flex-grow: 1; /* This will make the details div take up the remaining vertical space */
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-
+  transform: translateY(-10%);
 }
 
+/* Error message */
+.error-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ff4d4d;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0; /* Start with 0 opacity */
+  transition: opacity 0.3s ease-in-out; /* Add transitions */
+}
 
+.error-box.show {
+  opacity: 1; /* Fade in by setting opacity to 1 */
+}
 
+/* Success message */
+.success-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #33aa33;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0; /* Start with 0 opacity */
+  transition: opacity 0.3s ease-in-out; /* Add transitions */
+}
+
+.success-box.show {
+  opacity: 1; /* Fade in by setting opacity to 1 */
+}
+
+/* Other */
+.robot_style {
+  height: 460px;
+  width: 560px;
+  position: absolute; /* Posição absoluta para controlar a localização */
+  top: 90px; /* Ajuste a posição vertical conforme necessário */
+  left: -410px; /* Ajuste a posição horizontal conforme necessário */
+  z-index: -1; /* Define uma camada z para que o robô fique na frente do fundo */
+}
+
+input {
+  display: block;
+  height: 50px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 550;
+  position: relative;
+  z-index: 2;
+  border-radius: 25px;
+  color: black;
+}
+
+.form {
+  height: 650px;
+  width: 600px;
+  background-color: rgba(255, 255, 255, 0.05); /* aumente a transparência aqui */
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+  padding: 50px 35px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.form * {
+  letter-spacing: 0.5px;
+  outline: none;
+  border: none;
+}
+
+.form h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 42px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.form h2 {
+  font-family: "SFMono-Regular", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 42px;
+  text-align: center;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-top: 30px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+}
+
+.description-field {
+  width: 100%; /* Adjust the width for the description field */
+  text-align: center; /* Align text within the input field to the left */
+  margin-top: 5px; /* Add space above the description field */
+}
+
+.description-field textarea {
+  display: block;
+  height: 90px; /* Adjust the height as needed */
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 20px;
+  color: black;
+  font-family: "SFMono-Regular", sans-serif;
+  resize: none
+}
+
+.description-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+  text-align: left; /* Align text within the label to the left */
+}
+
+.name-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+  text-align: left; /* Align text within the label to the left */
+}
+
+.name-field {
+  width: 100%; /* Adjust the width for the building field */
+}
+
+.name-field input {
+  display: block;
+  height: 40px; /* Adjust the height as needed */
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 25px;
+  color: #000000;
+}
+
+::placeholder {
+  font-size: 15px;
+  color: #0a162c;
+}
+
+.input-field {
+  text-align: left;
+  width: 48%; /* Adjust the width for each field, leaving some space between them */
+}
+
+.input-field label {
+  margin-bottom: 8px;
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+}
+
+.input-field input {
+  display: block;
+  height: 40px; /* Adjust the height as needed */
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 25px;
+  color: black;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between; /* Add space between fields */
+  margin-top: 20px; /* Adjust the top margin as needed */
+  width: 100%
+}

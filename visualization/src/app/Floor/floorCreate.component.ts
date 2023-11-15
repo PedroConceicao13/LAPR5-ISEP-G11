@@ -54,7 +54,12 @@ import {BuildingService} from "../service/building-service.service";
           <input type="text" placeholder="Width" id="width">
         </div>
       </div>
-
+      <div class="error-box" [ngClass]="{'show': showError}">
+        <p>{{ errorText }}</p>
+      </div>
+      <div class="success-box" [ngClass]="{'show': showSuccess}">
+        <p>Floor created successfully!</p>
+      </div>
         <button class="submit-button" type="button" (click)="createFloor()">Submit</button>
       </div>
   `,
@@ -66,6 +71,11 @@ export class FloorCreateComponent {
   floorService : FloorService = inject(FloorService);
   route: ActivatedRoute = inject(ActivatedRoute);
   buildingCode: string | null = "";
+  // Error box variables
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
 
     constructor() {
       this.route.params.subscribe(params => {
@@ -75,25 +85,44 @@ export class FloorCreateComponent {
 
    createFloor() {
 
-      const floorNumber = Number(document.getElementsByTagName("input")[0].value);
-      const length = Number(document.getElementsByTagName("input")[2].value);
-      const width = Number(document.getElementsByTagName("input")[3].value);
-      let description = "";
+     const floorNumber = Number(document.getElementsByTagName("input")[0].value);
+     const length = Number(document.getElementsByTagName("input")[2].value);
+     const width = Number(document.getElementsByTagName("input")[3].value);
+     let description = "";
 
-      if (isNaN(floorNumber) || isNaN(length) || isNaN(width)) {
-        alert("Please fill in all mandatory fields");
-        return;
-      }
+     if (isNaN(floorNumber) || isNaN(length) || isNaN(width)) {
+       alert("Please fill in all mandatory fields");
+       return;
+     }
 
-      if (document.getElementsByTagName("input")[1].value !== "") {
-        description = document.getElementsByTagName("input")[1].value;
-      }
+     if (document.getElementsByTagName("input")[1].value !== "") {
+       description = document.getElementsByTagName("input")[1].value;
+     }
 
-      this.floorService.createFloor(floorNumber,length,width,this.buildingCode,description).then(result => {
-        alert("Floor created successfully " + result);
-      }).catch(error => {
-        alert("Error creating floor "+ error);
-      });
+     this.floorService.createFloor(floorNumber, length, width, this.buildingCode, description).then(
+       (result: any) => {
+         this.showSuccess = true;
+         setTimeout(() => {
+           window.location.href = "/floor";
+         }, 2000);
+       }
+     ).catch(
+       (err: any) => {
+         this.showErrorMessage(err);
+       });
    }
+
+     showErrorMessage(message: string) {
+       this.errorText = message;
+       this.showError = true;
+
+       setTimeout(() => {
+         this.hideError();
+       }, 3000);
+     }
+
+  hideError() {
+    this.showError = false;
+  }
 
 }
