@@ -42,7 +42,7 @@ import { PassageService } from "../service/passage-service.service";
       </button>
     </div>
   `,
-  styleUrls: ["./passage.component.css"]
+  styleUrls: ["./passage.component.scss"]
 
 })
 

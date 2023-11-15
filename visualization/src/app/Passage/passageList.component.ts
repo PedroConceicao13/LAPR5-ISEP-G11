@@ -28,7 +28,7 @@ import routes from "../routes";
         <app-housing-location *ngFor="let housingLocation of filteredLocationList" [housingLocation]="housingLocation"></app-housing-location>
           </section>
   `,
-  styleUrls: ["./passage.component.css"]
+  styleUrls: ["./passage.component.scss"]
 
 })
 

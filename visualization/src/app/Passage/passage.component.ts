@@ -7,6 +7,7 @@ import { PassageService } from "../service/passage-service.service";
   selector: "app-building",
   standalone: true,
   imports: [CommonModule, RouterLink],
+  styleUrls: ["./passage.component.scss"],
   template: `
     <nav>
       <a [routerLink]="['/home']">
@@ -34,7 +35,6 @@ import { PassageService } from "../service/passage-service.service";
             <i class="fas fa-pencil"></i> Edit
           </button>
         </a>
-
       </div>
       <div class="card">
         <a [routerLink]="['/passageCreate']" data-item="passageCreate">
@@ -44,8 +44,7 @@ import { PassageService } from "../service/passage-service.service";
         </a>
       </div>
     </div>
-  `,
-  styleUrls: ["./passage.component.css"]
+  `
 
 })
 
