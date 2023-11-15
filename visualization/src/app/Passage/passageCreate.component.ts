@@ -41,9 +41,8 @@ import { PassageService } from "../service/passage-service.service";
       <button class="submit-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit
       </button>
     </div>
-
   `,
-  styleUrls: ["./passageCreate.component.css"]
+  styleUrls: ["./passage.component.css"]
 
 })
 

@@ -20,14 +20,15 @@ import { PassageService } from "../service/passage-service.service";
     </nav>
     <div class="card-container">
       <div *ngFor="let passage of passageList" class="card">
-        <h5 class="card-title">Passage</h5>
-        <div class="details">
-          <p *ngIf="passage.buildingCodeA"><strong>Building A:</strong> {{ passage.buildingCodeA }}</p>
-          <p *ngIf="passage.floorNumberA"><strong>Floor A:</strong> {{ passage.floorNumberA }}</p>
-          <p *ngIf="passage.buildingCodeB"><strong>Building B:</strong> {{ passage.buildingCodeB }}</p>
-          <p *ngIf="passage.floorNumberB"><strong>Floor B:</strong> {{ passage.floorNumberB }}</p>
+        <div class="card-body">
+          <h5 class="card-title">Passage</h5>
+          <div class="details">
+            <p><strong>Building A:</strong> {{ passage.buildingCodeA }}</p>
+            <p><strong>Floor A:</strong> {{ passage.floorNumberA }}</p>
+            <p><strong>Building B:</strong> {{ passage.buildingCodeB }}</p>
+            <p><strong>Floor B:</strong> {{ passage.floorNumberB }}</p>
+          </div>
         </div>
-
         <a [routerLink]="['/passageEdit', passage.buildingCode]">
           <button class="btn btn-primary">
             <i class="fas fa-pencil"></i> Edit
@@ -36,7 +37,7 @@ import { PassageService } from "../service/passage-service.service";
 
       </div>
       <div class="card">
-        <a [routerLink]="['/passageCreate']" data-item="Create">
+        <a [routerLink]="['/passageCreate']" data-item="passageCreate">
           <div class="createIcon">
             <i class="fa fa-plus"></i>
           </div>
