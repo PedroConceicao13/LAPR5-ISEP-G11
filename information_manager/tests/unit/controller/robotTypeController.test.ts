@@ -39,6 +39,7 @@ describe("RobotTypeController", function() {
     };
 
     const robotTypeDTO = {
+      domainId: "test",
       code: "test",
       brand: "test",
       model: "test",
