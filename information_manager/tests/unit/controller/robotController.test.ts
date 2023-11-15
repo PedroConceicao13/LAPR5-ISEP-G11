@@ -1,5 +1,7 @@
+//@ts-ignore
 import assert from "assert";
 import {Request, Response} from "express";
+//@ts-ignore
 import sinon from "sinon";
 import RobotService from "../../../src/services/robotService";
 import RobotController from "../../../src/controllers/robotController";
@@ -24,7 +26,7 @@ describe('robotController', () => {
       nickname: "test",
       serialNumber: "123",
       code: "123",
-      robotTypeId: "123"
+      robotTypeCode: "123"
     } as IRobotDTO;
 
     let req: Partial<Request> = {
@@ -52,7 +54,7 @@ describe('robotController', () => {
       nickname: "test",
       serialNumber: "123",
       code: "123",
-      robotTypeId: "123"
+      robotTypeCode: "123"
     } as IRobotDTO;
 
     let req: Partial<Request> = {
@@ -80,7 +82,7 @@ describe('robotController', () => {
       nickname: "test",
       serialNumber: "123",
       code: "123",
-      robotTypeId: "123"
+      robotTypeCode: "123"
     } as IRobotDTO;
 
     let req: Partial<Request> = {
@@ -133,7 +135,7 @@ describe('robotController', () => {
       nickname: "test",
       serialNumber: "123",
       code: "123",
-      robotTypeId: "123"
+      robotTypeCode: "123"
     } as IRobotDTO;
 
     let req: Partial<Request> = {
@@ -183,7 +185,7 @@ describe('robotController', () => {
       nickname: "test",
       serialNumber: "123",
       code: "123",
-      robotTypeId: "123"
+      robotTypeCode: "123"
     } as IRobotDTO;
 
     let req: Partial<Request> = {

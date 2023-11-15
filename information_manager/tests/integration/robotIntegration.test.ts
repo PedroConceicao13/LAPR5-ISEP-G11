@@ -1,3 +1,4 @@
+//@ts-ignore
 import sinon from "sinon";
 
 import IRobotRepo from "../../src/services/IRepos/IRobotRepo";
@@ -33,7 +34,7 @@ describe('Robot Test Integration Test', function () {
         nickname: 'nickname',
         serialNumber: 'serialNumber',
         code: 'code',
-        robotTypeId: 'robotTypeId',
+        robotTypeCode: 'robotTypeCode',
       } as IRobotDTO
     };
 
@@ -58,7 +59,7 @@ describe('Robot Test Integration Test', function () {
         nickname: '',
         serialNumber: '',
         code: '',
-        robotTypeId: '',
+        robotTypeCode: '',
       } as IRobotDTO
     };
 
@@ -83,7 +84,7 @@ describe('Robot Test Integration Test', function () {
         nickname: 'nickname',
         serialNumber: 'serialNumber',
         code: 'code',
-        robotTypeId: 'robotTypeId',
+        robotTypeCode: 'robotTypeId',
       } as IRobotDTO
     };
 
@@ -108,7 +109,7 @@ describe('Robot Test Integration Test', function () {
         nickname: 'nickname',
         serialNumber: 'serialNumber',
         code: 'code',
-        robotTypeId: 'robotTypeId',
+        robotTypeCode: 'robotType',
       } as IRobotDTO
     ).getValue();
 
@@ -237,7 +238,7 @@ describe('Robot Test Integration Test', function () {
         nickname: 'nickname',
         serialNumber: 'serialNumber',
         code: 'code',
-        robotTypeId: 'robotTypeId',
+        robotTypeCode: 'robotType',
       } as IRobotDTO
     ).getValue();
 
@@ -280,7 +281,7 @@ describe('Robot Test Integration Test', function () {
         nickname: 'nickname',
         serialNumber: 'serialNumber',
         code: 'code',
-        robotTypeId: 'robotTypeId',
+        robotTypeCode: 'robotType',
     } as IRobotDTO).getValue()]);
     await robotController.listAllRobots(req as Request, res as Response, () => {});
 

@@ -6,5 +6,5 @@ export interface IRobotPersistence{
   code: string;
   description: string;
   status: string;
-  robotTypeId: string;
+  robotTypeCode: string;
 }

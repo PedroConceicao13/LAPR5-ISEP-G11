@@ -6,5 +6,5 @@ export default interface IRobotDTO {
   code: string;
   description: string;
   status: RobotStatus;
-  robotTypeId: string;
+  robotTypeCode: string;
 }

@@ -8,6 +8,7 @@ import { RobotNickname } from "./robotNickname";
 import { RobotCode } from "./robotCode";
 import { Description } from "../value_objects/description";
 import { RobotSerialNumber } from "./robotSerialNumber";
+import { RobotTypeCode } from "../robot_type/robotTypeCode";
 
 interface RobotProps {
   nickname: RobotNickname;
@@ -15,7 +16,7 @@ interface RobotProps {
   code: RobotCode;
   description?: Description;
   status: RobotStatus;
-  robotTypeId: UniqueEntityID;
+  robotTypeCode: RobotTypeCode;
 }
 
 export class Robot extends AggregateRoot<RobotProps> {
@@ -44,11 +45,11 @@ export class Robot extends AggregateRoot<RobotProps> {
     return this.props.status;
   }
 
-  get robotTypeId(): string {
-    return this.props.robotTypeId.toString();
+  get robotTypeCode(): string {
+    return this.props.robotTypeCode.value;
   }
 
-  private constructor(props: RobotProps, id?: UniqueEntityID) {
+  private constructor(props: { serialNumber: RobotSerialNumber; code: RobotCode; nickname: RobotNickname; robotTypeCode: RobotTypeCode; description: Description; status: RobotStatus }, id?: UniqueEntityID) {
     super(props, id);
   }
 
@@ -59,13 +60,13 @@ export class Robot extends AggregateRoot<RobotProps> {
       { argument: robotDTO.nickname, argumentName: "nickname" },
       { argument: robotDTO.serialNumber, argumentName: "serialNumber" },
       { argument: robotDTO.code, argumentName: "code" },
-      { argument: robotDTO.robotTypeId, argumentName: "robotTypeId" }
+      { argument: robotDTO.robotTypeCode, argumentName: "robotTypeCode" }
     ];
 
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
     if (!guardResult.succeeded) return Result.fail<Robot>(guardResult.message);
 
-    if (robotDTO.robotTypeId.trim() === "") return Result.fail<Robot>("Robot type id can't be empty");
+    if (robotDTO.robotTypeCode === undefined || robotDTO.robotTypeCode === null) return Result.fail<Robot>("Robot type id can't be empty");
 
     if(robotDTO.status === undefined || robotDTO.status === null) robotDTO.status = RobotStatus.ENABLED;
 
@@ -75,7 +76,7 @@ export class Robot extends AggregateRoot<RobotProps> {
         serialNumber: RobotSerialNumber.valueOf(robotDTO.serialNumber),
         code: RobotCode.valueOf(robotDTO.code),
         status: robotDTO.status as RobotStatus,
-        robotTypeId: new UniqueEntityID(robotDTO.robotTypeId),
+        robotTypeCode: RobotTypeCode.valueOf(robotDTO.robotTypeCode),
         description: Description.valueOf(robotDTO.description)
       }, id);
 

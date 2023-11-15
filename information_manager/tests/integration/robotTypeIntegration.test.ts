@@ -1,3 +1,4 @@
+//@ts-ignore
 import sinon from "sinon";
 import { expect } from "chai";
 import { Request, Response } from "express";

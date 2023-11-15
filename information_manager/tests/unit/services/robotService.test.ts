@@ -9,6 +9,7 @@ import {Robot} from "../../../src/domain/robot/robot";
 import {expect} from "chai";
 import {UniqueEntityID} from "../../../src/core/domain/UniqueEntityID";
 import {Result} from "../../../src/core/logic/Result";
+//@ts-ignore
 import sinon from "sinon";
 
 describe("RobotService", function() {
@@ -36,7 +37,7 @@ describe("RobotService", function() {
       code: "code",
       description: "description",
       status: RobotStatus.ENABLED,
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     };
 
     when(robotRepo.save(anything())).thenResolve(Robot.create(robotDTO).getValue());
@@ -51,7 +52,7 @@ describe("RobotService", function() {
     expect(result.getValue().code).to.equal(robotDTO.code);
     expect(result.getValue().description).to.equal(robotDTO.description);
     expect(result.getValue().status).to.equal(robotDTO.status);
-    expect(result.getValue().robotTypeId).to.equal(robotDTO.robotTypeId);
+    expect(result.getValue().robotTypeCode).to.equal(robotDTO.robotTypeCode);
   });
 
   it('should not create a robot from null data', async () => {
@@ -98,7 +99,7 @@ describe("RobotService", function() {
     const robotDTO: IRobotDTO = {
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -115,7 +116,7 @@ describe("RobotService", function() {
     const robotDTO: IRobotDTO = {
       nickname: "nickname",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -132,7 +133,7 @@ describe("RobotService", function() {
     const robotDTO: IRobotDTO = {
       nickname: "nickname",
       serialNumber: "serialNumber",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -167,7 +168,7 @@ describe("RobotService", function() {
       nickname: null,
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -185,7 +186,7 @@ describe("RobotService", function() {
       nickname: undefined,
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -203,7 +204,7 @@ describe("RobotService", function() {
       nickname: "",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -221,7 +222,7 @@ describe("RobotService", function() {
       nickname: "1234567890123456789012345678901",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve(null);
@@ -239,7 +240,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: null,
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -257,7 +258,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: undefined,
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -275,7 +276,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -293,7 +294,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "123456789012345678901234567890123456789012345678901234567890123456789012345678901",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -311,7 +312,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: null,
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -329,7 +330,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: undefined,
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -347,7 +348,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -365,7 +366,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "1234567890123456789012345678901",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -383,7 +384,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: null
+      robotTypeCode: null
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -401,7 +402,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: undefined
+      robotTypeCode: undefined
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -419,7 +420,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: ""
+      robotTypeCode: ""
     } as IRobotDTO;
 
     when(robotRepo.save(anything())).thenResolve({} as Robot);
@@ -437,7 +438,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType",
+      robotTypeCode: "robotType",
       description: null
     } as IRobotDTO;
 
@@ -456,7 +457,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType",
+      robotTypeCode: "robotType",
       description: undefined
     } as IRobotDTO;
 
@@ -475,7 +476,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType",
+      robotTypeCode: "robotType",
       description: "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456"
     } as IRobotDTO;
 
@@ -496,7 +497,7 @@ describe("RobotService", function() {
       code: "code",
       description: "description",
       status: RobotStatus.ENABLED,
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     };
 
     when(robotRepo.save(anything())).thenReject(new Error("Error saving robot"));
@@ -515,7 +516,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -533,7 +534,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -551,7 +552,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -569,7 +570,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -587,7 +588,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenThrow(new Error("Error finding robot"));
@@ -615,7 +616,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -633,7 +634,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -653,7 +654,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO, id).getValue();
 
     when(robotRepo.findByCode(anything())).thenResolve(robot);
@@ -671,7 +672,7 @@ describe("RobotService", function() {
       nickname: "nickname",
       serialNumber: "serialNumber",
       code: "code",
-      robotTypeId: "robotType"
+      robotTypeCode: "robotType"
     } as IRobotDTO).getValue()
 
     when(robotRepo.findAll()).thenResolve([robot]);

@@ -25,7 +25,7 @@ import { RobotService } from "../service/robot-service.service";
             <p><strong>Code:</strong> {{ robot.code }}</p>
             <p *ngIf="robot.description"><strong>Description:</strong> {{ robot.description }}</p>
             <p><strong>Status:</strong> {{ robot.status }}</p>
-            <p><strong>RobotType: </strong> {{ robot.robotTypeId }}</p>
+            <p><strong>RobotType: </strong> {{ robot.robotTypeCode }}</p>
           </div>
           <div *ngIf="robot.status === 'Disabled'" class="power-off disabled">
             <i class="fas fa-power-off" (click)="disableRobot(robot.code)"></i>

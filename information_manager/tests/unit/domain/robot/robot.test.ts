@@ -1,5 +1,6 @@
 import {Robot} from "../../../../src/domain/robot/robot";
 import IRobotDTO from "../../../../src/dto/IRobotDTO";
+// @ts-ignore
 import assert from "assert";
 import {RobotStatus} from "../../../../src/domain/robot/RobotStatus";
 
@@ -9,13 +10,13 @@ describe('Robot', () => {
     const nickname = 'robotTeste';
     const serialNumber = '123456789';
     const code = '123456789';
-    const robotTypeId = 'Type id';
+    const robotTypeCode = 'type';
 
     const robotDTO = {
       nickname: nickname,
       serialNumber: serialNumber,
       code: code,
-      robotTypeId: robotTypeId
+      robotTypeCode: robotTypeCode
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -24,21 +25,21 @@ describe('Robot', () => {
     assert(robot.getValue().nickname === nickname);
     assert(robot.getValue().serialNumber === serialNumber);
     assert(robot.getValue().code === code);
-    assert(robot.getValue().robotTypeId === robotTypeId);
+    assert(robot.getValue().robotTypeCode === robotTypeCode);
   });
 
   it('should return a valid robot with description', async () => {
     const nickname = 'robotTeste';
     const serialNumber = '123456789';
     const code = '123456789';
-    const robotTypeId = 'Type id';
+    const robotTypeCode = 'Type';
     const description = 'robotTesteDescription';
 
     const robotDTO = {
       nickname: nickname,
       serialNumber: serialNumber,
       code: code,
-      robotTypeId: robotTypeId,
+      robotTypeCode: robotTypeCode,
       description: description
     } as IRobotDTO;
 
@@ -53,7 +54,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: null
     } as IRobotDTO;
 
@@ -67,7 +68,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: undefined
     } as IRobotDTO;
 
@@ -93,7 +94,7 @@ describe('Robot', () => {
       nickname: null,
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -106,7 +107,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: null,
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -119,7 +120,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: null,
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -132,7 +133,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: null
+      robotTypeCode: null
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -145,7 +146,7 @@ describe('Robot', () => {
       nickname: undefined,
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -158,7 +159,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: undefined,
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -171,7 +172,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: undefined,
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -184,7 +185,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: undefined
+      robotTypeCode: undefined
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -197,7 +198,7 @@ describe('Robot', () => {
       nickname: 'robotTeste123456789012345678901234567890',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -210,7 +211,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789012345678901234567890123456789012345678901',
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -223,7 +224,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '1234567890123456789012345678901',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO);
@@ -236,7 +237,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: 'a'.repeat(251)
     } as IRobotDTO;
 
@@ -250,7 +251,7 @@ describe('Robot', () => {
       nickname: '',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: 'description'
     } as IRobotDTO;
 
@@ -264,7 +265,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '',
       code: '123456789',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: 'description'
     } as IRobotDTO;
 
@@ -278,7 +279,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: 'description'
     } as IRobotDTO;
 
@@ -292,7 +293,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: '',
+      robotTypeCode: '',
       description: 'description'
     } as IRobotDTO;
 
@@ -306,7 +307,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id',
+      robotTypeCode: 'Type',
       description: ''
     } as IRobotDTO;
 
@@ -321,7 +322,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO)?.getValue();
@@ -339,7 +340,7 @@ describe('Robot', () => {
       nickname: 'robotTeste',
       serialNumber: '123456789',
       code: '123456789',
-      robotTypeId: 'Type id'
+      robotTypeCode: 'Type'
     } as IRobotDTO;
 
     const robot = Robot.create(robotDTO)?.getValue();

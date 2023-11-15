@@ -39,7 +39,7 @@ export default class RobotService implements IRobotService {
 
   public async disableRobot(code: string): Promise<Result<IRobotDTO>> {
     try {
-      if (code === null || code === undefined) {
+      if (code === null || code === undefined || code === "") {
         return Result.fail<IRobotDTO>("Code must be provided.");
       }
 

@@ -11,7 +11,7 @@ const RobotSchema = new mongoose.Schema(
     code: {type : String, unique: true},
     description: {type : String},
     status: {type : String, enum: Object.values(RobotStatus)},
-    robotTypeId: {type : String},
+    robotTypeCode: {type : String},
 
   },
   {

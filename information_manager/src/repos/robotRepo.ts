@@ -42,7 +42,7 @@ export default class RobotRepo implements IRobotRepo {
         robotDocument.code = robot.code;
         robotDocument.description = robot.description;
         robotDocument.status = robot.status;
-        robotDocument.robotTypeId = robot.robotTypeId;
+        robotDocument.robotTypeCode = robot.robotTypeCode;
         await robotDocument.save();
 
         return robot;

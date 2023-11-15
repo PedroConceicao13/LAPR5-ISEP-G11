@@ -16,7 +16,7 @@ export class RobotMap extends Mapper<Robot> {
       code: robot.code,
       description: robot.description,
       status: robot.status,
-      robotTypeId: robot.robotTypeId
+      robotTypeCode: robot.robotTypeCode
     } as IRobotDTO;
   }
 
@@ -37,7 +37,7 @@ export class RobotMap extends Mapper<Robot> {
       code: robot.code,
       description: robot.description,
       status: robot.status,
-      robotTypeId: robot.robotTypeId
+      robotTypeCode: robot.robotTypeCode
     }
   }
 }
