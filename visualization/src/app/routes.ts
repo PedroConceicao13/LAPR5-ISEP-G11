@@ -186,7 +186,7 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Robots"
   },
   {
-    path: "robotCreate/:domainId",
+    path: "robotCreate/:robotTypeCode",
     component: RobotCreateComponent,
     title: "RobDroneGo - Create Robot"
   },

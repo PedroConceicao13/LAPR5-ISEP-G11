@@ -8,7 +8,7 @@ export class RobotService {
   constructor() {
   }
 
-  createRobot(nickname: string, serialNumber: string, code: string, description: string, robotTypeId: string | null) {
+  createRobot(nickname: string, serialNumber: string, code: string, description: string, robotTypeCode: string | null) {
 
     return new Promise((resolve, reject) => {
 
@@ -17,7 +17,7 @@ export class RobotService {
         serialNumber: serialNumber,
         code: code,
         description: description,
-        robotTypeId: robotTypeId
+        robotTypeCode: robotTypeCode
       });
 
       console.log(jsonMessage);

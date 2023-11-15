@@ -91,6 +91,7 @@ export class Robot extends AggregateRoot<RobotProps> {
     return Result.ok<Robot>(this);
   }
 
+  // Enable the robot to have the switch
   public enable(): Result<Robot> {
     this.props.status = RobotStatus.ENABLED;
     return Result.ok<Robot>(this);

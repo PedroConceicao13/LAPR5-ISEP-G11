@@ -112,14 +112,14 @@ export class FloorCreateComponent {
        });
    }
 
-     showErrorMessage(message: string) {
-       this.errorText = message;
-       this.showError = true;
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
 
-       setTimeout(() => {
-         this.hideError();
-       }, 3000);
-     }
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
 
   hideError() {
     this.showError = false;
