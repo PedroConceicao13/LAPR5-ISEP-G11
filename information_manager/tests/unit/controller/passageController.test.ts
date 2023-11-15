@@ -8,6 +8,7 @@ import PassageService from "../../../src/services/passageService";
 import IPassageService from "../../../src/services/IServices/IPassageService";
 import PassageController from "../../../src/controllers/passageController";
 import IPassageDTO from "../../../src/dto/IPassageDTO";
+import InputPassageDTO from "../../../src/dto/IInputPassageDTO";
 
 chai.use(sinonChai);
 
@@ -38,7 +39,7 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO = {
+    const passageDTO: InputPassageDTO = {
       floorAId: "212323",
       floorBId: "2123235"
     };
@@ -73,7 +74,7 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO = {
+    const passageDTO: InputPassageDTO = {
       floorAId: "212323",
       floorBId: "2123235"
     };
@@ -139,7 +140,7 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO = {
+    const passageDTO: InputPassageDTO = {
       floorAId: "212323",
       floorBId: "2123235"
     };
@@ -177,7 +178,7 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO = {
+    const passageDTO: InputPassageDTO = {
       floorAId: "212323",
       floorBId: "2123235"
     };
@@ -241,12 +242,12 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO[] = [{
+    const passageDTO: InputPassageDTO[] = [{
       floorAId: "212323",
       floorBId: "2123235"
     }];
 
-    (passageService.listPassagesBetweenBuildings as sinon.SinonStub).resolves(Result.ok<IPassageDTO[]>(passageDTO));
+    (passageService.listPassagesBetweenBuildings as sinon.SinonStub).resolves(Result.ok<InputPassageDTO[]>(passageDTO));
 
     // Act
     await passageController.listPassagesBetweenBuildings(req as Request, res as Response, () => {
@@ -298,7 +299,7 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO[] = [{
+    const passageDTO: InputPassageDTO[] = [{
       floorAId: "212323",
       floorBId: "2123235"
     }];
@@ -328,12 +329,12 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO[] = [{
+    const passageDTO: InputPassageDTO[] = [{
       floorAId: "212323",
       floorBId: "2123235"
     }];
 
-    (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.ok<IPassageDTO[]>(passageDTO));
+    (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.ok<InputPassageDTO[]>(passageDTO));
 
     // Act
     await passageController.listFloorsWithPassages(req as Request, res as Response, () => {
@@ -384,12 +385,12 @@ describe("PassageController", function() {
       send: sinon.stub()
     };
 
-    const passageDTO: IPassageDTO[] = [{
+    const passageDTO: InputPassageDTO[] = [{
       floorAId: "212323",
       floorBId: "2123235"
     }];
 
-    (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.fail<IPassageDTO[]>(passageDTO));
+    (passageService.listFloorsWithPassages as sinon.SinonStub).resolves(Result.fail<InputPassageDTO[]>(passageDTO));
 
     // Act
     await passageController.listFloorsWithPassages(req as Request, res as Response, () => {

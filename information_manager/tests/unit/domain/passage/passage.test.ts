@@ -107,13 +107,4 @@ describe('Passage', () => {
     assert(passage.isFailure);
 
   });
-
-
-
-
-
-
-
-
-
 });
