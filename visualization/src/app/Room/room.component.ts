@@ -19,6 +19,11 @@ import { RoomService } from "../service/room-service.service";
         </a>
       </div>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <div class="logout">
+        <a [routerLink]="['/']">
+          <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
+        </a>
+      </div>
     </nav>
     <div class="card-container">
       <div *ngFor="let room of roomList" class="card">
@@ -44,7 +49,7 @@ import { RoomService } from "../service/room-service.service";
 
 
   `,
-  styleUrls: ["./room.component.css"]
+  styleUrls: ["../Building/buildingList.component.css"]
 
 })
 

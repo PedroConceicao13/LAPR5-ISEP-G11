@@ -16,6 +16,11 @@ import { RobotComponent } from "./robot.component";
       </a>
       <a href="#about">About Us</a>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <div class="logout">
+        <a [routerLink]="['/']">
+          <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
+        </a>
+      </div>
     </nav>
     <section>
     </section>

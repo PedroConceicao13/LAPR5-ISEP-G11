@@ -38,7 +38,7 @@ import { BuildingService } from "../service/building-service.service";
 
 
   `,
-  styleUrls: ["./floorListBuildingsForRoom.component.css"]
+  styleUrls: ["../Building/buildingList.component.css"]
 
 })
 

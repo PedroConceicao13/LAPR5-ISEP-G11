@@ -13,6 +13,11 @@ a{
   text-decoration: none;
 }
 
+h2{
+  color: white;
+  margin-bottom: 20px;
+}
+
 *,
 *:before,
 *:after {
@@ -68,7 +73,7 @@ nav {
   display: flex;
   justify-content: left;
   background-color: #d04409;
-  padding: 4px;
+  padding: 10px;
 }
 
 nav a {
@@ -78,7 +83,6 @@ nav a {
   display: inline-block;
   margin-bottom: 15px;
   margin-top: 15px;
-  font-size: 13px;
 }
 
 nav a:hover {
@@ -87,7 +91,7 @@ nav a:hover {
 }
 
 .isep {
-  height: 32px;
+  height: 40px;
   margin-left: auto;
   margin-top: 10px; /* Adjust the top margin as needed */
   margin-bottom: 23px; /* Adjust the bottom margin as needed */
@@ -185,11 +189,13 @@ nav a:hover {
 }
 
 .card.selected {
-  background-color: #cb4f1c;
+  background-color: #d04409;
 }
 
 .card:hover {
+  background-color: #d04409;
   transform: scale(1.05);
+  transition: background-color 0.4s ease-in-out, transform 0.4s ease-in-out;
 }
 
 .card-title {
@@ -428,3 +434,5 @@ label {
   margin-top: 20px; /* Adjust the top margin as needed */
   width: 100%
 }
+
+
