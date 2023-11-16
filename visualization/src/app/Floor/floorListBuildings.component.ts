@@ -19,7 +19,7 @@ import { BuildingService } from "../service/building-service.service";
       <h2>Select a Building to create a Floor for</h2>
       <div *ngFor="let building of buildingList" class="card">
         <div class="card-body">
-          <i class="fas fa-table-cells"></i>
+          <i class="fas fa-building"></i>
           <h5 class="card-title">{{ building.buildingCode }}</h5>
           <div class="details">
             <p *ngIf="building.name"><strong>Name:</strong> {{ building.name }}</p>

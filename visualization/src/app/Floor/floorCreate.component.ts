@@ -60,7 +60,7 @@ import {BuildingService} from "../service/building-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Floor created successfully!</p>
       </div>
-        <button class="submit-button" type="button" (click)="createFloor()">Submit</button>
+        <button class="dynamic-button" type="button" (click)="createFloor()">Submit</button>
       </div>
   `,
     styleUrls: ["./floorCreate.component.css"]

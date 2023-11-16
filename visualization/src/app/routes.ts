@@ -33,7 +33,6 @@ import {RobotTypeCreateComponent} from "./RobotType/robotTypeCreate.component";
 import { RobotComponent } from "./Robot/robot.component";
 import { RobotCreateComponent } from "./Robot/robotCreate.component";
 import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
-import { PassageListComponent } from "./Passage/passageListFromBuilding.component";
 
 
 const routeConfig: Routes = [
@@ -69,18 +68,8 @@ const routeConfig: Routes = [
   {
     path: "passagewayEdit",
     component: PassageEditComponent,
-    title: "passage edit page"
+    title: "passageway edit page"
 
-  },
-  {
-    path: "passageSelectBuilding",
-    component: PassageSelectBuildingsComponent,
-    title: "select building to list passage page"
-  },
-  {
-    path: "listPassage/:buildingCodeA/:buildingCodeB",
-    component: PassageListComponent,
-    title: "passage list page"
   },
   {
     path: "roomCreate/:domain_id",
@@ -192,7 +181,7 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Robots"
   },
   {
-    path: "robotCreate/:robotTypeCode",
+    path: "robotCreate/:domainId",
     component: RobotCreateComponent,
     title: "RobDroneGo - Create Robot"
   },

@@ -21,7 +21,7 @@ import { PassageService } from "../service/passage-service.service";
       <div *ngFor="let floor of floorList" class="card" [class.selected]="isCardSelected(floor)"
            (click)="toggleSelection(floor)">
         <div class="card-body">
-          <i class="fas fa-door-open"></i>
+          <i class="fas fa-table-cells"></i>
           <h5 class="card-title">{{ floor.buildingCode + floor.floorNumber }}</h5>
           <div class="details">
             <p><strong>Building Code: </strong>{{ floor.buildingCode }}</p>

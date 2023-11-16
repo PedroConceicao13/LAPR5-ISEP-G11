@@ -1,6 +1,6 @@
-import { Component, inject } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import {Component, inject} from "@angular/core";
+import {CommonModule} from "@angular/common";
+import {ActivatedRoute, RouterLink} from "@angular/router";
 import {RobotTypeService} from "../service/robotType-service.service";
 
 @Component({
@@ -27,22 +27,12 @@ import {RobotTypeService} from "../service/robotType-service.service";
       <h3>Insert your data</h3>
 
       <div class="form-row">
-        <div class="room-field">
-          <label for="roomCategory">Task Type</label>
-          <select id="roomCategory" multiple #taskTypeSelect>
-            <option value="SURVEILLANCE">Surveillance</option>
-            <option value="DELIVERY">Delivery</option>
-          </select>
-        </div>
-        <div class="input-field">
+        <div class="description-field">
           <label for="code">Code</label>
           <input type="text" placeholder="Code" id="code">
         </div>
       </div>
-      <div class="formit">
-      <button class="choose-button" type="button" (click)="addSelectedTaskTypes(taskTypeSelect)">Add Task Type</button>
-      </div>
-      <div class="forming">
+      <div class="form-row">
         <div class="input-field">
           <label for="brand">Brand</label>
           <input type="text" placeholder="Brand" id="brand">
@@ -53,51 +43,72 @@ import {RobotTypeService} from "../service/robotType-service.service";
           <input type="text" placeholder="Model" id="model">
         </div>
       </div>
-
+      <div class="error-box" [ngClass]="{'show': showError}">
+        <p>{{ errorText }}</p>
+      </div>
+      <div class="success-box" [ngClass]="{'show': showSuccess}">
+        <p>Robot Type created successfully!</p>
+      </div>
       <button class="submit-button" type="button" (click)="createRobotType()">Submit</button>
     </div>
 
 
   `,
-  styleUrls: ["../Room/roomCreate.component.css"]
+  styleUrls: ["robotTypeCreate.component.css"]
 
 })
 
 export class RobotTypeCreateComponent {
   robotTypeService: RobotTypeService = inject(RobotTypeService);
-  selectedOptions: string[] = [];
+  taskTypesList: string[] = [];
+  str : string = "";
+  route: ActivatedRoute = inject(ActivatedRoute);
+  // Error box variables
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
 
   constructor() {
+    this.route.params.subscribe(params => {
+      this.str = params['selectedTaskTypes'];
+    });
   }
 
   createRobotType() {
     const code = document.getElementsByTagName("input")[0].value;
     const brand = document.getElementsByTagName("input")[1].value;
     const model = document.getElementsByTagName("input")[2].value;
+    this.taskTypesList = this.str.split(",");
 
     if (code === "" || brand === "" || model === "") {
-      alert("Please fill all the fields");
+      this.showErrorMessage("Please fill all the fields!");
     } else {
-      if (this.selectedOptions.length === 0) {
-        alert("Please select or add at least one task type");
-      } else {
-        this.robotTypeService.createRobotType(code, brand, model, this.selectedOptions)
-          .then(result => {
-            alert("Robot Type created successfully " + result);
-          }).catch(error => {
-          alert("Error creating Robot Type: " + error);
+      this.robotTypeService.createRobotType(code, brand, model, this.taskTypesList)
+        .then(
+          (result: any) => {
+            this.showSuccess = true;
+            setTimeout(() => {
+              window.location.href = "/robotType";
+            }, 2000);
+          }
+        ).catch(
+        (err: any) => {
+          this.showErrorMessage(err);
         });
-      }
     }
   }
 
-  addSelectedTaskTypes(taskTypeSelect: HTMLSelectElement) {
-    const selectedTaskTypes = Array.from(taskTypeSelect.selectedOptions).map(option => option.value);
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
 
-    if (selectedTaskTypes.length > 0) {
-      // Filter out duplicates before adding to the main array
-      this.selectedOptions = [...new Set(this.selectedOptions.concat(selectedTaskTypes))];
-      taskTypeSelect.selectedIndex = -1; // Reset the selected options in the dropdown
-    }
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
   }
 }

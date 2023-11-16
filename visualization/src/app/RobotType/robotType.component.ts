@@ -33,7 +33,7 @@ import {RobotTypeService} from "../service/robotType-service.service";
         </div>
       </div>
       <div class="card">
-          <a [routerLink]="['/robotTypeCreate']" data-item="Create">
+          <a [routerLink]="['/selectTasks']" data-item="Create">
             <div class="createIcon">
               <i class="fa fa-plus"></i>
             </div>
@@ -41,7 +41,7 @@ import {RobotTypeService} from "../service/robotType-service.service";
       </div>
     </div>
   `,
-  styleUrls: ["../Building/buildingList.component.css"]
+  styleUrls: ["../Floor/floor.component.css"]
 
 })
 
