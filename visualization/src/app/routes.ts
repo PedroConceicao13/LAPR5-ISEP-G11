@@ -11,7 +11,6 @@ import { FloorEditComponent } from "./Floor/floorEdit.component";
 import { LiftComponent } from "./Lift/lift.component";
 import { LiftCreateComponent } from "./Lift/liftCreate.component";
 import { LiftEditComponent } from "./Lift/liftEdit.component";
-import { LiftListComponent } from "./Lift/liftList.component";
 import { PassageComponent } from "./Passage/passage.component";
 import { RoomComponent } from "./Room/room.component";
 import { PassageCreateComponent } from "./Passage/passageCreate.component";
@@ -20,6 +19,8 @@ import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
+import {ListLiftsBuildingsComponent} from "./Lift/listLiftsBuildings.component";
+import {ListLiftsFloorsComponent} from "./Lift/listLiftsFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
 import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
 import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
@@ -102,20 +103,33 @@ const routeConfig: Routes = [
   {
     path: "liftCreate",
     component: LiftCreateComponent,
-    title: "lift create page"
+    title: "RobDroneGo - Create Lift"
 
   },
   {
-    path: "liftEdit",
+    path: "liftEdit/:domain_id",
     component: LiftEditComponent,
-    title: "lift edit page"
+    title: "RobDroneGo - Edit Lift"
 
   },
   {
-    path: "liftList",
-    component: LiftListComponent,
-    title: "lift list page"
+    path: "lift",
+    component: LiftComponent,
+    title: "RobDroneGo - Lifts"
   },
+
+  {
+    path: "listLiftsBuildings",
+    component: ListLiftsBuildingsComponent,
+    title: "Building list page"
+  },
+
+  {
+    path: "listLiftsFloors",
+    component: ListLiftsFloorsComponent,
+    title: "Floor list page"
+  },
+
   {
     path: "floor",
     component: FloorComponent,
