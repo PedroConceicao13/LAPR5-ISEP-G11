@@ -27,6 +27,7 @@ describe("RobotTypeService", function() {
   it("should create a robot type with mocked results", async function() {
 
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "test",
       brand: "test",
       model: "test",
@@ -42,6 +43,7 @@ describe("RobotTypeService", function() {
   it("should not create a robot type with invalid description", async function() {
 
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "type description type description type description",
       brand: "test",
       model: "test",
@@ -57,6 +59,7 @@ describe("RobotTypeService", function() {
   it("should not create a robot type with invalid brand", async function() {
 
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "type description type description type description",
       brand: "type brand type brand type brand type brand type brand type brand type brand type brand",
       model: "test",
@@ -72,6 +75,7 @@ describe("RobotTypeService", function() {
   it("should not create a robot type with invalid model", async function() {
 
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "type description type description type description",
       brand: "test",
       model: "model model model model model model model model model model model model model model model model model",
@@ -86,6 +90,7 @@ describe("RobotTypeService", function() {
 
   it("should handle errors during robot type creation", async function() {
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "test",
       brand: "test",
       model: "test",
@@ -103,6 +108,7 @@ describe("RobotTypeService", function() {
   it("should handle errors during robot type creation", async function() {
 
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "test",
       brand: "test",
       model: "test",
@@ -123,6 +129,7 @@ describe("RobotTypeService", function() {
   it("should throw the error", async function() {
 
     const robotTypeDTO = {
+      domainId: "domainId",
       code: "test",
       brand: "test",
       model: "test",
