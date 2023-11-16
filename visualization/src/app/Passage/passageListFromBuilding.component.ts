@@ -28,6 +28,9 @@ import { PassageService } from "../service/passage-service.service";
           </div>
         </div>
       </div>
+      <div class="information-text" [ngClass]="{'show': showInformation}">
+        <p>There are no Passages between this Buildings!</p>
+      </div>
     </div>
   `,
   styleUrls: ["./passage.component.scss"]
@@ -35,6 +38,7 @@ import { PassageService } from "../service/passage-service.service";
 })
 
 export class PassageListComponent {
+  showInformation: boolean = false;
   passageList: any[] = [];
   route: ActivatedRoute = inject(ActivatedRoute);
   buildingCodeA: string | null = this.route.snapshot.paramMap.get('buildingCodeA');
@@ -48,7 +52,9 @@ export class PassageListComponent {
     this.passageService.listPassagesFromBuilding(buildingCodeA, buildingCodeB)
       .then((passageList: any) => {
         this.passageList = passageList;
+        if (passageList == null || passageList.length === 0) this.showInformation = true;
       }).catch((err: any) => {
+        this.showInformation = true;
         console.error(err);
     });
   }

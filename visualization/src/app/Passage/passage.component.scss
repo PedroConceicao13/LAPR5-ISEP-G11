@@ -261,6 +261,26 @@ nav a:hover {
   opacity: 1; /* Fade in by setting opacity to 1 */
 }
 
+/* Information Text */
+.information-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0; /* Start with 0 opacity */
+  transition: opacity 0.3s ease-in-out;
+  user-select: none;
+  z-index: 4;
+}
+
+.information-text.show {
+  opacity: 1; /* Fade in by setting opacity to 1 */
+}
+
 /* Other */
 .robot_style {
   height: 460px;
