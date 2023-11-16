@@ -14,7 +14,7 @@ import { PassageService } from "../service/passage-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <a [routerLink]="['/passageSelectBuilding']">List Passages of Building</a>
+      <a [routerLink]="['/passageSelectBuildings']">List Passages of Building</a>
       <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
