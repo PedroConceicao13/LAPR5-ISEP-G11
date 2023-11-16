@@ -20,7 +20,11 @@ route.post('',
       buildingCode: Joi.string().max(5).required(),
       floorIds: Joi.array().items(Joi.string().max(50)).required(),
       brand: Joi.string().max(50).optional(),
-      model: Joi.string().max(50).optional(),
+      model: Joi.when('brand', {
+        is: Joi.exist(),
+        then: Joi.string().max(50).required(),
+        otherwise: Joi.string().max(50).optional(),
+      }),
       serialNumber: Joi.string().max(50).regex(/^\S+$/).optional(),
       description: Joi.string().max(250).optional(),
     })
@@ -53,4 +57,11 @@ route.post('',
       {
         ctrl.listLiftsOfABuilding(req,res,next);
       })
+
+      route.get('',
+      (req, res, next) =>
+      {
+        ctrl.listLifts(req,res,next);
+      })
+
 }
