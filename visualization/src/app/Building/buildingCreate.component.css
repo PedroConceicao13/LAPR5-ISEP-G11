@@ -198,7 +198,7 @@ label {
     color: #0a162c;
 }
 
-.submit-button {
+.dynamic-button {
     margin-top: 30px;
     width: 25%;
     background-color: #d04409;
@@ -211,7 +211,7 @@ label {
     align-self: center;
 }
 
-.submit-button:hover {
+.dynamic-button:hover {
     background-color: #973407 /* Add a different color for hover state if desired */;
 }
 

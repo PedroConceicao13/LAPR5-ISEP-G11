@@ -50,7 +50,7 @@ import { HousingService } from "../housing.service";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
-      <button class="submit-button" type="button" (click)="editBuilding()">Submit</button>
+      <button class="dynamic-button" type="button" (click)="editBuilding()">Submit</button>
     </div>
   `,
   styleUrls: ["./passage.component.scss"]

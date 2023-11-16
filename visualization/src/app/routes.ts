@@ -15,7 +15,7 @@ import { LiftListComponent } from "./Lift/liftList.component";
 import { PassageComponent } from "./Passage/passage.component";
 import { RoomComponent } from "./Room/room.component";
 import { PassageCreateComponent } from "./Passage/passageCreate.component";
-import { PassageListComponent } from "./Passage/passageList.component";
+import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
 import { PassageEditComponent } from "./Passage/passageEdit.component";
 import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
@@ -33,6 +33,7 @@ import {RobotTypeCreateComponent} from "./RobotType/robotTypeCreate.component";
 import { RobotComponent } from "./Robot/robot.component";
 import { RobotCreateComponent } from "./Robot/robotCreate.component";
 import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
+import { PassageListComponent } from "./Passage/passageListFromBuilding.component";
 
 
 const routeConfig: Routes = [
@@ -68,13 +69,18 @@ const routeConfig: Routes = [
   {
     path: "passagewayEdit",
     component: PassageEditComponent,
-    title: "passageway edit page"
+    title: "passage edit page"
 
   },
   {
-    path: "passagewayList",
+    path: "passageSelectBuilding",
+    component: PassageSelectBuildingsComponent,
+    title: "select building to list passage page"
+  },
+  {
+    path: "listPassage/:buildingCodeA/:buildingCodeB",
     component: PassageListComponent,
-    title: "passageway list page"
+    title: "passage list page"
   },
   {
     path: "roomCreate/:domain_id",
