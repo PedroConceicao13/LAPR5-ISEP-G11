@@ -38,8 +38,7 @@ import { PassageService } from "../service/passage-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Passage created successfully!</p>
       </div>
-      <button class="dynamic-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit
-      </button>
+      <button class="dynamic-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit</button>
     </div>
   `,
   styleUrls: ["./passage.component.scss"]
