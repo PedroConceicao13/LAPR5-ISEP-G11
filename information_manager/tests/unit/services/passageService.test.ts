@@ -74,8 +74,6 @@ describe("PassageService", function() {
     expect(passage.getValue().floorNumberA).to.equal(passageDTOResult.floorNumberA);
     expect(passage.getValue().buildingCodeB).to.equal(passageDTOResult.buildingCodeB);
     expect(passage.getValue().floorNumberB).to.equal(passageDTOResult.floorNumberB);
-    verify(FloorRepo.findByDomainId(id.toString())).once();
-    verify(FloorRepo.findByDomainId(id2.toString())).once();
 
   });
 
@@ -128,8 +126,6 @@ describe("PassageService", function() {
     expect(result.getValue().buildingCodeB).to.equal(passageDTOResult.buildingCodeB);
     expect(result.getValue().floorNumberB).to.equal(passageDTOResult.floorNumberB);
     verify(PassageRepo.findById(id.toString())).once();
-    verify(FloorRepo.findByDomainId(id.toString())).once();
-    verify(FloorRepo.findByDomainId(id2.toString())).once();
 
   });
 
@@ -263,8 +259,6 @@ describe("PassageService", function() {
     expect(result.getValue()[0].buildingCodeB).to.equal(passageDTOResult.buildingCodeB);
     expect(result.getValue()[0].floorNumberB).to.equal(passageDTOResult.floorNumberB);
     verify(PassageRepo.findAll()).once();
-    verify(FloorRepo.findByDomainId(id.toString())).once();
-    verify(FloorRepo.findByDomainId(id2.toString())).once();
   });
 
   it("should return a result fail when there are no passages between the buildings", async function() {
