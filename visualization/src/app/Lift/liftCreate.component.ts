@@ -1,130 +1,137 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {RouterLink} from '@angular/router';
-import {HousingLocationComponent} from "../housing-location/housing-location.component";
-import {HousingLocation} from "../houselocation";
-import {HousingService} from "../housing.service";
-import routes from "../routes";
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {LiftService} from "../service/lift-service.service";
 
 @Component({
-    selector: 'app-floor-create',
-    standalone: true,
-    imports: [CommonModule, RouterLink],
-    template: `
-      <section>
-          <header class="brand-name">
+  selector: 'app-lift-create',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  template: `
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+    </nav>
+    <section>
+    </section>
+    <div class="background">
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
 
-              <nav>
-                  <ul class="menuItems">
-                      <li><a [routerLink]="['/lift']">
-                          <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-                      </a></li>
-                  </ul>
-              </nav>
-          </header>
+    <div class="form" onclick="onclick">
+      <h2>Create a new Lift</h2>
+      <h3>Insert your data</h3>
 
-      </section>
-      <section class="body">
-          <div class="container">
-              <div class="text">
-                  Insert Data
-              </div>
-              <form action="#">
-                  <div class="form-row">
-                      <div class="input-data">
-                          <input type="text" required>
-                          <div class="underline"></div>
-                          <label for="">Lift Code</label>
-                      </div>
-                      <div class="input-data">
-                          <input type="text" required>
-                          <div class="underline"></div>
-                          <label for="">floors(seperated by commas)</label>
-                      </div>
-                  </div>
-                  <div class="form-row">
-                      <div class="input-data">
-                          <input type="text" required>
-                          <div class="underline"></div>
-                          <label for="">brand</label>
-                      </div>
-                      <div class="input-data">
-                          <input type="text" required>
-                          <div class="underline"></div>
-                          <label for="">model</label>
-                      </div>
-                  </div>
-                  <div class="form-row">
-                      <div class="input-data">
-                          <input type="text" required>
-                          <div class="underline"></div>
-                          <label for="">Building Code</label>
-                      </div>
-                      <div class="input-data">
-                          <input type="text" required>
-                          <div class="underline"></div>
-                          <label for="">Serial Number</label>
-                      </div>
-                  </div>
-                  <div class="form-row">
-                      <div class="input-data textarea">
-                          <textarea rows="8" cols="80" required></textarea>
-                          <br />
-                          <div class="underline"></div>
-                          <label for="">Description</label>
-                          <br />
-                          <div class="form-row submit-btn">
-                              <div class="input-data">
-                                  <div class="inner"></div>
-                                  <a [routerLink]="['/lift']"><input type="submit" value="submit" (click)="createBuilding()" > </a>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-              </form>
+      <div class="form-row">
+        <div class="input-field">
+          <label for="brand">Brand</label>
+          <input type="text" placeholder="Brand" id="brand">
+        </div>
+
+          <div class="input-field">
+            <label for="brand">Model</label>
+            <input type="text" placeholder="Model" id="model">
           </div>
-          </section>
+        </div>
+          <div class="form-row">
+            <div class="input-field">
+              <label for="brand">Serial Number</label>
+              <input type="text" placeholder="Serial Number" id="serialNumber">
+            </div>
+
+          <div class="input-field">
+            <label for="description">Description</label>
+            <input type="text" placeholder="Description" id="description">
+          </div>
+      </div>
+      <div class="error-box" [ngClass]="{'show': showError}">
+        <p>{{ errorText }}</p>
+      </div>
+      <div class="success-box" [ngClass]="{'show': showSuccess}">
+        <p>Lift created successfully!</p>
+      </div>
+      <button class="submit-button" type="button" (click)="createLift()">Submit</button>
+    </div>
+
   `,
-    styleUrls: ["./liftCreate.component.css"]
+  styleUrls: ["./liftCreate.component.css"]
 
 })
 
 export class LiftCreateComponent {
-    housingLocationList: HousingLocation[] = [];
-    housingService: HousingService = inject(HousingService);
-    filteredLocationList: HousingLocation[] = [];
+  liftService: LiftService = inject(LiftService);
+  route: ActivatedRoute = inject(ActivatedRoute);
+  buildingCode: string | null = "";
+  str : string = "";
+  floorIds: string[] = [];
+  // Error box variables
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
 
-    constructor() {
-        this.housingLocationList = this.housingService.housingLocationList;
-        this.filteredLocationList = this.housingLocationList;
+  constructor() {
+    this.route.params.subscribe(params => {
+      this.buildingCode = params['buildingCode'];
+      this.str= params['floorList'];
+    });
+  }
+
+  createLift() {
+    let brand = "";
+    let model = "";
+    let serialNumber = "";
+    let description = "";
+
+    this.floorIds = this.str.split(",");
+
+    if(document.getElementsByTagName( "input" )[0].value != ""){
+      brand = document.getElementsByTagName("input")[0].value;
     }
 
-   createBuilding(){
+    if(document.getElementsByTagName( "input" )[1].value != ""){
+      model = document.getElementsByTagName("input")[1].value;
+    }
 
-        const code = document.getElementsByTagName("input")[0].value;
-        const name = document.getElementsByTagName("input")[1].value;
-        const length = document.getElementsByTagName("input")[2].value;
-        const width = document.getElementsByTagName("input")[3].value;
-        const description = document.getElementsByTagName("textarea")[0].value;
+    if (brand !== "" && model === "") {
+      this.showErrorMessage("Model is required");
+      return;
+    }
 
-        if (code == "" || name == "" || length == "" || width == "" || description == ""){
-            alert("Please fill in all fields");
-            return;
+    if(document.getElementsByTagName( "input" )[2].value != ""){
+      serialNumber = document.getElementsByTagName("input")[2].value;
+    }
 
+    if(document.getElementsByTagName( "input" )[3].value != ""){
+      description = document.getElementsByTagName("input")[3].value;
+    }
 
-        }
+    this.liftService.createLift(this.buildingCode, this.floorIds, brand, model, serialNumber, description).then(result => {
+        this.showSuccess = true;
+        setTimeout(() => {
+          window.location.href = "/lift";
+        }, 2000);
+      }
+    ).catch(
+      (err: any) => {
+        this.showErrorMessage(err);
+      });
+  }
 
-       if (this.housingService.createPassage(code , name , length , width , description)){
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
 
-              alert("Building Created");
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
 
-       }else {
-              alert("Building Creation Failed");
-         }
-
-
-
-
-   }
-
+  hideError() {
+    this.showError = false;
+  }
 }
