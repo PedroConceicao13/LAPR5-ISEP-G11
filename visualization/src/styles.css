@@ -5,6 +5,9 @@
 }
 
 body {
+  position: fixed;
+  width: 100%;
+  background: #061831;
   font-family: 'Be Vietnam Pro', sans-serif;
 }
 :root {
