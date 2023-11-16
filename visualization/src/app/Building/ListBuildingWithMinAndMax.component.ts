@@ -34,7 +34,7 @@ import { BuildingService } from "../service/building-service.service";
       </div>
     </div>
   `,
-  styleUrls: ["../Passage/passage.component.css","./buildingList.component.css"]
+  styleUrls: ["../Passage/passage.component.scss","./buildingList.component.css"]
 
 })
 
