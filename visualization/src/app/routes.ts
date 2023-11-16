@@ -15,21 +15,20 @@ import { LiftListComponent } from "./Lift/liftList.component";
 import { PassageComponent } from "./Passage/passage.component";
 import { RoomComponent } from "./Room/room.component";
 import { PassageCreateComponent } from "./Passage/passageCreate.component";
-import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
 import { PassageEditComponent } from "./Passage/passageEdit.component";
 import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
-import {ListFloorsOfBuildingComponent} from "./Floor/ListFloorsOfBuilding.component";
-import {ListBuildingToListFloorsComponent} from "./Floor/listBuildingToListFloors";
-import {ListBuildingWithMinAndMaxComponent} from "./Building/ListBuildingWithMinAndMax.component";
-import {ChooseMinAndMaxFloorsComponent} from "./Building/chooseMinAndMaxFloors.component";
+import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
+import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
+import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
+import { ChooseMinAndMaxFloorsComponent } from "./Building/chooseMinAndMaxFloors.component";
 import { ListBuildingToListFloorsForRoomComponent } from "./Room/listBuildingToListFloorsForRoom";
 import { ListFloorsOfBuildingForRoomComponent } from "./Room/ListFloorsOfBuildingForRoom.component";
 import { HomeFleetComponent } from "./home/home-fleet.component";
-import {RobotTypeComponent} from "./RobotType/robotType.component";
-import {RobotTypeCreateComponent} from "./RobotType/robotTypeCreate.component";
+import { RobotTypeComponent } from "./RobotType/robotType.component";
+import { RobotTypeCreateComponent } from "./RobotType/robotTypeCreate.component";
 import { RobotComponent } from "./Robot/robot.component";
 import { RobotCreateComponent } from "./Robot/robotCreate.component";
 import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
@@ -66,7 +65,7 @@ const routeConfig: Routes = [
 
   },
   {
-    path: "passagewayEdit",
+    path: "passageEdit/:passageId",
     component: PassageEditComponent,
     title: "passageway edit page"
 

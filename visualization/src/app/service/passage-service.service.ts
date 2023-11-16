@@ -64,4 +64,36 @@ export class PassageService {
       }));
     })
   }
+
+  editPassage(passageId: string | null, floorA: any, floorB: any) {
+    return new Promise((resolve, reject) => {
+      const httpRequest = new XMLHttpRequest();
+
+      httpRequest.open("PATCH", `http://localhost:4000/api/passages/${passageId}`, true);
+      httpRequest.setRequestHeader("Content-Type", "application/json");
+
+      httpRequest.onload = () => {
+        if (httpRequest.status === 200) {
+          resolve(httpRequest.response);
+        } else {
+          reject(httpRequest.response);
+        }
+      }
+
+      if (floorA != '' && floorB != '') {
+        httpRequest.send(JSON.stringify({
+          floorAId: floorA,
+          floorBId: floorB
+        }));
+      } else if (floorA != '') {
+        httpRequest.send(JSON.stringify({
+          floorAId: floorA
+        }));
+      } else if (floorB != '') {
+        httpRequest.send(JSON.stringify({
+          floorBId: floorB
+        }));
+      }
+    });
+  }
 }

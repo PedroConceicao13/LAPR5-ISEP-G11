@@ -126,7 +126,7 @@ export class PassageCreateComponent {
 
     setTimeout(() => {
       this.hideError();
-    }, 3000);
+    }, 2000);
   }
 
   hideError() {

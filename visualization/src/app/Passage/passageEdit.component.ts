@@ -1,8 +1,8 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
-import { HousingLocation } from "../houselocation";
-import { HousingService } from "../housing.service";
+import { ActivatedRoute, RouterLink } from "@angular/router";
+import { FloorService } from "../service/floor-service.service";
+import { PassageService } from "../service/passage-service.service";
 
 @Component({
   selector: "app-floor-edit",
@@ -14,7 +14,7 @@ import { HousingService } from "../housing.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="background">
       <div class="shape"></div>
@@ -26,31 +26,29 @@ import { HousingService } from "../housing.service";
       <h3>Insert your data</h3>
 
       <div class="form-row">
-        <div class="name-field">
-          <label for="buildingName">Building Name</label>
-          <input type="text" placeholder="Building Name" id="buildingName">
-        </div>
-      </div>
-
-      <div class="form-row">
         <div class="input-field">
-          <label for="length">Max Length</label>
-          <input type="text" placeholder="Max Length" id="length">
+          <label for="floorA">Change floor A</label>
+          <select id="floorA">
+            <option value="">None</option>
+            <option *ngFor="let floorA of floorList" [value]="floorA.domain_id">{{floorA.buildingCode+floorA.floorNumber}}</option>
+          </select>
         </div>
 
         <div class="input-field">
-          <label for="width">Max Width</label>
-          <input type="text" placeholder="Max Width" id="width">
+          <label for="floorB">Change floor B</label>
+          <select id="floorB">
+            <option value="">None</option>
+            <option *ngFor="let floorB of floorList" [value]="floorB.domain_id">{{floorB.buildingCode+floorB.floorNumber}}</option>
+          </select>
         </div>
       </div>
-
-      <div class="form-row">
-        <div class="description-field">
-          <label for="description">Description</label>
-          <textarea placeholder="Description" id="description"></textarea>
-        </div>
-      </div>
-      <button class="dynamic-button" type="button" (click)="editBuilding()">Submit</button>
+      <button class="dynamic-button" type="button" (click)="editPassage()">Submit</button>
+    </div>
+    <div class="error-box" [ngClass]="{'show': showError}">
+      <p>{{ errorText }}</p>
+    </div>
+    <div class="success-box" [ngClass]="{'show': showSuccess}">
+      <p>Passage edited successfully!</p>
     </div>
   `,
   styleUrls: ["./passage.component.scss"]
@@ -58,33 +56,62 @@ import { HousingService } from "../housing.service";
 })
 
 export class PassageEditComponent {
-  housingLocationList: HousingLocation[] = [];
-  housingService: HousingService = inject(HousingService);
-  filteredLocationList: HousingLocation[] = [];
+  // Error box variables
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
+
+  route: ActivatedRoute = inject(ActivatedRoute);
+  passageService: PassageService = inject(PassageService);
+  floorService: FloorService = inject(FloorService);
+  floorList: any[] = [];
+
+
 
   constructor() {
-    this.housingLocationList = this.housingService.housingLocationList;
-    this.filteredLocationList = this.housingLocationList;
+    this.listFloors();
   }
 
-  editBuilding() {
+  listFloors() {
+    this.floorService.listFloors()
+      .then((floorList: any) => {
+        this.floorList = floorList;
+      }).catch((err: any) => {
+        console.log(err);
+      })
+  }
 
-    const code = document.getElementsByTagName("input")[0].value;
-    const name = document.getElementsByTagName("input")[1].value;
-    const length = document.getElementsByTagName("input")[2].value;
-    const width = document.getElementsByTagName("input")[3].value;
-    const description = document.getElementsByTagName("textarea")[0].value;
+  editPassage(){
+    const passageId = this.route.snapshot.paramMap.get('passageId');
+    let floorA = document.getElementsByTagName("select")[0].value;
+    let floorB = document.getElementsByTagName("select")[1].value;
 
-
-    if (this.housingService.createPassage(code, name, length, width, description)) {
-
-      alert("Building edited successfully");
-
-    } else {
-      alert("Building Creation Failed");
+    if (floorA != '' || floorB != '') {
+      this.passageService.editPassage(passageId, floorA, floorB)
+        .then(
+          (result: any) => {
+            this.showSuccess = true;
+            setTimeout(() => {
+              window.location.href = "/passage";
+            }, 2000);
+          }
+        ).catch((err: any) => {
+          this.showErrorMessage(err);
+        });
     }
-
-
   }
 
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
+
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
+  }
 }

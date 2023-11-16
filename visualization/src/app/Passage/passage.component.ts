@@ -28,7 +28,7 @@ import { PassageService } from "../service/passage-service.service";
             <p><strong>Floor B:</strong> {{ passage.floorNumberB }}</p>
           </div>
         </div>
-        <a [routerLink]="['/passageEdit', passage.buildingCode]">
+        <a [routerLink]="['/passageEdit', passage.passageId]">
           <button class="btn btn-primary">
             <i class="fas fa-pencil"></i> Edit
           </button>
@@ -43,7 +43,6 @@ import { PassageService } from "../service/passage-service.service";
       </div>
     </div>
   `
-
 })
 
 export class PassageComponent {

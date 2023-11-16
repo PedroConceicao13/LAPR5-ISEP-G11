@@ -1,15 +1,15 @@
-import {Inject, Service} from "typedi";
+import { Inject, Service } from "typedi";
 import IPassageService from "./IServices/IPassageService";
 import config from "../../config";
 import IFloorRepo from "./IRepos/IFloorRepo";
 import IPassageRepo from "./IRepos/IPassageRepo";
 import PassageDTO from "../dto/IPassageDTO";
-import {Result} from "../core/logic/Result";
-import {Passage} from "../domain/passage/passage";
-import {PassageMap} from "../mappers/PassageMap";
+import { Result } from "../core/logic/Result";
+import { Passage } from "../domain/passage/passage";
+import { PassageMap } from "../mappers/PassageMap";
 import FloorDTO from "../dto/IFloorDTO";
 import IFloorDTO from "../dto/IFloorDTO";
-import {FloorMap} from "../mappers/FloorMap";
+import { FloorMap } from "../mappers/FloorMap";
 import IBuildingRepo from "./IRepos/IBuildingRepo";
 import InputPassageDTO from "../dto/IInputPassageDTO";
 
@@ -44,25 +44,31 @@ export default class PassageService implements IPassageService {
   }
 
   public async editPassage(passageId: string, passageDTO: InputPassageDTO): Promise<Result<PassageDTO>> {
-    // check if passage exists
-    const passage = await this.passageRepo.findById(passageId);
-    if (passage === null) return Result.fail<PassageDTO>("Passage not found");
+    try {
+      // check if passage exists
+      const passage = await this.passageRepo.findById(passageId);
+      if (passage === null) return Result.fail<PassageDTO>("Passage not found");
 
-    await this.globalValidation(passageDTO);
+      const floorAId = passageDTO.floorAId ?? passage.floorAId;
+      const floorBId = passageDTO.floorBId ?? passage.floorBId;
 
-    const editedPassage = passage.edit(passageDTO);
-    if (editedPassage.isFailure) {
-      return Result.fail<PassageDTO>(editedPassage.errorValue());
+      await this.globalValidation({ floorAId, floorBId });
 
+      const editedPassage = passage.edit(passageDTO);
+      if (editedPassage.isFailure) {
+        return Result.fail<PassageDTO>(editedPassage.errorValue());
+      }
+
+      await this.passageRepo.save(editedPassage.getValue());
+
+      const floorA = await this.floorRepo.findByDomainId(floorAId);
+      const floorB = await this.floorRepo.findByDomainId(floorBId);
+
+      const editedPassageDTO = await PassageMap.toDTO(editedPassage.getValue(), floorA, floorB);
+      return Result.ok<PassageDTO>(editedPassageDTO);
+    } catch (e) {
+      return Result.fail<PassageDTO>(e.message);
     }
-
-    await this.passageRepo.save(editedPassage.getValue());
-
-    const floorA = await this.floorRepo.findByDomainId(passageDTO.floorAId);
-    const floorB = await this.floorRepo.findByDomainId(passageDTO.floorBId);
-
-    const editedPassageDTO = await PassageMap.toDTO(editedPassage.getValue(), floorA, floorB);
-    return Result.ok<PassageDTO>(editedPassageDTO);
   }
 
   public async listAllPassages(): Promise<Result<PassageDTO[]>> {
