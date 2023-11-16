@@ -54,4 +54,17 @@ export default class LiftController implements ILiftController {
             return next(e);
         }
     }
+
+    public async listLifts(req: Request, res: Response, next: NextFunction){
+        try {
+            const liftOrError = await this.liftServiceInstance.listLifts() as Result<Array<ILiftDTO>>;
+            if(liftOrError.isFailure){
+                return res.status(404).send();
+            }
+            const liftDTO = liftOrError.getValue();
+            return res.status(200).json( liftDTO );
+        } catch (e){
+            return next(e);
+        }
+    }
 }

@@ -8,6 +8,9 @@ import {Result} from "../core/logic/Result";
 import {LiftMap} from "../mappers/LiftMap";
 import IBuildingRepo from './IRepos/IBuildingRepo';
 import IFloorRepo from './IRepos/IFloorRepo';
+import {toString} from "lodash";
+import {UniqueEntityID} from "../core/domain/UniqueEntityID";
+import IRoomDTO from "../dto/IRoomDTO";
 
 
 @Service()
@@ -23,6 +26,10 @@ export default class LiftService implements ILiftService {
     try {
       if (!liftDTO) return Result.fail<ILiftDTO>("LiftDTO is null/undefined");
 
+      if (liftDTO.brand && !liftDTO.model) {
+        return Result.fail<ILiftDTO>("Model is required");
+      }
+
       const buildingOrError = await this.buildingRepo.findByCode(liftDTO.buildingCode);
       if (!buildingOrError) {
         return Result.fail("Building not found");
@@ -34,7 +41,6 @@ export default class LiftService implements ILiftService {
           return Result.fail("Floor not found");
         }
       }
-
       const liftOrError = await Lift.create(liftDTO);
 
       if (liftOrError.isFailure) {
@@ -86,5 +92,43 @@ export default class LiftService implements ILiftService {
     } catch (e) {
       return Result.fail<ILiftDTO[]>(e);
     }
+  }
+
+  public async listLifts(): Promise<Result<ILiftDTO[]>> {
+    try {
+      const lifts = await this.liftRepo.findAll();
+      console.log(lifts);
+
+      const liftsDTO: Array<ILiftDTO> = [];
+      if (lifts.length === 0) {
+        return Result.fail<Array<ILiftDTO>>("No lifts found");
+      }
+      for (const lift of lifts) {
+        const idList = Array<string>();
+        for (const floorId of lift.floorIds) {
+          let floor = await this.floorRepo.findByDomainId(floorId.toString());
+          console.log(floor);
+          let str = floor.buildingCode + toString(floor.floorNumber);
+          let id = new UniqueEntityID(str);
+          console.log(id);
+          idList.push(id.toString());
+        }
+
+          let liftDTODecoy = {
+            buildingCode: lift.buildingCode,
+            liftCode: lift.liftCode,
+            floorIds: idList,
+            brand: lift.brand,
+            model: lift.model,
+            serialNumber: lift.serialNumber,
+            description: lift.description
+          };
+          // @ts-ignore
+          liftsDTO.push(liftDTODecoy);
+      }
+      return Result.ok<Array<ILiftDTO>>(liftsDTO);
+   } catch (e) {
+      throw e;
+   }
   }
 }
