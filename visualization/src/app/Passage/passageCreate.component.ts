@@ -14,7 +14,7 @@ import { PassageService } from "../service/passage-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
 
     <div class="card-container">
@@ -38,12 +38,11 @@ import { PassageService } from "../service/passage-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Passage created successfully!</p>
       </div>
-      <button class="submit-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit
+      <button class="dynamic-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit
       </button>
     </div>
   `,
   styleUrls: ["./passage.component.scss"]
-
 })
 
 export class PassageCreateComponent {

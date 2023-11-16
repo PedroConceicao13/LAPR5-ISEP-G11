@@ -117,7 +117,7 @@ nav a:hover {
 }
 
 /* Submit button */
-.submit-button {
+.dynamic-button {
   position: fixed;
   bottom: 20px;
   left: 50%;
@@ -136,12 +136,12 @@ nav a:hover {
   box-shadow: none; /* Remove the box-shadow */
 }
 
-.submit-button:disabled {
+.dynamic-button:disabled {
   opacity: 0.5; /* Set the desired opacity for the disabled state */
   cursor: not-allowed; /* Change the cursor for better user feedback */
 }
 
-.submit-button:hover {
+.dynamic-button:hover {
   background-color: #973407 /* Add a different color for hover state if desired */;
 }
 

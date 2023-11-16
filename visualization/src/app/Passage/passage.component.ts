@@ -14,13 +14,11 @@ import { PassageService } from "../service/passage-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <!--      <a [routerLink]="['/listBuildings']">-->
-      <!--        <i class="fa fa-building" aria-hidden="true"></i> List Buildings-->
-      <!--      </a>-->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <a [routerLink]="['/passageSelectBuilding']">List Passages of Building</a>
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
-      <div *ngFor="let passage of passageList" class="card">
+      <div *ngFor="let passage of passageSelect" class="card">
         <div class="card-body">
           <h5 class="card-title">Passage</h5>
           <div class="details">
@@ -49,7 +47,7 @@ import { PassageService } from "../service/passage-service.service";
 })
 
 export class PassageComponent {
-  passageList: any[] = [];
+  passageSelect: any[] = [];
 
   constructor(private passageService: PassageService) {
     this.listPassages();
@@ -58,7 +56,7 @@ export class PassageComponent {
   listPassages() {
     this.passageService.listPassages()
       .then((passageList: any) => {
-        this.passageList = passageList;
+        this.passageSelect = passageList;
       }).catch((err: any) => {
       console.log(err);
     });
