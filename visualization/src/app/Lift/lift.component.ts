@@ -1,58 +1,70 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
-import {HousingLocationComponent} from "../housing-location/housing-location.component";
-import {HousingLocation} from "../houselocation";
-import {HousingService} from "../housing.service";
+import { LiftService } from "../service/lift-service.service";
 
 @Component({
-  selector: 'app-building',
+  selector: 'app-lift',
    standalone: true,
     imports: [CommonModule, RouterLink],
   template: `
-      <section>
-          <header class="brand-name">
-
-              <nav>
-                  <ul class="menuItems">
-                      <li><a [routerLink]="['/home']">
-                          <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
-                      </a></li>
-                      <li><a [routerLink]="['/liftCreate']" data-item='Create'>Create</a></li>
-                      <li><a [routerLink]="['/liftEdit']" data-item='Edit'>Edit</a></li>
-                      <li><a [routerLink]="['/liftList']" data-item='List'>List</a></li>
-
-                  </ul>
-              </nav>
-          </header>
-
-      </section>
-      <section class="cd-intro">
-        <div class="cd-intro-content bouncy">
-          <h1>Lift</h1>
-          <p>With this feature you can: Create, edit and list  lift</p>
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <a href="#about">About Us</a>
+      <a [routerLink]="['/listLiftsBuildings']">
+        <i class="fa fa-elevator" aria-hidden="true"></i> List lifts of Buildings
+      </a>
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+    </nav>
+    <div class="card-container">
+      <div *ngFor="let lift of liftList" class="card">
+        <div class="card-body">
+          <i class="fas fa-elevator"></i>
+          <h5 class="card-title">{{ lift.liftCode }}</h5>
+          <div class="details">
+            <p><strong>Building Code:</strong> {{ lift.buildingCode }}</p>
+            <p><strong>Floors:</strong> {{ lift.floorIds.join(', ') }}</p>
+            <p *ngIf="lift.brand"><strong>Brand:</strong> {{ lift.brand }}</p>
+            <p *ngIf="lift.model"><strong>Model:</strong> {{ lift.model }}</p>
+            <p *ngIf="lift.serialNumber"><strong>Serial Number:</strong> {{ lift.serialNumber }}</p>
+            <p *ngIf="lift.description"><strong>Description:</strong> {{ lift.description }}</p>
+          </div>
+          <a [routerLink]="['/liftEdit', lift.domain_id]">
+            <button class="btn btn-primary">
+              <i class="fas fa-pencil"></i> Edit
+            </button>
+          </a>
         </div>
-      </section>
+      </div>
+      <div class="card">
+        <a [routerLink]="['/listLiftsBuildings']" data-item="listLiftsBuildings">
+          <div class="createIcon">
+            <i class="fa fa-plus"></i>
+          </div>
+        </a>
+      </div>
+    </div>
   `,
   styleUrls: ["./lift.component.css"]
 
 })
 
-export class LiftComponent {
-    housingLocationList: HousingLocation[] = [];
-    housingService: HousingService = inject(HousingService);
-    filteredLocationList: HousingLocation[] = [];
+export class LiftComponent{
+  liftList: any[] = [];
 
-    constructor() {
-        this.housingLocationList = this.housingService.housingLocationList;
-        this.filteredLocationList = this.housingLocationList;
-    }
+  constructor(private liftService: LiftService){
+    this.listLifts();
+  }
 
-
-
-
-
-
-
-
+  listLifts() {
+    this.liftService.listLifts()
+      .then((liftList: any) => {
+        this.liftList = liftList;
+      })
+      .catch((err: any) => {
+        console.error(err);
+      });
+  }
 }
