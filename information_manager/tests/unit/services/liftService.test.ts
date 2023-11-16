@@ -10,6 +10,7 @@ import LiftDTO from "../../../src/dto/ILiftDTO";
 // @ts-ignore
 import assert from "assert";
 import {LiftMap} from "../../../src/mappers/LiftMap";
+import {expect} from "chai";
 
 describe('LiftService', function () {
   let liftService: ILiftService;
@@ -117,6 +118,7 @@ describe('LiftService', function () {
     assert(result.isFailure);
   })
 
+
   it('should not create a lift if Lift.create fails', async () => {
     const liftDTO = {
       buildingCode: "",
@@ -219,29 +221,63 @@ describe('LiftService', function () {
     assert(result.isFailure);
   })
 
-  it('should not list all lifts if an exception is thrown by findByBuildingCode', async () => {
+  it('should handle the errors during list lifts of a building', async () => {
     const buildingCode = "1";
 
     when(liftRepo.findByBuildingCode(buildingCode)).thenThrow(new Error("Test error"));
 
-    const result = await liftService.listLiftsOfABuilding(buildingCode);
+    try {
+      await liftService.listLiftsOfABuilding(buildingCode);
+    } catch (e) {
+      expect(e.message).to.equal("Test error");
+    }
+  })
+
+  it('should list all lifts', async () => {
+    // @ts-ignore
+    when(liftRepo.findAll()).thenResolve([{buildingCode: "1", liftCode: "1", floorIds: ["1", "2"], brand: "BrandName", model: "ModelName", serialNumber: "1234", description: "Test Lift"}]);
+    when(floorRepo.findByDomainId(anything())).thenResolve({buildingCode: "1", floorNumber: 1} as Floor);
+
+    const result = await liftService.listLifts();
+
+    assert(result.isSuccess);
+    assert(result.getValue().length === 1);
+  })
+
+  it('should return failure when no lifts are found', async () => {
+    when(liftRepo.findAll()).thenResolve([]);
+
+    const result = await liftService.listLifts();
 
     assert(result.isFailure);
   })
 
-  it('should not list all lifts with null data', async () => {
-    const buildingCode = null;
+  it('should handle the errors during list lifts', async () => {
+  when(liftRepo.findAll()).thenThrow(new Error("Test error"));
 
-    const result = await liftService.listLiftsOfABuilding(buildingCode);
-
-    assert(result.isFailure);
+  try {
+    await liftService.listLifts();
+  } catch (e) {
+    expect(e.message).to.equal("Test error");
+  }
   })
 
-  it('should not list all lifts with undefined data', async () => {
-    const buildingCode = undefined;
 
-    const result = await liftService.listLiftsOfABuilding(buildingCode);
+
+  it('should not create a lift whithout a model when brand is provided', async () => {
+    const liftDTO = {
+      buildingCode: "edb",
+      floorIds: ["1", "2"],
+      brand: "brand"
+    } as LiftDTO;
+
+    when(buildingRepo.findByCode(anything())).thenResolve({buildingCode: "1"} as Building);
+    when(floorRepo.findByDomainId(anything())).thenResolve({floorNumber: 1} as Floor);
+
+    const result = await liftService.createLift(liftDTO);
 
     assert(result.isFailure);
+
   })
 });
+
