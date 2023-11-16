@@ -49,7 +49,7 @@ import { RobotService } from "../service/robot-service.service";
       </div>
     </div>
   `,
-  styleUrls: ["../Passage/passage.component.css", "./robot.component.css"]
+  styleUrls: ["../Passage/passage.component.scss", "./robot.component.css"]
 
 })
 
