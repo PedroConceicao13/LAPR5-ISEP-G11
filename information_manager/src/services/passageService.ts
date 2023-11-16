@@ -170,5 +170,8 @@ export default class PassageService implements IPassageService {
     // check if building A and building B are different
     if (floorAOrError.buildingCode === floorBOrError.buildingCode) throw new Error("Passage cannot be created between floors of the same building");
 
+    // check if already exists
+    const passage = await this.passageRepo.findByFloors(passageDTO.floorAId, passageDTO.floorBId);
+    if (passage != null) throw new Error("Passage already exists");
   }
 }

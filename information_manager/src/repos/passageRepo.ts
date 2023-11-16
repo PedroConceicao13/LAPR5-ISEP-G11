@@ -43,8 +43,15 @@ export default class PassageRepo implements IPassageRepo {
 
   public async findById(passageId: string): Promise<Passage> {
     const query = {domainId: passageId};
-    const floor = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
+    const passage = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
 
-    return PassageMap.toDomain(floor);
+    return PassageMap.toDomain(passage);
+  }
+
+  public async findByFloors(floorAId: string, floorBId: string): Promise<Passage> {
+    const query = {floorAId, floorBId};
+    const passage = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
+
+    return PassageMap.toDomain(passage);
   }
 }
