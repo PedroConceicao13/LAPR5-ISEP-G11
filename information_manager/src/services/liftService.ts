@@ -94,10 +94,27 @@ export default class LiftService implements ILiftService {
     }
   }
 
+  public async listLiftFloors(domainID: string): Promise<Result<string[]>> {
+    try {
+      if (!domainID) return Result.fail<string[]>("Domain ID is null/undefined")
+
+      const lift = await this.liftRepo.findByDomainId(domainID);
+
+      if (!lift) {
+        return Result.fail<string[]>("Lift not found");
+      }
+
+      return Result.ok<string[]>(lift.floorIds)
+    } catch (e) {
+      return Result.fail<string[]>(e);
+    }
+  }
+
+
+
   public async listLifts(): Promise<Result<ILiftDTO[]>> {
     try {
       const lifts = await this.liftRepo.findAll();
-      console.log(lifts);
 
       const liftsDTO: Array<ILiftDTO> = [];
       if (lifts.length === 0) {
@@ -115,6 +132,7 @@ export default class LiftService implements ILiftService {
         }
 
           let liftDTODecoy = {
+            domain_id: lift.id.toString(),
             buildingCode: lift.buildingCode,
             liftCode: lift.liftCode,
             floorIds: idList,

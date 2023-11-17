@@ -6,4 +6,5 @@ export default interface ILiftService {
     editLift( liftDTO : ILiftDTO, domainID : string): Promise<Result<ILiftDTO>>;
     listLiftsOfABuilding(buildingCode: string): Promise<Result<Array<ILiftDTO>>>;
     listLifts(): Promise<Result<Array<ILiftDTO>>>;
+    listLiftFloors(domainID: string): Promise<Result<string[]>>;
 }

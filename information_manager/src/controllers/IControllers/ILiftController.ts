@@ -5,4 +5,5 @@ export default interface ILiftController{
     editLift(req: Request, res: Response, next: NextFunction);
     listLiftsOfABuilding(req: Request, res: Response, next: NextFunction);
     listLifts(req: Request, res: Response, next: NextFunction);
+    listLiftFloors(req: Request, res: Response, next: NextFunction);
 }
