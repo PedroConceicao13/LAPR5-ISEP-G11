@@ -233,18 +233,49 @@ describe('LiftService', function () {
     }
   })
 
-  it('should list all lifts', async () => {
-    // @ts-ignore
-    when(liftRepo.findAll()).thenResolve([{buildingCode: "1", liftCode: "1", floorIds: ["1", "2"], brand: "BrandName", model: "ModelName", serialNumber: "1234", description: "Test Lift"}]);
-    when(floorRepo.findByDomainId(anything())).thenResolve({buildingCode: "1", floorNumber: 1} as Floor);
+    it('should list all lifts', async () => {
+        // @ts-ignore
+        when(liftRepo.findAll()).thenResolve([LiftMap.toDomain({
+            domain_id: "1",
+            buildingCode: "1",
+            liftCode: "1",
+            floorIds: ["1", "2"],
+            brand: "BrandName",
+            model: "ModelName",
+            serialNumber: "1234",
+            description: "Test Lift"
+        } as LiftDTO)]);
+        when(floorRepo.findByDomainId(anything())).thenResolve({buildingCode: "1", floorNumber: 1} as Floor);
 
-    const result = await liftService.listLifts();
+        const result = await liftService.listLifts();
 
-    assert(result.isSuccess);
-    assert(result.getValue().length === 1);
-  })
+        assert(result.isSuccess);
+        assert(result.getValue().length === 1);
+        assert(result.getValue()[0].floorIds[0] === "11"); // Verifique se o primeiro ID do andar é o esperado
+    })
 
-  it('should return failure when no lifts are found', async () => {
+    it('should return failure when no lifts are found', async () => {
+        // @ts-ignore
+        when(liftRepo.findAll()).thenResolve([]);
+
+        const result = await liftService.listLifts();
+
+        assert(result.isFailure);
+        assert(result.error === "No lifts found");
+    })
+
+    it('should handle errors during list lifts', async () => {
+        // @ts-ignore
+        when(liftRepo.findAll()).thenThrow(new Error("Test error"));
+
+        try {
+            await liftService.listLifts();
+        } catch (e) {
+            expect(e.message).to.equal("Test error");
+        }
+    })
+
+    it('should return failure when no lifts are found', async () => {
     when(liftRepo.findAll()).thenResolve([]);
 
     const result = await liftService.listLifts();
@@ -261,6 +292,42 @@ describe('LiftService', function () {
     expect(e.message).to.equal("Test error");
   }
   })
+
+  it('should list all floors from a valid lift', async () => {
+    const domainID = "1";
+
+    when(liftRepo.findByDomainId(domainID)).thenResolve(LiftMap.toDomain({
+      buildingCode: "1",
+      floorIds: ["1", "2"]
+    } as LiftDTO));
+
+    const result = await liftService.listLiftFloors(domainID);
+
+    assert(result.isSuccess);
+  });
+
+  it('should not list all floors from an invalid lift', async () => {
+    const domainID = "1";
+
+    when(liftRepo.findByDomainId(domainID)).thenResolve(null);
+
+    const result = await liftService.listLiftFloors(domainID);
+
+    assert(result.isFailure);
+  });
+
+  it('should handle the errors during list floors of a lift', async () => {
+    const domainID = "1";
+
+    when(liftRepo.findByDomainId(domainID)).thenThrow(new Error("Test error"));
+
+    try {
+      await liftService.listLiftFloors(domainID);
+    } catch (e) {
+      expect(e.message).to.equal("Test error");
+    }
+  });
+
 
 
 
