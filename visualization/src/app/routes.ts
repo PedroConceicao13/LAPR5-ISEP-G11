@@ -37,6 +37,7 @@ import { PassageListComponent } from "./Passage/passageListFromBuilding.componen
 import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
 import { ListBuildingsToSelectComponent } from "./Passage/listBuildingsToSelect.component";
 import {ListFloorsOfBuildingWithPassagesComponent} from "./Passage/listFloorsOfBuildingWithPassages.component";
+import {ListLiftFloorsToEditComponent} from "./Lift/listLiftFloorsToEdit.component";
 
 
 const routeConfig: Routes = [
@@ -119,7 +120,7 @@ const routeConfig: Routes = [
 
   },
   {
-    path: "liftEdit/:domain_id",
+    path: "liftEdit",
     component: LiftEditComponent,
     title: "RobDroneGo - Edit Lift"
 
@@ -141,7 +142,11 @@ const routeConfig: Routes = [
     component: ListLiftsFloorsComponent,
     title: "Floor list page"
   },
-
+  {
+    path: "listLiftsFloorsToEdit",
+    component: ListLiftFloorsToEditComponent,
+    title: "RobDroneGo - Floor list page"
+  },
   {
     path: "floor",
     component: FloorComponent,

@@ -31,7 +31,7 @@ import { LiftService } from "../service/lift-service.service";
             <p *ngIf="lift.serialNumber"><strong>Serial Number:</strong> {{ lift.serialNumber }}</p>
             <p *ngIf="lift.description"><strong>Description:</strong> {{ lift.description }}</p>
           </div>
-          <a [routerLink]="['/liftEdit', lift.domain_id]">
+          <a [routerLink]="['/listLiftsFloorsToEdit', {domain_id: lift.domain_id,buildingCode: lift.buildingCode}]">
             <button class="btn btn-primary">
               <i class="fas fa-pencil"></i> Edit
             </button>

@@ -29,37 +29,29 @@ import {FormsModule} from "@angular/forms";
       <h3>Insert your data</h3>
 
       <div class="form-row">
-      <div class="input-field">
-        <label for="floors">Floors</label>
-        <select id="floors" [(ngModel)]="selectedFloor">
-          <option value="">Floors</option>
-          <option *ngFor="let floor of floorList" [value]="floor.domain_id">{{ floor.buildingCode + floor.floorNumber}}</option>
-        </select>
-      </div>
         <div class="input-field">
           <label for="brand">Brand</label>
           <input type="text" placeholder="Brand" id="brand">
         </div>
-      </div>
 
-      <div class="form-row">
+
         <div class="input-field">
           <label for="serialNumber">Model</label>
           <input type="text" placeholder="Model" id="model">
         </div>
-
-        <div class="input-field">
-          <label for="serialNumber">SerialNumber</label>
-          <input type="text" placeholder="Serial Number" id="serialNumber">
-        </div>
       </div>
 
       <div class="form-row">
         <div class="input-field">
+          <label for="serialNumber">SerialNumber</label>
+          <input type="text" placeholder="Serial Number" id="serialNumber">
+        </div>
+
+        <div class="input-field">
           <label for="Description">Description</label>
           <input type="text" placeholder="Description" id="description">
         </div>
-        </div>
+      </div>
 
       <div class="error-box" [ngClass]="{'show': showError}">
         <p>{{ errorText }}</p>
@@ -74,13 +66,12 @@ import {FormsModule} from "@angular/forms";
 
 })
 
-export class LiftEditComponent implements OnInit{
+export class LiftEditComponent{
   liftService: LiftService = inject(LiftService);
   route: ActivatedRoute = inject(ActivatedRoute);
   floorService: FloorService = inject(FloorService);
   domain_id: string | null = "";
-  selectedFloor: any[] = [];
-  floorList: any[] = [];
+  str : string = "";
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
@@ -89,29 +80,18 @@ export class LiftEditComponent implements OnInit{
 
 
   constructor() {
-    this.domain_id = this.route.snapshot.paramMap.get('domain_id');
+    this.route.params.subscribe(params => {
+      this.domain_id = params['domain_id'];
+      this.str= params['floorList'];
+    });
   }
 
-  ngOnInit() {
-    this.listLiftFloors(this.domain_id);
-  }
-
-  listLiftFloors(domain_id: string | null) {
-    this.liftService.listLiftFloors(domain_id)
-        .then((floorList: any) => {
-          console.log(floorList)
-          this.floorList = floorList;
-          this.selectedFloor = floorList;
-        }).catch((err: any) => {
-      console.log(err);
-    })
-  }
   editLift() {
     let brand = "";
     let model = "";
     let serialNumber = "";
     let description = "";
-    let selectedFloor = document.getElementsByTagName("select")[0].value;
+    let selectedFloors = this.str.split(",");
 
     if (document.getElementsByTagName("input")[0].value !== "") {
       brand = document.getElementsByTagName("input")[0].value;
@@ -129,11 +109,11 @@ export class LiftEditComponent implements OnInit{
       description = document.getElementsByTagName("input")[3].value;
     }
 
-    if(selectedFloor.length < 2){
+    if(selectedFloors.length < 2){
         this.showErrorMessage("The lift must have at least 2 floors!");
         return;
     }
-    this.liftService.editLift(this.domain_id, this.selectedFloor ,brand, model, serialNumber, description)
+    this.liftService.editLift(this.domain_id, selectedFloors ,brand, model, serialNumber, description)
       .then(
         (result: any) => {
           this.showSuccess = true;
