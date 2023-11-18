@@ -101,6 +101,11 @@ export class LiftEditComponent{
       model = document.getElementsByTagName("input")[1].value;
     }
 
+    if (brand !== "" && model === "") {
+      this.showErrorMessage("Model is required");
+      return;
+    }
+
     if (document.getElementsByTagName("input")[2].value !== "") {
       serialNumber = document.getElementsByTagName("input")[2].value;
     }

@@ -285,6 +285,7 @@ input {
 
 .card-container h2{
   color: white;
+  margin-top: -50px;
 }
 
 .form * {
@@ -300,6 +301,8 @@ input {
   text-align: center;
   color: #ffffff;
 }
+
+
 
 .form h2 {
   font-family: "SFMono-Regular", sans-serif;

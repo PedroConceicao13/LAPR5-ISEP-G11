@@ -17,6 +17,7 @@ import {FloorService} from "../service/floor-service.service";
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
+      <h2>Select floors to edit</h2>
       <div *ngFor="let floor of floorList" class="card" [class.selected]="isCardSelected(floor)"
            (click)="toggleSelection(floor)">
         <div class="card-body">
@@ -60,20 +61,16 @@ export class ListLiftFloorsToEditComponent{
   }
 
   toggleSelection(floor: any) {
-    const index = this.selectedFloors.indexOf(floor);
+    const index = this.selectedFloors.indexOf(floor.domain_id.toString());
     if (index > -1) {
-      // Already selected, remove selection
       this.selectedFloors.splice(index, 1);
       return;
     }
-    if(!this.selectedFloors.includes(floor.domain_id.toString())){
-      this.selectedFloors.push(floor.domain_id.toString());
-    }
-
+    this.selectedFloors.push(floor.domain_id.toString());
   }
 
-  isCardSelected(floor: any): boolean {
-    return this.selectedFloors.includes(floor);
+  isCardSelected(floor: any) {
+    return this.selectedFloors.includes(floor.domain_id.toString());
   }
 
   isSubmitDisabled(): boolean {

@@ -13,9 +13,6 @@ import { LiftService } from "../service/lift-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <a [routerLink]="['/listLiftsBuildings']">
-        <i class="fa fa-elevator" aria-hidden="true"></i> List lifts of Buildings
-      </a>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
