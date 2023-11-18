@@ -38,11 +38,11 @@ import { BuildingService } from "../service/building-service.service";
 
 
   `,
-  styleUrls: ["./listLiftsBuildings.component.css"]
+  styleUrls: ["./liftSelectBuilding.component.css"]
 
 })
 
-export class ListLiftsBuildingsComponent{
+export class LiftSelectBuilding {
   buildingList: any[] = [];
 
   constructor(private buildingService: BuildingService){

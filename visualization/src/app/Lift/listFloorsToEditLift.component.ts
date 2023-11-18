@@ -35,11 +35,11 @@ import {FloorService} from "../service/floor-service.service";
       <button [routerLink]="['/liftEdit', { floorList: selectedFloors , domain_id: domain_id}]" class="submit-button" [disabled]="isSubmitDisabled()">Submit</button>
     </div>
   `,
-  styleUrls: ["./listLiftsFloors.component.css"]
+  styleUrls: ["./liftSelectFloors.component.css"]
 
 })
 
-export class ListLiftFloorsToEditComponent{
+export class ListFloorsToEditLiftComponent {
   floorList: any[] = [];
   floorService : FloorService = inject(FloorService);
   route : ActivatedRoute = inject(ActivatedRoute);
