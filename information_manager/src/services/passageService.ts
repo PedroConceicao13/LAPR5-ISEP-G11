@@ -12,6 +12,7 @@ import IFloorDTO from "../dto/IFloorDTO";
 import { FloorMap } from "../mappers/FloorMap";
 import IBuildingRepo from "./IRepos/IBuildingRepo";
 import InputPassageDTO from "../dto/IInputPassageDTO";
+import {FloorWithPassagesDTO} from "../dto/IFloorWithPassagesDTO";
 
 @Service()
 export default class PassageService implements IPassageService {
@@ -129,10 +130,10 @@ export default class PassageService implements IPassageService {
     }
   }
 
-  public async listFloorsWithPassages(buildingCode: string): Promise<Result<FloorDTO[]>> {
-
+  // @ts-ignore
+  public async listFloorsWithPassages(buildingCode: string): Promise<Result<FloorWithPassagesDTO[]>> {
     try {
-      const floors: FloorDTO[] = [];
+      const floors: FloorWithPassagesDTO[] = [];
       const listAllPassages = await this.passageRepo.findAll();
       for (let i = 0; i < listAllPassages.length; i++) {
 
@@ -144,19 +145,31 @@ export default class PassageService implements IPassageService {
           const floorADTO = FloorMap.toDTO(floorA) as IFloorDTO;
           const floorBDTO = FloorMap.toDTO(floorB) as IFloorDTO;
 
-          if (floorADTO.buildingCode === buildingCode || floorBDTO.buildingCode === buildingCode){
-
-            if (!floors.includes(floorADTO)) floors.push(floorADTO);
-            if (!floors.includes(floorBDTO)) floors.push(floorBDTO);
+          if (floorADTO.buildingCode === buildingCode){
+            if (!floors.find(f => f.floorNumber === floorADTO.floorNumber)) {
+              floors.push({
+                floorNumber: floorADTO.floorNumber,
+                buildingCode: floorADTO.buildingCode,
+                description: floorADTO.description,
+                passages: listAllPassages.filter(p => (p.floorAId === floorADTO.domain_id && floorBDTO.buildingCode !== buildingCode) ||
+                  (p.floorBId === floorADTO.domain_id && floorADTO.buildingCode !== buildingCode)).map(p => ({
+                  passageId: p.id.toString(),
+                  buildingCodeA: floorADTO.buildingCode,
+                  buildingCodeB: floorBDTO.buildingCode,
+                  floorNumberA: floorADTO.floorNumber,
+                  floorNumberB: floorBDTO.floorNumber
+                }))
+              });
+            }
           }
         }
       }
-      return Result.ok<FloorDTO[]>(floors);
+      return Result.ok<FloorWithPassagesDTO[]>(floors);
     } catch (e) {
-      return Result.fail<FloorDTO[]>(e);
+      return Result.fail<FloorWithPassagesDTO[]>(e);
     }
-
   }
+
 
   private async globalValidation(passageDTO: InputPassageDTO): Promise<void> {
     // check if floor A exists

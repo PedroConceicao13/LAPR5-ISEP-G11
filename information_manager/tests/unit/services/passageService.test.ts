@@ -520,8 +520,6 @@ describe("PassageService", function() {
 
     expect(result.isSuccess).to.be.true;
     expect(result.getValue()[0].floorNumber).to.equal(floor.floorNumber);
-    expect(result.getValue()[0].length).to.equal(floor.length);
-    expect(result.getValue()[0].width).to.equal(floor.width);
     expect(result.getValue()[0].buildingCode).to.equal(floor.buildingCode);
     expect(result.getValue()[0].description).to.equal(floor.description);
     verify(PassageRepo.findAll()).once();
