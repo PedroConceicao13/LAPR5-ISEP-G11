@@ -20,7 +20,6 @@ import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
 import {ListLiftsBuildingsComponent} from "./Lift/listLiftsBuildings.component";
-import {ListLiftsFloorsComponent} from "./Lift/listLiftsFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
 import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
 import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
@@ -135,12 +134,6 @@ const routeConfig: Routes = [
     path: "listLiftsBuildings",
     component: ListLiftsBuildingsComponent,
     title: "Building list page"
-  },
-
-  {
-    path: "listLiftsFloors",
-    component: ListLiftsFloorsComponent,
-    title: "Floor list page"
   },
   {
     path: "listLiftsFloorsToEdit",

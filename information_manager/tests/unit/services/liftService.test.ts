@@ -293,44 +293,6 @@ describe('LiftService', function () {
   }
   })
 
-  it('should list all floors from a valid lift', async () => {
-    const domainID = "1";
-
-    when(liftRepo.findByDomainId(domainID)).thenResolve(LiftMap.toDomain({
-      buildingCode: "1",
-      floorIds: ["1", "2"]
-    } as LiftDTO));
-
-    const result = await liftService.listLiftFloors(domainID);
-
-    assert(result.isSuccess);
-  });
-
-  it('should not list all floors from an invalid lift', async () => {
-    const domainID = "1";
-
-    when(liftRepo.findByDomainId(domainID)).thenResolve(null);
-
-    const result = await liftService.listLiftFloors(domainID);
-
-    assert(result.isFailure);
-  });
-
-  it('should handle the errors during list floors of a lift', async () => {
-    const domainID = "1";
-
-    when(liftRepo.findByDomainId(domainID)).thenThrow(new Error("Test error"));
-
-    try {
-      await liftService.listLiftFloors(domainID);
-    } catch (e) {
-      expect(e.message).to.equal("Test error");
-    }
-  });
-
-
-
-
   it('should not create a lift whithout a model when brand is provided', async () => {
     const liftDTO = {
       buildingCode: "edb",

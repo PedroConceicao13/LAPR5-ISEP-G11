@@ -68,10 +68,4 @@ route.post('',
         ctrl.listLifts(req,res,next);
       })
 
-        route.get('/:domainID/floors',
-        (req, res, next) =>
-        {
-          ctrl.listLiftFloors(req,res,next);
-        })
-
 }
