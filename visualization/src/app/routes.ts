@@ -19,8 +19,8 @@ import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
-import {ListLiftsBuildingsComponent} from "./Lift/listLiftsBuildings.component";
-import {ListLiftsFloorsComponent} from "./Lift/listLiftsFloors.component";
+import {LiftSelectBuilding} from "./Lift/liftSelectBuilding";
+import {LiftSelectFloorsComponent} from "./Lift/liftSelectFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
 import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
 import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
@@ -37,7 +37,7 @@ import { PassageListComponent } from "./Passage/passageListFromBuilding.componen
 import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
 import { ListBuildingsToSelectComponent } from "./Passage/listBuildingsToSelect.component";
 import {ListFloorsOfBuildingWithPassagesComponent} from "./Passage/listFloorsOfBuildingWithPassages.component";
-import {ListLiftFloorsToEditComponent} from "./Lift/listLiftFloorsToEdit.component";
+import {ListFloorsToEditLiftComponent} from "./Lift/listFloorsToEditLift.component";
 
 
 const routeConfig: Routes = [
@@ -133,18 +133,18 @@ const routeConfig: Routes = [
 
   {
     path: "listLiftsBuildings",
-    component: ListLiftsBuildingsComponent,
+    component: LiftSelectBuilding,
     title: "Building list page"
   },
 
   {
     path: "listLiftsFloors",
-    component: ListLiftsFloorsComponent,
+    component: LiftSelectFloorsComponent,
     title: "Floor list page"
   },
   {
     path: "listLiftsFloorsToEdit",
-    component: ListLiftFloorsToEditComponent,
+    component: ListFloorsToEditLiftComponent,
     title: "RobDroneGo - Floor list page"
   },
   {
