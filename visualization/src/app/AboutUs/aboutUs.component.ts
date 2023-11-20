@@ -46,7 +46,7 @@ import { RouterLink } from "@angular/router";
         </div>
 
         <div class="team-member">
-          <img src="assets/foto.jpg" alt="Another Person" class="team-photo">
+          <img src="assets/pedro.jpg" alt="Another Person" class="team-photo">
           <p class="member-name">Pedro Conceição</p>
         </div>
       </div>
