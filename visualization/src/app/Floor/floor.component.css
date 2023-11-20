@@ -111,35 +111,6 @@ nav a:hover {
   background-color: #a93a07;
 }
 
-/* Submit button */
-.dynamic-button {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: 25%;
-  background-color: #d04409;
-  color: #ffffff;
-  padding: 15px 0;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: 25px;
-  align-self: center;
-  border: none; /* Remove the border */
-  box-shadow: none; /* Remove the box-shadow */
-}
-
-.dynamic-button:disabled {
-  opacity: 0.5; /* Set the desired opacity for the disabled state */
-  cursor: not-allowed; /* Change the cursor for better user feedback */
-}
-
-.dynamic-button:hover {
-  background-color: #973407 /* Add a different color for hover state if desired */;
-}
-
 
 /* Card */
 .card-container {

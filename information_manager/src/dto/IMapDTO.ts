@@ -1,4 +1,7 @@
-export default interface MapDTO {
+export default interface IMapDTO {
   floorId: string;
-  map: string[][]; // 2D array of strings
+  maze: string;
+  ground: string;
+  wall: string;
+  player: string;
 }

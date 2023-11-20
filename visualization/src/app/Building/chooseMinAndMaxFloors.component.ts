@@ -12,7 +12,7 @@ import { FormsModule } from "@angular/forms";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>
@@ -40,7 +40,7 @@ import { FormsModule } from "@angular/forms";
           <input type="text" placeholder="Max Floors" id="max" [(ngModel)]="maxFloors">
         </div>
       </div>
-        <button class="submit-button" (click)="submitForm()">
+        <button class="dynamic-button" (click)="submitForm()">
           <i class="fas fa-check"></i> Submit
         </button>
     </div>

@@ -1,0 +1,63 @@
+import {Component, inject} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {FloorService} from "../../service/floor-service.service";
+
+
+@Component({
+  selector: 'app-floor-list-of-building-for-loading-map',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  template: `
+    <nav>
+      <a [routerLink]="['/home']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <!-- <a href="#about">About Us</a> -->
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+    </nav>
+    <div class="card-container">
+      <div *ngFor="let floor of floorList" class="card">
+        <div class="card-body">
+          <i class="fas fa-building"></i>
+          <h5 class="card-title">{{ floor.buildingCode + floor.floorNumber }}</h5>
+          <div class="details">
+            <p><strong>Building Code: </strong>{{ floor.buildingCode }}</p>
+            <p><strong>Floor Number: </strong>{{ floor.floorNumber }}</p>
+            <p><strong>Length:</strong> {{ floor.length }}</p>
+            <p><strong>Width:</strong> {{ floor.width }}</p>
+            <p *ngIf="floor.description"><strong>Description:</strong> {{ floor.description }}</p>
+          </div>
+          <a [routerLink]="['/viewMap', floor.domain_id]">
+            <button class="btn btn-primary">
+              <i class="fas fa-check"></i> Choose
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  `,
+  styleUrls: ["../../Room/roomCreate.component.css"]
+
+})
+
+export class ListFloorsOfBuildingForViewingMapComponent {
+  floorList: any[] = [];
+  floorService : FloorService = inject(FloorService);
+  route : ActivatedRoute = inject(ActivatedRoute);
+  buildingCode: string | null = this.route.snapshot.paramMap.get('buildingCode');
+
+  constructor(){
+    this.listFloors(this.buildingCode);
+  }
+
+  listFloors(buildingCode: string | null) {
+    this.floorService.listFloorsOfABuilding(buildingCode)
+      .then((floorList: any) => {
+        this.floorList = floorList;
+      }).catch((err: any) => {
+      console.log(err);
+    });
+  }
+
+}

@@ -12,7 +12,7 @@ import { RoomService } from "../service/room-service.service";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <div class="list-rooms">
         <a [routerLink]="['/listBuildingToListFloorsForRoom']">
           <i class="fa fa-door" aria-hidden="true"></i> List Rooms by Floors
@@ -28,7 +28,7 @@ import { RoomService } from "../service/room-service.service";
     <div class="card-container">
       <div *ngFor="let room of roomList" class="card">
         <div class="card-body">
-          <i class="fas fa-building"></i>
+          <i class="fas fa-table-cells-large"></i>
           <h5 class="card-title">{{ room.roomNumber }}</h5>
           <div class="details">
             <p><strong>Floor: </strong>{{ room.floorId }}</p>

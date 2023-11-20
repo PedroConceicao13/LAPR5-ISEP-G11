@@ -1,37 +1,55 @@
-import {Map} from "../domain/map";
-import {Mapper} from "../core/infra/Mapper";
-import MapDTO from "../dto/IMapDTO";
-import {UniqueEntityID} from "../core/domain/UniqueEntityID";
-import {Document, Model} from "mongoose";
-import {IMapPersistence} from "../dataschema/IMapPersistence";
+import { Mapper } from "../core/infra/Mapper";
+import { Document, Model } from "mongoose";
+import { IMapPersistence } from "../dataschema/IMapPersistence";
+import IFloorMapDTO from "../dto/IMapDTO";
 
-export class MapMap extends Mapper<Map> {
-  public static toDTO(map: Map): MapDTO {
+import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { floor } from "lodash";
+import { FloorMap } from "../domain/map";
+
+export class MapMap extends Mapper<FloorMap> {
+
+  public static toDTO(floorMap: FloorMap): IFloorMapDTO {
     return {
-      floorId: map.floorId,
-      map: map.map
-    } as MapDTO;
+      //_id: floorMap.id.toString(),
+      floorId: floorMap.floorId,
+      maze: JSON.stringify(floorMap.maze),
+      ground: JSON.stringify(floorMap.ground),
+      wall: JSON.stringify(floorMap.wall),
+      player: JSON.stringify(floorMap.player)
+    } as IFloorMapDTO;
   }
 
-  public static toDomain(map: any | Model<IMapPersistence & Document>): Map {
-    const floorMapOrError = Map.import(
-      map,
-      new UniqueEntityID(map.domainId)
+  public static toDomain(raw: any | Model<IMapPersistence & Document>): FloorMap {
+
+    const floorMapOrError = FloorMap.create(
+      {
+        floorId: raw.floorId,
+        maze: JSON.parse(raw.maze),
+        ground: JSON.parse(raw.ground),
+        wall: JSON.parse(raw.wall),
+        player: JSON.parse(raw.player)
+      },
+      new UniqueEntityID(raw._id)
     );
 
+
     if (floorMapOrError.isFailure) {
-      console.log(floorMapOrError.error);
-      return null;
+      throw new Error(floorMapOrError.error.toString());
     }
+
 
     return floorMapOrError.getValue();
   }
 
-  public static toPersistence(map: Map): any {
+  public static async toPersistence(floorMap: FloorMap): Promise<any> {
     return {
-      domainId: map.id.toString(),
-      floorId: map.floorId,
-      map: map.map
-    }
+      domainid: floorMap.id.toString(),
+      floorId: floorMap.floorId,
+      maze: JSON.stringify(floorMap.maze),
+      ground: JSON.stringify(floorMap.ground),
+      wall: JSON.stringify(floorMap.wall),
+      player: JSON.stringify(floorMap.player)
+    };
   }
 }

@@ -1,11 +1,16 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
 
+/* generic css */
 .body {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 10px;
   font-family: 'Poppins', sans-serif;
+}
+
+a{
+  text-decoration: none;
 }
 
 *,
@@ -36,6 +41,29 @@ body {
   border-radius: 50%;
 }
 
+/* Icon */
+
+.createIcon{
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.createIcon i{
+  font-size: 4em;
+  color: #d04409;
+}
+
+.createIcon:hover i {
+  color: #a93a07;
+  font-size: 4.5em;
+  transition: font-size 0.4s ease-in-out;
+}
+
+/* Navigation bar */
+
 nav {
   display: flex;
   justify-content: left;
@@ -64,6 +92,143 @@ nav a:hover {
   margin-bottom: 23px; /* Adjust the bottom margin as needed */
 }
 
+/* Button */
+.btn-primary {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #d04409;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #a93a07;
+}
+
+
+/* Card */
+.card-container {
+  text-align: center;
+  background: #0b2141; /* Set the background color of the card container */
+  padding: 20px; /* Add padding to the card container */
+}
+
+.card {
+  color: white;
+  position: relative;
+  display: inline-block;
+  height: 250px;
+  width: calc(20% - 2vh);
+  margin: 10px;
+  padding: 10px;
+  transition: transform 0.3s ease-in-out;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;  /* makes text unselectable */
+
+  /* round edges */
+  border-radius: 45px;
+  border: none;
+
+  /* shadow and transparency */
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+  z-index: 3;
+  /*backdrop-filter: blur(10px);*/
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.card.selected {
+  background-color: #cb4f1c;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-text {
+  margin-bottom: 5px;
+  color: #0b2141;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  flex-grow: 1; /* This will make the details div take up the remaining vertical space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-10%);
+}
+
+/* Error message */
+.error-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ff4d4d;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0; /* Start with 0 opacity */
+  transition: opacity 0.3s ease-in-out; /* Add transitions */
+}
+
+.error-box.show {
+  opacity: 1; /* Fade in by setting opacity to 1 */
+}
+
+/* Success message */
+.success-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #33aa33;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0; /* Start with 0 opacity */
+  transition: opacity 0.3s ease-in-out; /* Add transitions */
+}
+
+.success-box.show {
+  opacity: 1; /* Fade in by setting opacity to 1 */
+}
+
+/* Other */
 .robot_style {
   height: 460px;
   width: 560px;
@@ -198,23 +363,6 @@ label {
   color: #0a162c;
 }
 
-.dynamic-button {
-  margin-top: 30px;
-  width: 25%;
-  background-color: #d04409;
-  color: #ffffff;
-  padding: 15px 0;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: 25px;
-  align-self: center;
-}
-
-.dynamic-button:hover {
-  background-color: #973407 /* Add a different color for hover state if desired */;
-}
-
 .input-field {
   text-align: left;
   width: 48%; /* Adjust the width for each field, leaving some space between them */
@@ -245,21 +393,6 @@ label {
   justify-content: space-between; /* Add space between fields */
   margin-top: 20px; /* Adjust the top margin as needed */
   width: 100%
-}
-
-.formit{
-  display: flex;
-  justify-content: space-between; /* Add space between fields */
-  margin-top: 0; /* Adjust the top margin as needed */
-  width: 100%;
-  align-items: center;
-}
-
-.forming{
-    display: flex;
-    justify-content: space-between; /* Add space between fields */
-    margin-top: 5px; /* Adjust the top margin as needed */
-    width: 100%
 }
 
 .room-field select{
@@ -297,6 +430,20 @@ label {
   background-color: #973407 /* Add a different color for hover state if desired */;
 }
 
-.empty {
-  height: 50px;
+.submit-button{
+  margin-top: 30px;
+  width: 25%;
+  background-color: #d04409;
+  color: #ffffff;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 25px;
+  align-self: center;
+}
+
+.submit-button:hover{
+  background-color: #973407;
+  transition: background-color 0.5s ease-in-out;
 }

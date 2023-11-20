@@ -1,35 +1,74 @@
-import IMapRepo from "../services/IRepos/IMapRepo";
-import {Inject, Service} from "typedi";
-import {Map} from "../domain/map";
-import {Document, Model} from "mongoose";
-import {IMapPersistence} from "../dataschema/IMapPersistence";
-import {MapMap} from "../mappers/MapMap";
+import { Service , Inject } from 'typedi';
+import IMapRepo from '../services/IRepos/IMapRepo';
+import { MapMap } from '../mappers/MapMap';
+
+
+import { Document, FilterQuery, Model } from 'mongoose';
+import  {IMapPersistence}  from '../dataschema/IMapPersistence';
+import { Result } from '../core/logic/Result';
+import { FloorMap } from "../domain/map";
+
+
 
 @Service()
 export default class MapRepo implements IMapRepo {
+
+  private models: any;
+
   constructor(
-    @Inject('mapSchema') private mapSchema: Model<IMapPersistence & Document>,
-  ) {
+    @Inject('mapSchema') private floorMapSchema : Model<IMapPersistence & Document>,
+
+  ) {}
+
+
+  private createBaseQuery (): any {
+    return {
+      where: {},
+    }
   }
 
-  public async save(map: any): Promise<any> {
-    const query = {domainId: map.id.toString()};
+  public async exists(floorMap: FloorMap): Promise<boolean> {
 
-    const mapDocument = await this.mapSchema.findOne(query);
+    const idX = floorMap.id instanceof FloorMap ? (<FloorMap>floorMap.id): floorMap.id;
 
-    if (mapDocument === null) {
-      const rawMap: any = MapMap.toPersistence(map);
-      const mapCreated = await this.mapSchema.create(rawMap);
-      return MapMap.toDomain(mapCreated);
+    const query = { domainId: idX};
+
+    const floorMapDocument = await this.floorMapSchema.findOne( query as FilterQuery<IMapPersistence & Document>);
+
+    return !!floorMapDocument === true;
+  }
+
+
+  public async save(floorMap: any): Promise<any> {
+
+    const query = { domainId: floorMap.id.toString() };
+    const floorMapDocument = await this.floorMapSchema.findOne( query );
+
+    try {
+      if (floorMapDocument === null) {
+
+        const rawFloorMap: any = await MapMap.toPersistence(floorMap);
+        const floorMapCreated = await this.floorMapSchema.create(rawFloorMap);
+
+        return MapMap.toDomain(rawFloorMap);
+      } else {
+        return MapMap.toDomain(floorMapDocument);
+      }
+    } catch (err) {
+      throw err;
     }
 
-    if (map.floorId) mapDocument.floorId = map.floorId;
-    if (map.map) mapDocument.map = map.map;
-    mapDocument.save();
-    return map;
   }
+  async findByFloorId(floorId: string): Promise<Result<FloorMap>> {
 
-  exists(t: Map): Promise<boolean> {
-    return Promise.resolve(false);
+    const query = {floorId: floorId};
+
+    const floorMapDocument = await this.floorMapSchema.findOne(query as FilterQuery<IMapPersistence & Document>);
+
+    if (floorMapDocument) {
+      return Result.ok<FloorMap>(MapMap.toDomain(floorMapDocument));
+    } else {
+      return Result.fail<FloorMap>("FloorMap not found");
+    }
   }
 }

@@ -1,0 +1,69 @@
+import { Component, inject } from '@angular/core';
+import { FloorService } from 'src/app/service/floor-service.service';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { LoaderService } from "../../service/map-service.service";
+
+@Component({
+  selector: 'app-floor-load-map',
+  styleUrls: ['../floorCreate.component.css', './floor-load-map.component.css'],
+  template: `
+    <nav>
+      <a href="/home">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <!-- <a href="#about">About Us</a> -->
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+    </nav>
+    <section>
+    </section>
+    <div class="form" onclick="onclick">
+      <h2>Upload your map</h2>
+      <div class="form-row">
+        <div class="file-input">
+          <label for="fileInput">Upload File</label>
+          <input type="file" id="fileInput" name="fileInput">
+        </div>
+      </div>
+      <button class="dynamic-button" type="button" (click)="uploadMap()">Upload</button>
+    </div>
+
+
+  `
+})
+export class FloorLoadMapComponent {
+
+  loaderService : LoaderService = inject(LoaderService);
+  route : ActivatedRoute = inject(ActivatedRoute);
+  floorId: string | null = this.route.snapshot.paramMap.get('domain_id');
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  showSuccess: boolean = false;
+
+  constructor() {
+  }
+
+  uploadMap() {
+    const fileInput = document.getElementById("fileInput") ;
+
+    console.log(this.floorId)
+    // @ts-ignore
+    const file = fileInput.files[0];
+    this.loaderService.load(this.floorId, file).then(() => {
+    });
+  }
+
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
+
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
+  }
+
+}

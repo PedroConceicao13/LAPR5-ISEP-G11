@@ -38,6 +38,22 @@ import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuilding
 import { ListBuildingsToSelectComponent } from "./Passage/listBuildingsToSelect.component";
 import {ListFloorsOfBuildingWithPassagesComponent} from "./Passage/listFloorsOfBuildingWithPassages.component";
 import {ListFloorsToEditLiftComponent} from "./Lift/listFloorsToEditLift.component";
+import { AboutUsComponent } from "./AboutUs/aboutUs.component";
+import { Visualization3DComponent } from "./visualization3-d/visualization3-d.component";
+import { FloorLoadMapComponent } from "./Floor/floor-load-map/floor-load-map.component";
+import {
+  ListBuildingToListFloorsForLoadingMapComponent
+} from "./Floor/floor-load-map/ListBuildingToListFloorsForLoadingMap.component";
+import {
+  ListFloorsOfBuildingForLoadingMapComponent
+} from "./Floor/floor-load-map/ListFloorsOfBuildingForLoadingMap.component";
+import { ViewMapComponent } from "./Floor/floor-load-map/viewMap.component";
+import {
+  ListBuildingToListFloorsForViewingMapComponent
+} from "./Floor/floor-load-map/ListBuildingToListFloorForViewingMap.component";
+import {
+  ListFloorsOfBuildingForViewingMapComponent
+} from "./Floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
 
 
 const routeConfig: Routes = [
@@ -95,6 +111,16 @@ const routeConfig: Routes = [
     path: "listBuildingsToSelect",
     component: ListBuildingsToSelectComponent,
     title: "building list to select"
+  },
+  {
+    path: "passageSelectBuilding",
+    component: PassageSelectBuildingsComponent,
+    title: "select building to list passage page"
+  },
+  {
+    path: "listPassage/:buildingCodeA/:buildingCodeB",
+    component: PassageListComponent,
+    title: "passage list page"
   },
   {
     path: "roomCreate/:domain_id",
@@ -168,22 +194,22 @@ const routeConfig: Routes = [
     title: "Floor edit page"
   },
   {
-    path:"floorListToBuildings/:buildingCode",
+    path: "floorListToBuildings/:buildingCode",
     component: ListFloorsOfBuildingComponent,
     title: "List floors of building"
   },
   {
-    path:"listBuildingToListFloors",
+    path: "listBuildingToListFloors",
     component: ListBuildingToListFloorsComponent,
     title: "List building to list floors"
   },
   {
-    path:"listBuildingToListFloorsForRoom",
+    path: "listBuildingToListFloorsForRoom",
     component: ListBuildingToListFloorsForRoomComponent,
     title: "RobDroneGo - Choose a Building"
   },
   {
-    path:"floorListBuildingsForRoom/:buildingCode",
+    path: "floorListBuildingsForRoom/:buildingCode",
     component: ListFloorsOfBuildingForRoomComponent,
     title: "RobDroneGo - Choose a Floor"
   },
@@ -223,7 +249,7 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Robots"
   },
   {
-    path: "robotCreate/:domainId",
+    path: "robotCreate/:robotTypeCode",
     component: RobotCreateComponent,
     title: "RobDroneGo - Create Robot"
   },
@@ -233,12 +259,12 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Home Campus"
   },
   {
-    path:"robotType",
+    path: "robotType",
     component: RobotTypeComponent,
     title: "RobDroneGo - Robot Types"
   },
   {
-    path:"robotTypeCreate",
+    path: "robotTypeCreate",
     component: RobotTypeCreateComponent,
     title: "RobDroneGo - Create Robot Type"
   },
@@ -251,7 +277,48 @@ const routeConfig: Routes = [
     path: "details/:id",
     component: DetailsComponent,
     title: "Home details"
+  },
+  {
+    path: "aboutus",
+    component: AboutUsComponent,
+    title: "RobDroneGo - AboutUs"
+  },
+  {
+    path: "plant",
+    component: Visualization3DComponent,
+    title: "RobDroneGo - Plant"
+  },
+  {
+    path: "loadMap/:domain_id",
+    component: FloorLoadMapComponent,
+    title: "RobDroneGo - Load Map"
+  },
+  {
+    path: "buildingListToLoadMap",
+    component: ListBuildingToListFloorsForLoadingMapComponent,
+    title: "RobDroneGo - Choose a Building"
+  },
+  {
+    path: "floorListToLoadMap/:buildingCode",
+    component: ListFloorsOfBuildingForLoadingMapComponent,
+    title: "RobDroneGo - Choose a Floor"
+  },
+  {
+    path: "viewMap/:domain_id",
+    component: ViewMapComponent,
+    title: "RobDroneGo - View Map"
+  },
+  {
+    path: "buildingsForViewMap",
+    component: ListBuildingToListFloorsForViewingMapComponent,
+    title: "RobDroneGo - Choose a Building"
+  },
+  {
+    path: "floorsForViewMap/:buildingCode",
+    component: ListFloorsOfBuildingForViewingMapComponent,
+    title: "RobDroneGo - Choose a Floor"
   }
+
 ];
 
 export default routeConfig;

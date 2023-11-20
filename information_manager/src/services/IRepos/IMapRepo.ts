@@ -1,6 +1,8 @@
 import {Repo} from "../../core/infra/Repo";
-import {Map} from "../../domain/map";
+import {FloorMap} from "../../domain/map";
+import { Result } from "../../core/logic/Result";
 
-export default interface IMapRepo extends Repo<Map> {
-  save(map: Map): Promise<Map>;
+export default interface IMapRepo extends Repo<FloorMap> {
+  save(map: FloorMap): Promise<any>;
+  findByFloorId(floorId: string): Promise<Result<FloorMap>>
 }

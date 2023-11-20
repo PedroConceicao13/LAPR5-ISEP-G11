@@ -93,51 +93,22 @@ nav a:hover {
 }
 
 /* Button */
-.btn-primary {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #d04409;
-    color: #ffffff;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease-in-out;
+.submit-button{
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #d04409;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
 }
 
-.btn-primary:hover {
+.submit-button:hover {
     background-color: #a93a07;
-}
-
-/* Submit button */
-.dynamic-button {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: 25%;
-    background-color: #d04409;
-    color: #ffffff;
-    padding: 15px 0;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
-    border-radius: 25px;
-    align-self: center;
-    border: none; /* Remove the border */
-    box-shadow: none; /* Remove the box-shadow */
-}
-
-.dynamic-button:disabled {
-    opacity: 0.5; /* Set the desired opacity for the disabled state */
-    cursor: not-allowed; /* Change the cursor for better user feedback */
-}
-
-.dynamic-button:hover {
-    background-color: #973407 /* Add a different color for hover state if desired */;
 }
 
 
@@ -177,10 +148,6 @@ nav a:hover {
     flex-direction: column;
     justify-content: flex-start;
     height: 100%;
-}
-
-.card.selected {
-    background-color: #cb4f1c;
 }
 
 .card:hover {
@@ -288,7 +255,7 @@ input {
     background-color: rgba(255, 255, 255, 0.05); /* aumente a transparência aqui */
     position: absolute;
     transform: translate(-50%, -50%);
-    top: 50%;
+    top: 60%;
     left: 50%;
     border-radius: 10px;
     backdrop-filter: blur(10px);

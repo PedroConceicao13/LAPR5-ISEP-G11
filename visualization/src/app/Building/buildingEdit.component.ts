@@ -12,7 +12,7 @@ import { BuildingService } from "../service/building-service.service";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>
@@ -51,7 +51,7 @@ import { BuildingService } from "../service/building-service.service";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
-      <button class="submit-button" type="button" (click)="editBuilding()">Submit</button>
+      <button class="dynamic-button" type="button" (click)="editBuilding()">Submit</button>
     </div>
   `,
   styleUrls: ["./buildingCreate.component.css"]

@@ -1,12 +1,14 @@
 import IMapService from "./IServices/IMapService";
-import {Inject, Service} from "typedi";
+import { Inject, Service } from "typedi";
 import config from "../../config";
 import IMapRepo from "./IRepos/IMapRepo";
 import MapDTO from "../dto/IMapDTO";
-import {Result} from "../core/logic/Result";
+import { Result } from "../core/logic/Result";
 import IFloorRepo from "./IRepos/IFloorRepo";
-import {Map} from "../domain/map";
-import {MapMap} from "../mappers/MapMap";
+import { FloorMap } from "../domain/map";
+import { MapMap } from "../mappers/MapMap";
+import * as fs from "fs";
+import path from "path";
 
 @Service()
 export default class MapService implements IMapService {
@@ -16,31 +18,166 @@ export default class MapService implements IMapService {
   ) {
   }
 
-  public async importMap(floorMapDTO: MapDTO): Promise<Result<MapDTO>> {
+  public async getFloorMap(floorId: string): Promise<Result<String>> {
     try {
-      await this.globalValidation(floorMapDTO);
+      const floorMap = await this.mapRepo.findByFloorId(floorId);
 
-      const mapOrError = await Map.import(floorMapDTO);
-      if (mapOrError.isFailure) {
-        return Result.fail<MapDTO>(mapOrError.errorValue());
+      if (floorMap.isFailure) {
+        return Result.fail<String>("FloorMap not found");
       }
 
-      const savedMap = await this.mapRepo.save(mapOrError.getValue());
+      const maze = floorMap.getValue().maze;
+      const ground = floorMap.getValue().ground;
+      const wall = floorMap.getValue().wall;
+      const player = floorMap.getValue().player;
 
-      const mapDTOResult = await MapMap.toDTO(savedMap) as MapDTO;
-      return Result.ok<MapDTO>(mapDTOResult);
+      const combinedJSON = {
+        maze: maze,
+        ground: ground,
+        wall: wall,
+        player: player
+      };
+
+      const jsonString = JSON.stringify(combinedJSON);
+
+
+      const dirPath = path.join(__dirname, "..", "..", "..", "visualization", "src", "assets", "mazes");
+
+      console.log(dirPath);
+
+
+      // const floor = await this.floorRepo.findByDomainId(floorId.toString());
+      //
+      // if (floor === null) {
+      //   return Result.fail<String>("Floor not found");
+      // }
+
+      let fileName = floorId + ".json";
+
+      fs.writeFile(path.join(dirPath, fileName), jsonString, (err) => {
+        if (err) {
+          throw err;
+        }
+        console.log("JSON data is saved.");
+      });
+
+      const relativePath = path.join(".", "..", "..", "assets", "mazes", fileName);
+
+
+      const floorMapDTO = MapMap.toDTO(floorMap.getValue()) as MapDTO;
+
+      return Result.ok<String>(relativePath);
     } catch (e) {
-      return Result.fail<MapDTO>(e);
+      throw e;
     }
   }
 
-  private async globalValidation(mapDTO: MapDTO) {
-    // check if floor exists
-    const floor = await this.floorRepo.findByDomainId(mapDTO.floorId);
-    if (floor === null) throw new Error("Floor not found");
+  public async createFloorMap(floorId: string, file: any): Promise<Result<MapDTO>> {
 
-    // check if map is valid
-    const size = mapDTO.map.at(0).length;
-    if (mapDTO.map.some((row) => row.length !== size)) throw new Error("Map is not valid");
+    try {
+
+      console.log(floorId);
+
+      const floorExists = await this.floorRepo.findByDomainId(floorId);
+
+      console.log(floorExists);
+
+      if (floorExists === null) {
+        return Result.fail<MapDTO>("Floor not found");
+      }
+
+      let fileContent: { maze: any; ground: any; wall: any; player: any; };
+
+      await readJSONFile(file.path).then((content) => {
+        fileContent = content;
+      }).catch((error) => {
+          return Result.fail<MapDTO>(error);
+        }
+      );
+
+      console.log(fileContent);
+
+      const floorProps = {
+        floorId: floorId,
+        maze: fileContent.maze,
+        ground: fileContent.ground,
+        wall: fileContent.wall,
+        player: fileContent.player
+      };
+
+
+      const floorMapOrError = FloorMap.create(floorProps);
+
+      console.log(floorMapOrError);
+
+      if (floorMapOrError.isFailure) {
+        console.log("error creating the map");
+        return Result.fail<MapDTO>("floorMapOrError.errorValue()");
+      }
+
+      const floorMapResult = floorMapOrError.getValue();
+
+      await this.mapRepo.save(floorMapResult);
+
+      console.log("map saved");
+
+      const floorMapDTOResult = MapMap.toDTO(floorMapResult) as MapDTO;
+
+      return Result.ok<MapDTO>(floorMapDTOResult);
+    } catch (e) {
+      throw e;
+    }
+
   }
+
+
+}
+
+function readJSONFile(filePath: string): Promise<any> {
+  return new Promise((resolve, reject) => {
+
+    fs.readFile(filePath, "ascii", (err, data) => {
+      if (err) {
+        reject(err);
+      } else {
+        try {
+
+          const jsonData = JSON.parse(data);
+
+          resolve(jsonData);
+        } catch (error) {
+
+          reject(error);
+        }
+      }
+    });
+  });
+
+/* public async importMap(floorMapDTO: MapDTO): Promise<Result<MapDTO>> {
+  try {
+    await this.globalValidation(floorMapDTO);
+
+    const mapOrError = await Map.import(floorMapDTO);
+    if (mapOrError.isFailure) {
+      return Result.fail<MapDTO>(mapOrError.errorValue());
+    }
+
+    const savedMap = await this.mapRepo.save(mapOrError.getValue());
+
+    const mapDTOResult = await MapMap.toDTO(savedMap) as MapDTO;
+    return Result.ok<MapDTO>(mapDTOResult);
+  } catch (e) {
+    return Result.fail<MapDTO>(e);
+  }
+}
+
+private async globalValidation(mapDTO: MapDTO) {
+  // check if floor exists
+  const floor = await this.floorRepo.findByDomainId(mapDTO.floorId);
+  if (floor === null) throw new Error("Floor not found");
+
+  // check if map is valid
+  const size = mapDTO.map.at(0).length;
+  if (mapDTO.map.some((row) => row.length !== size)) throw new Error("Map is not valid");
+} */
 }

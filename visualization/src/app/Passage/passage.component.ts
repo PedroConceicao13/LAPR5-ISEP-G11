@@ -13,7 +13,7 @@ import { PassageService } from "../service/passage-service.service";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <a [routerLink]="['/passageSelectBuildings']">List Passages of Building</a>
       <a [routerLink]="['/listBuildingsToSelect']">
         <i class="fa fa-table-cells" aria-hidden="true"></i>List floors of building with passages</a>
