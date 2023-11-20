@@ -12,7 +12,7 @@ import { BuildingService } from "../service/building-service.service";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <a [routerLink]="['/chooseMinAndMaxFloors']">
         <i class="fa fa-building" aria-hidden="true"></i> List Buildings with Min and Max Floors
       </a>

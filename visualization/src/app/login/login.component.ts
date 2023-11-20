@@ -9,7 +9,7 @@ import { RouterLink } from "@angular/router";
   template: `
     <nav>
       <a href="#menu">Welcome</a>
-      <a [routerLink]="['/aboutus']" data-item='AboutUs'>About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="background">

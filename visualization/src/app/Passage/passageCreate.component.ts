@@ -13,7 +13,7 @@ import { PassageService } from "../service/passage-service.service";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
 

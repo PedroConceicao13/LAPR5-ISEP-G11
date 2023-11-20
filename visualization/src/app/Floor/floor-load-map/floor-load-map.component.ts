@@ -12,7 +12,7 @@ import { LoaderService } from "../../service/map-service.service";
       <a href="/home">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="/aboutus">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>

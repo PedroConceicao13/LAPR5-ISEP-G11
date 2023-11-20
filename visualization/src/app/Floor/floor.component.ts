@@ -13,7 +13,7 @@ import {FloorService} from "../service/floor-service.service";
       <a [routerLink]="['/home']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
-      <a href="#about">About Us</a>
+      <!-- <a href="#about">About Us</a> -->
       <a [routerLink]="['/listBuildingToListFloors']">
       <i class="fa fa-table-cells" aria-hidden="true"></i> List Floors of Buildings
       </a>
