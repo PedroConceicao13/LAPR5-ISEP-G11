@@ -21,8 +21,6 @@ import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
 import {LiftSelectBuilding} from "./Lift/liftSelectBuilding";
 import {LiftSelectFloorsComponent} from "./Lift/liftSelectFloors.component";
-import { ListLiftsBuildingsComponent } from "./Lift/listLiftsBuildings.component";
-import { ListLiftsFloorsComponent } from "./Lift/listLiftsFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
 import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
 import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
