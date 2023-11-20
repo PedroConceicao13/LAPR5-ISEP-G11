@@ -94,10 +94,10 @@ export default class LiftService implements ILiftService {
     }
   }
 
+
   public async listLifts(): Promise<Result<ILiftDTO[]>> {
     try {
       const lifts = await this.liftRepo.findAll();
-      console.log(lifts);
 
       const liftsDTO: Array<ILiftDTO> = [];
       if (lifts.length === 0) {
@@ -115,6 +115,7 @@ export default class LiftService implements ILiftService {
         }
 
           let liftDTODecoy = {
+            domain_id: lift.id.toString(),
             buildingCode: lift.buildingCode,
             liftCode: lift.liftCode,
             floorIds: idList,

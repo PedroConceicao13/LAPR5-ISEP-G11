@@ -19,6 +19,8 @@ import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
+import {LiftSelectBuilding} from "./Lift/liftSelectBuilding";
+import {LiftSelectFloorsComponent} from "./Lift/liftSelectFloors.component";
 import { ListLiftsBuildingsComponent } from "./Lift/listLiftsBuildings.component";
 import { ListLiftsFloorsComponent } from "./Lift/listLiftsFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
@@ -35,6 +37,9 @@ import { RobotCreateComponent } from "./Robot/robotCreate.component";
 import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
 import { PassageListComponent } from "./Passage/passageListFromBuilding.component";
 import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
+import { ListBuildingsToSelectComponent } from "./Passage/listBuildingsToSelect.component";
+import {ListFloorsOfBuildingWithPassagesComponent} from "./Passage/listFloorsOfBuildingWithPassages.component";
+import {ListFloorsToEditLiftComponent} from "./Lift/listFloorsToEditLift.component";
 import { AboutUsComponent } from "./AboutUs/aboutUs.component";
 import { Visualization3DComponent } from "./visualization3-d/visualization3-d.component";
 import { FloorLoadMapComponent } from "./Floor/floor-load-map/floor-load-map.component";
@@ -95,9 +100,19 @@ const routeConfig: Routes = [
     title: "passage list page"
   },
   {
+    path: "listFloorsOfBuildingWithPassages/:buildingCode",
+    component: ListFloorsOfBuildingWithPassagesComponent,
+    title: "floors with passages list page"
+  },
+  {
     path: "passageSelectBuildings",
     component: PassageSelectBuildingsComponent,
     title: "passage select buildings page"
+  },
+  {
+    path: "listBuildingsToSelect",
+    component: ListBuildingsToSelectComponent,
+    title: "building list to select"
   },
   {
     path: "passageSelectBuilding",
@@ -133,7 +148,7 @@ const routeConfig: Routes = [
 
   },
   {
-    path: "liftEdit/:domain_id",
+    path: "liftEdit",
     component: LiftEditComponent,
     title: "RobDroneGo - Edit Lift"
 
@@ -146,16 +161,20 @@ const routeConfig: Routes = [
 
   {
     path: "listLiftsBuildings",
-    component: ListLiftsBuildingsComponent,
+    component: LiftSelectBuilding,
     title: "Building list page"
   },
 
   {
     path: "listLiftsFloors",
-    component: ListLiftsFloorsComponent,
+    component: LiftSelectFloorsComponent,
     title: "Floor list page"
   },
-
+  {
+    path: "listLiftsFloorsToEdit",
+    component: ListFloorsToEditLiftComponent,
+    title: "RobDroneGo - Floor list page"
+  },
   {
     path: "floor",
     component: FloorComponent,

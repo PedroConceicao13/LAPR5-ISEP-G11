@@ -34,11 +34,11 @@ import {FloorService} from "../service/floor-service.service";
       <button [routerLink]="['/liftCreate', { floorList: selectedFloors ,buildingCode: buildingCode}]" class="submit-button" [disabled]="isSubmitDisabled()">Submit</button>
     </div>
   `,
-  styleUrls: ["./listLiftsFloors.component.css"]
+  styleUrls: ["./liftSelectFloors.component.css"]
 
 })
 
-export class ListLiftsFloorsComponent{
+export class LiftSelectFloorsComponent {
   floorList: any[] = [];
   floorService : FloorService = inject(FloorService);
   route : ActivatedRoute = inject(ActivatedRoute);
@@ -59,20 +59,17 @@ export class ListLiftsFloorsComponent{
   }
 
   toggleSelection(floor: any) {
-    const index = this.selectedFloors.indexOf(floor);
+    const index = this.selectedFloors.indexOf(floor.domain_id.toString());
     if (index > -1) {
       // Already selected, remove selection
       this.selectedFloors.splice(index, 1);
       return;
     }
-    if(!this.selectedFloors.includes(floor.domain_id.toString())){
-      this.selectedFloors.push(floor.domain_id.toString());
-    }
-
+    this.selectedFloors.push(floor.domain_id.toString());
   }
 
   isCardSelected(floor: any): boolean {
-    return this.selectedFloors.includes(floor);
+    return this.selectedFloors.includes(floor.domain_id.toString());
   }
 
   isSubmitDisabled(): boolean {

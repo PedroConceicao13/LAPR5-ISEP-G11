@@ -215,3 +215,30 @@ label {
   margin-top: 20px; /* Adjust the top margin as needed */
   width: 100%
 }
+
+.card-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 15px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.card-text {
+  margin-bottom: 5px;
+  color: #0b2141;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+

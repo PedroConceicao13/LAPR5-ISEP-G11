@@ -39,7 +39,11 @@ route.post('',
         body: Joi.object({
         floorIds: Joi.array().items(Joi.string().max(50)).required(),
         brand: Joi.string().max(50).optional(),
-        model: Joi.string().max(50).optional(),
+          model: Joi.when('brand', {
+            is: Joi.exist(),
+            then: Joi.string().max(50).required(),
+            otherwise: Joi.string().max(50).optional(),
+          }),
         serialNumber: Joi.string().max(50).regex(/^\S+$/).optional(),
         description: Joi.string().max(250).optional(),
         })

@@ -13,9 +13,6 @@ import { LiftService } from "../service/lift-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <a href="#about">About Us</a>
-      <a [routerLink]="['/listLiftsBuildings']">
-        <i class="fa fa-elevator" aria-hidden="true"></i> List lifts of Buildings
-      </a>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
@@ -31,7 +28,7 @@ import { LiftService } from "../service/lift-service.service";
             <p *ngIf="lift.serialNumber"><strong>Serial Number:</strong> {{ lift.serialNumber }}</p>
             <p *ngIf="lift.description"><strong>Description:</strong> {{ lift.description }}</p>
           </div>
-          <a [routerLink]="['/liftEdit', lift.domain_id]">
+          <a [routerLink]="['/listLiftsFloorsToEdit', {domain_id: lift.domain_id,buildingCode: lift.buildingCode}]">
             <button class="btn btn-primary">
               <i class="fas fa-pencil"></i> Edit
             </button>

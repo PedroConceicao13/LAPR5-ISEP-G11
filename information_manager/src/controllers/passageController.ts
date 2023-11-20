@@ -7,6 +7,7 @@ import config from "../../config";
 import {Result} from "../core/logic/Result";
 import IFloorDTO from "../dto/IFloorDTO";
 import InputPassageDTO from "../dto/IInputPassageDTO";
+import {FloorWithPassagesDTO} from "../dto/IFloorWithPassagesDTO";
 
 
 @Service()
@@ -59,7 +60,7 @@ export default class PassageController implements IPassageController {
 
   public async listFloorsWithPassages(req: Request, res: Response, next: NextFunction) {
     try {
-      const floorOrError = await this.passageServiceInstance.listFloorsWithPassages(req.params.buildingCode) as Result<IFloorDTO[]>;
+      const floorOrError = await this.passageServiceInstance.listFloorsWithPassages(req.params.buildingCode) as Result<FloorWithPassagesDTO[]>;
       if (floorOrError.isFailure) return res.status(404).send();
 
       const floorDTO = floorOrError.getValue();
