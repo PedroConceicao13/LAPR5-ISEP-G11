@@ -347,4 +347,22 @@ describe('Robot', () => {
 
     assert(robot.id !== null);
   });
+
+  it('should enable the robot', function () {
+    const robotDTO = {
+      nickname: 'robotTeste',
+      serialNumber: '123456789',
+      code: '123456789',
+      robotTypeCode: 'Type',
+      status: RobotStatus.DISABLED
+    } as IRobotDTO;
+
+    const robot = Robot.create(robotDTO)?.getValue();
+
+    assert(robot.status == RobotStatus.DISABLED);
+    // @ts-ignore
+    robot.enable();
+    // @ts-ignore
+    assert(robot.status == RobotStatus.ENABLED);
+  });
 });

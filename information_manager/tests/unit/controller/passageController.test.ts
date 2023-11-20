@@ -1,9 +1,12 @@
-import chai, { expect } from "chai";
-import { Request, Response } from "express";
+// @ts-ignore
+import chai, {expect} from "chai";
+import {Request, Response} from "express";
+// @ts-ignore
 import sinon from "sinon";
+// @ts-ignore
 import sinonChai from "sinon-chai";
-import { Result } from "../../../src/core/logic/Result";
-import { Passage } from "../../../src/domain/passage/passage";
+import {Result} from "../../../src/core/logic/Result";
+import {Passage} from "../../../src/domain/passage/passage";
 import PassageService from "../../../src/services/passageService";
 import IPassageService from "../../../src/services/IServices/IPassageService";
 import PassageController from "../../../src/controllers/passageController";
@@ -12,17 +15,17 @@ import InputPassageDTO from "../../../src/dto/IInputPassageDTO";
 
 chai.use(sinonChai);
 
-describe("PassageController", function() {
+describe("PassageController", function () {
 
   let passageService: IPassageService;
   let passageController: PassageController;
 
-  beforeEach(function() {
+  beforeEach(function () {
     passageService = sinon.createStubInstance(PassageService);
     passageController = new PassageController(passageService as any);
   });
 
-  it("should create a valid passage using passageService stub results", async function() {
+  it("should create a valid passage using passageService stub results", async function () {
 
     let requestBody = {
       "floorIdA": "2373443",
@@ -57,7 +60,7 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
   });
 
-  it("should return 400 if the passage is invalid", async function() {
+  it("should return 400 if the passage is invalid", async function () {
 
     let requestBody = {
       "floorIdA": "2373443",
@@ -92,7 +95,7 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
-  it("should return an error if the passageService throws an error", async function() {
+  it("should return an error if the passageService throws an error", async function () {
 
     let requestBody = {
       "floorIdA": "2373443",
@@ -120,7 +123,7 @@ describe("PassageController", function() {
     }
   });
 
-  it("should edit a valid passage using passageService stub results", async function() {
+  it("should edit a valid passage using passageService stub results", async function () {
 
     let requestBody = {
       "floorIdA": "2373443",
@@ -158,7 +161,7 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
-  it("should return 400 if the passage is invalid", async function() {
+  it("should return 400 if the passage is invalid", async function () {
 
     let requestBody = {
       "floorIdA": "2373443",
@@ -196,7 +199,7 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 400);
   });
 
-  it("should return an error if the passageService throws an error", async function() {
+  it("should return an error if the passageService throws an error", async function () {
 
     let requestBody = {
       "floorIdA": "2373443",
@@ -227,7 +230,7 @@ describe("PassageController", function() {
     }
   });
 
-  it("should list passages between buildings using passageService stub results", async function() {
+  it("should list passages between buildings using passageService stub results", async function () {
 
     let req: Partial<Request> = {
       params: {
@@ -258,7 +261,7 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
   });
 
-  it("should return an error if the passageService throws an error", async function() {
+  it("should return an error if the passageService throws an error", async function () {
 
     let req: Partial<Request> = {
       params: {
@@ -284,7 +287,7 @@ describe("PassageController", function() {
     }
   });
 
-  it("should return 400 if it cannot edit the passage", async function() {
+  it("should return 400 if it cannot edit the passage", async function () {
 
     let req: Partial<Request> = {
       params: {
@@ -315,7 +318,7 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
   });
 
-  it("should list floors with passages using passageService stub results", async function() {
+  it("should list floors with passages using passageService stub results", async function () {
 
     let req: Partial<Request> = {
       params: {
@@ -346,7 +349,7 @@ describe("PassageController", function() {
   });
 
 
-  it("should return an error if the passageService throws an error", async function() {
+  it("should return an error if the passageService throws an error", async function () {
 
     let req: Partial<Request> = {
       params: {
@@ -371,7 +374,7 @@ describe("PassageController", function() {
     }
   });
 
-  it("should return 404 if it cannot find the passage", async function() {
+  it("should return 404 if it cannot find the passage", async function () {
 
     let req: Partial<Request> = {
       params: {
@@ -401,6 +404,55 @@ describe("PassageController", function() {
     sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
   });
 
+  it('should list all passages', async () => {
+    let req: Partial<Request> = {};
 
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (passageService.listAllPassages as sinon.SinonStub).resolves(Result.ok<Passage[]>([]));
+    // Act
+    await passageController.listPassages(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+  });
+
+  it('should fail if service returns a fail', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (passageService.listAllPassages as sinon.SinonStub).resolves(Result.fail<Passage[]>([]));
+
+    await passageController.listPassages(req as Request, res as Response, () => {});
+
+    // Assert
+    //sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+  });
+
+  it('should send an error if service throws an error', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (passageService.listAllPassages as sinon.SinonStub).throws(new Error("Error"));
+
+    await passageController.listPassages(req as Request, res as Response, () => {});
+  });
 });
 

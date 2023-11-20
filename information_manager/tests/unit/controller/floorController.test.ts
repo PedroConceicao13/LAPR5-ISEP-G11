@@ -6,6 +6,8 @@ import { expect } from "chai";
 import FloorService from "../../../src/services/floorService";
 import { Result } from "../../../src/core/logic/Result";
 import IFloorDTO from "../../../src/dto/IFloorDTO";
+import {Passage} from "../../../src/domain/passage/passage";
+import {Floor} from "../../../src/domain/floor/floor";
 
 describe("FloorController", function() {
 
@@ -346,4 +348,54 @@ describe("FloorController", function() {
     }
   });
 
+  it('should list all floors', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (floorService.listFloors as sinon.SinonStub).resolves(Result.ok<IFloorDTO[]>([]));
+    // Act
+    await floorController.listFloors(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+  });
+
+  it('should fail if service returns a fail', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (floorService.listFloors as sinon.SinonStub).resolves(Result.fail<IFloorDTO[]>([]));
+
+    await floorController.listFloors(req as Request, res as Response, () => {});
+
+    // Assert
+    //sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+  });
+
+  it('should send an error if service throws an error', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (floorService.listFloors as sinon.SinonStub).throws(new Error("Error"));
+
+    await floorController.listFloors(req as Request, res as Response, () => {});
+  });
 });
