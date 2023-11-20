@@ -1,27 +1,37 @@
-import {Router} from "express";
-import {Container} from "typedi";
+import { Router } from "express";
+import { celebrate, Joi } from "celebrate";
+
+import { Container } from "typedi";
 import config from "../../../config";
 import IMapController from "../../controllers/IControllers/IMapController";
-import {celebrate, Joi} from "celebrate";
+
 
 const route = Router();
 
-//http://localhost:4000/api/map
-
 export default (app: Router) => {
-  app.use("/map", route);
+  app.use("/floorMap", route);
 
-  const ctrl = Container.get(config.controllers.map.name) as IMapController;
+  const floorMapController = Container.get(config.controllers.map.name) as IMapController;
+  const multer = require("multer");
+  const upload = multer({ dest: "uploads/" });
 
-  route.post('',
+  route.post("",
+    upload.single("file"),
     celebrate({
       body: Joi.object({
-        floorId: Joi.string().required(),
-        map: Joi.array().items(Joi.array().items(Joi.string())).required()
+        floorId: Joi.string().required()
       })
     }),
-    (req, res, next) => {
-      ctrl.importMap(req, res, next);
+    async (req, res, next) => {
+      try {
+
+        await floorMapController.createFloorMap(req, res, next);
+      } catch (error) {
+        // Handle any error that might occur
+        next(error);
+      }
     }
   );
+  route.get("/:floorId", (req, res, next) => floorMapController.getFloorMap(req, res, next));
+
 }

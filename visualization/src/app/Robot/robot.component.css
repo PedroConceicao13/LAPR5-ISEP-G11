@@ -35,8 +35,10 @@
     color: white;
 }
 
-
-
-
-
-
+nav {
+    display: flex;
+    justify-content: left;
+    background-color: #d04409;
+    padding: 10px;
+    height: 115px;
+  }

@@ -19,8 +19,8 @@ import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { RoomEditComponent } from "./Room/roomEdit.component";
 import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
-import {ListLiftsBuildingsComponent} from "./Lift/listLiftsBuildings.component";
-import {ListLiftsFloorsComponent} from "./Lift/listLiftsFloors.component";
+import { ListLiftsBuildingsComponent } from "./Lift/listLiftsBuildings.component";
+import { ListLiftsFloorsComponent } from "./Lift/listLiftsFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
 import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
 import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
@@ -35,6 +35,22 @@ import { RobotCreateComponent } from "./Robot/robotCreate.component";
 import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
 import { PassageListComponent } from "./Passage/passageListFromBuilding.component";
 import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
+import { AboutUsComponent } from "./AboutUs/aboutUs.component";
+import { Visualization3DComponent } from "./visualization3-d/visualization3-d.component";
+import { FloorLoadMapComponent } from "./Floor/floor-load-map/floor-load-map.component";
+import {
+  ListBuildingToListFloorsForLoadingMapComponent
+} from "./Floor/floor-load-map/ListBuildingToListFloorsForLoadingMap.component";
+import {
+  ListFloorsOfBuildingForLoadingMapComponent
+} from "./Floor/floor-load-map/ListFloorsOfBuildingForLoadingMap.component";
+import { ViewMapComponent } from "./Floor/floor-load-map/viewMap.component";
+import {
+  ListBuildingToListFloorsForViewingMapComponent
+} from "./Floor/floor-load-map/ListBuildingToListFloorForViewingMap.component";
+import {
+  ListFloorsOfBuildingForViewingMapComponent
+} from "./Floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
 
 
 const routeConfig: Routes = [
@@ -82,6 +98,16 @@ const routeConfig: Routes = [
     path: "passageSelectBuildings",
     component: PassageSelectBuildingsComponent,
     title: "passage select buildings page"
+  },
+  {
+    path: "passageSelectBuilding",
+    component: PassageSelectBuildingsComponent,
+    title: "select building to list passage page"
+  },
+  {
+    path: "listPassage/:buildingCodeA/:buildingCodeB",
+    component: PassageListComponent,
+    title: "passage list page"
   },
   {
     path: "roomCreate/:domain_id",
@@ -151,22 +177,22 @@ const routeConfig: Routes = [
     title: "Floor edit page"
   },
   {
-    path:"floorListToBuildings/:buildingCode",
+    path: "floorListToBuildings/:buildingCode",
     component: ListFloorsOfBuildingComponent,
     title: "List floors of building"
   },
   {
-    path:"listBuildingToListFloors",
+    path: "listBuildingToListFloors",
     component: ListBuildingToListFloorsComponent,
     title: "List building to list floors"
   },
   {
-    path:"listBuildingToListFloorsForRoom",
+    path: "listBuildingToListFloorsForRoom",
     component: ListBuildingToListFloorsForRoomComponent,
     title: "RobDroneGo - Choose a Building"
   },
   {
-    path:"floorListBuildingsForRoom/:buildingCode",
+    path: "floorListBuildingsForRoom/:buildingCode",
     component: ListFloorsOfBuildingForRoomComponent,
     title: "RobDroneGo - Choose a Floor"
   },
@@ -206,7 +232,7 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Robots"
   },
   {
-    path: "robotCreate/:domainId",
+    path: "robotCreate/:robotTypeCode",
     component: RobotCreateComponent,
     title: "RobDroneGo - Create Robot"
   },
@@ -216,12 +242,12 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Home Campus"
   },
   {
-    path:"robotType",
+    path: "robotType",
     component: RobotTypeComponent,
     title: "RobDroneGo - Robot Types"
   },
   {
-    path:"robotTypeCreate",
+    path: "robotTypeCreate",
     component: RobotTypeCreateComponent,
     title: "RobDroneGo - Create Robot Type"
   },
@@ -234,7 +260,48 @@ const routeConfig: Routes = [
     path: "details/:id",
     component: DetailsComponent,
     title: "Home details"
+  },
+  {
+    path: "aboutus",
+    component: AboutUsComponent,
+    title: "RobDroneGo - AboutUs"
+  },
+  {
+    path: "plant",
+    component: Visualization3DComponent,
+    title: "RobDroneGo - Plant"
+  },
+  {
+    path: "loadMap/:domain_id",
+    component: FloorLoadMapComponent,
+    title: "RobDroneGo - Load Map"
+  },
+  {
+    path: "buildingListToLoadMap",
+    component: ListBuildingToListFloorsForLoadingMapComponent,
+    title: "RobDroneGo - Choose a Building"
+  },
+  {
+    path: "floorListToLoadMap/:buildingCode",
+    component: ListFloorsOfBuildingForLoadingMapComponent,
+    title: "RobDroneGo - Choose a Floor"
+  },
+  {
+    path: "viewMap/:domain_id",
+    component: ViewMapComponent,
+    title: "RobDroneGo - View Map"
+  },
+  {
+    path: "buildingsForViewMap",
+    component: ListBuildingToListFloorsForViewingMapComponent,
+    title: "RobDroneGo - Choose a Building"
+  },
+  {
+    path: "floorsForViewMap/:buildingCode",
+    component: ListFloorsOfBuildingForViewingMapComponent,
+    title: "RobDroneGo - Choose a Floor"
   }
+
 ];
 
 export default routeConfig;

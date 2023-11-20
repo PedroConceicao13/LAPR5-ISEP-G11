@@ -51,7 +51,7 @@ import { BuildingService } from "../service/building-service.service";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
-      <button class="submit-button" type="button" (click)="editBuilding()">Submit</button>
+      <button class="dynamic-button" type="button" (click)="editBuilding()">Submit</button>
     </div>
   `,
   styleUrls: ["./buildingCreate.component.css"]

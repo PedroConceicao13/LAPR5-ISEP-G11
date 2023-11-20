@@ -40,7 +40,7 @@ import { FormsModule } from "@angular/forms";
           <input type="text" placeholder="Max Floors" id="max" [(ngModel)]="maxFloors">
         </div>
       </div>
-        <button class="submit-button" (click)="submitForm()">
+        <button class="dynamic-button" (click)="submitForm()">
           <i class="fas fa-check"></i> Submit
         </button>
     </div>

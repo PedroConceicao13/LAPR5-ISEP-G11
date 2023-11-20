@@ -1,27 +1,60 @@
-import IMapController from "./IControllers/IMapController";
-import {Inject, Service} from "typedi";
-import {NextFunction, Request, Response} from "express";
+import { Request, Response, NextFunction } from "express";
+import { Inject, Service } from "typedi";
 import config from "../../config";
+
+import IMapController from "./IControllers/IMapController";
 import IMapService from "../services/IServices/IMapService";
+import IMapDTO from "../dto/IMapDTO";
+
+import { Result } from "../core/logic/Result";
 
 @Service()
-export default class MapController implements IMapController {
-  constructor(
-    @Inject(config.services.map.name) private mapServiceInstance: IMapService
-  ) {
+export default class FloorMapController implements IMapController {
+
+  constructor(@Inject(config.services.map.name) private floorMapService: IMapService) {
   }
 
-  public async importMap(req: Request, res: Response, next: NextFunction) {
-    try {
-      const map = await this.mapServiceInstance.importMap(req.body);
+  public async createFloorMap(req: Request, res: Response, next: NextFunction) {
 
-      if (map.isFailure) {
-        return res.status(400).send(map.errorValue())
+    console.log("Hello");
+
+    try {
+      const floorCode = req.body.floorId;
+      // @ts-ignore
+      const file = req.file;
+      const floorMapOrError = await this.floorMapService.createFloorMap(floorCode, file) as Result<IMapDTO>;
+
+      if (floorMapOrError.isFailure) {
+        return res.status(400).send(floorMapOrError.errorValue());
+      } else {
+        const floorMapDTO = floorMapOrError.getValue();
+        return res.status(201).json(floorMapDTO);
       }
 
-      return res.status(201).json(map.getValue())
     } catch (e) {
-      next(e);
+      return next(e);
+    }
+
+
+  };
+
+  public async getFloorMap(req: Request, res: Response, next: NextFunction) {
+    try {
+      const floorCode = req.params.floorId;
+      // @ts-ignore
+
+      const floorMapOrError = await this.floorMapService.getFloorMap(floorCode) as Result<String>;
+
+      if (floorMapOrError.isFailure) {
+        return res.status(400).send(floorMapOrError.errorValue());
+      } else {
+        const floorMapDTO = floorMapOrError.getValue();
+        return res.status(201).json(floorMapDTO);
+      }
+
+    } catch (e) {
+      return next(e);
     }
   }
+
 }

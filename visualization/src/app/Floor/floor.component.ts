@@ -17,6 +17,12 @@ import {FloorService} from "../service/floor-service.service";
       <a [routerLink]="['/listBuildingToListFloors']">
       <i class="fa fa-table-cells" aria-hidden="true"></i> List Floors of Buildings
       </a>
+      <a [routerLink]="['/buildingListToLoadMap']">
+      <i class="fa fa-map" aria-hidden="true"></i> Load Map
+      </a>
+      <a [routerLink]="['/buildingsForViewMap']">
+      <i class="fa fa-eye" aria-hidden="true"></i> View Map
+      </a>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
@@ -66,10 +72,4 @@ export class FloorComponent {
         console.log(err);
       });
     }
-
-
-
-
-
-
 }

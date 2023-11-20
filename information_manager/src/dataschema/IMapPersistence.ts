@@ -1,5 +1,8 @@
 export interface IMapPersistence {
-    domainId: string;
+    _id: string;
     floorId: string;
-    map: string[][];
+    maze: string;
+    ground: string;
+    wall: string;
+    player: string;
 }

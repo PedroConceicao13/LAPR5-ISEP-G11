@@ -166,7 +166,7 @@ nav a:hover {
   z-index: -1; /* Define uma camada z para que o robô fique na frente do fundo */
 }
 
-shape:first-child{
+/*shape:first-child{
   background: linear-gradient(
     #1845ad,
     #23a2f6
@@ -182,7 +182,7 @@ shape:last-child{
   );
   right: -30px;
   bottom: -80px;
-}
+}*/
 
 input{
   display: block;

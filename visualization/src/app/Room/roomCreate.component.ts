@@ -1,11 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { HousingLocationComponent } from "../housing-location/housing-location.component";
-import { HousingLocation } from "../houselocation";
-import { HousingService } from "../housing.service";
-import routes from "../routes";
-import { BuildingService } from "../service/building-service.service";
 import { RoomService } from "../service/room-service.service";
 
 @Component({
@@ -71,6 +66,12 @@ import { RoomService } from "../service/room-service.service";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
+      <div class="error-box" [ngClass]="{'show': showError}">
+        <p>{{ errorText }}</p>
+      </div>
+      <div class="success-box" [ngClass]="{'show': showSuccess}">
+        <p>Room created successfully!</p>
+      </div>
       <button class="submit-button" type="button" (click)="createRoom()">Submit</button>
     </div>
 
@@ -80,7 +81,7 @@ import { RoomService } from "../service/room-service.service";
     <!--  -->
 
   `,
-  styleUrls: ["./roomCreate.component.css"]
+  styleUrls: ["roomCreate.component.css"]
 
 })
 
@@ -88,6 +89,9 @@ export class RoomCreateComponent {
   roomService: RoomService = inject(RoomService);
   route: ActivatedRoute = inject(ActivatedRoute);
   floorId: string | null = "";
+  showError: boolean = false;
+  errorText: string = "Error! Something went wrong!"
+  showSuccess: boolean = false;
 
 
   constructor() {
@@ -102,10 +106,26 @@ export class RoomCreateComponent {
     const width = Number(document.getElementsByTagName("input")[2].value);
     const description = document.getElementsByTagName("textarea")[0].value;
 
-    this.roomService.createRoom(roomNumber, this.floorId, roomCategory, length, width, description).then(result => {
-      alert("Room created successfully with status: " + result);
+    this.roomService.createRoom(roomNumber, this.floorId, roomCategory, length, width, description).then((result: any) => {
+      this.showSuccess = true;
+      setTimeout(() => {
+        window.location.href = "/room"
+      }, 3000);
     }).catch(error => {
-      alert("Error creating Room: " + error);
+      this.showErrorMessage(error.message);
     });
+  }
+
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
+
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
   }
 }

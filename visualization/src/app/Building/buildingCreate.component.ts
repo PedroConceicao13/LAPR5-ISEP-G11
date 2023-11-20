@@ -2,10 +2,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
-import { HousingLocationComponent } from "../housing-location/housing-location.component";
-import { HousingLocation } from "../houselocation";
-import { HousingService } from "../housing.service";
-import routes from "../routes";
 import { BuildingService } from "../service/building-service.service";
 
 @Component({
@@ -60,7 +56,7 @@ import { BuildingService } from "../service/building-service.service";
           <textarea placeholder="Description" id="description"></textarea>
         </div>
       </div>
-      <button class="submit-button" type="button" (click)="createBuilding()">Submit</button>
+      <button class="dynamic-button" type="button" (click)="createBuilding()">Submit</button>
     </div>
 
     <!-- ... your other HTML code ... -->
@@ -69,7 +65,7 @@ import { BuildingService } from "../service/building-service.service";
     <!--  -->
 
   `,
-  styleUrls: ["./buildingCreate.component.css"]
+  styleUrls: ["../Building/buildingCreate.component.css"]
 
 })
 

@@ -68,7 +68,7 @@ import { RobotComponent } from "./robot.component";
     </div>
 
   `,
-  styleUrls: ["./robotCreate.component.css"]
+  styleUrls: ["../Room/roomCreate.component.css"]
 
 })
 

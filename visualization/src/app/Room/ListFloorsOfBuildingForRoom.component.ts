@@ -37,7 +37,7 @@ import {FloorService} from "../service/floor-service.service";
       </div>
     </div>
   `,
-  styleUrls: ["./floorListBuildingsForRoom.component.css"]
+  styleUrls: ["../Building/buildingList.component.css"]
 
 })
 
