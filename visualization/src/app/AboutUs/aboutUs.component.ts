@@ -50,9 +50,6 @@ import { RouterLink } from "@angular/router";
           <p class="member-name">Pedro Conceição</p>
         </div>
       </div>
-
-      <!-- ... other content ... -->
-
     </div>
 
 
