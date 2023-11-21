@@ -40,11 +40,16 @@ import { PassageService } from "../service/passage-service.service";
 export class PassageListComponent {
   showInformation: boolean = false;
   passageList: any[] = [];
-  route: ActivatedRoute = inject(ActivatedRoute);
-  buildingCodeA: string | null = this.route.snapshot.paramMap.get('buildingCodeA');
-  buildingCodeB: string | null = this.route.snapshot.paramMap.get('buildingCodeB');
+  route: ActivatedRoute;
+  passageService: PassageService;
+  buildingCodeA: string | null = "";
+  buildingCodeB: string | null = "";
 
-  constructor(private passageService: PassageService) {
+  constructor(passageService: PassageService, route: ActivatedRoute) {
+    this.passageService = passageService;
+    this.route = route;
+    this.buildingCodeA = this.route.snapshot.paramMap.get('buildingCodeA');
+    this.buildingCodeB = this.route.snapshot.paramMap.get('buildingCodeB');
     this.listPassages(this.buildingCodeA, this.buildingCodeB);
   }
 
