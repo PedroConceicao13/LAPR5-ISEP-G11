@@ -26,7 +26,7 @@ describe('FloorComponent', () => {
     expect(floorService.listFloors).toHaveBeenCalled();
   });
 
-  it('should set buildingList on listBuildings call', (done) => {
+  it('should set floorList on listFloors call', (done) => {
     const floors = [{
       floorNumber: "1",
       length: 10,
@@ -38,6 +38,17 @@ describe('FloorComponent', () => {
     component.listFloors();
     setTimeout(() => {
       expect(component.floorList).toEqual(floors);
+      done();
+    }, 0);
+  });
+
+  it('should handle error on floorList call', (done) => {
+    const error = { message: 'Error occurred' };
+    spyOn(floorService, "listFloors").and.returnValue(Promise.reject(error));
+    spyOn(console, 'error');
+    component.listFloors();
+    setTimeout(() => {
+      expect(console.error).toHaveBeenCalledWith(error);
       done();
     }, 0);
   });
