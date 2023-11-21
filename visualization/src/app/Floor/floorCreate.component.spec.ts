@@ -84,7 +84,7 @@ describe('FloorCreateComponent', () => {
     spyOn(floorService, "createFloor").and.returnValue(Promise.reject());
     component.createFloor();
     setTimeout(() => {
-      expect(floorService.createFloor).toHaveBeenCalledWith(1, 10, 11, mockBuildingCode, 'Description');
+      expect(floorService.createFloor).toHaveBeenCalledWith(1, 0, 11, mockBuildingCode, 'Description');
       expect(component.showSuccess).toEqual(false);
       expect(component.showError).toEqual(true);
       done();
