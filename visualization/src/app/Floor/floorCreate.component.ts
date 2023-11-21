@@ -2,6 +2,7 @@ import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {FloorService} from "../service/floor-service.service";
+import { floor } from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElements";
 
 @Component({
     selector: 'app-floor-create',
@@ -62,8 +63,8 @@ import {FloorService} from "../service/floor-service.service";
 })
 
 export class FloorCreateComponent {
-  floorService : FloorService = inject(FloorService);
-  route: ActivatedRoute = inject(ActivatedRoute);
+  floorService: FloorService
+  route: ActivatedRoute
   buildingCode: string | null = "";
   // Error box variables
   showError: boolean = false;
@@ -71,10 +72,10 @@ export class FloorCreateComponent {
   // Success box variables
   showSuccess: boolean = false;
 
-    constructor() {
-      this.route.params.subscribe(params => {
-        this.buildingCode = params['buildingCode'];
-      });
+    constructor(floorService: FloorService, route: ActivatedRoute) {
+      this.floorService = floorService;
+      this.route = route;
+      this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
     }
 
    createFloor() {
