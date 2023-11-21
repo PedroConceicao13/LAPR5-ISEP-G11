@@ -69,7 +69,7 @@ export class FloorComponent {
         .then((floorList: any) => {
         this.floorList = floorList;
       }).catch((err: any) => {
-        console.log(err);
+        console.error(err);
       });
     }
 }
