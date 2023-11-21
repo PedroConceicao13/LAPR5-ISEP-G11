@@ -5,13 +5,22 @@ import config from '../config';
 import express from 'express';
 
 import Logger from './loaders/logger';
+import * as https from "https";
+import * as fs from "fs";
 
 async function startServer() {
   const app = express();
 
   await require('./loaders').default({ expressApp: app });
 
-  app.listen(config.port, () => {
+  const credentials = {
+    key: fs.readFileSync('../certificates/server-key.pem'),
+    cert: fs.readFileSync('../certificates/server-cert.pem')
+  };
+
+  const server = https.createServer(credentials, app);
+
+  server.listen(config.port, () => {
 
     console.log("Server listening on port: " + config.port);
 
