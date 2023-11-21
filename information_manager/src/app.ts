@@ -14,8 +14,8 @@ async function startServer() {
   await require('./loaders').default({ expressApp: app });
 
   const credentials = {
-    key: fs.readFileSync(path.resolve('../certificates/server-key.pem'), 'utf8'),
-    cert: fs.readFileSync(path.resolve('../certificates/server-cert.pem'), 'utf8')
+    key: fs.readFileSync(path.resolve('certificates/server-key.pem'), 'utf8'),
+    cert: fs.readFileSync(path.resolve('certificates/server-cert.pem'), 'utf8')
   };
 
   const server = https.createServer(credentials, app);
