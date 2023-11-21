@@ -59,7 +59,7 @@ export class RobotTypeComponent{
           this.robotTypeList = robotTypeList;
         })
         .catch((error: any) => {
-          console.log(error);
+          console.error(error);
         });
   }
 }
