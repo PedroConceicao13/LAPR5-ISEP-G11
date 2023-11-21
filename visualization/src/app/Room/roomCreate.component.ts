@@ -86,15 +86,17 @@ import { RoomService } from "../service/room-service.service";
 })
 
 export class RoomCreateComponent {
-  roomService: RoomService = inject(RoomService);
-  route: ActivatedRoute = inject(ActivatedRoute);
+  roomService: RoomService;
+  route: ActivatedRoute;
   floorId: string | null = "";
   showError: boolean = false;
   errorText: string = "Error! Something went wrong!"
   showSuccess: boolean = false;
 
 
-  constructor() {
+  constructor( roomService: RoomService, route: ActivatedRoute) {
+    this.roomService = roomService;
+    this.route = route;
     this.floorId = this.route.snapshot.paramMap.get('domain_id');
   }
 

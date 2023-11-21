@@ -16,8 +16,6 @@ import { RoomComponent } from "./Room/room.component";
 import { PassageCreateComponent } from "./Passage/passageCreate.component";
 import { PassageEditComponent } from "./Passage/passageEdit.component";
 import { RoomCreateComponent } from "./Room/roomCreate.component";
-import { RoomEditComponent } from "./Room/roomEdit.component";
-import { RoomListComponent } from "./Room/roomList.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
 import {LiftSelectBuilding} from "./Lift/liftSelectBuilding";
 import {LiftSelectFloorsComponent} from "./Lift/liftSelectFloors.component";
@@ -127,17 +125,6 @@ const routeConfig: Routes = [
     component: RoomCreateComponent,
     title: "RobDroneGo - Create Room"
 
-  },
-  {
-    path: "roomEdit",
-    component: RoomEditComponent,
-    title: "lift edit page"
-
-  },
-  {
-    path: "roomList",
-    component: RoomListComponent,
-    title: "room list page"
   },
   {
     path: "liftCreate",
