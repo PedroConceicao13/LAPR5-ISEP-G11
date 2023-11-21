@@ -22,7 +22,7 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "http://10.9.10.11:4000/api/buildings", true);
+      httpRequest.open("POST", "https://10.9.10.11:4000/api/buildings", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -42,7 +42,7 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", "http://10.9.10.11:4000/api/buildings", true);
+      httpRequest.open("GET", "https://10.9.10.11:4000/api/buildings", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -71,7 +71,7 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("PATCH", "http://10.9.10.11:4000/api/buildings/" + buildingCode, true);
+      httpRequest.open("PATCH", "https://10.9.10.11:4000/api/buildings/" + buildingCode, true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -92,7 +92,7 @@ export class BuildingService {
 
         const httpRequest = new XMLHttpRequest();
 
-        httpRequest.open("GET", "http://10.9.10.11:4000/api/buildings/" + min + "/" + max, true);
+        httpRequest.open("GET", "https://10.9.10.11:4000/api/buildings/" + min + "/" + max, true);
         httpRequest.setRequestHeader("Content-Type", "application/json");
 
         httpRequest.onload = () => {
