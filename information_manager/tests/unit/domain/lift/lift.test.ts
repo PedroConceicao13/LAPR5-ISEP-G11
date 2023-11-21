@@ -15,6 +15,16 @@ describe("Lift", () => {
     assert(lift.isSuccess);
   });
 
+  it('should fail with null value', function () {
+    const result = Lift.create(null);
+    assert(result.isFailure);
+  });
+
+  it('should fail with undefined value', function () {
+    const result = Lift.create(undefined);
+    assert(result.isFailure);
+  });
+
   it("should return a valid lift with optional fields", async () => {
     const liftDTO = {
       buildingCode: "edb",

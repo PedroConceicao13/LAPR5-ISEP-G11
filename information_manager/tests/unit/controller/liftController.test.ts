@@ -1,9 +1,13 @@
 import LiftService from "../../../src/services/liftService";
 import LiftController from "../../../src/controllers/liftController";
 import {Request, Response} from "express";
+// @ts-ignore
 import sinon from "sinon";
+// @ts-ignore
 import assert from "assert";
 import {Result} from "../../../src/core/logic/Result";
+import {Passage} from "../../../src/domain/passage/passage";
+import LiftDTO from "../../../src/dto/ILiftDTO";
 
 describe('liftController', () => {
   let liftService: LiftService;
@@ -289,4 +293,55 @@ describe('liftController', () => {
     // Assert
     sinon.assert.calledOnce(next as sinon.SinonStub);
   })
+
+  it('should list all lifts', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (liftService.listLifts as sinon.SinonStub).resolves(Result.ok<LiftDTO[]>([]));
+    // Act
+    await liftController.listLifts(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+  });
+
+  it('should fail if service returns a fail', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (liftService.listLifts as sinon.SinonStub).resolves(Result.fail<Passage[]>([]));
+
+    await liftController.listLifts(req as Request, res as Response, () => {});
+
+    // Assert
+    //sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 404);
+  });
+
+  it('should send an error if service throws an error', async () => {
+    let req: Partial<Request> = {};
+
+    let res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub()
+    };
+
+    (liftService.listLifts as sinon.SinonStub).throws(new Error("Error"));
+
+    await liftController.listLifts(req as Request, res as Response, () => {});
+  });
 })

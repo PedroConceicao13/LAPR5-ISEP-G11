@@ -25,32 +25,16 @@ export class RobotType extends AggregateRoot<RobotTypeProps> {
     return this.props.code.value;
   }
 
-  set code(value: string) {
-    this.props.code = RobotTypeCode.valueOf(value);
-  }
-
   get brand(): string {
     return this.props.brand.value;
-  }
-
-  set brand(value: string) {
-    this.props.brand = RobotTypeBrand.valueOf(value);
   }
 
   get model(): string {
     return this.props.model.value;
   }
 
-  set model(value: string) {
-    this.props.model = RobotTypeModel.valueOf(value);
-  }
-
   get taskType(): TaskType[] {
     return this.props.taskType;
-  }
-
-  set taskType(value: TaskType[]) {
-    this.props.taskType = value;
   }
 
   private constructor(props: RobotTypeProps, id?: UniqueEntityID) {

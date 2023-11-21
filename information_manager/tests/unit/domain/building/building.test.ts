@@ -287,4 +287,16 @@ describe("Building", () => {
       oldBuilding.description === newBuildingDTO.description);
 
   });
+
+  it('should fail when editing to null building', function () {
+    const buildingDTO = {
+      buildingCode: "B123",
+      name: "Building 1",
+      maxLength: 20,
+      maxWidth: 30,
+      description: "description"
+    };
+    const building = Building.create(buildingDTO);
+    assert(building.getValue().edit(null).isFailure);
+  });
 });

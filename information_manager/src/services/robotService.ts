@@ -1,13 +1,14 @@
-import { Inject, Service } from "typedi";
+import {Inject, Service} from "typedi";
 import config from "../../config";
 import IRobotService from "./IServices/IRobotService";
 import IRobotRepo from "./IRepos/IRobotRepo";
 import IRobotTypeRepo from "./IRepos/IRobotTypeRepo";
 
-import { Result } from "../core/logic/Result";
+import {Result} from "../core/logic/Result";
 import IRobotDTO from "../dto/IRobotDTO";
-import { Robot } from "../domain/robot/robot";
-import { RobotMap } from "../mappers/RobotMap";
+import {Robot} from "../domain/robot/robot";
+import {RobotMap} from "../mappers/RobotMap";
+import {RobotStatus} from "../domain/robot/RobotStatus";
 
 
 @Service()
@@ -50,7 +51,7 @@ export default class RobotService implements IRobotService {
 
       let robotOrError: Result<Robot>;
 
-      if(robot.status === "Disabled"){
+      if(robot.status === RobotStatus.DISABLED){
         robotOrError = robot.enable();
       } else {
         robotOrError = robot.disable();

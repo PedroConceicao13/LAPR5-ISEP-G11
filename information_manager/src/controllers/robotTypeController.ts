@@ -34,12 +34,12 @@ export default class RobotTypeController implements IRobotTypeController{
         try{
             const robotTypesOrError = await this.robotTypeServiceInstance.listRobotTypes() as Result<Array<IRobotTypeDTO>>;
             if(robotTypesOrError.isFailure){
-                return res.status(400).send(robotTypesOrError.errorValue());
+                return res.status(404).send(robotTypesOrError.errorValue());
             }
             const robotTypesDTO = robotTypesOrError.getValue();
             return res.status(200).json(robotTypesDTO);
         } catch (e){
-            throw e;
+            next(e);
         }
     }
 

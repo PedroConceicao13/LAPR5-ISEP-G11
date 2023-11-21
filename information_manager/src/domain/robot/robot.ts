@@ -66,9 +66,7 @@ export class Robot extends AggregateRoot<RobotProps> {
     const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
     if (!guardResult.succeeded) return Result.fail<Robot>(guardResult.message);
 
-    if (robotDTO.robotTypeCode === undefined || robotDTO.robotTypeCode === null) return Result.fail<Robot>("Robot type id can't be empty");
-
-    if(robotDTO.status === undefined || robotDTO.status === null) robotDTO.status = RobotStatus.ENABLED;
+    if (robotDTO.status == null) robotDTO.status = RobotStatus.ENABLED;
 
     try {
       const robot = new Robot({
