@@ -1,7 +1,6 @@
 import 'reflect-metadata'; // We need this in order to use @Decorators
 
 import config from '../config';
-
 import express from 'express';
 
 import Logger from './loaders/logger';
@@ -14,8 +13,8 @@ async function startServer() {
   await require('./loaders').default({ expressApp: app });
 
   const credentials = {
-    key: fs.readFileSync('../certificates/server-key.pem'),
-    cert: fs.readFileSync('../certificates/server-cert.pem')
+    key: fs.readFileSync('server-key.pem', 'utf8'),
+    cert: fs.readFileSync('server-cert.pem', 'utf8')
   };
 
   const server = https.createServer(credentials, app);
