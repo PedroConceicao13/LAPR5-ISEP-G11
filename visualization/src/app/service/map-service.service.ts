@@ -21,7 +21,7 @@ export class LoaderService {
       }
 
       const httprequest = new XMLHttpRequest();
-      httprequest.open('POST', 'https://localhost:4000/api/floorMap', true);
+      httprequest.open('POST', 'http://localhost:4000/api/floorMap', true);
 
       httprequest.onload = function () {
         if (httprequest.status === 201) {
@@ -46,7 +46,7 @@ export class LoaderService {
 
 
       const httprequest = new XMLHttpRequest();
-      httprequest.open('GET', 'https://localhost:4000/api/floorMap/' + floorId, true);
+      httprequest.open('GET', 'http://localhost:4000/api/floorMap/' + floorId, true);
 
       httprequest.onload = function () {
         if (httprequest.status === 201) {

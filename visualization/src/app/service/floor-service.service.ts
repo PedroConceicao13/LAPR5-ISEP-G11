@@ -22,7 +22,7 @@ export class FloorService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "https://10.9.10.11:4000/api/floors", true);
+      httpRequest.open("POST", "http://10.9.10.11:4000/api/floors", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -42,7 +42,7 @@ export class FloorService {
 
         const httpRequest = new XMLHttpRequest();
 
-        httpRequest.open("GET", "https://10.9.10.11:4000/api/floors", true);
+        httpRequest.open("GET", "http://10.9.10.11:4000/api/floors", true);
         httpRequest.setRequestHeader("Content-Type", "application/json");
 
         httpRequest.onload = () => {
@@ -70,7 +70,7 @@ export class FloorService {
 
         const httpRequest = new XMLHttpRequest();
 
-        httpRequest.open("PATCH", "https://10.9.10.11:4000/api/floors/" + domainID,  true);
+        httpRequest.open("PATCH", "http://10.9.10.11:4000/api/floors/" + domainID,  true);
         httpRequest.setRequestHeader("Content-Type", "application/json");
 
         httpRequest.onload = () => {
@@ -90,7 +90,7 @@ export class FloorService {
 
           const httpRequest = new XMLHttpRequest();
 
-          httpRequest.open("GET", "https://10.9.10.11:4000/api/floors/" + buildingCode, true);
+          httpRequest.open("GET", "http://10.9.10.11:4000/api/floors/" + buildingCode, true);
           httpRequest.setRequestHeader("Content-Type", "application/json");
 
           httpRequest.onload = () => {

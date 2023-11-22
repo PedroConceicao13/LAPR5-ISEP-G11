@@ -11,7 +11,7 @@ export class PassageService {
     return new Promise((resolve, reject) => {
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", "https://10.9.10.11:4000/api/passages", true);
+      httpRequest.open("GET", "http://10.9.10.11:4000/api/passages", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -29,7 +29,7 @@ export class PassageService {
     return new Promise((resolve, reject) => {
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", `https://10.9.10.11:4000/api/passages/${buildingCodeA}/${buildingCodeB}`, true);
+      httpRequest.open("GET", `http://10.9.10.11:4000/api/passages/${buildingCodeA}/${buildingCodeB}`, true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -47,7 +47,7 @@ export class PassageService {
         return new Promise((resolve, reject) => {
         const httpRequest = new XMLHttpRequest();
 
-        httpRequest.open("GET", `https://localhost:4000/api/passages/${buildingCode}`, true);
+        httpRequest.open("GET", `http://localhost:4000/api/passages/${buildingCode}`, true);
         httpRequest.setRequestHeader("Content-Type", "application/json");
 
         httpRequest.onload = () => {
@@ -65,7 +65,7 @@ export class PassageService {
     return new Promise((resolve, reject) => {
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "https://10.9.10.11:4000/api/passages", true);
+      httpRequest.open("POST", "http://10.9.10.11:4000/api/passages", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -87,7 +87,7 @@ export class PassageService {
     return new Promise((resolve, reject) => {
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("PATCH", `https://10.9.10.11:4000/api/passages/${passageId}`, true);
+      httpRequest.open("PATCH", `http://10.9.10.11:4000/api/passages/${passageId}`, true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
