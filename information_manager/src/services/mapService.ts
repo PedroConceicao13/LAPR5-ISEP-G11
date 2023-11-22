@@ -150,13 +150,13 @@ export default class MapService implements IMapService {
   }
 
   // @ts-ignore
-  public async getAllFloorMaps(): Promise<Result<String>> {
+  public async getAllFloorMaps(): Promise<Result<String[]>> {
 
     try {
       const floorMaps = await this.mapRepo.findAll();
 
       if (floorMaps.isFailure) {
-        return Result.fail<String>("FloorMap not found");
+        return Result.fail<String[]>("FloorMap not found");
       }
 
       const combinedJSON : string [] = [];
@@ -173,22 +173,7 @@ export default class MapService implements IMapService {
       }
 
 
-      const dirPath = path.join(__dirname, "..", "..", "..", "visualization", "src", "assets", "mazes");
-
-      console.log(dirPath);
-      let fileName = "all.json";
-
-      // @ts-ignore
-      fs.writeFile(path.join(dirPath, fileName), combinedJSON, (err) => {
-        if (err) {
-          throw err;
-        }
-        console.log("JSON data is saved.");
-      });
-
-      const relativePath = path.join(".", "..", "..", "assets", "mazes", fileName);
-
-      return Result.ok<String>(relativePath);
+      return Result.ok<String[]>(combinedJSON);
     } catch (e) {
       throw e;
     }
