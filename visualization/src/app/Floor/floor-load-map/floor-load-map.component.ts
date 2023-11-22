@@ -11,7 +11,7 @@ import { LoaderService } from "../../service/map-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>
     </section>
@@ -43,7 +43,7 @@ export class FloorLoadMapComponent {
   }
 
   uploadMap() {
-    const floorId = this.route.snapshot.paramMap.get("floorId");
+    const floorId = this.route.snapshot.paramMap.get("domain_id");
     const fileInput = document.getElementById("fileInput") ;
 
     console.log(floorId)

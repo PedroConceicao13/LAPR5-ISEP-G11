@@ -1,28 +1,27 @@
-import { Request, Response, NextFunction } from "express";
+import { NextFunction, Request, Response } from "express";
 import { Inject, Service } from "typedi";
 import config from "../../config";
 
-import IMapController from "./IControllers/IMapController";
-import IMapService from "../services/IServices/IMapService";
-import IMapDTO from "../dto/IMapDTO";
+import IFloorMapService from "../services/IServices/IFloorMapService";
 
 import { Result } from "../core/logic/Result";
+import IFloorMapController from "./IControllers/IFloorMapController";
+import { FloorMapDTO } from "../dto/IFloorMapDTO";
 
 @Service()
-export default class FloorMapController implements IMapController {
+export default class FloorMapController implements IFloorMapController {
 
-  constructor(@Inject(config.services.map.name) private floorMapService: IMapService) {
+  constructor(
+    @Inject(config.services.map.name) private floorMapService: IFloorMapService
+  ) {
   }
 
   public async createFloorMap(req: Request, res: Response, next: NextFunction) {
-
-    console.log("Hello");
-
     try {
       const floorCode = req.body.floorId;
       // @ts-ignore
       const file = req.file;
-      const floorMapOrError = await this.floorMapService.createFloorMap(floorCode, file) as Result<IMapDTO>;
+      const floorMapOrError = await this.floorMapService.createFloorMap(floorCode, file) as Result<FloorMapDTO>;
 
       if (floorMapOrError.isFailure) {
         return res.status(400).send(floorMapOrError.errorValue());
