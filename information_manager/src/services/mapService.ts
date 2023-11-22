@@ -172,7 +172,6 @@ export default class MapService implements IMapService {
         combinedJSON.push(JSON.stringify(initialJSON));
       }
 
-
       return Result.ok<String[]>(combinedJSON);
     } catch (e) {
       throw e;
