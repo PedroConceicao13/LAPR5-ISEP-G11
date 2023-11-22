@@ -36,4 +36,17 @@ describe('ListBuildingToListFloorsComponent', () => {
     }, 0);
   });
 
+  it('should handle error on listRooms call for listBuildingToListFloors', (done) => {
+    const error = { message: 'Error occurred' };
+    spyOn(buildingService, 'listBuildings').and.returnValue(Promise.reject(error));
+    spyOn(console, 'error');
+    component.listBuildings();
+    setTimeout(() => {
+      expect(console.error).toHaveBeenCalledWith(error);
+      done();
+    }, 0);
+  });
+
+
+
 });
