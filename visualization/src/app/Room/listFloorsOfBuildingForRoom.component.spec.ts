@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 
 import { FloorService } from '../service/floor-service.service';
 import { ActivatedRoute } from '@angular/router';
-import { of } from 'rxjs';
 import {ListFloorsOfBuildingForRoomComponent} from "./ListFloorsOfBuildingForRoom.component";
 
 describe('ListFloorsOfBuildingForRoomComponent', () => {

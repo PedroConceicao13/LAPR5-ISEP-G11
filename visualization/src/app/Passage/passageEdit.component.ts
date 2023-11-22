@@ -62,14 +62,17 @@ export class PassageEditComponent {
   // Success box variables
   showSuccess: boolean = false;
 
-  route: ActivatedRoute = inject(ActivatedRoute);
-  passageService: PassageService = inject(PassageService);
-  floorService: FloorService = inject(FloorService);
+  route: ActivatedRoute;
+  passageService: PassageService;
+  floorService: FloorService;
   floorList: any[] = [];
 
 
 
-  constructor() {
+  constructor( passageService: PassageService, floorService: FloorService, route: ActivatedRoute) {
+    this.route = route;
+    this.passageService = passageService;
+    this.floorService = floorService;
     this.listFloors();
   }
 

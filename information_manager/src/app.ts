@@ -20,12 +20,12 @@ async function startServer() {
       🛡️  Server listening on port: ${config.port} 🛡️
       ################################################
     `);
-    })
+  })
     .on('error', (err) => {
       Logger.error(err);
       process.exit(1);
       return;
-  });
+    });
 }
 
 startServer();

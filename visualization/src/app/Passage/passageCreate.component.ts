@@ -54,12 +54,14 @@ export class PassageCreateComponent {
   // Selection
   selectedFloors: any[] = [];
 
-  floorService: FloorService = inject(FloorService);
+  floorService: FloorService;
   floorList: any[] = [];
 
-  passageService: PassageService = inject(PassageService);
+  passageService: PassageService;
 
-  constructor() {
+  constructor( passageService: PassageService, floorService: FloorService) {
+    this.passageService = passageService;
+    this.floorService = floorService;
     this.listFloors();
   }
 

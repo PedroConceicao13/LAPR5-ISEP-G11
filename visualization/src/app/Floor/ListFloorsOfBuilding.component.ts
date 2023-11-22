@@ -38,11 +38,14 @@ import {FloorService} from "../service/floor-service.service";
 
 export class ListFloorsOfBuildingComponent {
   floorList: any[] = [];
-  floorService : FloorService = inject(FloorService);
-  route : ActivatedRoute = inject(ActivatedRoute);
-  buildingCode: string | null = this.route.snapshot.paramMap.get('buildingCode');
+  floorService: FloorService;
+  route: ActivatedRoute;
+  buildingCode: string | null = "";
 
-  constructor(){
+  constructor(floorService: FloorService, route: ActivatedRoute){
+    this.floorService = floorService;
+    this.route = route;
+    this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
     this.listFloors(this.buildingCode);
   }
 
@@ -51,7 +54,7 @@ export class ListFloorsOfBuildingComponent {
       .then((floorList: any) => {
         this.floorList = floorList;
       }).catch((err: any) => {
-      console.log(err);
+      console.error(err);
     });
   }
 

@@ -43,11 +43,13 @@ import { PassageService } from "../service/passage-service.service";
 export class ListFloorsOfBuildingWithPassagesComponent {
   showInformation: boolean = false;
   floorList: any[] = [];
-  route: ActivatedRoute = inject(ActivatedRoute);
-  buildingCode: string | null = this.route.snapshot.paramMap.get('buildingCode');
+  route: ActivatedRoute;
+  buildingCode: string | null = "";
 
 
-  constructor(private passageService: PassageService) {
+  constructor(private passageService: PassageService, route: ActivatedRoute) {
+    this.route = route;
+    this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
     this.listFloorsOfBuildingWithPassages(this.buildingCode);
   }
 
