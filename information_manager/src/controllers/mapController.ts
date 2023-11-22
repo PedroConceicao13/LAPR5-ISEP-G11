@@ -57,4 +57,20 @@ export default class FloorMapController implements IMapController {
     }
   }
 
+  public async getAllFloorMaps(req: Request, res: Response, next: NextFunction) {
+    try {
+      const floorMapOrError = await this.floorMapService.getAllFloorMaps() as Result<String>;
+
+      if (floorMapOrError.isFailure) {
+        return res.status(400).send(floorMapOrError.errorValue());
+      } else {
+        const floorMapDTO = floorMapOrError.getValue();
+        return res.status(201).json(floorMapDTO);
+      }
+
+    } catch (e) {
+      return next(e);
+    }
+  }
+
 }

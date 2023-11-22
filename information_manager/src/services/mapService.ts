@@ -127,31 +127,76 @@ export default class MapService implements IMapService {
     } catch (e) {
       throw e;
     }
+    function readJSONFile(filePath: string): Promise<any> {
+      return new Promise((resolve, reject) => {
 
+        fs.readFile(filePath, "ascii", (err, data) => {
+          if (err) {
+            reject(err);
+          } else {
+            try {
+
+              const jsonData = JSON.parse(data);
+
+              resolve(jsonData);
+            } catch (error) {
+
+              reject(error);
+            }
+          }
+        });
+      });
+    }
   }
+
+  // @ts-ignore
+  public async getAllFloorMaps(): Promise<Result<String>> {
+
+    try {
+      const floorMaps = await this.mapRepo.findAll();
+
+      if (floorMaps.isFailure) {
+        return Result.fail<String>("FloorMap not found");
+      }
+
+      const combinedJSON : string [] = [];
+
+      for (let i = 0; i < floorMaps.getValue().length; i++) {
+        const floorId = floorMaps.getValue()[i].floorId;
+        const maze = floorMaps.getValue()[i].maze.map;
+
+        const initialJSON = {
+          floorId: floorId,
+          maze: maze,
+        };
+        combinedJSON.push(JSON.stringify(initialJSON));
+      }
+
+
+      const dirPath = path.join(__dirname, "..", "..", "..", "visualization", "src", "assets", "mazes");
+
+      console.log(dirPath);
+      let fileName = "all.json";
+
+      // @ts-ignore
+      fs.writeFile(path.join(dirPath, fileName), combinedJSON, (err) => {
+        if (err) {
+          throw err;
+        }
+        console.log("JSON data is saved.");
+      });
+
+      const relativePath = path.join(".", "..", "..", "assets", "mazes", fileName);
+
+      return Result.ok<String>(relativePath);
+    } catch (e) {
+      throw e;
+    }
 
 
 }
 
-function readJSONFile(filePath: string): Promise<any> {
-  return new Promise((resolve, reject) => {
 
-    fs.readFile(filePath, "ascii", (err, data) => {
-      if (err) {
-        reject(err);
-      } else {
-        try {
-
-          const jsonData = JSON.parse(data);
-
-          resolve(jsonData);
-        } catch (error) {
-
-          reject(error);
-        }
-      }
-    });
-  });
 
 /* public async importMap(floorMapDTO: MapDTO): Promise<Result<MapDTO>> {
   try {
@@ -181,3 +226,4 @@ private async globalValidation(mapDTO: MapDTO) {
   if (mapDTO.map.some((row) => row.length !== size)) throw new Error("Map is not valid");
 } */
 }
+

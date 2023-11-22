@@ -6,4 +6,5 @@ export default interface IMapService {
   //importMap(floorMapDTO: MapDTO): Promise<Result<MapDTO>>;
   getFloorMap(floorId: string): Promise<Result<String>>;
   createFloorMap(floorId: string, file: any): Promise<Result<MapDTO>>;
+  getAllFloorMaps(): Promise<Result<String>>;
 }
