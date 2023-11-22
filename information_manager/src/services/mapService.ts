@@ -159,7 +159,7 @@ export default class MapService implements IMapService {
         return Result.fail<String[]>("FloorMap not found");
       }
 
-      const combinedJSON : string [] = [];
+      const combinedJSON : any [] = [];
 
       for (let i = 0; i < floorMaps.getValue().length; i++) {
         const floorId = floorMaps.getValue()[i].floorId;
@@ -169,7 +169,7 @@ export default class MapService implements IMapService {
           floorId: floorId,
           maze: maze,
         };
-        combinedJSON.push(JSON.stringify(initialJSON));
+        combinedJSON.push(initialJSON);
       }
 
       return Result.ok<String[]>(combinedJSON);
