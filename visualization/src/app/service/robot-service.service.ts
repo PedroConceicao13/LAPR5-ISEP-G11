@@ -24,7 +24,7 @@ export class RobotService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "https://10.9.10.11:4000/api/robots", true);
+      httpRequest.open("POST", "http://10.9.10.11:4000/api/robots", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -44,7 +44,7 @@ export class RobotService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", "https://10.9.10.11:4000/api/robots", true);
+      httpRequest.open("GET", "http://10.9.10.11:4000/api/robots", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -62,7 +62,7 @@ export class RobotService {
 
     const httpRequest = new XMLHttpRequest();
 
-    httpRequest.open("PATCH", "https://10.9.10.11:4000/api/robots/" + code, true);
+    httpRequest.open("PATCH", "http://10.9.10.11:4000/api/robots/" + code, true);
     httpRequest.setRequestHeader("Content-Type", "application/json");
 
     console.log(code);

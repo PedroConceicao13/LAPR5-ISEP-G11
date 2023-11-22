@@ -22,9 +22,8 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "https://10.9.10.11:4000/api/buildings", true);
+      httpRequest.open("POST", "http://10.9.10.11:4000/api/buildings", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
-      httpRequest.setRequestHeader("X-Ignore-Cert", "true"); // Add this line
 
       httpRequest.onload = () => {
         if (httpRequest.status === 201) {
@@ -43,9 +42,8 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", "https://10.9.10.11:4000/api/buildings", true);
+      httpRequest.open("GET", "http://10.9.10.11:4000/api/buildings", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
-      httpRequest.setRequestHeader("X-Ignore-Cert", "true"); // Add this line
 
       httpRequest.onload = () => {
         if (httpRequest.status === 200) {
@@ -73,9 +71,8 @@ export class BuildingService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("PATCH", "https://10.9.10.11:4000/api/buildings/" + buildingCode, true);
+      httpRequest.open("PATCH", "http://10.9.10.11:4000/api/buildings/" + buildingCode, true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
-      httpRequest.setRequestHeader("X-Ignore-Cert", "true"); // Add this line
 
       httpRequest.onload = () => {
         if (httpRequest.status === 200) {
@@ -95,9 +92,8 @@ export class BuildingService {
 
         const httpRequest = new XMLHttpRequest();
 
-        httpRequest.open("GET", "https://10.9.10.11:4000/api/buildings/" + min + "/" + max, true);
+        httpRequest.open("GET", "http://10.9.10.11:4000/api/buildings/" + min + "/" + max, true);
         httpRequest.setRequestHeader("Content-Type", "application/json");
-        httpRequest.setRequestHeader("X-Ignore-Cert", "true"); // Add this line
 
         httpRequest.onload = () => {
           if (httpRequest.status === 200) {
