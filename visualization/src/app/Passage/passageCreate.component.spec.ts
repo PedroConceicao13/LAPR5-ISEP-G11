@@ -1,37 +1,37 @@
-import {fakeAsync, TestBed, tick} from '@angular/core/testing';
-import { PassageService } from '../service/passage-service.service';
-import { FloorService } from '../service/floor-service.service';
-import {PassageCreateComponent} from "./passageCreate.component";
+import { fakeAsync, TestBed, tick } from "@angular/core/testing";
+import { PassageService } from "../service/passage-service.service";
+import { FloorService } from "../service/floor-service.service";
+import { PassageCreateComponent } from "./passageCreate.component";
 
-describe('PassageCreateComponent', () => {
+describe("PassageCreateComponent", () => {
   let component: PassageCreateComponent;
   let passageService: PassageService;
   let floorService: FloorService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ PassageService, FloorService ]
+      providers: [PassageService, FloorService]
     })
       .compileComponents();
 
     passageService = TestBed.inject(PassageService);
     floorService = TestBed.inject(FloorService);
-    component = new PassageCreateComponent( passageService, floorService);
+    component = new PassageCreateComponent(passageService, floorService);
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 
-  it('should call listFloors on component creation', () => {
-    spyOn(floorService, 'listFloors').and.callThrough();
+  it("should call listFloors on component creation", () => {
+    spyOn(floorService, "listFloors").and.callThrough();
     component = new PassageCreateComponent(passageService, floorService);
     expect(floorService.listFloors).toHaveBeenCalled();
   });
 
-  it('should set floorList on listFloors call', (done) => {
-    const floors = [{buildingCode: 'B1', floorNumber: 'F1'}];
-    spyOn(floorService, 'listFloors').and.returnValue(Promise.resolve(floors));
+  it("should set floorList on listFloors call", (done) => {
+    const floors = [{ buildingCode: "B1", floorNumber: "F1" }];
+    spyOn(floorService, "listFloors").and.returnValue(Promise.resolve(floors));
     component.listFloors();
     setTimeout(() => {
       expect(component.floorList).toEqual(floors);
@@ -39,40 +39,40 @@ describe('PassageCreateComponent', () => {
     }, 0);
   });
 
-  it('should handle error on listFloors call', (done) => {
-    const error = { message: 'Error occurred' };
-    spyOn(floorService, 'listFloors').and.returnValue(Promise.reject(error));
-    spyOn(component, 'showErrorMessage');
+  it("should handle error on listFloors call", (done) => {
+    const error = { message: "Error occurred" };
+    spyOn(floorService, "listFloors").and.returnValue(Promise.reject(error));
+    spyOn(component, "showErrorMessage");
     component.listFloors();
     setTimeout(() => {
       expect(component.showErrorMessage).toHaveBeenCalledWith(error.message);
       done();
     }, 0);
   });
-  it('should toggle selection of floors', () => {
-    const floor = {buildingCode: 'B1', floorNumber: 'F1'};
+  it("should toggle selection of floors", () => {
+    const floor = { buildingCode: "B1", floorNumber: "F1" };
     component.toggleSelection(floor);
     expect(component.selectedFloors).toContain(floor);
     component.toggleSelection(floor);
     expect(component.selectedFloors).not.toContain(floor);
   });
 
-  it('should not allow more than two floors to be selected', () => {
-    const floor1 = {buildingCode: 'B1', floorNumber: 'F1'};
-    const floor2 = {buildingCode: 'B2', floorNumber: 'F2'};
-    const floor3 = {buildingCode: 'B3', floorNumber: 'F3'};
+  it("should not allow more than two floors to be selected", () => {
+    const floor1 = { buildingCode: "B1", floorNumber: "F1" };
+    const floor2 = { buildingCode: "B2", floorNumber: "F2" };
+    const floor3 = { buildingCode: "B3", floorNumber: "F3" };
     component.toggleSelection(floor1);
     component.toggleSelection(floor2);
-    spyOn(component, 'showErrorMessage');
+    spyOn(component, "showErrorMessage");
     component.toggleSelection(floor3);
-    expect(component.showErrorMessage).toHaveBeenCalledWith('You can only select 2 floors at a time');
+    expect(component.showErrorMessage).toHaveBeenCalledWith("You can only select 2 floors at a time");
   });
 
-  it('should create a passage when two floors are selected', (done) => {
-    const floor1 = {buildingCode: 'B1', floorNumber: 'F1'};
-    const floor2 = {buildingCode: 'B2', floorNumber: 'F2'};
+  it("should create a passage when two floors are selected", (done) => {
+    const floor1 = { buildingCode: "B1", floorNumber: "F1" };
+    const floor2 = { buildingCode: "B2", floorNumber: "F2" };
     component.selectedFloors = [floor1, floor2];
-    spyOn(passageService, 'createPassage').and.returnValue(Promise.resolve());
+    spyOn(passageService, "createPassage").and.returnValue(Promise.resolve());
     component.createPassage();
     setTimeout(() => {
       expect(passageService.createPassage).toHaveBeenCalledWith(floor1, floor2);
@@ -80,24 +80,24 @@ describe('PassageCreateComponent', () => {
     }, 0);
   });
 
-  it('should show error message when less than two floors are selected', () => {
-    const floor1 = {buildingCode: 'B1', floorNumber: 'F1'};
+  it("should show error message when less than two floors are selected", () => {
+    const floor1 = { buildingCode: "B1", floorNumber: "F1" };
     component.toggleSelection(floor1);
-    spyOn(component, 'showErrorMessage');
+    spyOn(component, "showErrorMessage");
     component.createPassage();
-    expect(component.showErrorMessage).toHaveBeenCalledWith('You must select 2 floors');
+    expect(component.showErrorMessage).toHaveBeenCalledWith("You must select 2 floors");
   });
 
 
-  it('should handle error on createPassage call', (done) => {
-    const floor1 = {buildingCode: 'B1', floorNumber: '1'};
-    const floor2 = {buildingCode: 'B2', floorNumber: '2'};
+  it("should handle error on createPassage call", (done) => {
+    const floor1 = { buildingCode: "B1", floorNumber: "1" };
+    const floor2 = { buildingCode: "B2", floorNumber: "2" };
     component.toggleSelection(floor1);
     component.toggleSelection(floor2);
 
-    const error = ('Error occurred') ;
-    spyOn(passageService, 'createPassage').and.returnValue(Promise.reject(error));
-    spyOn(component, 'showErrorMessage');
+    const error = ("Error occurred");
+    spyOn(passageService, "createPassage").and.returnValue(Promise.reject(error));
+    spyOn(component, "showErrorMessage");
     component.createPassage();
     setTimeout(() => {
       expect(component.showErrorMessage).toHaveBeenCalledWith(error);
@@ -105,39 +105,32 @@ describe('PassageCreateComponent', () => {
     }, 0);
   });
 
-
-  describe('PassageCreateComponent', () => {
-    // ...resto do código de configuração do teste...
-
-    it('should correctly check if a floor is selected', () => {
-      const floor = {buildingCode: 'B1', floorNumber: 'F1'};
-      component.selectedFloors.push(floor);
-      expect(component.isCardSelected(floor)).toBeTrue();
-    });
-
-    it('should correctly check if submit is disabled', () => {
-      const floor1 = {buildingCode: 'B1', floorNumber: 'F1'};
-      const floor2 = {buildingCode: 'B2', floorNumber: 'F2'};
-      component.selectedFloors.push(floor1, floor2);
-      expect(component.isSubmitDisabled()).toBeFalse();
-    });
-
-    it('should show error message and hide it after timeout', fakeAsync(() => {
-      const message = 'Error occurred';
-      component.showErrorMessage(message);
-      expect(component.errorText).toEqual(message);
-      expect(component.showError).toBeTrue();
-      tick(2000);
-      expect(component.showError).toBeFalse();
-    }));
-
-
-    it('should hide error message', () => {
-      component.showError = true;
-      component.hideError();
-      expect(component.showError).toBeFalse();
-    });
+  it("should correctly check if a floor is selected", () => {
+    const floor = { buildingCode: "B1", floorNumber: "F1" };
+    component.selectedFloors.push(floor);
+    expect(component.isCardSelected(floor)).toBeTrue();
   });
 
+  it("should correctly check if submit is disabled", () => {
+    const floor1 = { buildingCode: "B1", floorNumber: "F1" };
+    const floor2 = { buildingCode: "B2", floorNumber: "F2" };
+    component.selectedFloors.push(floor1, floor2);
+    expect(component.isSubmitDisabled()).toBeFalse();
+  });
 
+  it("should show error message and hide it after timeout", fakeAsync(() => {
+    const message = "Error occurred";
+    component.showErrorMessage(message);
+    expect(component.errorText).toEqual(message);
+    expect(component.showError).toBeTrue();
+    tick(2000);
+    expect(component.showError).toBeFalse();
+  }));
+
+
+  it("should hide error message", () => {
+    component.showError = true;
+    component.hideError();
+    expect(component.showError).toBeFalse();
+  });
 });
