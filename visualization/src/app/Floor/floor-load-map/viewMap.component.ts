@@ -1,6 +1,6 @@
-import { Component, inject } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import {Component, inject} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import { LoaderService } from "../../service/map-service.service";
 
 
@@ -14,7 +14,7 @@ import { LoaderService } from "../../service/map-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
           <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
@@ -35,7 +35,7 @@ import { LoaderService } from "../../service/map-service.service";
 
 export class ViewMapComponent{
   loaderService: LoaderService= inject(LoaderService);
-  response :string = "";
+  url :string = "";
   router: Router = inject(Router);
   route: ActivatedRoute = inject(ActivatedRoute);
   isLoading: boolean = false;
@@ -50,10 +50,11 @@ export class ViewMapComponent{
 
     try {
       // @ts-ignore
-      this.response = await this.loaderService.view(id);
+      this.url= await this.loaderService.view(id);
 
-      if (this.response != "") {
-        await this.router.navigate(['/plant'], { queryParams: { url: "./../../assets/mazes/" + id + ".json" } });
+      if (this.url !="") {
+        this.url = "./../../assets/mazes/" + id + ".json";
+        this.router.navigate(['/plant'], { queryParams: { url: this.url } });
       } else {
         alert('Map not loaded');
       }

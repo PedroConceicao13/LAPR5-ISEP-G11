@@ -3,7 +3,7 @@ import { celebrate, Joi } from "celebrate";
 
 import { Container } from "typedi";
 import config from "../../../config";
-import IFloorMapController from "../../controllers/IControllers/IFloorMapController";
+import IMapController from "../../controllers/IControllers/IMapController";
 
 
 const route = Router();
@@ -11,7 +11,7 @@ const route = Router();
 export default (app: Router) => {
   app.use("/floorMap", route);
 
-  const floorMapController = Container.get(config.controllers.map.name) as IFloorMapController;
+  const floorMapController = Container.get(config.controllers.map.name) as IMapController;
   const multer = require("multer");
   const upload = multer({ dest: "uploads/" });
 
