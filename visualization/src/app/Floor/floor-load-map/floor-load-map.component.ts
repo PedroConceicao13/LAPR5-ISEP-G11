@@ -33,14 +33,17 @@ import { LoaderService } from "../../service/map-service.service";
 })
 export class FloorLoadMapComponent {
 
-  loaderService : LoaderService = inject(LoaderService);
-  route : ActivatedRoute = inject(ActivatedRoute);
-  floorId: string | null = this.route.snapshot.paramMap.get('domain_id');
+  loaderService : LoaderService
+  route : ActivatedRoute
+  floorId: string | null = "";
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
   showSuccess: boolean = false;
 
-  constructor() {
+  constructor(loaderService: LoaderService, route: ActivatedRoute) {
+    this.loaderService = loaderService;
+    this.route = route;
+    this.floorId = this.route.snapshot.paramMap.get("floorId");
   }
 
   uploadMap() {
