@@ -71,4 +71,17 @@ export default class MapRepo implements IMapRepo {
       return Result.fail<FloorMap>("FloorMap not found");
     }
   }
+
+  async findAll(): Promise<Result<FloorMap[]>> {
+    try {
+      const floorMapOrError = await this.floorMapSchema.find();
+      if (floorMapOrError === null) {
+        return Result.fail<FloorMap[]>("FloorMap not found");
+      } else {
+        return Result.ok<FloorMap[]>(floorMapOrError.map((floorMap) => MapMap.toDomain(floorMap)));
+      }
+    } catch (err) {
+      return Result.fail<FloorMap[]>(err.message);
+    }
+  }
 }
