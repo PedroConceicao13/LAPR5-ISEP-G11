@@ -1,7 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { FloorService } from 'src/app/service/floor-service.service';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component } from "@angular/core";
+import { ActivatedRoute } from "@angular/router";
 import { LoaderService } from "../../service/map-service.service";
 
 @Component({
@@ -35,7 +33,6 @@ export class FloorLoadMapComponent {
 
   loaderService : LoaderService
   route : ActivatedRoute
-  floorId: string | null = "";
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
   showSuccess: boolean = false;
@@ -43,16 +40,16 @@ export class FloorLoadMapComponent {
   constructor(loaderService: LoaderService, route: ActivatedRoute) {
     this.loaderService = loaderService;
     this.route = route;
-    this.floorId = this.route.snapshot.paramMap.get("floorId");
   }
 
   uploadMap() {
+    const floorId = this.route.snapshot.paramMap.get("floorId");
     const fileInput = document.getElementById("fileInput") ;
 
-    console.log(this.floorId)
+    console.log(floorId)
     // @ts-ignore
     const file = fileInput.files[0];
-    this.loaderService.load(this.floorId, file).then(() => {
+    this.loaderService.load(floorId, file).then(() => {
     });
   }
 
