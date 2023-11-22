@@ -150,13 +150,13 @@ export default class MapService implements IMapService {
   }
 
   // @ts-ignore
-  public async getAllFloorMaps(): Promise<Result<String>> {
+  public async getAllFloorMaps(): Promise<Result<String[]>> {
 
     try {
       const floorMaps = await this.mapRepo.findAll();
 
       if (floorMaps.isFailure) {
-        return Result.fail<String>("FloorMap not found");
+        return Result.fail<String[]>("FloorMap not found");
       }
 
       const combinedJSON : string [] = [];
@@ -172,8 +172,7 @@ export default class MapService implements IMapService {
         combinedJSON.push(JSON.stringify(initialJSON));
       }
 
-      const endJSON = JSON.stringify(combinedJSON);
-      return Result.ok<String>(endJSON);
+      return Result.ok<String[]>(combinedJSON);
     } catch (e) {
       throw e;
     }
