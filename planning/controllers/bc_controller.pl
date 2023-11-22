@@ -14,10 +14,47 @@
 get_buildings() :-
     routes:buildings_url(URL), % Obtem url da api
     http_get(URL, Response, []), % Envia http get
-    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog 
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
     repo:save_buildings(PrologData).
+
+get_floors() :-
+    routes:floors_url(URL), % Obtem url da api
+    http_get(URL, Response, []), % Envia http get
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
+    repo:save_floors(PrologData).
+
+get_passages() :-
+    routes:passages_url(URL), % Obtem url da api
+    http_get(URL, Response, []), % Envia http get
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
+    repo:save_passages(PrologData).
+
+get_rooms() :-
+    routes:rooms_url(URL), % Obtem url da api
+    http_get(URL, Response, []), % Envia http get
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
+    repo:save_rooms(PrologData).
+
+get_lifts() :-
+    routes:lifts_url(URL), % Obtem url da api
+    http_get(URL, Response, []), % Envia http get
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
+    repo:save_lifts(PrologData).
+
+get_maps() :-
+    routes:maps_url(URL), % Obtem url da api
+    http_get(URL, Response, []), % Envia http get
+    writeln(Response),
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
+    writeln(PrologData),
+    repo:save_maps(PrologData).
 
 
 % Método principal para carregar todos os componente de dominio
 carregar_bc() :-
-    get_buildings.
+    get_buildings,
+    get_floors,
+    get_passages,
+    get_rooms,
+    get_lifts,
+    get_maps.
