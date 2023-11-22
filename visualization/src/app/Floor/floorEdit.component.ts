@@ -1,10 +1,6 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {ActivatedRoute, RouterLink} from '@angular/router'
-import {HousingLocationComponent} from "../housing-location/housing-location.component";
-import {HousingLocation} from "../houselocation";
-import {HousingService} from "../housing.service";
-import routes from "../routes";
 import {FloorService} from "../service/floor-service.service";
 
 @Component({
@@ -67,8 +63,8 @@ import {FloorService} from "../service/floor-service.service";
 })
 
 export class FloorEditComponent {
-  floorService: FloorService = inject(FloorService);
-  route: ActivatedRoute = inject(ActivatedRoute);
+  floorService: FloorService
+  route: ActivatedRoute
   domain_id: string | null = "";
   // Error box variables
   showError: boolean = false;
@@ -76,7 +72,9 @@ export class FloorEditComponent {
   // Success box variables
   showSuccess: boolean = false;
 
-  constructor() {
+  constructor(floorService: FloorService, route: ActivatedRoute) {
+    this.floorService = floorService;
+    this.route = route;
     this.domain_id = this.route.snapshot.paramMap.get('domain_id');
   }
 
