@@ -1,7 +1,7 @@
-import {Component, inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
-import {FloorService} from "../service/floor-service.service";
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute, RouterLink } from "@angular/router";
+import { FloorService } from "../service/floor-service.service";
 
 
 @Component({
@@ -14,7 +14,7 @@ import {FloorService} from "../service/floor-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <h2>Select floors to edit</h2>
@@ -41,13 +41,17 @@ import {FloorService} from "../service/floor-service.service";
 
 export class ListFloorsToEditLiftComponent {
   floorList: any[] = [];
-  floorService : FloorService = inject(FloorService);
-  route : ActivatedRoute = inject(ActivatedRoute);
-  buildingCode: string | null = this.route.snapshot.paramMap.get('buildingCode');
-  domain_id : string | null = this.route.snapshot.paramMap.get('domain_id');
+  floorService : FloorService;
+  route : ActivatedRoute;
+  buildingCode: string | null;
+  domain_id : string | null;
   selectedFloors: any[] = [];
 
-  constructor(){
+  constructor(floorService: FloorService, route: ActivatedRoute) {
+    this.floorService = floorService;
+    this.route = route;
+    this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
+    this.domain_id = this.route.snapshot.paramMap.get('domain_id');
     this.listFloors(this.buildingCode);
   }
 
@@ -56,7 +60,7 @@ export class ListFloorsToEditLiftComponent {
       .then((floorList: any) => {
         this.floorList = floorList;
       }).catch((err: any) => {
-      console.log(err);
+      console.error(err);
     });
   }
 

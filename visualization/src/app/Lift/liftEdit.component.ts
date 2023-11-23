@@ -1,9 +1,8 @@
-import {Component, inject, OnInit} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router'
-import {LiftService} from "../service/lift-service.service";
-import {FloorService} from "../service/floor-service.service";
-import {FormsModule} from "@angular/forms";
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { LiftService } from "../service/lift-service.service";
+import { FormsModule } from "@angular/forms";
 
 @Component({
   selector: 'app-lift-edit',
@@ -15,7 +14,7 @@ import {FormsModule} from "@angular/forms";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>
     </section>
@@ -67,9 +66,9 @@ import {FormsModule} from "@angular/forms";
 })
 
 export class LiftEditComponent{
-  liftService: LiftService = inject(LiftService);
-  route: ActivatedRoute = inject(ActivatedRoute);
-  floorService: FloorService = inject(FloorService);
+  liftService: LiftService;
+  route: ActivatedRoute;
+  router: Router;
   domain_id: string | null = "";
   str : string = "";
   // Error box variables
@@ -79,7 +78,11 @@ export class LiftEditComponent{
   showSuccess: boolean = false;
 
 
-  constructor() {
+  constructor(liftService: LiftService, route: ActivatedRoute, router: Router) {
+    this.liftService = liftService;
+    this.route = route;
+    this.router = router;
+
     this.route.params.subscribe(params => {
       this.domain_id = params['domain_id'];
       this.str= params['floorList'];
@@ -123,7 +126,7 @@ export class LiftEditComponent{
         (result: any) => {
           this.showSuccess = true;
           setTimeout(() => {
-            window.location.href = "/lift";
+            this.router.navigate(['/lift']);
           }, 2000);
         }
       ).catch(
@@ -144,6 +147,4 @@ export class LiftEditComponent{
   hideError() {
     this.showError = false;
   }
-
-
 }
