@@ -17,7 +17,7 @@ import { PassageCreateComponent } from "./Passage/passageCreate.component";
 import { PassageEditComponent } from "./Passage/passageEdit.component";
 import { RoomCreateComponent } from "./Room/roomCreate.component";
 import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
-import {LiftSelectBuilding} from "./Lift/liftSelectBuilding";
+import {LiftSelectBuildingComponent} from "./Lift/lift-select-building.component";
 import {LiftSelectFloorsComponent} from "./Lift/liftSelectFloors.component";
 import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
 import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
@@ -147,7 +147,7 @@ const routeConfig: Routes = [
 
   {
     path: "listLiftsBuildings",
-    component: LiftSelectBuilding,
+    component: LiftSelectBuildingComponent,
     title: "Building list page"
   },
 

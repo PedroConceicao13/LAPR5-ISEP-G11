@@ -3,7 +3,7 @@ import { FloorService } from "../service/floor-service.service";
 import { ActivatedRoute } from "@angular/router";
 import { TestBed } from "@angular/core/testing";
 
-describe("ListFloorsToEditLift", function() {
+describe("ListFloorsToEditLiftComponent", function() {
   let component: ListFloorsToEditLiftComponent;
   let floorService: FloorService;
   let route: ActivatedRoute;

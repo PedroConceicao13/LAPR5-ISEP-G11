@@ -1,9 +1,9 @@
 import { TestBed } from "@angular/core/testing";
 import { BuildingService } from "../service/building-service.service";
-import { LiftSelectBuilding } from "./liftSelectBuilding";
+import { LiftSelectBuildingComponent } from "./lift-select-building.component";
 
-describe("LiftSelectBuilding", () => {
-  let component: LiftSelectBuilding;
+describe("LiftSelectBuildingComponent", () => {
+  let component: LiftSelectBuildingComponent;
   let buildingService: BuildingService;
 
   beforeEach(async () => {
@@ -12,7 +12,7 @@ describe("LiftSelectBuilding", () => {
     }).compileComponents();
 
     buildingService = TestBed.inject(BuildingService);
-    component = new LiftSelectBuilding(buildingService);
+    component = new LiftSelectBuildingComponent(buildingService);
   });
 
   it("should create", function() {
@@ -21,7 +21,7 @@ describe("LiftSelectBuilding", () => {
 
   it("should call listBuildings on component creation", function() {
     spyOn(buildingService, 'listBuildings').and.callThrough();
-    component = new LiftSelectBuilding(buildingService);
+    component = new LiftSelectBuildingComponent(buildingService);
     expect(buildingService.listBuildings).toHaveBeenCalled();
   });
 
