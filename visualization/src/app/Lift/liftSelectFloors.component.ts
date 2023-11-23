@@ -1,11 +1,11 @@
-import {Component, inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
-import {FloorService} from "../service/floor-service.service";
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute, RouterLink } from "@angular/router";
+import { FloorService } from "../service/floor-service.service";
 
 
 @Component({
-  selector: 'app-floor-list',
+  selector: "app-floor-list",
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
@@ -14,7 +14,7 @@ import {FloorService} from "../service/floor-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <div *ngFor="let floor of floorList" class="card" [class.selected]="isCardSelected(floor)"
@@ -31,7 +31,9 @@ import {FloorService} from "../service/floor-service.service";
           </div>
         </div>
       </div>
-      <button [routerLink]="['/liftCreate', { floorList: selectedFloors ,buildingCode: buildingCode}]" class="submit-button" [disabled]="isSubmitDisabled()">Submit</button>
+      <button [routerLink]="['/liftCreate', { floorList: selectedFloors ,buildingCode: buildingCode}]"
+              class="submit-button" [disabled]="isSubmitDisabled()">Submit
+      </button>
     </div>
   `,
   styleUrls: ["./liftSelectFloors.component.css"]
@@ -40,12 +42,15 @@ import {FloorService} from "../service/floor-service.service";
 
 export class LiftSelectFloorsComponent {
   floorList: any[] = [];
-  floorService : FloorService = inject(FloorService);
-  route : ActivatedRoute = inject(ActivatedRoute);
-  buildingCode: string | null = this.route.snapshot.paramMap.get('buildingCode');
+  floorService: FloorService;
+  route: ActivatedRoute;
+  buildingCode: string | null;
   selectedFloors: any[] = [];
 
-  constructor(){
+  constructor(floorService: FloorService, route: ActivatedRoute) {
+    this.floorService = floorService;
+    this.route = route;
+    this.buildingCode = this.route.snapshot.paramMap.get("buildingCode");
     this.listFloors(this.buildingCode);
   }
 
@@ -54,7 +59,7 @@ export class LiftSelectFloorsComponent {
       .then((floorList: any) => {
         this.floorList = floorList;
       }).catch((err: any) => {
-      console.log(err);
+      console.error(err);
     });
   }
 

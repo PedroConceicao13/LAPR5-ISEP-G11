@@ -19,6 +19,8 @@ export class RobotTypeService {
           taskType: taskType
         });
 
+        console.log(jsonMessage);
+
         const httpRequest = new XMLHttpRequest();
 
         httpRequest.open("POST", "http://localhost:4000/api/robotTypes", true);

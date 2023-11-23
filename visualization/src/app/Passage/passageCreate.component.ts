@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 import { FloorService } from "../service/floor-service.service";
 import { PassageService } from "../service/passage-service.service";
 
@@ -58,8 +58,10 @@ export class PassageCreateComponent {
   floorList: any[] = [];
 
   passageService: PassageService;
+  router: Router;
 
-  constructor( passageService: PassageService, floorService: FloorService) {
+  constructor( passageService: PassageService, floorService: FloorService, router: Router) {
+    this.router = router;
     this.passageService = passageService;
     this.floorService = floorService;
     this.listFloors();
@@ -86,7 +88,7 @@ export class PassageCreateComponent {
         (result: any) => {
           this.showSuccess = true;
           setTimeout(() => {
-            window.location.href = "/passage";
+           this.router.navigate(['/passage']);
           }, 2000);
         }
       ).catch(

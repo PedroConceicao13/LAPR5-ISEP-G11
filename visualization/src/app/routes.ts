@@ -52,6 +52,7 @@ import {
 import {
   ListFloorsOfBuildingForViewingMapComponent
 } from "./Floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
+import { RobotTypeSelectTasksComponent } from "./RobotType/robotTypeSelectTasks.component";
 
 
 const routeConfig: Routes = [
@@ -254,6 +255,11 @@ const routeConfig: Routes = [
     path: "robotTypeCreate",
     component: RobotTypeCreateComponent,
     title: "RobDroneGo - Create Robot Type"
+  },
+  {
+    path: "selectTasks",
+    component: RobotTypeSelectTasksComponent,
+    title: "RobDroneGo - Select Tasks"
   },
   {
     path: "homeFleet",

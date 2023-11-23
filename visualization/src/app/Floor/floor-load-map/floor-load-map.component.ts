@@ -43,7 +43,7 @@ export class FloorLoadMapComponent {
   }
 
   uploadMap() {
-    const floorId = this.route.snapshot.paramMap.get("floorId");
+    const floorId = this.route.snapshot.paramMap.get("domain_id");
     const fileInput = document.getElementById("fileInput") ;
 
     console.log(floorId)

@@ -2,21 +2,24 @@ import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 import { PassageService } from "../service/passage-service.service";
 import { FloorService } from "../service/floor-service.service";
 import { PassageCreateComponent } from "./passageCreate.component";
+import {Router} from "@angular/router";
 
 describe("PassageCreateComponent", () => {
   let component: PassageCreateComponent;
   let passageService: PassageService;
   let floorService: FloorService;
+  let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [PassageService, FloorService]
+      providers: [PassageService, FloorService, Router]
     })
       .compileComponents();
 
     passageService = TestBed.inject(PassageService);
     floorService = TestBed.inject(FloorService);
-    component = new PassageCreateComponent(passageService, floorService);
+    router = TestBed.inject(Router);
+    component = new PassageCreateComponent(passageService, floorService, router);
   });
 
   it("should create", () => {
@@ -25,7 +28,7 @@ describe("PassageCreateComponent", () => {
 
   it("should call listFloors on component creation", () => {
     spyOn(floorService, "listFloors").and.callThrough();
-    component = new PassageCreateComponent(passageService, floorService);
+    component = new PassageCreateComponent(passageService, floorService, router);
     expect(floorService.listFloors).toHaveBeenCalled();
   });
 

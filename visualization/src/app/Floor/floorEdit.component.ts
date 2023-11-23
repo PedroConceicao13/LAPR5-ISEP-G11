@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router'
+import {ActivatedRoute, Router, RouterLink} from '@angular/router'
 import {FloorService} from "../service/floor-service.service";
 
 @Component({
@@ -65,6 +65,7 @@ import {FloorService} from "../service/floor-service.service";
 export class FloorEditComponent {
   floorService: FloorService
   route: ActivatedRoute
+  router: Router
   domain_id: string | null = "";
   // Error box variables
   showError: boolean = false;
@@ -72,7 +73,8 @@ export class FloorEditComponent {
   // Success box variables
   showSuccess: boolean = false;
 
-  constructor(floorService: FloorService, route: ActivatedRoute) {
+  constructor(floorService: FloorService, route: ActivatedRoute, router: Router) {
+    this.router = router;
     this.floorService = floorService;
     this.route = route;
     this.domain_id = this.route.snapshot.paramMap.get('domain_id');
@@ -106,7 +108,7 @@ export class FloorEditComponent {
         (result: any) => {
           this.showSuccess = true;
           setTimeout(() => {
-            window.location.href = "/floor";
+            this.router.navigate(['/floor']);
           }, 2000);
         }
       ).catch(

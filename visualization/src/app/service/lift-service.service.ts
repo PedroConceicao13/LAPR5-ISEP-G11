@@ -26,7 +26,7 @@ export class LiftService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "http://10.9.10.11:4000/api/lifts", true);
+      httpRequest.open("POST", "http://localhost:4000/api/lifts", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -45,7 +45,7 @@ export class LiftService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", "http://10.9.10.11:4000/api/lifts", true);
+      httpRequest.open("GET", "http://localhost:4000/api/lifts", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -73,7 +73,7 @@ export class LiftService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("PATCH", `http://10.9.10.11:4000/api/lifts/${domainID}`, true);
+      httpRequest.open("PATCH", `http://localhost:4000/api/lifts/${domainID}`, true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
 

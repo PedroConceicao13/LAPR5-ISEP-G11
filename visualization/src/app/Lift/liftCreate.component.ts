@@ -1,7 +1,7 @@
-import {Component, inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
-import {LiftService} from "../service/lift-service.service";
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { LiftService } from "../service/lift-service.service";
 
 @Component({
   selector: 'app-lift-create',
@@ -13,7 +13,7 @@ import {LiftService} from "../service/lift-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <section>
     </section>
@@ -63,8 +63,9 @@ import {LiftService} from "../service/lift-service.service";
 })
 
 export class LiftCreateComponent {
-  liftService: LiftService = inject(LiftService);
-  route: ActivatedRoute = inject(ActivatedRoute);
+  liftService: LiftService;
+  route: ActivatedRoute;
+  router: Router;
   buildingCode: string | null = "";
   str : string = "";
   floorIds: string[] = [];
@@ -74,7 +75,10 @@ export class LiftCreateComponent {
   // Success box variables
   showSuccess: boolean = false;
 
-  constructor() {
+  constructor(liftService: LiftService, route: ActivatedRoute, router: Router) {
+    this.liftService = liftService;
+    this.route = route;
+    this.router = router;
     this.route.params.subscribe(params => {
       this.buildingCode = params['buildingCode'];
       this.str= params['floorList'];
@@ -113,7 +117,7 @@ export class LiftCreateComponent {
     this.liftService.createLift(this.buildingCode, this.floorIds, brand, model, serialNumber, description).then(result => {
         this.showSuccess = true;
         setTimeout(() => {
-          window.location.href = "/lift";
+          this.router.navigate(['/lift']);
         }, 2000);
       }
     ).catch(
