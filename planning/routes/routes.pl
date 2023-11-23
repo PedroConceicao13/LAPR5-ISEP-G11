@@ -1,5 +1,5 @@
 % Define o modulo~
-:- module(routes, [buildings_url/1, floors_url/1, passages_url/1, rooms_url/1, lifts_url/1]).
+:- module(routes, [buildings_url/1, floors_url/1, passages_url/1, rooms_url/1, lifts_url/1,maps_url/1]).
 
 api_domain_url('http://10.9.10.11:4000/api').
 

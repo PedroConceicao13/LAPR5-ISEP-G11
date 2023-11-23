@@ -29,11 +29,11 @@ save_floors([_|Rest]) :-
 % save Passages
 save_passages([]).
 save_passages([Passage|Rest]) :-
-    Passage = json([passageId=PassageId, buildingCodeA=BuildingCodeA, floorNumberA=FloorNumberA, buildingCodeB=BuildingCodeB, floorNumberB=FloorNumberB | _]),
+    Passage = json([_,buildingCodeA=BuildingCodeA, floorNumberA=FloorNumberA, buildingCodeB=BuildingCodeB, floorNumberB=FloorNumberB | _]),
     % Verifica se já está no sistema
-    \+ bc:passage(PassageId, _, _, _, _), !,
+    \+ bc:passage(BuildingCodeA,BuildingCodeB,FloorNumberA,FloorNumberB), !,
     % Se não estiver salva
-    assertz(bc:passage(PassageId, BuildingCodeA, FloorNumberA, BuildingCodeB, FloorNumberB)),
+    assertz(bc:passage(BuildingCodeA, BuildingCodeB, FloorNumberA,  FloorNumberB)),
     save_passages(Rest).
 save_passages([_|Rest]) :-
     save_passages(Rest).
@@ -53,11 +53,11 @@ save_rooms([_|Rest]) :-
 % save Lifts
 save_lifts([]).
 save_lifts([Lift|Rest]) :-
-    Lift = json([domain_id=Domain_id | _]),
+    Lift = json([_,buildingCode = BuildingCode,_, floorIds = FloorIds | _]),
     % Verifica se já está no sistema
-    \+ bc:lift(Domain_id), !,
+    \+ bc:lift(BuildingCode,_), !,
     % Se não estiver salva
-    assertz(bc:lift(Domain_id)),
+    assertz(bc:lift(BuildingCode, FloorIds)),
     save_lifts(Rest).
 save_lifts([_|Rest]) :-
     save_lifts(Rest).
