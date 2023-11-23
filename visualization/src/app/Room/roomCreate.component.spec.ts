@@ -1,13 +1,14 @@
 import {fakeAsync, TestBed, tick} from "@angular/core/testing";
 import { RoomCreateComponent } from "./roomCreate.component";
 import { RoomService } from "../service/room-service.service";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 
 describe('RoomCreateComponent', () => {
 
   let component: RoomCreateComponent;
   let roomService: RoomService;
   let route: ActivatedRoute;
+  let router: Router;
 
   const mockFloorId = 'F1';
 
@@ -24,6 +25,12 @@ describe('RoomCreateComponent', () => {
               }
             }
           }
+        },
+        {
+          provide: Router,
+          useValue: {
+            navigate: jasmine.createSpy('navigate')
+          }
         }
       ]
     })
@@ -31,7 +38,8 @@ describe('RoomCreateComponent', () => {
 
     roomService = TestBed.inject(RoomService);
     route = TestBed.inject(ActivatedRoute);
-    component = new RoomCreateComponent(roomService, route);
+    router = TestBed.inject(Router);
+    component = new RoomCreateComponent(roomService, route, router );
   });
 
   it('should create', () => {

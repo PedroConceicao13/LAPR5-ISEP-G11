@@ -1,6 +1,6 @@
 import { FloorEditComponent } from "./floorEdit.component";
 import { FloorService } from "../service/floor-service.service";
-import { ActivatedRoute } from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 
 describe('FloorEditComponent', () => {
@@ -8,6 +8,7 @@ describe('FloorEditComponent', () => {
   let component: FloorEditComponent;
   let floorService: FloorService;
   let route: ActivatedRoute;
+  let router: Router;
 
   const domain_id = "123123-456789-ff";
 
@@ -24,6 +25,12 @@ describe('FloorEditComponent', () => {
               }
             }
           }
+        },
+        {
+          provide: Router,
+          useValue: {
+            navigate: jasmine.createSpy('navigate')
+          }
         }
       ]
     })
@@ -31,7 +38,8 @@ describe('FloorEditComponent', () => {
 
     floorService = TestBed.inject(FloorService);
     route = TestBed.inject(ActivatedRoute);
-    component = new FloorEditComponent(floorService, route);
+    router = TestBed.inject(Router);
+    component = new FloorEditComponent(floorService, route, router);
   });
 
   it('should create', () => {

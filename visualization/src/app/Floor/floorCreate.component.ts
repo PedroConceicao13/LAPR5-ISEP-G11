@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FloorService} from "../service/floor-service.service";
 import { floor } from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElements";
 
@@ -65,6 +65,7 @@ import { floor } from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElement
 export class FloorCreateComponent {
   floorService: FloorService
   route: ActivatedRoute
+  router: Router;
   buildingCode: string | null = "";
   // Error box variables
   showError: boolean = false;
@@ -72,9 +73,10 @@ export class FloorCreateComponent {
   // Success box variables
   showSuccess: boolean = false;
 
-    constructor(floorService: FloorService, route: ActivatedRoute) {
+    constructor(floorService: FloorService, route: ActivatedRoute, router: Router) {
       this.floorService = floorService;
       this.route = route;
+      this.router = router;
       this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
     }
 
@@ -98,7 +100,7 @@ export class FloorCreateComponent {
        (result: any) => {
          this.showSuccess = true;
          setTimeout(() => {
-           window.location.href = "/floor";
+            this.router.navigate(['/floor']);
          }, 2000);
        }
      ).catch(

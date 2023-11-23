@@ -10,6 +10,7 @@ describe("FloorCreateComponent", () => {
   let component: FloorCreateComponent;
   let floorService: FloorService;
   let route: ActivatedRoute;
+  let router: Router;
 
   const mockBuildingCode = "B1";
 
@@ -26,6 +27,12 @@ describe("FloorCreateComponent", () => {
               }
             }
           }
+        },
+        {
+          provide: Router,
+          useValue: {
+            navigate: jasmine.createSpy("navigate")
+          }
         }
       ]
     })
@@ -33,7 +40,8 @@ describe("FloorCreateComponent", () => {
 
     floorService = TestBed.inject(FloorService);
     route = TestBed.inject(ActivatedRoute);
-    component = new FloorCreateComponent(floorService, route);
+    router = TestBed.inject(Router);
+    component = new FloorCreateComponent(floorService, route, router);
   });
 
   it("should create", () => {

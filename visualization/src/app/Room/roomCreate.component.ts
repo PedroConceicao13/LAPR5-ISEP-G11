@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import { RoomService } from "../service/room-service.service";
 
 @Component({
@@ -92,12 +92,15 @@ export class RoomCreateComponent {
   showError: boolean = false;
   errorText: string = "Error! Something went wrong!"
   showSuccess: boolean = false;
+  router: Router;
 
 
-  constructor( roomService: RoomService, route: ActivatedRoute) {
+  constructor(roomService: RoomService, route: ActivatedRoute, router: Router) {
+    this.router = router;
     this.roomService = roomService;
     this.route = route;
     this.floorId = this.route.snapshot.paramMap.get('domain_id');
+
   }
 
   createRoom() {
@@ -108,12 +111,15 @@ export class RoomCreateComponent {
     const width = Number(document.getElementsByTagName("input")[2].value);
     const description = document.getElementsByTagName("textarea")[0].value;
 
+    console.log("metodo na componente");
+
     this.roomService.createRoom(roomNumber, this.floorId, roomCategory, length, width, description).then((result: any) => {
       this.showSuccess = true;
       setTimeout(() => {
-        window.location.href = "/room"
+         this.router.navigate(['/room']);
       }, 3000);
     }).catch(error => {
+      console.log("deu asneira")
       this.showErrorMessage(error.message);
     });
   }

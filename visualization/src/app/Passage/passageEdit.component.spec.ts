@@ -1,6 +1,6 @@
 import {fakeAsync, TestBed, tick} from '@angular/core/testing';
 
-import { ActivatedRoute } from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import { FloorService } from '../service/floor-service.service';
 import { PassageService } from '../service/passage-service.service';
 import {PassageEditComponent} from "./passageEdit.component";
@@ -10,17 +10,34 @@ describe('PassageEditComponent', () => {
   let floorService: FloorService;
   let passageService: PassageService;
   let route: ActivatedRoute;
+  let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [FloorService, PassageService, {provide: ActivatedRoute, useValue: {snapshot: {paramMap: {get: () => 'passage_id'}}}}]
+      providers: [FloorService, PassageService,
+        {provide: ActivatedRoute,
+        useValue:
+          {snapshot:
+              {paramMap:
+                  {get: () => 'passage_id'}
+              }
+          }
+        },
+        {
+          provide: Router,
+          useValue: {
+            navigate: jasmine.createSpy('navigate')
+          }
+        }
+      ]
     })
       .compileComponents();
 
     floorService = TestBed.inject(FloorService);
     passageService = TestBed.inject(PassageService);
     route = TestBed.inject(ActivatedRoute);
-    component = new PassageEditComponent(passageService, floorService, route);
+    router = TestBed.inject(Router);
+    component = new PassageEditComponent(passageService, floorService, route, router);
   });
 
   it('should create', () => {
@@ -29,7 +46,7 @@ describe('PassageEditComponent', () => {
 
   it('should call listFloors on component creation', () => {
     spyOn(floorService, 'listFloors').and.callThrough();
-    component = new PassageEditComponent(passageService, floorService, route);
+    component = new PassageEditComponent(passageService, floorService, route, router);
     expect(floorService.listFloors).toHaveBeenCalled();
   });
 
