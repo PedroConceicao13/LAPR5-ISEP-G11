@@ -1,7 +1,7 @@
-import {Component, inject} from "@angular/core";
-import {CommonModule} from "@angular/common";
-import {ActivatedRoute, RouterLink} from "@angular/router";
-import {RobotTypeService} from "../service/robotType-service.service";
+import { Component, inject } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { RobotTypeService } from "../service/robotType-service.service";
 
 @Component({
   selector: "app-robot-type-create",
@@ -59,20 +59,22 @@ import {RobotTypeService} from "../service/robotType-service.service";
 })
 
 export class RobotTypeCreateComponent {
-  robotTypeService: RobotTypeService = inject(RobotTypeService);
+  robotTypeService: RobotTypeService;
   taskTypesList: string[] = [];
-  str : string = "";
-  route: ActivatedRoute = inject(ActivatedRoute);
+  str: string = "";
+  route: ActivatedRoute;
+  router: Router;
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
   // Success box variables
   showSuccess: boolean = false;
 
-  constructor() {
-    this.route.params.subscribe(params => {
-      this.str = params['selectedTaskTypes'];
-    });
+  constructor(router: Router, robotTypeService: RobotTypeService, route: ActivatedRoute) {
+    this.router = router;
+    this.robotTypeService = robotTypeService;
+    this.route = route;
+    this.str = this.route.snapshot.paramMap.get("selectedTaskTypes") || "";
   }
 
   createRobotType() {
@@ -83,20 +85,20 @@ export class RobotTypeCreateComponent {
 
     if (code === "" || brand === "" || model === "") {
       this.showErrorMessage("Please fill all the fields!");
-    } else {
-      this.robotTypeService.createRobotType(code, brand, model, this.taskTypesList)
-        .then(
-          (result: any) => {
-            this.showSuccess = true;
-            setTimeout(() => {
-              window.location.href = "/robotType";
-            }, 2000);
-          }
-        ).catch(
-        (err: any) => {
-          this.showErrorMessage(err);
-        });
     }
+
+    this.robotTypeService.createRobotType(code, brand, model, this.taskTypesList)
+      .then(
+        (result: any) => {
+          this.showSuccess = true;
+          setTimeout(() => {
+            this.router.navigate(["/robotType"]);
+          }, 2000);
+        }
+      ).catch(
+      (err: any) => {
+        this.showErrorMessage(err);
+      });
   }
 
   showErrorMessage(message: string) {
