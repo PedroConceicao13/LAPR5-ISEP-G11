@@ -25,7 +25,7 @@ export class RoomService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("POST", "http://localhost:4000/api/rooms", true);
+      httpRequest.open("POST", "http://10.9.10.11:4000/api/rooms", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
@@ -45,7 +45,7 @@ export class RoomService {
 
       const httpRequest = new XMLHttpRequest();
 
-      httpRequest.open("GET", "http://localhost:4000/api/rooms", true);
+      httpRequest.open("GET", "http://10.9.10.11:4000/api/rooms", true);
       httpRequest.setRequestHeader("Content-Type", "application/json");
 
       httpRequest.onload = () => {
