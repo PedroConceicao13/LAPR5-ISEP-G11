@@ -149,8 +149,8 @@ export default async ({ expressApp }) => {
 
 
   const mapSchema = {
-    name: 'floorMapSchema',
-    schema: '../persistence/schemas/floorMapSchema'
+    name: 'mapSchema',
+    schema: '../persistence/schemas/mapSchema',
   }
 
   const mapController = {

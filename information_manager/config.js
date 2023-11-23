@@ -66,8 +66,8 @@ export default {
       path: "../controllers/passageController"
     },
     map: {
-      name: "FloorMapController",
-      path: "../controllers/floorMapController"
+      name: "MapController",
+      path: "../controllers/mapController"
     },
     robotType: {
       name: "RobotTypeController",
@@ -109,8 +109,8 @@ export default {
       path: "../repos/passageRepo"
     },
     map: {
-      name: "FloorMapRepo",
-      path: "../repos/floorMapRepo"
+      name: "MapRepo",
+      path: "../repos/mapRepo"
     },
     robotType: {
       name: "RobotTypeRepo",
@@ -148,8 +148,8 @@ export default {
       path: "../services/passageService"
     },
     map: {
-      name: "FloorMapService",
-      path: "../services/floorMapService"
+      name: "MapService",
+      path: "../services/mapService"
     },
     robotType: {
       name: "RobotTypeService",
@@ -160,11 +160,4 @@ export default {
       path: "../services/robotService"
     }
   },
-  //
-  // schemas: {
-  //   map: {
-  //     name: 'floorMapSchema',
-  //     schema: '../persistence/schemas/floorMapSchema',
-  //   }
-  // }
 };
