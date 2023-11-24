@@ -72,7 +72,7 @@ import { RoomService } from "../service/room-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Room created successfully!</p>
       </div>
-      <button class="submit-button" type="button" (click)="createRoom()">Submit</button>
+      <button data-cy="create-button" class="submit-button" type="button" (click)="createRoom()">Submit</button>
     </div>
   `,
   styleUrls: ["roomCreate.component.css"]
@@ -103,9 +103,12 @@ export class RoomCreateComponent {
     const roomCategory = document.getElementsByTagName("select")[0].value;
     const length = Number(document.getElementsByTagName("input")[1].value);
     const width = Number(document.getElementsByTagName("input")[2].value);
-    const description = document.getElementsByTagName("textarea")[0].value;
+    const description = document.getElementsByTagName("textarea")[0].value;;
 
-    console.log("metodo na componente");
+    if(roomNumber === "" || roomCategory === "" || isNaN(length) || isNaN(width)) {
+      this.showErrorMessage("Please fill in all mandatory fields");
+      return;
+    }
 
     this.roomService.createRoom(roomNumber, this.floorId, roomCategory, length, width, description).then((result: any) => {
       this.showSuccess = true;
@@ -113,8 +116,7 @@ export class RoomCreateComponent {
          this.router.navigate(['/room']);
       }, 3000);
     }).catch(error => {
-      console.log("deu asneira")
-      this.showErrorMessage(error.message);
+      this.showErrorMessage(error);
     });
   }
 
