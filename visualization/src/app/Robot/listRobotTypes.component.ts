@@ -1,7 +1,7 @@
-import {Component, inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {RouterLink} from '@angular/router';
-import {RobotTypeService} from "../service/robotType-service.service";
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { RouterLink } from "@angular/router";
+import { RobotTypeService } from "../service/robotType-service.service";
 
 @Component({
   selector: 'app-building-list',
@@ -13,7 +13,7 @@ import {RobotTypeService} from "../service/robotType-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
           <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
@@ -45,8 +45,6 @@ import {RobotTypeService} from "../service/robotType-service.service";
 
 export class ListRobotTypeComponent{
   robotTypeList: any[] = [];
-  chosenRobotType: any;
-
 
   constructor(private robotTypeService: RobotTypeService) {
     this.listRobotTypes();
@@ -58,7 +56,7 @@ export class ListRobotTypeComponent{
         this.robotTypeList = robotTypeList;
       })
       .catch((error: any) => {
-        console.log(error);
+        console.error(error);
       });
   }
 
