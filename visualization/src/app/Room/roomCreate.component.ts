@@ -32,12 +32,12 @@ import { RoomService } from "../service/room-service.service";
       <div class="form-row">
         <div class="input-field">
           <label for="roomNumber">Room Number</label>
-          <input type="text" placeholder="Room Number" id="roomNumber">
+          <input data-cy="roomNumber" type="text" placeholder="Room Number" id="roomNumber">
         </div>
 
         <div class="room-field">
           <label for="roomCategory">Room Category</label>
-          <select id="roomCategory">
+          <select data-cy="roomCategory" id="roomCategory">
             <option value="">Select a Category</option>
             <option value="Office">Office</option>
             <option value="Amphitheater">Amphitheater</option>
@@ -51,19 +51,19 @@ import { RoomService } from "../service/room-service.service";
       <div class="form-row">
         <div class="input-field">
           <label for="length">Length</label>
-          <input type="text" placeholder="Length" id="length">
+          <input data-cy="length" type="text" placeholder="Length" id="length">
         </div>
 
         <div class="input-field">
           <label for="width">Width</label>
-          <input type="text" placeholder="Width" id="width">
+          <input data-cy="width" type="text" placeholder="Width" id="width">
         </div>
       </div>
 
       <div class="form-row">
         <div class="description-field">
           <label for="description">Description</label>
-          <textarea placeholder="Description" id="description"></textarea>
+          <textarea data-cy="description" placeholder="Description" id="description"></textarea>
         </div>
       </div>
       <div class="error-box" [ngClass]="{'show': showError}">
@@ -74,12 +74,6 @@ import { RoomService } from "../service/room-service.service";
       </div>
       <button class="submit-button" type="button" (click)="createRoom()">Submit</button>
     </div>
-
-    <!-- ... your other HTML code ... -->
-
-
-    <!--  -->
-
   `,
   styleUrls: ["roomCreate.component.css"]
 

@@ -27,7 +27,7 @@ import { BuildingService } from "../service/building-service.service";
             <p><strong>Max Width:</strong> {{ building.maxWidth }}</p>
             <p *ngIf="building.description"><strong>Description:</strong> {{ building.description }}</p>
           </div>
-          <a [routerLink]="['/floorListBuildingsForRoom', building.buildingCode]" >
+          <a [routerLink]="['/floorListBuildingsForRoom', building.buildingCode]" [attr.data-cy]="'building-select-' + building.buildingCode">
             <button class="btn btn-primary">
               <i class="fas fa-check"></i> Choose
             </button>
@@ -58,5 +58,4 @@ export class ListBuildingToListFloorsForRoomComponent{
         console.error(err);
       });
   }
-
 }

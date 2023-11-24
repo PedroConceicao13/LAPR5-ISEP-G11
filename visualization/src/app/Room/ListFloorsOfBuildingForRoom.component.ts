@@ -28,7 +28,7 @@ import {FloorService} from "../service/floor-service.service";
             <p><strong>Width:</strong> {{ floor.width }}</p>
             <p *ngIf="floor.description"><strong>Description:</strong> {{ floor.description }}</p>
           </div>
-          <a [routerLink]="['/roomCreate', floor.domain_id]">
+          <a [routerLink]="['/roomCreate', floor.domain_id]" [attr.data-cy]="'floor-select-' + floor.domain_id">
             <button class="btn btn-primary">
               <i class="fas fa-check"></i> Choose
             </button>
