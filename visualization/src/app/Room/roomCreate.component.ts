@@ -21,9 +21,6 @@ import { RoomService } from "../service/room-service.service";
       <div class="shape"></div>
       <div class="shape"></div>
     </div>
-    <!--  -->
-
-    <!-- ... your other HTML code ... -->
 
     <div class="form" onclick="onclick">
       <h2>Create a new Room</h2>
@@ -103,7 +100,7 @@ export class RoomCreateComponent {
     const roomCategory = document.getElementsByTagName("select")[0].value;
     const length = Number(document.getElementsByTagName("input")[1].value);
     const width = Number(document.getElementsByTagName("input")[2].value);
-    const description = document.getElementsByTagName("textarea")[0].value;;
+    const description = document.getElementsByTagName("textarea")[0].value;
 
     if(roomNumber === "" || roomCategory === "" || isNaN(length) || isNaN(width)) {
       this.showErrorMessage("Please fill in all mandatory fields");
