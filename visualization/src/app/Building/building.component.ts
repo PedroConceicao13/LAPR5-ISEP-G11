@@ -2,6 +2,7 @@ import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {RouterLink} from '@angular/router';
 import { BuildingService } from "../service/building-service.service";
+import {data} from "autoprefixer";
 
 @Component({
   selector: 'app-building-list',
@@ -34,7 +35,7 @@ import { BuildingService } from "../service/building-service.service";
             <p><strong>Max Width:</strong> {{ building.maxWidth }}</p>
             <p *ngIf="building.description"><strong>Description:</strong> {{ building.description }}</p>
           </div>
-          <a [routerLink]="['/buildingEdit', building.buildingCode]">
+          <a [routerLink]="['/buildingEdit', building.buildingCode]" [attr.data-cy]="'edit-building-' + building.buildingCode">
             <button class="btn btn-primary">
               <i class="fas fa-pencil"></i> Edit
             </button>
@@ -83,5 +84,4 @@ export class BuildingComponent{
       building => building?.name.toLowerCase().includes(text.toLowerCase())
     );
   } */
-
 }

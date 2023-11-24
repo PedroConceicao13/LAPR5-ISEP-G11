@@ -14,10 +14,10 @@ export class BuildingService {
 
       const jsonMessage = JSON.stringify({
         buildingCode: buildingCode,
-        name: name,
+        ...(name !== "" && { name }),
         maxLength: maxLength,
         maxWidth: maxWidth,
-        description: description
+        ...(description !== "" && { description })
       });
 
       const httpRequest = new XMLHttpRequest();
@@ -56,15 +56,15 @@ export class BuildingService {
     });
   }
 
-  editBuilding(buildingCode: string | null, name: string, maxLength: number, maxWidth: number, description: string) {
+  editBuilding(buildingCode: string | null, name: string, maxLength: number, maxWidth: number, description: string | null) {
 
     return new Promise((resolve, reject) => {
 
       const jsonMessage = JSON.stringify({
-        name: name,
+        ...(name !== "" && { name }),
         maxLength: maxLength,
         maxWidth: maxWidth,
-        description: description
+        ...(description !== "" && { description })
       });
 
       console.log(buildingCode);
