@@ -34,6 +34,6 @@ export default (app: Router) => {
   );
   route.get("/:floorId", (req, res, next) => floorMapController.getFloorMap(req, res, next));
 
-  route.get("/", (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
+  route.get("", (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
 
 }

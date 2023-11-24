@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { RobotService } from "../service/robot-service.service";
 
 @Component({
@@ -13,7 +13,7 @@ import { RobotService } from "../service/robot-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
           <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
@@ -55,9 +55,8 @@ import { RobotService } from "../service/robot-service.service";
 
 export class RobotComponent {
   robotList: any[] = [];
-  filteredBuildingList: any[] = [];
 
-  constructor(private robotService: RobotService) {
+  constructor(private robotService: RobotService, private router: Router) {
     this.listRobots();
   }
 
@@ -73,6 +72,11 @@ export class RobotComponent {
 
   disableRobot(code: string) {
     this.robotService.disableRobot(code);
-    window.location.reload();
+
+    // Refresh page
+    const currentUrl = this.router.url;
+    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigate([currentUrl]);
+    });
   }
 }

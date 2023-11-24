@@ -1,6 +1,6 @@
-import {Component, inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {RouterLink} from '@angular/router';
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { RouterLink } from "@angular/router";
 import { BuildingService } from "../service/building-service.service";
 
 @Component({
@@ -13,7 +13,7 @@ import { BuildingService } from "../service/building-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
       <h2>Select a Building to create a Lift for</h2>
@@ -42,7 +42,7 @@ import { BuildingService } from "../service/building-service.service";
 
 })
 
-export class LiftSelectBuilding {
+export class LiftSelectBuildingComponent {
   buildingList: any[] = [];
 
   constructor(private buildingService: BuildingService){

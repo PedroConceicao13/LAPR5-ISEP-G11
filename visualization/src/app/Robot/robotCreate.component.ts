@@ -1,9 +1,7 @@
-import { Component, inject } from "@angular/core";
+import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ActivatedRoute, RouterLink } from "@angular/router";
-import { BuildingService } from "../service/building-service.service";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { RobotService } from "../service/robot-service.service";
-import { RobotComponent } from "./robot.component";
 
 @Component({
   selector: "app-building-create",
@@ -15,7 +13,7 @@ import { RobotComponent } from "./robot.component";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
           <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
@@ -73,15 +71,19 @@ import { RobotComponent } from "./robot.component";
 })
 
 export class RobotCreateComponent {
-  robotService: RobotService = inject(RobotService);
-  route: ActivatedRoute = inject(ActivatedRoute);
+  robotService: RobotService;
+  route: ActivatedRoute;
+  router: Router;
   robotTypeCode: string | null = "";
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
   // Success box variables
   showSuccess: boolean = false;
 
-  constructor() {
+  constructor(robotService: RobotService, route: ActivatedRoute, router: Router) {
+    this.robotService = robotService;
+    this.route = route;
+    this.router = router;
     this.robotTypeCode = this.route.snapshot.paramMap.get('robotTypeCode');
   }
 
@@ -95,10 +97,10 @@ export class RobotCreateComponent {
     this.robotService.createRobot(nickname, serialNumber, code, description, this.robotTypeCode).then((result: any) => {
       this.showSuccess = true;
       setTimeout(() => {
-        window.location.href = "/robot"
+        this.router.navigate(['/robot']);
       }, 2000);
     }).catch((error: any) => {
-      this.showErrorMessage(error.error.message);
+      this.showErrorMessage(error);
     });
   }
 

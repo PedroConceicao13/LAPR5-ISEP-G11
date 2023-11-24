@@ -44,9 +44,7 @@ get_lifts() :-
 get_maps() :-
     routes:maps_url(URL), % Obtem url da api
     http_get(URL, Response, []), % Envia http get
-    writeln(Response),
     json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
-    writeln(PrologData),
     repo:save_maps(PrologData).
 
 
