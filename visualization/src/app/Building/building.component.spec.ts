@@ -37,4 +37,16 @@ describe('BuildingComponent', () => {
     }, 0);
   });
 
+  it('should handle errors on listBuildings call', (done) => {
+    const error = new Error('An error occurred');
+    spyOn(buildingService, 'listBuildings').and.returnValue(Promise.reject(error));
+    spyOn(console, 'error');
+    component.listBuildings();
+    setTimeout(() => {
+      expect(console.error).toHaveBeenCalledWith(error);
+      done();
+    }, 0);
+  });
+
+
 });
