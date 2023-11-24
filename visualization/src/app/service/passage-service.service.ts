@@ -70,9 +70,9 @@ export class PassageService {
 
       httpRequest.onload = () => {
         if (httpRequest.status === 201) {
-          resolve(httpRequest.response);
+          resolve(httpRequest.status);
         } else {
-          reject(httpRequest.response);
+          reject(httpRequest.status);
         }
       };
 
@@ -92,9 +92,9 @@ export class PassageService {
 
       httpRequest.onload = () => {
         if (httpRequest.status === 200) {
-          resolve(httpRequest.response);
+          resolve(httpRequest.status);
         } else {
-          reject(httpRequest.response);
+          reject(httpRequest.status);
         }
       }
 
