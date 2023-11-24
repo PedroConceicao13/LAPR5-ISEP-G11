@@ -9,6 +9,7 @@ describe("LiftService", () => {
     onload: any,
     status: number,
     response: any
+
   };
 
   beforeEach(() => {
