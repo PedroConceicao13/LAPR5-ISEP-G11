@@ -667,6 +667,27 @@ describe("RobotService", function() {
     expect(result.isFailure).to.be.true;
   })
 
+  it('should enable if trying to disable disabled robot', async () => {
+    const id = new UniqueEntityID(123);
+
+    const robot: Robot = Robot.create({
+      nickname: "nickname",
+      serialNumber: "serialNumber",
+      code: "code",
+      robotTypeCode: "robotType",
+      status: RobotStatus.DISABLED
+    } as IRobotDTO, id).getValue();
+
+    when(robotRepo.findByCode(anything())).thenResolve(robot);
+
+    const disableStub = sinon.stub(robot, 'enable');
+    disableStub.returns(Result.ok<Robot>(robot));
+
+    const result = await robotService.disableRobot(id.toString());
+
+    expect(result.isSuccess).to.be.true;
+  })
+
   it('should find all robots', async () => {
     let robot = Robot.create({
       nickname: "nickname",
