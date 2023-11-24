@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { BuildingComponent } from './building.component';
 import { BuildingService } from '../service/building-service.service';
-import { of } from 'rxjs';
 
 describe('BuildingComponent', () => {
   let component: BuildingComponent;
@@ -33,6 +32,15 @@ describe('BuildingComponent', () => {
     component.listBuildings();
     setTimeout(() => {
       expect(component.buildingList).toEqual(buildings);
+      done();
+    }, 0);
+  });
+
+  it('should throw error on listBuildings call', (done) => {
+    spyOn(buildingService, 'listBuildings').and.returnValue(Promise.reject('error'));
+    component.listBuildings();
+    setTimeout(() => {
+      expect(component.buildingList).toEqual([]);
       done();
     }, 0);
   });

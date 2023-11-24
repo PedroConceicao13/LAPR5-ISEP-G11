@@ -17,7 +17,8 @@ save_buildings([_|Rest]) :-
 % save Floors
 save_floors([]).
 save_floors([Floor|Rest]) :-
-    Floor = json([domain_id=Domain_id,floorNumber=FloorNumber,_,_,buildingCode=BuildingCode | _]),
+    Floor = json([_,floorNumber=FloorNumber,_,_,buildingCode=BuildingCode | _]),
+    atomic_list_concat([BuildingCode, FloorNumber], Domain_id),
     % Verifica se já está no sistema
     \+ bc:floor(Domain_id, _, _), !,
     % Se não estiver salva

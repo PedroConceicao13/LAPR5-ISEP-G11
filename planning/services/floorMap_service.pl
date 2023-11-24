@@ -11,6 +11,13 @@
 :- use_module(library(http/json_convert)).
 
 
+get_positions(From, To) :-
+    position_room(FromX, FromY),
+    position_lift(ToC, ToV),
+    From = cel(FromX, FromY),
+    To = cel(ToC, ToV).
+
+
 cria_grafo(_,0):-!.
 cria_grafo(Col,Lin):-cria_grafo_lin(Col,Lin),Lin1 is Lin-1,cria_grafo(Col,Lin1).
 
