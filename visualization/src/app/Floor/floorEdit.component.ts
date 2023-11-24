@@ -55,7 +55,7 @@ import {FloorService} from "../service/floor-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Floor edited successfully!</p>
       </div>
-      <button class="dynamic-button" type="button" (click)="editFloor()">Submit</button>
+      <button data-cy="submit-button" class="dynamic-button" type="button" (click)="editFloor()">Submit</button>
     </div>
   `,
   styleUrls: ["./floorCreate.component.css"]
