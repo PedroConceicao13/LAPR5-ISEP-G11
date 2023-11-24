@@ -85,5 +85,6 @@ describe('FloorService', () => {
     mockHttp.response = JSON.stringify(floors);
     mockHttp.onload();
   });
+  //commit
 
 });
