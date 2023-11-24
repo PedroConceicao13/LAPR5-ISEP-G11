@@ -14,7 +14,7 @@ describe('RoomService', () => {
             response: null
         };
         (window as any).XMLHttpRequest = jasmine.createSpy('XMLHttpRequest').and.returnValue(mockHttp);
-        service = new RoomService();
+        service = new RoomService(  );
     });
 
     it('should create', () => {
