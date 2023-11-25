@@ -55,6 +55,31 @@ describe("Floor Creation Test", () => {
 
   });
 
+  it("should create a new floor (for lift)", () => {
+
+    cy.url().should('include', '/floorListBuildings');
+
+    cy.get('[data-cy=building-select-EDZ]').click({force: true});
+
+    cy.visit("http://localhost:4200/floorCreate;buildingCode=EDZ");
+
+    const floorData = {
+      floorNumber: 4,
+      length: 15,
+      width: 15,
+      description: 'This is a test floor 3',
+    };
+
+    cy.get('input[id=floorNumber]').type(String(floorData.floorNumber), {force: true});
+    cy.get('input[id=description]').type(floorData.description, {force: true});
+    cy.get('input[id=length]').type(String(floorData.length));
+    cy.get('input[id=width]').type(String(floorData.width));
+
+    cy.get('[data-cy=create-button]').click();
+    cy.get('.error-box').should('not.be.empty');
+
+  });
+
   it("should show an error when fields are empty", () => {
 
     cy.url().should('include', '/floorListBuildings');
