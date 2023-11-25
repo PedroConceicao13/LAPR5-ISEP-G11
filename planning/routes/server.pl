@@ -2,6 +2,7 @@
 :- module(server, [start/1, stop/0]).
 
 :- use_module('../persistence/base_conhecimento').
+:- use_module('../controllers/all_paths_controller').
 :- use_module(library(http/http_client)).
 :- use_module(library(http/thread_httpd)).
 :- use_module(library(http/http_dispatch)).
@@ -20,6 +21,6 @@ stop :-
 
 handle_rooms(Request) :-
     http_parameters(Request, [param1(Param1, []), param2(Param2, [])]), % Extract parameters from the request
-    assertz(received_rooms(Param1, Param2)), % Save the parameters in the database
-    format('Content-type: text/plain~n~n'),
-    format('Received parameters: Param1 = ~w, Param2 = ~w~n', [Param1, Param2]).
+    assertz(received_rooms(Param1, Param2)), % Save the parameters in the database,
+    format('Content-type: text/plain~n~n'), % Set the response header
+    get_rooms_received. % Call the controller

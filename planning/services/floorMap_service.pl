@@ -1,5 +1,5 @@
 % Definir modulo
-:- module(floorMap_service,[cria_grafo/2] ).
+:- module(floorMap_service,[cria_grafo/2,convert_maze/1] ).
 
 :- use_module('../routes/routes').
 :- use_module('../persistence/base_conhecimento').
