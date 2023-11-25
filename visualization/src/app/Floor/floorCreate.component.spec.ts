@@ -18,6 +18,7 @@ describe("FloorCreateComponent", () => {
     await TestBed.configureTestingModule({
       providers: [
         FloorService,
+        Router,
         {
           provide: ActivatedRoute,
           useValue: {
@@ -26,12 +27,6 @@ describe("FloorCreateComponent", () => {
                 get: (key: string) => mockBuildingCode // replace 'value' with the actual value you want to mock
               }
             }
-          }
-        },
-        {
-          provide: Router,
-          useValue: {
-            navigate: jasmine.createSpy("navigate")
           }
         }
       ]
@@ -108,9 +103,8 @@ describe("FloorCreateComponent", () => {
       length: 4
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
-    const alertSpy = spyOn(window, "alert");
     component.createFloor();
-    expect(alertSpy).toHaveBeenCalledWith("Please fill in all mandatory fields");
+    expect(component.showError).toEqual(true);
   });
 
   it('should show error message and hide it after timeout (floorCreate)', fakeAsync(() => {
