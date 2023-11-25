@@ -4,7 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { LiftService } from "../service/lift-service.service";
 
 @Component({
-  selector: 'app-lift-create',
+  selector: "app-lift-create",
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
@@ -29,24 +29,24 @@ import { LiftService } from "../service/lift-service.service";
       <div class="form-row">
         <div class="input-field">
           <label for="brand">Brand</label>
-          <input type="text" placeholder="Brand" id="brand">
+          <input data-cy="brand" type="text" placeholder="Brand" id="brand">
         </div>
 
-          <div class="input-field">
-            <label for="brand">Model</label>
-            <input type="text" placeholder="Model" id="model">
-          </div>
+        <div class="input-field">
+          <label for="brand">Model</label>
+          <input data-cy="model" type="text" placeholder="Model" id="model">
         </div>
-          <div class="form-row">
-            <div class="input-field">
-              <label for="brand">Serial Number</label>
-              <input type="text" placeholder="Serial Number" id="serialNumber">
-            </div>
+      </div>
+      <div class="form-row">
+        <div class="input-field">
+          <label for="brand">Serial Number</label>
+          <input data-cy="serialNumber" type="text" placeholder="Serial Number" id="serialNumber">
+        </div>
 
-          <div class="input-field">
-            <label for="description">Description</label>
-            <input type="text" placeholder="Description" id="description">
-          </div>
+        <div class="input-field">
+          <label for="description">Description</label>
+          <input data-cy="description" type="text" placeholder="Description" id="description">
+        </div>
       </div>
       <div class="error-box" [ngClass]="{'show': showError}">
         <p>{{ errorText }}</p>
@@ -54,7 +54,7 @@ import { LiftService } from "../service/lift-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Lift created successfully!</p>
       </div>
-      <button class="submit-button" type="button" (click)="createLift()">Submit</button>
+      <button data-cy="create-button" class="submit-button" type="button" (click)="createLift()">Submit</button>
     </div>
 
   `,
@@ -67,7 +67,7 @@ export class LiftCreateComponent {
   route: ActivatedRoute;
   router: Router;
   buildingCode: string | null = "";
-  str : string = "";
+  str: string = "";
   floorIds: string[] = [];
   // Error box variables
   showError: boolean = false;
@@ -80,8 +80,8 @@ export class LiftCreateComponent {
     this.route = route;
     this.router = router;
     this.route.params.subscribe(params => {
-      this.buildingCode = params['buildingCode'];
-      this.str= params['floorList'];
+      this.buildingCode = params["buildingCode"];
+      this.str = params["floorList"];
     });
   }
 
@@ -93,11 +93,11 @@ export class LiftCreateComponent {
 
     this.floorIds = this.str.split(",");
 
-    if(document.getElementsByTagName( "input" )[0].value != ""){
+    if (document.getElementsByTagName("input")[0].value != "") {
       brand = document.getElementsByTagName("input")[0].value;
     }
 
-    if(document.getElementsByTagName( "input" )[1].value != ""){
+    if (document.getElementsByTagName("input")[1].value != "") {
       model = document.getElementsByTagName("input")[1].value;
     }
 
@@ -106,18 +106,23 @@ export class LiftCreateComponent {
       return;
     }
 
-    if(document.getElementsByTagName( "input" )[2].value != ""){
+    if (document.getElementsByTagName("input")[2].value != "") {
       serialNumber = document.getElementsByTagName("input")[2].value;
     }
 
-    if(document.getElementsByTagName( "input" )[3].value != ""){
+    if (serialNumber.includes(" ")) {
+      this.showErrorMessage("Serial Number cannot contain spaces");
+      return;
+    }
+
+    if (document.getElementsByTagName("input")[3].value != "") {
       description = document.getElementsByTagName("input")[3].value;
     }
 
     this.liftService.createLift(this.buildingCode, this.floorIds, brand, model, serialNumber, description).then(result => {
         this.showSuccess = true;
         setTimeout(() => {
-          this.router.navigate(['/lift']);
+          this.router.navigate(["/lift"]);
         }, 2000);
       }
     ).catch(
