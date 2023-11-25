@@ -2,7 +2,7 @@ import { type } from "os";
 import  {IMapPersistence}  from "../../dataschema/IMapPersistence";
 import mongoose from 'mongoose';
 
-export const mapSchema = new mongoose.Schema(
+const mapSchema = new mongoose.Schema(
   {
     domainId: { type: String, unique: true },
     floorId: { type: String, unique: true },
