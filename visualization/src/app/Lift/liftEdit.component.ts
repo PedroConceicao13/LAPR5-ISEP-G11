@@ -58,7 +58,7 @@ import { FormsModule } from "@angular/forms";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Lift edited successfully!</p>
       </div>
-      <button class="submit-button" type="button" (click)="editLift()">Submit</button>
+      <button data-cy="submit-button" class="submit-button" type="button" (click)="editLift()">Submit</button>
     </div>
   `,
   styleUrls: ["./liftEdit.component.css"]
@@ -111,6 +111,11 @@ export class LiftEditComponent{
 
     if (document.getElementsByTagName("input")[2].value !== "") {
       serialNumber = document.getElementsByTagName("input")[2].value;
+    }
+
+    if (serialNumber.includes(" ")) {
+      this.showErrorMessage("Serial Number cannot contain spaces");
+      return;
     }
 
     if (document.getElementsByTagName("input")[3].value !== "") {
