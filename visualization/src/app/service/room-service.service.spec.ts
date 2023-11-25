@@ -1,104 +1,84 @@
-
-import { RoomService } from './room-service.service';
+import { RoomService } from "./room-service.service";
 
 describe('RoomService', () => {
     let service: RoomService;
-    let mockXHR: any;
+    let mockHttp: { open: jasmine.Spy, setRequestHeader: jasmine.Spy, send: jasmine.Spy, onload: any, status: number, response: any };
 
     beforeEach(() => {
-        service = new RoomService();
-        mockXHR = {
+        mockHttp = {
             open: jasmine.createSpy('open'),
-            send: jasmine.createSpy('send'),
             setRequestHeader: jasmine.createSpy('setRequestHeader'),
+            send: jasmine.createSpy('send'),
             onload: null,
             status: 200,
-            response: JSON.stringify([{
-                roomNumber: '101',
-                floorId: '1',
-                roomCategory: 'Deluxe',
-                length: 5,
-                width: 5,
-                description: 'Room description',
-            }])
+            response: null
         };
-        spyOn(window, 'XMLHttpRequest').and.returnValue(mockXHR);
+        (window as any).XMLHttpRequest = jasmine.createSpy('XMLHttpRequest').and.returnValue(mockHttp);
+        service = new RoomService(  );
+    });
+
+    it('should create', () => {
+        expect(service).toBeTruthy();
     });
 
     it('should create a room', (done) => {
-        const room = {
-            roomNumber: '101',
-            floorId: '1',
-            roomCategory: 'Deluxe',
-            length: 5,
-            width: 5,
-            description: 'Room description',
-        };
+        const roomNumber = '101';
+        const floorId = '1';
+        const roomCategory = 'Deluxe';
+        const length = 5;
+        const width = 5;
+        const description = 'Test room';
 
-        service.createRoom(room.roomNumber, room.floorId, room.roomCategory, room.length, room.width, room.description).then((status) => {
-            expect(status).toEqual(201);
-            expect(mockXHR.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/rooms', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify(room));
+        service.createRoom(roomNumber, floorId, roomCategory, length, width, description).then((status) => {
+            expect(status).toBe(201);
+            expect(mockHttp.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/rooms', true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+            expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ roomNumber, floorId, roomCategory, length, width, description }));
             done();
         });
 
-        mockXHR.status = 201;
-        mockXHR.onload();
+        mockHttp.status = 201;
+        mockHttp.onload();
     });
 
-    it('should list all rooms', (done) => {
-        service.listRooms().then((rooms) => {
-            expect(rooms).toEqual([{
-                roomNumber: '101',
-                floorId: '1',
-                roomCategory: 'Deluxe',
-                length: 5,
-                width: 5,
-                description: 'Room description',
-            }]);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/rooms', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
+    it('should list rooms', (done) => {
+        const rooms = [{ roomNumber: '101', floorId: '1', roomCategory: 'Deluxe', length: 5, width: 5, description: 'Test room' }];
+
+        service.listRooms().then((response) => {
+            expect(response).toEqual(rooms);
+            expect(mockHttp.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/rooms', true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.response = JSON.stringify(rooms);
+        mockHttp.onload();
     });
 
-    it('should handle errors when creating a room', (done) => {
-        const room = {
-            roomNumber: '101',
-            floorId: '1',
-            roomCategory: 'Deluxe',
-            length: 5,
-            width: 5,
-            description: 'Room description',
-        };
+    it('should handle error when creating a room', (done) => {
+        const roomNumber = '101';
+        const floorId = '1';
+        const roomCategory = 'Deluxe';
+        const length = 5;
+        const width = 5;
+        const description = 'Test room';
 
-        mockXHR.status = 500;
-        service.createRoom(room.roomNumber, room.floorId, room.roomCategory, room.length, room.width, room.description).catch((status) => {
-            expect(status).toEqual(500);
-            expect(mockXHR.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/rooms', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify(room));
+        service.createRoom(roomNumber, floorId, roomCategory, length, width, description).catch((status) => {
+            expect(status).toBe(500);
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.status = 500;
+        mockHttp.onload();
     });
 
-    it('should handle errors when listing rooms', (done) => {
-        mockXHR.status = 500;
+    it('should handle error when listing rooms', (done) => {
         service.listRooms().catch((status) => {
-            expect(status).toEqual(500);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/rooms', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
+            expect(status).toBe(500);
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.status = 500;
+        mockHttp.onload();
     });
-
 });

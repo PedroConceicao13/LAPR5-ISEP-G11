@@ -18,7 +18,7 @@ import { PassageService } from "../service/passage-service.service";
     </nav>
     <div class="card-container">
       <h2>Select one or more task types</h2>
-      <div *ngFor="let taskType of taskTypeList" class="card" [class.selected]="isCardSelected(taskType)"
+      <div *ngFor="let taskType of taskTypeList"  class="card" [class.selected]="isCardSelected(taskType)"
            (click)="toggleSelection(taskType)">
         <div class="card-body">
           <i class="fas fa-robot"></i>

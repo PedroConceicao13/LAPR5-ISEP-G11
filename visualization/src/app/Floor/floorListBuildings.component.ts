@@ -27,7 +27,7 @@ import { BuildingService } from "../service/building-service.service";
             <p><strong>Max Width:</strong> {{ building.maxWidth }}</p>
             <p *ngIf="building.description"><strong>Description:</strong> {{ building.description }}</p>
           </div>
-          <a [routerLink]="['/floorCreate', { buildingCode: building.buildingCode }]" >
+          <a [routerLink]="['/floorCreate', { buildingCode: building.buildingCode }]" [attr.data-cy]="'building-select-' + building.buildingCode">
             <button class="btn btn-primary">
               <i class="fas fa-hand-pointer"></i> Select
             </button>

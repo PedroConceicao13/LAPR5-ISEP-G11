@@ -29,18 +29,18 @@ import { RobotTypeService } from "../service/robotType-service.service";
       <div class="form-row">
         <div class="description-field">
           <label for="code">Code</label>
-          <input type="text" placeholder="Code" id="code">
+          <input data-cy="code" type="text" placeholder="Code" id="code">
         </div>
       </div>
       <div class="form-row">
         <div class="input-field">
           <label for="brand">Brand</label>
-          <input type="text" placeholder="Brand" id="brand">
+          <input data-cy="brand" type="text" placeholder="Brand" id="brand">
         </div>
 
         <div class="input-field">
           <label for="model">Model</label>
-          <input type="text" placeholder="Model" id="model">
+          <input data-cy="model" type="text" placeholder="Model" id="model">
         </div>
       </div>
       <div class="error-box" [ngClass]="{'show': showError}">
@@ -49,7 +49,7 @@ import { RobotTypeService } from "../service/robotType-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Robot Type created successfully!</p>
       </div>
-      <button class="submit-button" type="button" (click)="createRobotType()">Submit</button>
+      <button data-cy="create-button" class="submit-button" type="button" (click)="createRobotType()">Submit</button>
     </div>
 
 

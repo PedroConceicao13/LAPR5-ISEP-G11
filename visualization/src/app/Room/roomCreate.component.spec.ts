@@ -139,4 +139,32 @@ describe('RoomCreateComponent', () => {
     tick(3000);
     expect(component.showError).toBeFalse();
   }));
+
+  it('should show error message when not all mandatory fields are filled', () => {
+    const mockInputElements = {
+      0: { value: '' } as HTMLInputElement, // roomNumber
+      1: { value: '10' } as HTMLInputElement, // length
+      2: { value: '11' } as HTMLInputElement, // width
+      length: 3
+    };
+    const mockSelectElements = {
+      0: { value: 'Office' } as HTMLSelectElement, // roomCategory
+      length: 1
+    };
+    const mockTextareaElements = {
+      0: { value: 'Description' } as HTMLTextAreaElement, // description
+      length: 1
+    };
+
+    const getElementsByTagNameSpy = spyOn(document, 'getElementsByTagName');
+    getElementsByTagNameSpy.withArgs('input').and.returnValue(mockInputElements as any);
+    getElementsByTagNameSpy.withArgs('select').and.returnValue(mockSelectElements as any);
+    getElementsByTagNameSpy.withArgs('textarea').and.returnValue(mockTextareaElements as any);
+    spyOn(roomService, "createRoom").and.returnValue(Promise.resolve());
+    component.createRoom();
+    expect(component.showSuccess).toEqual(false);
+    expect(component.showError).toEqual(true);
+    expect(component.errorText).toEqual('Please fill in all mandatory fields');
+
+  });
 });

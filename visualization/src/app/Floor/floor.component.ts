@@ -37,7 +37,7 @@ import {FloorService} from "../service/floor-service.service";
             <p><strong>Width:</strong> {{ floor.width }}</p>
             <p *ngIf="floor.description"><strong>Description:</strong> {{ floor.description }}</p>
           </div>
-          <a [routerLink]="['/floorEdit', floor.domain_id ]">
+          <a [routerLink]="['/floorEdit', floor.domain_id]" data-item="editFloor">
             <button class="btn btn-primary">
               <i class="fas fa-pencil"></i> Edit
             </button>
@@ -45,7 +45,7 @@ import {FloorService} from "../service/floor-service.service";
         </div>
       </div>
       <div class="card">
-        <a [routerLink]="['/floorListBuildings']" data-item="floorListBuildings">
+        <a  [routerLink]="['/floorListBuildings']" data-item="floorListBuildings">
           <div class="createIcon">
             <i class="fa fa-plus"></i>
           </div>

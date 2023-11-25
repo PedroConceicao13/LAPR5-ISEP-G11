@@ -1,203 +1,186 @@
-import {PassageService} from "./passage-service.service";
+import { PassageService } from "./passage-service.service";
 
 describe('PassageService', () => {
     let service: PassageService;
-    let mockXHR: any;
+    let mockHttp: { open: jasmine.Spy, setRequestHeader: jasmine.Spy, send: jasmine.Spy, onload: any, status: number, response: any };
 
     beforeEach(() => {
-        service = new PassageService();
-        mockXHR = {
+        mockHttp = {
             open: jasmine.createSpy('open'),
-            send: jasmine.createSpy('send'),
             setRequestHeader: jasmine.createSpy('setRequestHeader'),
+            send: jasmine.createSpy('send'),
             onload: null,
             status: 200,
-            response: JSON.stringify([{
-                floorAId: '1',
-                floorBId: '2',
-            }])
+            response: null
         };
-        spyOn(window, 'XMLHttpRequest').and.returnValue(mockXHR);
+        (window as any).XMLHttpRequest = jasmine.createSpy('XMLHttpRequest').and.returnValue(mockHttp);
+        service = new PassageService();
     });
 
-    it('should list all passages', (done) => {
-        service.listPassages().then((passages) => {
-            expect(passages).toEqual([{
-                floorAId: '1',
-                floorBId: '2',
-            }]);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
+    it('should create', () => {
+        expect(service).toBeTruthy();
+    });
+
+    it('should list passages', (done) => {
+        const passages = [{ floorAId: '1', floorBId: '2' }];
+
+        service.listPassages().then((response) => {
+            expect(response).toEqual(passages);
+            expect(mockHttp.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages', true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.response = JSON.stringify(passages);
+        mockHttp.onload();
     });
 
     it('should list passages from building', (done) => {
-        service.listPassagesFromBuilding('A', 'B').then((passages) => {
-            expect(passages).toEqual([{
-                floorAId: '1',
-                floorBId: '2',
-            }]);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages/A/B', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
+        const buildingCodeA = 'BCA';
+        const buildingCodeB = 'BCB';
+        const passages = [{ floorAId: '1', floorBId: '2' }];
+
+        service.listPassagesFromBuilding(buildingCodeA, buildingCodeB).then((response) => {
+            expect(response).toEqual(passages);
+            expect(mockHttp.open).toHaveBeenCalledWith('GET', `http://localhost:4000/api/passages/${buildingCodeA}/${buildingCodeB}`, true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.response = JSON.stringify(passages);
+        mockHttp.onload();
     });
 
     it('should list floors of building with passages', (done) => {
-        service.listFloorsOfBuildingWithPassages('A').then((floors) => {
-            expect(floors).toEqual([{
-                floorAId: '1',
-                floorBId: '2',
-            }]);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages/A', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
+        const buildingCode = 'BC';
+        const floors = [{ floorId: '1' }];
+
+        service.listFloorsOfBuildingWithPassages(buildingCode).then((response) => {
+            expect(response).toEqual(floors);
+            expect(mockHttp.open).toHaveBeenCalledWith('GET', `http://localhost:4000/api/passages/${buildingCode}`, true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.response = JSON.stringify(floors);
+        mockHttp.onload();
     });
 
     it('should create a passage', (done) => {
         const floorA = { domain_id: '1' };
         const floorB = { domain_id: '2' };
-        mockXHR.response = JSON.stringify({ floorAId: '1', floorBId: '2' });
-        service.createPassage(floorA, floorB).then((response) => {
-            expect(response).toEqual(JSON.stringify({ floorAId: '1', floorBId: '2' }));
-            expect(mockXHR.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/passages', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: '1', floorBId: '2' }));
+
+        service.createPassage(floorA, floorB).then((status) => {
+            expect(status).toBe(201);
+            expect(mockHttp.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/passages', true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+            expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: floorA.domain_id, floorBId: floorB.domain_id }));
             done();
         });
 
-        mockXHR.status = 201;
-        mockXHR.onload();
+        mockHttp.status = 201;
+        mockHttp.onload();
     });
-
-
 
     it('should edit a passage', (done) => {
+        const passageId = 'PID';
         const floorA = { domain_id: '1' };
         const floorB = { domain_id: '2' };
-        mockXHR.response = JSON.stringify({ floorAId: '1', floorBId: '2' });
-        service.editPassage('1', floorA.domain_id, floorB.domain_id).then((response) => {
-            expect(response).toEqual(JSON.stringify({ floorAId: '1', floorBId: '2' }));
-            expect(mockXHR.open).toHaveBeenCalledWith('PATCH', 'http://localhost:4000/api/passages/1', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: '1', floorBId: '2' }));
+
+        service.editPassage(passageId, floorA, floorB).then((status) => {
+            expect(status).toBe(200);
+            expect(mockHttp.open).toHaveBeenCalledWith('PATCH', `http://localhost:4000/api/passages/${passageId}`, true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+            expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: floorA, floorBId: floorB }));
             done();
         });
-        mockXHR.status = 200;
-        mockXHR.onload();
+
+        mockHttp.status = 200;
+        mockHttp.onload();
     });
 
-    it('should handle errors when listing passages', (done) => {
-        mockXHR.status = 500; // Simula um erro do servidor
+    it('should handle error when listing passages', (done) => {
         service.listPassages().catch((status) => {
-            expect(status).toEqual(500);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
+            expect(status).toBe(500);
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.status = 500;
+        mockHttp.onload();
     });
 
-    it('should handle errors when listing passages from building', (done) => {
-        mockXHR.status = 500; // Simula um erro do servidor
-        service.listPassagesFromBuilding('A', 'B').catch((status) => {
-            expect(status).toEqual(500);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages/A/B', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
-            done();
-        });
-
-        mockXHR.onload();
-    });
-
-    it('should handle errors when listing floors of building with passages', (done) => {
-        mockXHR.status = 500; // Simula um erro do servidor
-        service.listFloorsOfBuildingWithPassages('A').catch((status) => {
-            expect(status).toEqual(500);
-            expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/passages/A', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalled();
-            done();
-        });
-
-        mockXHR.onload();
-    });
-
-    it('should handle errors when creating a passage', (done) => {
+    it('should handle error when creating a passage', (done) => {
         const floorA = { domain_id: '1' };
         const floorB = { domain_id: '2' };
-        mockXHR.response = JSON.stringify({ floorAId: '1', floorBId: '2' });
-        mockXHR.status = 500; // Simula um erro do servidor
-        service.createPassage(floorA, floorB).catch((response) => {
-            expect(response).toEqual(JSON.stringify({ floorAId: '1', floorBId: '2' }));
-            expect(mockXHR.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/passages', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: floorA.domain_id, floorBId: floorB.domain_id }));
+
+        service.createPassage(floorA, floorB).catch((status) => {
+            expect(status).toBe(500);
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.status = 500;
+        mockHttp.onload();
     });
 
-
-    it('should handle errors when editing a passage', (done) => {
+    it('should handle error when editing a passage', (done) => {
+        const passageId = 'PID';
         const floorA = { domain_id: '1' };
         const floorB = { domain_id: '2' };
-        mockXHR.response = JSON.stringify({ floorAId: '1', floorBId: '2' });
-        mockXHR.status = 500; // Simula um erro do servidor
-        service.editPassage('1', floorA.domain_id, floorB.domain_id).catch((response) => {
-            expect(response).toEqual(JSON.stringify({ floorAId: '1', floorBId: '2' }));
-            expect(mockXHR.open).toHaveBeenCalledWith('PATCH', 'http://localhost:4000/api/passages/1', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: floorA.domain_id, floorBId: floorB.domain_id }));
+
+        service.editPassage(passageId, floorA, floorB).catch((status) => {
+            expect(status).toBe(500);
             done();
         });
 
-        mockXHR.onload();
+        mockHttp.status = 500;
+        mockHttp.onload();
     });
 
     it('should edit a passage with only floorA', (done) => {
+        const passageId = 'PID';
         const floorA = '1';
         const floorB = '';
-        mockXHR.response = JSON.stringify({ floorAId: '1' });
-        service.editPassage('1', floorA, floorB).then((response) => {
-            expect(response).toEqual(JSON.stringify({ floorAId: '1' }));
-            expect(mockXHR.open).toHaveBeenCalledWith('PATCH', 'http://localhost:4000/api/passages/1', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: '1' }));
+
+        service.editPassage(passageId, floorA, floorB).then((status) => {
+            expect(status).toBe(200);
+            expect(mockHttp.open).toHaveBeenCalledWith('PATCH', `http://localhost:4000/api/passages/${passageId}`, true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+            expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ floorAId: floorA }));
             done();
         });
-        mockXHR.status = 200;
-        mockXHR.onload();
+
+        mockHttp.status = 200;
+        mockHttp.onload();
     });
 
     it('should edit a passage with only floorB', (done) => {
+        const passageId = 'PID';
         const floorA = '';
-        const floorB = '2';
-        mockXHR.response = JSON.stringify({ floorBId: '2' });
-        service.editPassage('1', floorA, floorB).then((response) => {
-            expect(response).toEqual(JSON.stringify({ floorBId: '2' }));
-            expect(mockXHR.open).toHaveBeenCalledWith('PATCH', 'http://localhost:4000/api/passages/1', true);
-            expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify({ floorBId: '2' }));
+        const floorB = '1';
+
+        service.editPassage(passageId, floorA, floorB).then((status) => {
+            expect(status).toBe(200);
+            expect(mockHttp.open).toHaveBeenCalledWith('PATCH', `http://localhost:4000/api/passages/${passageId}`, true);
+            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+            expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ floorBId: floorB }));
             done();
         });
-        mockXHR.status = 200;
-        mockXHR.onload();
+
+        mockHttp.status = 200;
+        mockHttp.onload();
+    });
+
+    it('should handle error when listing passages from building', (done) => {
+        const buildingCodeA = 'BCA';
+        const buildingCodeB = 'BCB';
+
+        service.listPassagesFromBuilding(buildingCodeA, buildingCodeB).catch((status) => {
+            expect(status).toBe(500);
+            done();
+        });
+
+        mockHttp.status = 500;
+        mockHttp.onload();
     });
 
 

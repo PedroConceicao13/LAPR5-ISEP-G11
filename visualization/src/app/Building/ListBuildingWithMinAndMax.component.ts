@@ -1,10 +1,6 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {ActivatedRoute, RouterLink} from '@angular/router';
-import {HousingLocationComponent} from "../housing-location/housing-location.component";
-import {HousingLocation} from "../houselocation";
-import {HousingService} from "../housing.service";
-import routes from "../routes";
 import { BuildingService } from "../service/building-service.service";
 
 @Component({
@@ -40,11 +36,14 @@ import { BuildingService } from "../service/building-service.service";
 
 export class ListBuildingWithMinAndMaxComponent{
   buildingList: any[] = [];
-  route: ActivatedRoute = inject(ActivatedRoute);
+  route: ActivatedRoute;
+  buildingService: BuildingService;
   min: number = 0;
   max: number = 0;
 
-  constructor(private buildingService: BuildingService){
+  constructor(buildingService: BuildingService, route: ActivatedRoute) {
+    this.buildingService = buildingService;
+    this.route = route;
     this.route.params.subscribe(params => {
       this.min = params['min'];
     });

@@ -29,24 +29,24 @@ import { floor } from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElement
       <div class="form-row">
         <div class="input-field">
           <label for="floorNumber">Floor Number</label>
-          <input type="text" placeholder="Floor Number" id="floorNumber">
+          <input data-cy="floorNumber" type="text" placeholder="Floor Number" id="floorNumber">
         </div>
 
         <div class="input-field">
           <label for="description">Description</label>
-          <input type="text" placeholder="Description" id="description">
+          <input data-cy="description" type="text" placeholder="Description" id="description">
         </div>
       </div>
 
       <div class="form-row">
         <div class="input-field">
           <label for="length">Length</label>
-          <input type="text" placeholder="Length" id="length">
+          <input data-cy="length" type="text" placeholder="Length" id="length">
         </div>
 
         <div class="input-field">
           <label for="width">Width</label>
-          <input type="text" placeholder="Width" id="width">
+          <input data-cy="width" type="text" placeholder="Width" id="width">
         </div>
       </div>
       <div class="error-box" [ngClass]="{'show': showError}">
@@ -55,7 +55,7 @@ import { floor } from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElement
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Floor created successfully!</p>
       </div>
-        <button class="dynamic-button" type="button" (click)="createFloor()">Submit</button>
+        <button data-cy="create-button" class="dynamic-button" type="button" (click)="createFloor()">Submit</button>
       </div>
   `,
     styleUrls: ["./floorCreate.component.css"]
@@ -87,8 +87,8 @@ export class FloorCreateComponent {
      const width = Number(document.getElementsByTagName("input")[3].value);
      let description = "";
 
-     if (isNaN(floorNumber) || isNaN(length) || isNaN(width)) {
-       alert("Please fill in all mandatory fields");
+     if ( floorNumber === null || length === null || width === null || isNaN(floorNumber) || isNaN(length) || isNaN(width)){
+       this.showErrorMessage("Please fill in all mandatory fields");
        return;
      }
 
