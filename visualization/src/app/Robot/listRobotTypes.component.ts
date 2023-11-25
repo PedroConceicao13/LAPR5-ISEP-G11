@@ -30,7 +30,7 @@ import { RobotTypeService } from "../service/robotType-service.service";
             <p><strong>Model:</strong> {{ robotType.model }}</p>
             <p><strong>Task Type:</strong> {{ robotType.taskType }}</p>
           </div>
-          <a [routerLink]="['/robotCreate', robotType.code.toString()]">
+          <a [routerLink]="['/robotCreate', robotType.code.toString()]" [attr.data-cy]="'robotType-select-' + robotType.code">
             <button class="btn btn-primary">
               <i class="fas fa-hand-pointer"></i> Select
             </button>

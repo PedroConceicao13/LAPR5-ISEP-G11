@@ -34,26 +34,26 @@ import { RobotService } from "../service/robot-service.service";
       <div class="form-row">
         <div class="input-field">
           <label for="nickname">Nickname: </label>
-          <input type="text" placeholder="Nickname" id="nickname">
+          <input data-cy="nickname" type="text" placeholder="Nickname" id="nickname">
         </div>
 
         <div class="input-field">
           <label for="serialNumber">Serial Number</label>
-          <input type="text" placeholder="Serial Number" id="serialNumber">
+          <input data-cy="serialNumber" type="text" placeholder="Serial Number" id="serialNumber">
         </div>
       </div>
 
       <div class="form-row">
         <div class="input-field">
           <label for="code">Code</label>
-          <input type="text" placeholder="Code" id="code">
+          <input data-cy="code" type="text" placeholder="Code" id="code">
         </div>
       </div>
 
       <div class="form-row">
         <div class="description-field">
           <label for="description">Description</label>
-          <textarea placeholder="Description" id="description"></textarea>
+          <textarea data-cy="description" placeholder="Description" id="description"></textarea>
         </div>
       </div>
       <div class="error-box" [ngClass]="{'show': showError}">
@@ -62,7 +62,7 @@ import { RobotService } from "../service/robot-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Robot created successfully!</p>
       </div>
-      <button class="submit-button" type="button" (click)="createRobot()">Submit</button>
+      <button data-cy="create-button" class="submit-button" type="button" (click)="createRobot()">Submit</button>
     </div>
 
   `,
@@ -84,7 +84,7 @@ export class RobotCreateComponent {
     this.robotService = robotService;
     this.route = route;
     this.router = router;
-    this.robotTypeCode = this.route.snapshot.paramMap.get('robotTypeCode');
+    this.robotTypeCode = this.route.snapshot.paramMap.get("robotTypeCode");
   }
 
   createRobot() {
@@ -92,15 +92,25 @@ export class RobotCreateComponent {
     const nickname = document.getElementsByTagName("input")[0].value;
     const serialNumber = document.getElementsByTagName("input")[1].value;
     const code = document.getElementsByTagName("input")[2].value;
-    const description = document.getElementsByTagName("textarea")[0].value;
+    let description = "";
+
+    if (nickname === "" || serialNumber === "" || code === "") {
+      this.showErrorMessage("Please fill in all mandatory fields");
+      return;
+    }
+
+    if (document.getElementsByTagName("textarea")[0].value !== "") {
+      description = document.getElementsByTagName("textarea")[0].value;
+    }
+
 
     this.robotService.createRobot(nickname, serialNumber, code, description, this.robotTypeCode).then((result: any) => {
       this.showSuccess = true;
       setTimeout(() => {
-        this.router.navigate(['/robot']);
+        this.router.navigate(["/robot"]);
       }, 2000);
     }).catch((error: any) => {
-      this.showErrorMessage(error);
+      this.showErrorMessage(error.errorText);
     });
   }
 
