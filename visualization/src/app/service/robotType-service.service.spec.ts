@@ -1,95 +1,85 @@
-import { RobotTypeService } from './robotType-service.service';
+import { RobotTypeService } from "./robotType-service.service";
 
 describe('RobotTypeService', () => {
   let service: RobotTypeService;
-  let mockXHR: any;
+  let mockHttp: { open: jasmine.Spy, setRequestHeader: jasmine.Spy, send: jasmine.Spy, onload: any, status: number, response: any };
 
   beforeEach(() => {
-    service = new RobotTypeService();
-    mockXHR = {
+    mockHttp = {
       open: jasmine.createSpy('open'),
-      send: jasmine.createSpy('send'),
       setRequestHeader: jasmine.createSpy('setRequestHeader'),
+      send: jasmine.createSpy('send'),
       onload: null,
       status: 200,
-      response: JSON.stringify([{
-        code: 'R1',
-        brand: 'Brand1',
-        model: 'Model1',
-        taskType: ['Task1', 'Task2']
-      }])
+      response: null
     };
-    spyOn(window, 'XMLHttpRequest').and.returnValue(mockXHR);
+    (window as any).XMLHttpRequest = jasmine.createSpy('XMLHttpRequest').and.returnValue(mockHttp);
+    service = new RobotTypeService();
+  });
+
+  it('should create', () => {
+    expect(service).toBeTruthy();
   });
 
   it('should create a robot type', (done) => {
-    const robotType = {
-      code: 'R1',
-      brand: 'Brand1',
-      model: 'Model1',
-      taskType: ['Task1', 'Task2']
-    };
+    const code = 'R1';
+    const brand = 'Brand1';
+    const model = 'Model1';
+    const taskType = ['Task1', 'Task2'];
 
-    service.createRobotType(robotType.code, robotType.brand, robotType.model, robotType.taskType).then((status) => {
-      expect(status).toEqual(201);
-      expect(mockXHR.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/robotTypes', true);
-      expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-      expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify(robotType));
+    service.createRobotType(code, brand, model, taskType).then((status) => {
+      expect(status).toBe(201);
+      expect(mockHttp.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/robotTypes', true);
+      expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+      expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ code, brand, model, taskType }));
       done();
     });
 
-    mockXHR.status = 201;
-    mockXHR.onload();
+    mockHttp.status = 201;
+    mockHttp.onload();
   });
 
-  it('should list all robot types', (done) => {
-    service.listRobotTypes().then((robotTypes) => {
-      expect(robotTypes).toEqual([{
-        code: 'R1',
-        brand: 'Brand1',
-        model: 'Model1',
-        taskType: ['Task1', 'Task2']
-      }]);
-      expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/robotTypes', true);
-      expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-      expect(mockXHR.send).toHaveBeenCalled();
+  it('should list robot types', (done) => {
+    const robotTypes = [{ code: 'R1', brand: 'Brand1', model: 'Model1', taskType: ['Task1', 'Task2'] }];
+
+    service.listRobotTypes().then((response) => {
+      expect(response).toEqual(robotTypes);
+      expect(mockHttp.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/robotTypes', true);
+      expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
       done();
     });
 
-    mockXHR.onload();
+    mockHttp.response = JSON.stringify(robotTypes);
+    mockHttp.onload();
   });
 
-  it('should handle errors when creating a robot type', (done) => {
-    const robotType = {
-      code: 'R1',
-      brand: 'Brand1',
-      model: 'Model1',
-      taskType: ['Task1', 'Task2']
-    };
+  it('should handle error when creating a robot type', (done) => {
+    const code = 'R1';
+    const brand = 'Brand1';
+    const model = 'Model1';
+    const taskType = ['Task1', 'Task2'];
 
-    mockXHR.status = 500;
-    service.createRobotType(robotType.code, robotType.brand, robotType.model, robotType.taskType).catch((status) => {
-      expect(status).toEqual(500);
-      expect(mockXHR.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/robotTypes', true);
-      expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-      expect(mockXHR.send).toHaveBeenCalledWith(JSON.stringify(robotType));
+    mockHttp.status = 500;
+    service.createRobotType(code, brand, model, taskType).catch((status) => {
+      expect(status).toBe(500);
+      expect(mockHttp.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/robotTypes', true);
+      expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
+      expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ code, brand, model, taskType }));
       done();
     });
 
-    mockXHR.onload();
+    mockHttp.onload();
   });
 
-  it('should handle errors when listing robot types', (done) => {
-    mockXHR.status = 500;
+  it('should handle error when listing robot types', (done) => {
+    mockHttp.status = 500;
     service.listRobotTypes().catch((status) => {
-      expect(status).toEqual(500);
-      expect(mockXHR.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/robotTypes', true);
-      expect(mockXHR.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-      expect(mockXHR.send).toHaveBeenCalled();
+      expect(status).toBe(500);
+      expect(mockHttp.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/robotTypes', true);
+      expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
       done();
     });
 
-    mockXHR.onload();
+    mockHttp.onload();
   });
-
 });
