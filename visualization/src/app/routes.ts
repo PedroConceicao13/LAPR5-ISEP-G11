@@ -53,6 +53,8 @@ import {
   ListFloorsOfBuildingForViewingMapComponent
 } from "./Floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
 import { RobotTypeSelectTasksComponent } from "./RobotType/robotTypeSelectTasks.component";
+import {SelectTwoRoomsComponent} from "./Paths/selectTwoRooms.component";
+import {ShowPathsComponent} from "./Paths/showPaths.component";
 
 
 const routeConfig: Routes = [
@@ -102,9 +104,19 @@ const routeConfig: Routes = [
     title: "floors with passages list page"
   },
   {
+    path:"showPath/:roomNumberA/:roomNumberB",
+    component: ShowPathsComponent,
+    title: "RobDroneGo - show paths page"
+  },
+  {
     path: "passageSelectBuildings",
     component: PassageSelectBuildingsComponent,
     title: "passage select buildings page"
+  },
+  {
+    path:"selectTwoRooms",
+    component: SelectTwoRoomsComponent,
+    title: "RobDroneGo - select two rooms page"
   },
   {
     path: "listBuildingsToSelect",

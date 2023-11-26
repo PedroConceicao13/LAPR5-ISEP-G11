@@ -19,7 +19,7 @@ import { PassageService } from "../service/passage-service.service";
 
     <div class="card-container">
       <div *ngFor="let floor of floorList" class="card" [class.selected]="isCardSelected(floor)"
-           (click)="toggleSelection(floor)">
+           (click)="toggleSelection(floor)" [attr.data-cy]="floor.buildingCode + floor.floorNumber">
         <div class="card-body">
           <i class="fas fa-table-cells"></i>
           <h5 class="card-title">{{ floor.buildingCode + floor.floorNumber }}</h5>
@@ -38,7 +38,7 @@ import { PassageService } from "../service/passage-service.service";
       <div class="success-box" [ngClass]="{'show': showSuccess}">
         <p>Passage created successfully!</p>
       </div>
-      <button class="dynamic-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit</button>
+      <button data-cy="create-button" class="dynamic-button" type="button" (click)="createPassage()" [disabled]="isSubmitDisabled()">Submit</button>
     </div>
   `,
   styleUrls: ["./passage.component.scss"]

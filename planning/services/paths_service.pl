@@ -20,6 +20,7 @@ generate_liga_facts :-
 process_passages([], _).
 process_passages([passage(BuildingCodeA,BuildingCodeB,_, _) | Rest], Processed) :-
     assertz(liga(BuildingCodeA, BuildingCodeB)),
+    assertz(liga(BuildingCodeB, BuildingCodeA)),
     process_passages(Rest, [liga(BuildingCodeA, BuildingCodeB) | Processed]).
 
 

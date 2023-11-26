@@ -14,7 +14,7 @@ import {FloorService} from "../service/floor-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <a [routerLink]="['/listBuildingToListFloors']">
+      <a [routerLink]="['/listBuildingToListFloors']" data-item="listFloorsOfBuildings">
       <i class="fa fa-table-cells" aria-hidden="true"></i> List Floors of Buildings
       </a>
       <a [routerLink]="['/buildingListToLoadMap']">

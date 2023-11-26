@@ -21,9 +21,6 @@ import { FormsModule } from "@angular/forms";
       <div class="shape"></div>
       <div class="shape"></div>
     </div>
-    <!--  -->
-
-    <!-- ... your other HTML code ... -->
 
     <div class="form" onclick="onclick">
       <h2>Choose the Min and Max number of floors</h2>

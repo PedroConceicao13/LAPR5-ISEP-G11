@@ -14,7 +14,7 @@ import {data} from "autoprefixer";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <a [routerLink]="['/chooseMinAndMaxFloors']">
+      <a [routerLink]="['/chooseMinAndMaxFloors']" data-item="chooseMinAndMax">
         <i class="fa fa-building" aria-hidden="true"></i> List Buildings with Min and Max Floors
       </a>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">

@@ -12,8 +12,6 @@
 % Bootstrap
 bootstrap :-
     bc_controller:carregar_bc, % Carrega a base de conhecimento,
-    paths_service:generate_liga_facts,
-    paths_service:generate_pisos,
     paths_service:transform_passage_floor_numbers,
     floorMap_service:assertz(position_room(4, 3)),
     floorMap_service:assertz(position_lift(9, 4)),

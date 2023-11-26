@@ -42,7 +42,7 @@ import { PassageService } from "../service/passage-service.service";
           </select>
         </div>
       </div>
-      <button class="dynamic-button" type="button" (click)="editPassage()">Submit</button>
+      <button data-cy="create-button" class="dynamic-button" type="button" (click)="editPassage()">Submit</button>
     </div>
     <div class="error-box" [ngClass]="{'show': showError}">
       <p>{{ errorText }}</p>
