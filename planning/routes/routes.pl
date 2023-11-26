@@ -1,7 +1,7 @@
-% Define o modulo~
+% Define o modulo
 :- module(routes, [buildings_url/1, floors_url/1, passages_url/1, rooms_url/1, lifts_url/1,maps_url/1]).
 
-api_domain_url('http://10.9.10.11:4000/api').
+api_domain_url('http://localhost:4000/api').
 
 % buildings url
 buildings_url(URL) :-

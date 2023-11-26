@@ -1,4 +1,4 @@
-:-module(all_paths_controller, [get_rooms_received/0]).
+:-module(all_paths_controller, [get_rooms_received/3]).
 
 
 :- use_module('../routes/routes').
@@ -12,50 +12,60 @@
 :- use_module(library(http/json)).
 :- use_module(library(http/json_convert)).
 
-get_rooms_received :-
-  received_rooms(Param1, Param2),
-  room(Param1,X),
-  room(Param2,Y),
+get_rooms_received(Param1,Param2, Response) :-
+  paths_service:generate_liga_facts,
+  paths_service:generate_pisos,
+  atom_string(Origin, Param1),
+  atom_string(End, Param2),
+  room(Origin,X),
+  room(End,Y),
   floor(X,_,B),
   floor(Y,_,D),
   map(_,R),
   floorMap_service:convert_maze(R),
   floorMap_service:cria_grafo(9,8),
   paths_service:caminho_edificios(B,D,LEdCam),
-  write('Caminho entre os edificios: '),
-  writeln(LEdCam),
   paths_service:melhor_caminho_pisos(X,Y,LLigMelhor),
-  write('Caminho entre os pisos: '),
-  writeln(LLigMelhor),
-  execute_operations(LLigMelhor),
-  retract(received_rooms(Param1, Param2)).
+  execute_operations(LLigMelhor, Paths),
+  format_response(Paths,LEdCam,LLigMelhor,Response),
+  retractall(liga(_, _)),
+  retractall(pisos(_, _)),
+  retractall(m(_, _, _)),
+  retractall(ligacel(_, _)).
+
+
+execute_operations(Operations, Caminhos) :-
+    execute_operations(Operations, cel(4,3), Caminhos).
+execute_operations([], CurrentCell, [Caminho]) :-
+    floorMap_service:dfs(CurrentCell, cel(4,3), Caminho).
+execute_operations([Operation | Operations], CurrentCell, [Caminho|Caminhos]) :-
+    execute_operation(Operation, CurrentCell, NewCell, Caminho),
+    execute_operations(Operations, NewCell, Caminhos).
+execute_operation(elev(_, _), CurrentCell, NewCell, Caminho) :-
+    NewCell = cel(9,4),
+    floorMap_service:dfs(CurrentCell, NewCell, Caminho).
+execute_operation(cor(_, _), CurrentCell, NewCell, Caminho) :-
+    (CurrentCell = cel(4,3) -> NewCell = cel(1,4);
+     CurrentCell = cel(1,4) -> NewCell = cel(9,6);
+     CurrentCell = cel(9,6) -> NewCell = cel(1,4)),
+    floorMap_service:dfs(CurrentCell, NewCell, Caminho).
 
 
 
-execute_operations(Operations) :-
-    execute_operations(Operations, _).
 
-execute_operations([], LastOperation) :-
-    execute_last_operation(LastOperation).
+format_response(ResultPath, PathBuilding, PathFloors, Response) :-
+    % Cria o termo JSON com os campos especificados
+    term_to_string(ResultPath, ResultPathString),
+    term_to_string(PathBuilding, PathBuildingString),
+    term_to_string(PathFloors, PathFloorsString),
+    Response = json{
+    path:ResultPathString,
+    building:PathBuildingString,
+    floor:PathFloorsString
+    }.
 
-execute_operations([Operation | Operations], _) :-
-    execute_operation(Operation),
-    execute_operations(Operations, Operation).
+result_path_to_string(ResultPath, ResultString) :-
+        atomic_list_concat(ResultPath, ',', ResultString).
 
-execute_operation(elev(_, _)) :-
-    floorMap_service:better_dfs(cel(4,3), cel(9,4), Caminho),
-    writeln(Caminho).
-
-execute_operation(cor(_, _)) :-
-    floorMap_service:better_dfs(cel(9,4), cel(1,4), Caminho),
-    writeln(Caminho).
-
-execute_last_operation(cor(_, _)) :-
-    floorMap_service:better_dfs(cel(1,4), cel(4,3), Caminho),
-    writeln(Caminho).
-
-execute_last_operation(elev(_, _)) :-
-    floorMap_service:better_dfs(cel(9,4), cel(4,3), Caminho),
-    writeln(Caminho).
-
-
+term_to_string(Term, String) :-
+    with_output_to(string(String), write_term(Term, [quoted(true)])).

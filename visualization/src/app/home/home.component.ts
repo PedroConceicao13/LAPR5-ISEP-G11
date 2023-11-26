@@ -20,6 +20,7 @@ import {RouterLink} from '@angular/router';
       <a [routerLink]="['/room']" data-item='Room'>Room</a>
       <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
       <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
+      <a [routerLink]="['/selectTwoRooms']" data-item='Path'>Path</a>
       <img src="assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">
