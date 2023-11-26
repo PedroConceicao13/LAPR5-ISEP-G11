@@ -13,12 +13,12 @@
 
 % Rule to assert liga facts based on passage facts
 generate_liga_facts :-
-    findall(passage(BuildingCodeA,BuildingCodeB,_, _), passage(BuildingCodeA,BuildingCodeB,_, _), PassageFacts),
+    findall(passage2(BuildingCodeA,BuildingCodeB,_, _), passage2(BuildingCodeA,BuildingCodeB,_, _), PassageFacts),
     process_passages(PassageFacts, _).
 
 % Process each passage and assert corresponding liga facts (avoid duplicates)
 process_passages([], _).
-process_passages([passage(BuildingCodeA,BuildingCodeB,_, _) | Rest], Processed) :-
+process_passages([passage2(BuildingCodeA,BuildingCodeB,_, _) | Rest], Processed) :-
     assertz(liga(BuildingCodeA, BuildingCodeB)),
     assertz(liga(BuildingCodeB, BuildingCodeA)),
     process_passages(Rest, [liga(BuildingCodeA, BuildingCodeB) | Processed]).
@@ -43,10 +43,10 @@ segue_pisos(PisoDest1,PisoDest,[EdDest],[elev(PisoDest1,PisoDest)]):-
     PisoDest\==PisoDest1,
     lift(EdDest,LPisos), member(PisoDest1,LPisos), member(PisoDest,LPisos).
 segue_pisos(PisoAct,PisoDest,[EdAct,EdSeg|LOutrosEd],[cor(PisoAct,PisoSeg)|LOutrasLig]):-
-    (passage(EdAct,EdSeg,PisoAct,PisoSeg);passage(EdSeg,EdAct,PisoSeg,PisoAct)),
+    (passage2(EdAct,EdSeg,PisoAct,PisoSeg);passage2(EdSeg,EdAct,PisoSeg,PisoAct)),
     segue_pisos(PisoSeg,PisoDest,[EdSeg|LOutrosEd],LOutrasLig).
 segue_pisos(PisoAct,PisoDest,[EdAct,EdSeg|LOutrosEd],[elev(PisoAct,PisoAct1),cor(PisoAct1,PisoSeg)|LOutrasLig]):-
-    (passage(EdAct,EdSeg,PisoAct1,PisoSeg);passage(EdSeg,EdAct,PisoSeg,PisoAct1)),PisoAct1\==PisoAct,
+    (passage2(EdAct,EdSeg,PisoAct1,PisoSeg);passage2(EdSeg,EdAct,PisoSeg,PisoAct1)),PisoAct1\==PisoAct,
     lift(EdAct,LPisos),member(PisoAct,LPisos),member(PisoAct1,LPisos),
     segue_pisos(PisoSeg,PisoDest,[EdSeg|LOutrosEd],LOutrasLig).
 
@@ -86,5 +86,4 @@ transform_passage_floor_numbers :-
     forall(passage(BuildingCodeA, BuildingCodeB, FloorNumberA, FloorNumberB),
            (transform_floor_numbers(FloorNumberA, BuildingCodeA, FloorCodeA),
             transform_floor_numbers(FloorNumberB, BuildingCodeB, FloorCodeB),
-            retract(passage(BuildingCodeA, BuildingCodeB, FloorNumberA, FloorNumberB)),
-            assertz(passage(BuildingCodeA, BuildingCodeB, FloorCodeA, FloorCodeB)))).
+            assertz(passage2(BuildingCodeA, BuildingCodeB, FloorCodeA, FloorCodeB)))).
