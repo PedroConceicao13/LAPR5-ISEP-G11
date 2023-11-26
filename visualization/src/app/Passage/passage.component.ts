@@ -14,8 +14,8 @@ import { PassageService } from "../service/passage-service.service";
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->
-      <a [routerLink]="['/passageSelectBuildings']">List Passages of Building</a>
-      <a [routerLink]="['/listBuildingsToSelect']">
+      <a [routerLink]="['/passageSelectBuildings']" data-item="listPassages">List Passages of Building</a>
+      <a [routerLink]="['/listBuildingsToSelect']" data-item="listFloorsOfBuildingsWithPassages">
         <i class="fa fa-table-cells" aria-hidden="true"></i>List floors of building with passages</a>
       <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
