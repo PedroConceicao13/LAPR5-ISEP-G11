@@ -20,7 +20,7 @@ import { PassageService } from "../service/passage-service.service";
       <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">
-      <div *ngFor="let passage of passageSelect" class="card">
+      <div *ngFor="let passage of passageSelect" class="card" [attr.data-cy]="passage.buildingCodeA + passage.floorNumberA + passage.buildingCodeB + passage.floorNumberB">
         <div class="card-body">
           <h5 class="card-title">Passage</h5>
           <div class="details">
@@ -30,7 +30,7 @@ import { PassageService } from "../service/passage-service.service";
             <p><strong>Floor B:</strong> {{ passage.floorNumberB }}</p>
           </div>
         </div>
-        <a [routerLink]="['/passageEdit', passage.passageId]">
+        <a [routerLink]="['/passageEdit', passage.passageId]" data-item="passageEdit">
           <button class="btn btn-primary">
             <i class="fas fa-pencil"></i> Edit
           </button>
