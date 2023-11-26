@@ -44,7 +44,7 @@ export class MapMap extends Mapper<FloorMap> {
 
   public static async toPersistence(floorMap: FloorMap): Promise<any> {
     return {
-      domainid: floorMap.id.toString(),
+      domainId: floorMap.id.toString(),
       floorId: floorMap.floorId,
       maze: JSON.stringify(floorMap.maze),
       ground: JSON.stringify(floorMap.ground),
