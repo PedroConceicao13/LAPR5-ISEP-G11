@@ -35,8 +35,6 @@ import { BuildingService } from "../service/building-service.service";
         </div>
       </div>
     </div>
-
-
   `,
   styleUrls: ["../Building/buildingList.component.css"]
 

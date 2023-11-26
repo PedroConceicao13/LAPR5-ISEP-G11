@@ -46,8 +46,6 @@ import { RoomService } from "../service/room-service.service";
         </a>
       </div>
     </div>
-
-
   `,
   styleUrls: ["../Building/buildingList.component.css"]
 

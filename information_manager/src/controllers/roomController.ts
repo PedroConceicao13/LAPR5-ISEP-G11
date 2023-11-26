@@ -45,5 +45,4 @@ export default class roomController implements IRoomController {
             return next(e);
         }
     };
-
 }

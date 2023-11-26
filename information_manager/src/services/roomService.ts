@@ -21,7 +21,6 @@ export default class RoomService implements IRoomService {
   ) {
   }
 
-
   public async createRoom(roomDTO: IRoomDTO): Promise<Result<IRoomDTO>> {
     try {
 
