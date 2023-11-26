@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+/* Other */
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input {
+  display: block;
+  height: 50px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 550;
+  position: relative;
+  z-index: 2;
+  border-radius: 25px;
+  color: black;
+}
+
+select {
+  display: block;
+  width: 50%;
+  transform: translateX(50%);
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 10px 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  position: relative;
+  z-index: 2;
+  border-radius: 25px;
+  color: black;
+
+  border: none; // Remove default border
+appearance: none; // Remove default arrow in Firefox
+-webkit-appearance: none; // Remove default arrow in WebKit browsers
+
+// Style the arrow icon
+&::after {
+  content: '\25BC'; // Unicode character for a down arrow
+position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: black;
+}
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+  &:focus {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px 10px 0 0;
+  }
+
+// Style the options in the dropdown list
+option {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #222222;
+}
+
+// Style the selected option
+option:checked {
+  background-color: #3498db;
+  color: white;
+}
+}
+
+.form {
+  height: 400px;
+  width: 600px;
+  background-color: rgba(255, 255, 255, 0.05); /* aumente a transparência aqui */
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgb(11, 33, 65);
+  padding: 50px 35px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.form * {
+  letter-spacing: 0.5px;
+  outline: none;
+  border: none;
+}
+
+.form h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 42px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.form h2 {
+  font-family: "SFMono-Regular", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 42px;
+  text-align: center;
+  color: white;
+}
+
+label {
+  display: block;
+  margin-top: 30px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+  text-align: center;
+}
+
+.description-field {
+  width: 100%; /* Adjust the width for the description field */
+  text-align: center; /* Align text within the input field to the left */
+  margin-top: 5px; /* Add space above the description field */
+}
+
+.description-field textarea {
+  display: block;
+  height: 90px; /* Adjust the height as needed */
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 20px;
+  color: black;
+  font-family: "SFMono-Regular", sans-serif;
+  resize: none
+}
+
+.description-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+  text-align: left; /* Align text within the label to the left */
+}
+
+.name-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+  text-align: left; /* Align text within the label to the left */
+}
+
+.name-field {
+  width: 100%; /* Adjust the width for the building field */
+}
+
+.name-field input {
+  display: block;
+  height: 40px; /* Adjust the height as needed */
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 25px;
+  color: #000000;
+}
+
+::placeholder {
+  font-size: 15px;
+  color: #0b2141;
+}
+
+.input-field {
+  text-align: left;
+  width: 48%; /* Adjust the width for each field, leaving some space between them */
+}
+
+.input-field label {
+  margin-bottom: 8px;
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  color: white;
+}
+
+.input-field input {
+  display: block;
+  height: 40px; /* Adjust the height as needed */
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 25px;
+  color: black;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between; /* Add space between fields */
+  margin-top: 20px; /* Adjust the top margin as needed */
+  width: 100%
+}
+
+.card-title {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 15px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.card-text {
+  margin-bottom: 5px;
+  color: #0b2141;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+h2{
+  color: white;
+  margin-bottom: 20px;
+}
