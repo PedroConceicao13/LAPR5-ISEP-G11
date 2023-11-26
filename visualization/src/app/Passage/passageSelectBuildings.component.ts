@@ -18,7 +18,7 @@ import { BuildingService } from "../service/building-service.service";
     </nav>
     <div class="card-container">
       <div *ngFor="let building of buildingList" class="card" [class.selected]="isCardSelected(building)"
-           (click)="toggleSelection(building)">
+           (click)="toggleSelection(building)" [attr.data-cy]="building.buildingCode">
         <div class="card-body">
           <i class="fas fa-building"></i>
           <h5 class="card-title">{{ building.buildingCode }}</h5>
@@ -34,7 +34,7 @@ import { BuildingService } from "../service/building-service.service";
     <div class="error-box" [ngClass]="{'show': showError}">
       <p>{{ errorText }}</p>
     </div>
-    <button class="dynamic-button" type="button" (click)="selectBuilding()" [disabled]="isChooseDisabled()">Select</button>
+    <button data-cy="create-button" class="dynamic-button" type="button" (click)="selectBuilding()" [disabled]="isChooseDisabled()">Select</button>
   `,
   styleUrls: ["./passage.component.scss"]
 
