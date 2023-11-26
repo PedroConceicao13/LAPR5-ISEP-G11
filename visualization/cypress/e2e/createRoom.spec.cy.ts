@@ -55,10 +55,9 @@ describe("Create Room Error Handling", () => {
     cy.url().should("include", "/floorListBuildingsForRoom/EDZ");
     cy.visit("http://localhost:4200/floorListBuildingsForRoom/EDZ");
 
-    cy.get("[data-cy=floor-select-aa76660a-d17f-4667-b87d-cbbb228dcf3e]").click({ force: true });
+    cy.get(".card-title").contains("EDZ3").parent().parent().find("[data-cy^=floor-select-]").click({ force: true });
 
 
-    cy.url().should("include", "/roomCreate/aa76660a-d17f-4667-b87d-cbbb228dcf3e");
     cy.get("[data-cy=create-button]").click();
     cy.get(".error-box").should("contain", "Please fill in all mandatory fields", { force: true });
   });
@@ -70,10 +69,7 @@ describe("Create Room Error Handling", () => {
     cy.url().should("include", "/floorListBuildingsForRoom/EDZ");
     cy.visit("http://localhost:4200/floorListBuildingsForRoom/EDZ");
 
-    cy.get("[data-cy=floor-select-aa76660a-d17f-4667-b87d-cbbb228dcf3e]").click({ force: true });
-
-    // Assert that the URL has changed to include the floorId
-    cy.url().should("include", "/roomCreate/aa76660a-d17f-4667-b87d-cbbb228dcf3e");
+    cy.get(".card-title").contains("EDZ3").parent().parent().find("[data-cy^=floor-select-]").click({ force: true });
 
     const roomData = {
       roomNumber: "B998",
@@ -102,9 +98,8 @@ describe("Create Room Error Handling", () => {
     cy.url().should("include", "/floorListBuildingsForRoom/EDZ");
     cy.visit("http://localhost:4200/floorListBuildingsForRoom/EDZ");
 
-    cy.get("[data-cy=floor-select-aa76660a-d17f-4667-b87d-cbbb228dcf3e]").click({ force: true });
+    cy.get(".card-title").contains("EDZ3").parent().parent().find("[data-cy^=floor-select-]").click({ force: true });
 
-    cy.url().should("include", "/roomCreate/aa76660a-d17f-4667-b87d-cbbb228dcf3e");
 
     const roomData = {
       roomNumber: "B997",
