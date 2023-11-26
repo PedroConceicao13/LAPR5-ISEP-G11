@@ -1,0 +1,72 @@
+@startuml Process View - Level 3
+
+autonumber
+skinparam packageStyle rect
+
+title Edit Passage
+
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant ":Passage" as DOMAIN
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
+
+
+?o->> ROUTING: PATCH
+activate ROUTING
+
+ROUTING ->> CONTROLLER: edit passage
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: edit passage
+activate SERVICE
+
+SERVICE ->> REPOSITORY: find by ID
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by ID
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : passage
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : passage
+deactivate REPOSITORY
+
+SERVICE ->> DOMAIN : edit
+activate DOMAIN
+
+DOMAIN -->> SERVICE: passage
+deactivate DOMAIN
+
+SERVICE ->> REPOSITORY: save
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: save
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : passage
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : passage
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: parse to DTO
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
+@enduml
