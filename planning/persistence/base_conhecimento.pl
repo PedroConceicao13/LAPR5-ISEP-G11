@@ -7,10 +7,9 @@
 :- dynamic(passage/4). % ( buildingCodeA, buildingCodeB,floorNumberA, floorNumberB)
 :- dynamic(room/2). % (roomNumber, floorId)
 :- dynamic(lift/2). % (buildingCode, floorIds)
-:- dynamic(map/2).
-:- dynamic(liga/2).
-:- dynamic(pisos/2).
-:- dynamic (ligacel/2).
-:- dynamic (m/3).
-:- dynamic (passage2/4).
-
+:- dynamic(map/2). % (floorId, map)
+:- dynamic(liga/2). % (cel1, cel2)
+:- dynamic(pisos/2).  % (floorCode, floors)
+:- dynamic (ligacel/2). % (cel1, cel2)
+:- dynamic (m/3). % (col, lin, 0/1)
+:- dynamic (passage2/4). % (buildingCodeA, buildingCodeB,floorNumberA, floorNumberB)

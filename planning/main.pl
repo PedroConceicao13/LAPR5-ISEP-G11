@@ -7,6 +7,7 @@
 :- use_module('services/paths_service').
 :- use_module('services/floorMap_service').
 :- use_module('controllers/all_paths_controller').
+:- use_module('services/complexity_service').
 
 
 % Bootstrap
