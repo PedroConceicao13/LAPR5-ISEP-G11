@@ -18,7 +18,6 @@ describe("Room Creation Test", () => {
       cy.url().should("include", "/floorListBuildingsForRoom/EDZ");
       cy.visit("http://localhost:4200/floorListBuildingsForRoom/EDZ");
 
-      // Select the specific floor with the identifier 'EDZ2'
       cy.get(".card-title").contains("EDZ3").parent().parent().find("[data-cy^=floor-select-]").click({ force: true });
 
       const roomData = {
