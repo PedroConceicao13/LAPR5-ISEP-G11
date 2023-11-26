@@ -6,6 +6,7 @@
 :- use_module('../repos/repo').
 :- use_module('../services/paths_service').
 :- use_module('../services/floorMap_service').
+:- use_module('../controllers/bc_controller').
 :- use_module(library(http/http_client)).
 :- use_module(library(http/thread_httpd)).
 :- use_module(library(http/http_json)).
@@ -15,6 +16,7 @@
 get_rooms_received(Param1,Param2, Response) :-
   paths_service:generate_liga_facts,
   paths_service:generate_pisos,
+  main:bootstrap,
   atom_string(Origin, Param1),
   atom_string(End, Param2),
   room(Origin,X),
@@ -31,16 +33,19 @@ get_rooms_received(Param1,Param2, Response) :-
   retractall(liga(_, _)),
   retractall(pisos(_, _)),
   retractall(m(_, _, _)),
-  retractall(ligacel(_, _)).
+  retractall(ligacel(_, _)),
+  retractall(passage2(_, _, _, _)).
 
 
 execute_operations(Operations, Caminhos) :-
-    execute_operations(Operations, cel(4,3), Caminhos).
-execute_operations([], CurrentCell, [Caminho]) :-
+    execute_operations_helper(Operations, cel(4,3), Caminhos).
+
+execute_operations_helper([], CurrentCell, [Caminho]) :-
     floorMap_service:dfs(CurrentCell, cel(4,3), Caminho).
-execute_operations([Operation | Operations], CurrentCell, [Caminho|Caminhos]) :-
+execute_operations_helper([Operation | Operations], CurrentCell, [Caminho|Caminhos]) :-
     execute_operation(Operation, CurrentCell, NewCell, Caminho),
-    execute_operations(Operations, NewCell, Caminhos).
+    execute_operations_helper(Operations, NewCell, Caminhos).
+
 execute_operation(elev(_, _), CurrentCell, NewCell, Caminho) :-
     NewCell = cel(9,4),
     floorMap_service:dfs(CurrentCell, NewCell, Caminho).
@@ -49,6 +54,7 @@ execute_operation(cor(_, _), CurrentCell, NewCell, Caminho) :-
      CurrentCell = cel(1,4) -> NewCell = cel(9,6);
      CurrentCell = cel(9,6) -> NewCell = cel(1,4)),
     floorMap_service:dfs(CurrentCell, NewCell, Caminho).
+
 
 
 

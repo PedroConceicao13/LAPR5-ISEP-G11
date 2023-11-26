@@ -1,0 +1,82 @@
+@startuml Process View - Level 3
+
+autonumber
+skinparam packageStyle rect
+
+title List all passages between buildings
+
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "Floor" as FLOOR
+participant "DTO List" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
+
+
+?o->> ROUTING: GET
+activate ROUTING
+
+ROUTING ->> CONTROLLER: get passages
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: get passages
+activate SERVICE
+
+
+SERVICE ->> REPOSITORY: find building A by code
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by building code
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : building A
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : building A
+deactivate REPOSITORY
+
+
+SERVICE ->> REPOSITORY: find building B by code
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by building code
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : building B
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : building B
+deactivate REPOSITORY
+
+
+SERVICE ->> REPOSITORY: find passages by building A and building B
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find by building A and building B
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : passages
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : passages
+deactivate REPOSITORY
+
+
+SERVICE ->> MAPPER: parse List to DTO
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO List
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO List
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 200/400/503
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 200/400/503
+@enduml

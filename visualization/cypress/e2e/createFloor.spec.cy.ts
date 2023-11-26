@@ -26,7 +26,7 @@ describe("Floor Creation Test", () => {
     cy.get('input[id=width]').type(String(floorData.width));
 
     cy.get('[data-cy=create-button]').click();
-    cy.get('.error-box').should('not.be.empty');
+    cy.get('.success-box').should('contain','Floor created successfully!');
 
   });
 
@@ -51,7 +51,7 @@ describe("Floor Creation Test", () => {
     cy.get('input[id=width]').type(String(floorData.width));
 
     cy.get('[data-cy=create-button]').click();
-    cy.get('.error-box').should('not.be.empty');
+    cy.get('.success-box').should('contain','Floor created successfully!');
 
   });
 
@@ -76,7 +76,7 @@ describe("Floor Creation Test", () => {
     cy.get('input[id=width]').type(String(floorData.width));
 
     cy.get('[data-cy=create-button]').click();
-    cy.get('.error-box').should('not.be.empty');
+    cy.get('.success-box').should('contain','Floor created successfully!');
 
   });
 
@@ -101,7 +101,7 @@ describe("Floor Creation Test", () => {
     cy.get('input[id=width]').type(String(floorData.width));
 
     cy.get('[data-cy=create-button]').click();
-    cy.get('.error-box').should('not.be.empty');
+    cy.get('.success-box').should('contain','Floor created successfully!');
 
   });
 
@@ -126,7 +126,7 @@ describe("Floor Creation Test", () => {
     cy.get('input[id=width]').type(String(floorData.width));
 
     cy.get('[data-cy=create-button]').click();
-    cy.get('.error-box').should('not.be.empty');
+    cy.get('.success-box').should('contain','Floor created successfully!');
 
   });
 

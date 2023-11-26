@@ -1,0 +1,89 @@
+@startuml Process View - Level 3
+
+autonumber
+skinparam packageStyle rect
+
+title Create Passage
+
+participant "Routing" as ROUTING <<component>>
+participant "Controller" as CONTROLLER <<component>>
+participant "Service" as SERVICE <<component>>
+participant "Mapper" as MAPPER <<component>>
+participant "Passage" as DOMAIN
+participant "DTO" as DTO
+participant "Repository" as REPOSITORY <<component>>
+participant "Persistence" as PERSISTENCE <<component>>
+
+
+?o->> ROUTING: POST
+activate ROUTING
+
+ROUTING ->> CONTROLLER: create passage
+activate CONTROLLER
+
+CONTROLLER ->> SERVICE: create passage
+activate SERVICE
+
+
+SERVICE ->> REPOSITORY: find floor A by id
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find floor by id
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : floor
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : floor
+deactivate REPOSITORY
+
+
+SERVICE ->> REPOSITORY: find floor B by id
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: find floor by id
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : floor
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : floor
+deactivate REPOSITORY
+
+SERVICE ->> DOMAIN**: create
+activate DOMAIN
+
+DOMAIN ->> DOMAIN: validate itself
+
+DOMAIN -->> SERVICE: passage
+deactivate DOMAIN
+
+SERVICE ->> REPOSITORY: save
+activate REPOSITORY
+
+REPOSITORY ->> PERSISTENCE: save
+activate PERSISTENCE
+
+PERSISTENCE -->> REPOSITORY : passage
+deactivate PERSISTENCE
+
+REPOSITORY -->> SERVICE : passage
+deactivate REPOSITORY
+
+SERVICE ->> MAPPER: parse to DTO
+activate MAPPER
+
+MAPPER ->> DTO**: create
+
+MAPPER -->> SERVICE : DTO
+deactivate MAPPER
+
+SERVICE -->> CONTROLLER : DTO
+deactivate SERVICE
+
+CONTROLLER -->> ROUTING: status: 201/400/503
+deactivate CONTROLLER
+
+?o<<-- ROUTING : status: 201/400/503
+
+@enduml
