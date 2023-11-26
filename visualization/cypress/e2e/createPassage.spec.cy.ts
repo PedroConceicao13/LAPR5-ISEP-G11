@@ -10,7 +10,7 @@ describe("Passage Creation Test", () => {
     // Lista os andares disponíveis
     cy.get('.card-container .card').then((floors) => {
 
-      cy.get('[data-cy=EDZ2]').click();
+      cy.get('[data-cy=EDZ3]').click();
       cy.get('[data-cy=EDQ2]').click();
 
       // Clica no botão 'Submit' para criar a passagem
@@ -29,7 +29,7 @@ describe("Passage Creation Test", () => {
     cy.visit("http://localhost:4200/passageCreate");
 
     // Seleciona um andar
-    cy.get('[data-cy=EDZ2]').click();
+    cy.get('[data-cy=EDZ3]').click();
 
     // Verifica se o botão "Submit" está desativado
     cy.get('[data-cy=create-button]').should('be.disabled');
