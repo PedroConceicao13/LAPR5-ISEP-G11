@@ -8,14 +8,13 @@ import { RouterLink } from "@angular/router";
   imports: [CommonModule, RouterLink],
   template: `
     <nav>
-      <a href="#menu">Welcome</a>
-      <!-- <a href="#about">About Us</a> -->
-      <img src="assets/isepinho.png" alt="ISEP" class="isep">
+      <a href="/home">Welcome</a>
+      <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="background">
       <div class="shape"></div>
       <div class="shape"></div>
-      <img src="assets/pngimg.com - robot_PNG82.png" alt="ROBOT" class="robot_style">
+      <img src="../../assets/pngimg.com - robot_PNG82.png" alt="ROBOT" class="robot_style">
     </div>
     <div class="form" onclick='onclick'>
       <h2>RobDroneGo</h2>

@@ -1,9 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
-import { HousingService } from '../housing.service';
-import { HousingLocation } from '../houselocation';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute, RouterLink } from "@angular/router";
+import { HousingService } from "../housing.service";
+import { HousingLocation } from "../houselocation";
+import { ReactiveFormsModule } from "@angular/forms";
 
 @Component({
   selector: 'app-details',
@@ -16,7 +16,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
         <nav>
           <ul class="menuItems">
             <li><a [routerLink]="['/buildingList']">
-              <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true">
+              <img class="brand-logo" src="../../assets/logo.svg" alt="logo" aria-hidden="true">
             </a></li>
           </ul>
         </nav>

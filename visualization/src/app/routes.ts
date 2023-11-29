@@ -2,59 +2,59 @@ import { Routes } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
 import { DetailsComponent } from "./details/details.component";
 import { LoginComponent } from "./login/login.component";
-import { BuildingCreateComponent } from "./Building/buildingCreate.component";
-import { BuildingComponent } from "./Building/building.component";
-import { BuildingEditComponent } from "./Building/buildingEdit.component";
-import { FloorComponent } from "./Floor/floor.component";
-import { FloorCreateComponent } from "./Floor/floorCreate.component";
-import { FloorEditComponent } from "./Floor/floorEdit.component";
-import { LiftComponent } from "./Lift/lift.component";
-import { LiftCreateComponent } from "./Lift/liftCreate.component";
-import { LiftEditComponent } from "./Lift/liftEdit.component";
-import { PassageComponent } from "./Passage/passage.component";
-import { RoomComponent } from "./Room/room.component";
-import { PassageCreateComponent } from "./Passage/passageCreate.component";
-import { PassageEditComponent } from "./Passage/passageEdit.component";
-import { RoomCreateComponent } from "./Room/roomCreate.component";
-import { FloorListBuildingsComponent } from "./Floor/floorListBuildings.component";
-import {LiftSelectBuildingComponent} from "./Lift/lift-select-building.component";
-import {LiftSelectFloorsComponent} from "./Lift/liftSelectFloors.component";
-import { ListFloorsOfBuildingComponent } from "./Floor/ListFloorsOfBuilding.component";
-import { ListBuildingToListFloorsComponent } from "./Floor/listBuildingToListFloors";
-import { ListBuildingWithMinAndMaxComponent } from "./Building/ListBuildingWithMinAndMax.component";
-import { ChooseMinAndMaxFloorsComponent } from "./Building/chooseMinAndMaxFloors.component";
-import { ListBuildingToListFloorsForRoomComponent } from "./Room/listBuildingToListFloorsForRoom";
-import { ListFloorsOfBuildingForRoomComponent } from "./Room/ListFloorsOfBuildingForRoom.component";
+import { BuildingCreateComponent } from "./building/buildingCreate.component";
+import { BuildingComponent } from "./building/building.component";
+import { BuildingEditComponent } from "./building/buildingEdit.component";
+import { FloorComponent } from "./floor/floor.component";
+import { FloorCreateComponent } from "./floor/floorCreate.component";
+import { FloorEditComponent } from "./floor/floorEdit.component";
+import { LiftComponent } from "./lift/lift.component";
+import { LiftCreateComponent } from "./lift/liftCreate.component";
+import { LiftEditComponent } from "./lift/liftEdit.component";
+import { PassageComponent } from "./passage/passage.component";
+import { RoomComponent } from "./room/room.component";
+import { PassageCreateComponent } from "./passage/passageCreate.component";
+import { PassageEditComponent } from "./passage/passageEdit.component";
+import { RoomCreateComponent } from "./room/roomCreate.component";
+import { FloorListBuildingsComponent } from "./floor/floorListBuildings.component";
+import {LiftSelectBuildingComponent} from "./lift/lift-select-building.component";
+import {LiftSelectFloorsComponent} from "./lift/liftSelectFloors.component";
+import { ListFloorsOfBuildingComponent } from "./floor/ListFloorsOfBuilding.component";
+import { ListBuildingToListFloorsComponent } from "./floor/listBuildingToListFloors";
+import { ListBuildingWithMinAndMaxComponent } from "./building/ListBuildingWithMinAndMax.component";
+import { ChooseMinAndMaxFloorsComponent } from "./building/chooseMinAndMaxFloors.component";
+import { ListBuildingToListFloorsForRoomComponent } from "./room/listBuildingToListFloorsForRoom";
+import { ListFloorsOfBuildingForRoomComponent } from "./room/ListFloorsOfBuildingForRoom.component";
 import { HomeFleetComponent } from "./home/home-fleet.component";
-import { RobotTypeComponent } from "./RobotType/robotType.component";
-import { RobotTypeCreateComponent } from "./RobotType/robotTypeCreate.component";
-import { RobotComponent } from "./Robot/robot.component";
-import { RobotCreateComponent } from "./Robot/robotCreate.component";
-import { ListRobotTypeComponent } from "./Robot/listRobotTypes.component";
-import { PassageListComponent } from "./Passage/passageListFromBuilding.component";
-import { PassageSelectBuildingsComponent } from "./Passage/passageSelectBuildings.component";
-import { ListBuildingsToSelectComponent } from "./Passage/listBuildingsToSelect.component";
-import {ListFloorsOfBuildingWithPassagesComponent} from "./Passage/listFloorsOfBuildingWithPassages.component";
-import {ListFloorsToEditLiftComponent} from "./Lift/listFloorsToEditLift.component";
-import { AboutUsComponent } from "./AboutUs/aboutUs.component";
+import { RobotTypeComponent } from "./robot_type/robotType.component";
+import { RobotTypeCreateComponent } from "./robot_type/robotTypeCreate.component";
+import { RobotComponent } from "./robot/robot.component";
+import { RobotCreateComponent } from "./robot/robotCreate.component";
+import { ListRobotTypeComponent } from "./robot/listRobotTypes.component";
+import { PassageListComponent } from "./passage/passageListFromBuilding.component";
+import { PassageSelectBuildingsComponent } from "./passage/passageSelectBuildings.component";
+import { ListBuildingsToSelectComponent } from "./passage/listBuildingsToSelect.component";
+import {ListFloorsOfBuildingWithPassagesComponent} from "./passage/listFloorsOfBuildingWithPassages.component";
+import {ListFloorsToEditLiftComponent} from "./lift/listFloorsToEditLift.component";
+import { AboutUsComponent } from "./about_us/aboutUs.component";
 import { Visualization3DComponent } from "./visualization3-d/visualization3-d.component";
-import { FloorLoadMapComponent } from "./Floor/floor-load-map/floor-load-map.component";
+import { FloorLoadMapComponent } from "./floor/floor-load-map/floor-load-map.component";
 import {
   ListBuildingToListFloorsForLoadingMapComponent
-} from "./Floor/floor-load-map/ListBuildingToListFloorsForLoadingMap.component";
+} from "./floor/floor-load-map/ListBuildingToListFloorsForLoadingMap.component";
 import {
   ListFloorsOfBuildingForLoadingMapComponent
-} from "./Floor/floor-load-map/ListFloorsOfBuildingForLoadingMap.component";
-import { ViewMapComponent } from "./Floor/floor-load-map/viewMap.component";
+} from "./floor/floor-load-map/ListFloorsOfBuildingForLoadingMap.component";
+import { ViewMapComponent } from "./floor/floor-load-map/viewMap.component";
 import {
   ListBuildingToListFloorsForViewingMapComponent
-} from "./Floor/floor-load-map/ListBuildingToListFloorForViewingMap.component";
+} from "./floor/floor-load-map/ListBuildingToListFloorForViewingMap.component";
 import {
   ListFloorsOfBuildingForViewingMapComponent
-} from "./Floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
-import { RobotTypeSelectTasksComponent } from "./RobotType/robotTypeSelectTasks.component";
-import {SelectTwoRoomsComponent} from "./Paths/selectTwoRooms.component";
-import {ShowPathsComponent} from "./Paths/showPaths.component";
+} from "./floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
+import { RobotTypeSelectTasksComponent } from "./robot_type/robotTypeSelectTasks.component";
+import {SelectTwoRoomsComponent} from "./paths/selectTwoRooms.component";
+import {ShowPathsComponent} from "./paths/showPaths.component";
 
 
 const routeConfig: Routes = [
