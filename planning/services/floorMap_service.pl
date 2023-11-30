@@ -74,7 +74,6 @@ bfs2(Dest,[LA|Outros],Cam):-
 	append(Outros,Novos,Todos),
 	bfs2(Dest,Todos,Cam).
 
-	% Assuming Maze is a list of lists representing your 2D array
   convert_maze(Maze) :-
       convert_rows(Maze, 1).
 
