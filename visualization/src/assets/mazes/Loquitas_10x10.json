@@ -22,7 +22,7 @@
         "primaryColor": "0xffffff",
         "maps": {
             "color": {
-                "url": "./textures/ground_0003_2k_372HqZ/ground_0003_color_2k.jpg"
+                "url": "./textures/newtxt/ground-texture.jpg"
             },
             "ao": {
                 "url": "./textures/ground_0003_2k_372HqZ/ground_0003_color_2k.jpg",
