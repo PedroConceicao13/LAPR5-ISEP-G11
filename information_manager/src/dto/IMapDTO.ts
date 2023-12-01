@@ -1,7 +1,8 @@
 export default interface IMapDTO {
-  floorId: string;
-  maze: string;
-  ground: string;
-  wall: string;
-  player: string;
+    floorId: string;
+    maze: string;
+    rooms: string;
+    ground: string;
+    wall: string;
+    player: string;
 }

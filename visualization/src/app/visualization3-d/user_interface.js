@@ -2,6 +2,7 @@ import * as THREE from "three";
 import Orientation from "./orientation.js";
 import CubeTexture from "./cubetexture.js";
 import { GUI } from "three/addons/libs/lil-gui.module.min.js";
+import {mazeData} from "./default_data";
 
 export default class UserInterface extends GUI {
     constructor(thumbRaiser, build) {
@@ -192,20 +193,21 @@ export default class UserInterface extends GUI {
                 }
             }
             // Crie uma pasta para a seleção do piso, se houver pisos disponíveis
-            const floors = buildings[i].floors.map(floor => floor.floorNumber );
-            if (floors.length > 1 && floors[0] !== '') {
-                console.log(floors);
-                floorControl = gui.add({ floor: floors[0] }, 'floor', floors);
-                floorControl.onChange(function(floor) {
-                    console.log('Piso selecionado:', floor);
-                    //loadMap(floor);  // Carregue o mapa quando o piso for alterado
+            const floors = buildings[i].floors;
+            if (floors.length > 1 && floors[0].floorNumber !== '') {
+                console.log(floors.map(floor => floor.floorNumber));
+                floorControl = gui.add({ floor: floors[0].floorNumber }, 'floor', floors.map(floor => floor.floorNumber));
+                floorControl.onChange(function(floorNumber) {
+                    console.log('Piso selecionado:', floorNumber);
+                    const floor = floors.find(floor => floor.floorNumber === floorNumber);
+                    thumbRaiser.loadMap(floor.domain_id);  // Carregue o mapa quando o piso for alterado
                 });
-            }else if(floors.length==1 && floors[0] !== ''){
-                console.log(floors);
-                floorControl = gui.add({ floor: floors[0] }, 'floor', floors);
-                console.log('Piso selecionado:', floors[0]);
-                //loadMap(floor);  // Carregue o mapa quando o piso for alterado
-            }else {
+            } else if (floors.length === 1 && floors[0].floorNumber !== '') {
+                console.log(floors.map(floor => floor.floorNumber));
+                floorControl = gui.add({ floor: floors[0].floorNumber }, 'floor', floors.map(floor => floor.floorNumber));
+                console.log('Piso selecionado:', floors[0].floorNumber);
+                thumbRaiser.loadMap(floors[0].domain_id);  // Carregue o mapa quando o piso for alterado
+            } else {
                 gui.add({ message: 'Este edifício não tem pisos' }, 'message');
             }
         }

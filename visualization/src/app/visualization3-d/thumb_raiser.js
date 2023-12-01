@@ -27,6 +27,7 @@ import { AmbientLight, DirectionalLight, SpotLight, FlashLight } from "./lights.
 import Fog from "./fog.js";
 import Camera from "./camera.js";
 import UserInterface from "./user_interface.js";
+import {ViewMapComponent} from "../floor/floor-load-map/viewMap.component";
 
 /*
  * generalParameters = {
@@ -431,7 +432,7 @@ export default class ThumbRaiser {
         document.body.appendChild(this.statistics.dom);
 
         // Create a renderer and turn on shadows in the renderer
-        this.renderer = new THREE.WebGLRenderer({ antialias: true });
+        this.renderer = new THREE.WebGLRenderer({antialias: true});
         if (this.generalParameters.setDevicePixelRatio) {
             this.renderer.setPixelRatio(window.devicePixelRatio);
         }
@@ -456,7 +457,7 @@ export default class ThumbRaiser {
         this.keyboardHelpPanel = document.getElementById("keyboard-help-panel");
         this.creditsPanel = document.getElementById("credits-panel");
         this.subwindowsPanel = document.getElementById("subwindows-panel");
-        this.realisticViewMode = { checkBox: document.getElementById("realistic") };
+        this.realisticViewMode = {checkBox: document.getElementById("realistic")};
         this.realisticViewMode.checkBox.checked = false;
         this.fixedViewCamera.checkBox = document.getElementById("fixed");
         this.fixedViewCamera.checkBox.checked = true;
@@ -470,7 +471,7 @@ export default class ThumbRaiser {
         this.miniMapCamera.checkBox.checked = true;
         this.statistics.checkBox = document.getElementById("statistics");
         this.statistics.checkBox.checked = false;
-        this.help = { checkBox: document.getElementById("help") };
+        this.help = {checkBox: document.getElementById("help")};
         this.help.checkBox.checked = false;
 
         // Create an ordered list containing the cameras whose viewports are currently visible
@@ -508,7 +509,8 @@ export default class ThumbRaiser {
         for (const key in this.player.keyCodes) {
             while (table.rows[i].cells.length < 2) {
                 i++;
-            };
+            }
+            ;
             table.rows[i++].cells[0].innerHTML = this.player.keyCodes[key];
         }
     }
@@ -517,7 +519,8 @@ export default class ThumbRaiser {
         const table = document.getElementById("credits-table");
         while (table.rows.length > 1) {
             table.deleteRow(-1);
-        };
+        }
+        ;
         [this.audio.credits, this.cubeTexture.credits, this.maze.designCredits, this.maze.texturesCredits, this.player.credits].forEach(element => {
             if (element != "") {
                 const row = table.insertRow(-1);
@@ -535,8 +538,7 @@ export default class ThumbRaiser {
         if (this.activeViewCamera.view == "first-person") {
             this.distance.value = "";
             this.distance.disabled = true;
-        }
-        else {
+        } else {
             this.distance.disabled = false;
             this.distance.value = this.activeViewCamera.distance.toFixed(1);
         }
@@ -603,6 +605,92 @@ export default class ThumbRaiser {
         }
         document.body.style.cursor = cursor;
     }
+
+    loadMap(floorId) {
+        this.scene.remove(this.maze);
+
+        const mapFile = "./../../assets/mazes/" + floorId + ".json";
+
+        console.log(mapFile);
+
+        fetch(mapFile)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                this.mazeParameters.url = mapFile;
+                this.maze = new Maze(this.mazeParameters);
+                this.scene.add(this.maze);
+            })
+            .catch(e => {
+                console.log('File does not exist. Fetching from API...');
+                // Fetch from API
+                const httprequest = new XMLHttpRequest();
+                httprequest.open('GET', 'http://localhost:4000/api/floorMap/' + floorId, true);
+
+                httprequest.onload = function () {
+                    if (httprequest.status === 201) {
+                        console.log('Success: File uploaded');
+                        this.mazeParameters.url = mapFile;
+                        this.maze = new Maze(this.mazeParameters);
+                        this.scene.add(this.maze);
+                    } else {
+                        console.log('Error: File upload failed');
+                    }
+                };
+
+                httprequest.onerror = function () {
+                    console.error('Error: There was a problem with the request');
+                };
+
+                httprequest.send(); // Send the form data (including the file)
+            });
+    }
+
+    // LoadMap
+    /*loadMap(floorId) {
+
+        this.scene.remove(this.maze);
+
+        const mapFile = "./../../assets/mazes/b78f2274-857b-4f79-bc69-7dcdd0dfed9a.json";
+
+        console.log(mapFile);
+
+        this.mazeParameters.url = mapFile;
+
+        /*if(mapFile){
+            this.mazeParameters.url = mapFile;
+        }
+        else{
+            return new Promise((resolve, reject) => {
+                const httprequest = new XMLHttpRequest();
+                httprequest.open('GET', 'http://localhost:4000/api/floorMap/' + floorId, true);
+
+                httprequest.onload = function () {
+                    if (httprequest.status === 201) {
+                        console.log('Success: File uploaded');
+
+                        resolve(httprequest.response);
+                    } else {
+                        console.log('Error: File upload failed');
+                        reject(false);
+                    }
+                };
+
+                httprequest.onerror = function () {
+                    console.error('Error: There was a problem with the request');
+                    reject(false);
+                };
+
+                httprequest.send(); // Send the form data (including the file)
+                this.mazeParameters.url = mapFile;
+            });
+        }*/
+        /* this.maze = new Maze(this.mazeParameters);
+        /* this.maze.loadMap(floorMap);
+        this.player.position.copy(this.maze.cellToCartesian(floorMap.player.initialPosition)); */
+        /*this.scene.add(this.maze);
+    } */
 
     getPointedFrame(mouse, camera) {
         const deltaX = camera.dragOrResizeThreshold * window.innerWidth;
