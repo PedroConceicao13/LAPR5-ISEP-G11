@@ -613,11 +613,18 @@ export default class ThumbRaiser {
 
         console.log(mapFile);
 
+      // Initialize this.mazeParameters
+      this.mazeParameters = {
+        url: mapFile, // You may want to set other properties here as needed
+      };
+
         fetch(mapFile)
             .then(response => {
                 if (!response.ok) {
+                  console.log("error fetching map")
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
+                console.log('File exists. Fetching from local storage...')
                 this.mazeParameters.url = mapFile;
                 this.maze = new Maze(this.mazeParameters);
                 this.scene.add(this.maze);
@@ -652,7 +659,7 @@ export default class ThumbRaiser {
 
         this.scene.remove(this.maze);
 
-        const mapFile = "./../../assets/mazes/b78f2274-857b-4f79-bc69-7dcdd0dfed9a.json";
+        const mapFile = "./../../assets/mazes/";
 
         console.log(mapFile);
 

@@ -115,6 +115,10 @@ interface WallProps {
     secondaryColor: string;
 }
 
+interface ElevatorProps {
+    maps: MapProps;
+}
+
 interface PlayerProps {
     initialPosition: number[];
     initialRotation: number;
