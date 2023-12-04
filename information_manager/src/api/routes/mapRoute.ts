@@ -36,4 +36,6 @@ export default (app: Router) => {
 
   route.get("", (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
 
+  route.get("/:roomNumberA/:roomNumberB", (req, res, next) => floorMapController.getPaths(req, res, next));
+
 }

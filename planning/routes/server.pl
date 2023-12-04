@@ -11,18 +11,6 @@
 :- use_module(library(http/http_json)).
 :- use_module(library(http/http_cors)).
 
-:- http_handler('/', options_request_handler, [method(options)]).
-   options_request_handler(_Request) :-
-   cors_enable,
-   format('~n'). % Empty reply to all CORS preflight requests
-
-:- http_handler('/data', data_handler, []).
-data_handler(_Request) :-
-    cors_enable,
-    format('Access-Control-Allow-Origin: *\r\n'), % Permitir solicitações de qualquer origem
-    format('Content-type: application/json\r\n\r\n'), % Tipo de conteúdo JSON
-    Reply = { message: "Exemplo de dados JSON do servidor Prolog" },
-    format('~q', [Reply]). % Imprimir os dados JSON diretamente
 
 :- http_handler('/rooms', handle_rooms, []).
 handle_rooms(Request) :-
