@@ -32,7 +32,7 @@ import MultiTexturedMaterial from "./material.js";
  * }
  */
 
-export default class Wall extends THREE.Group {
+export default class Elevator extends THREE.Group {
     constructor(parameters) {
         super();
         merge(this, parameters);
@@ -47,7 +47,7 @@ export default class Wall extends THREE.Group {
 
         const textureLoader = new THREE.TextureLoader();
         const elevatorTexture = textureLoader.load("./../../assets/textures/newtxt/elevatordoors.jpg");
-        const material = new THREE.MeshBasicMaterial({ map: elevatorTexture });
+        const material = new THREE.MeshStandardMaterial({ map: elevatorTexture });
 
         // Create a wall (seven faces) that casts and receives shadows
 
@@ -72,7 +72,7 @@ export default class Wall extends THREE.Group {
         geometries.push(geometry);
 
         this.geometries.push(BufferGeometryUtils.mergeGeometries(geometries, false));
-        this.materials.push(primaryMaterial);
+        this.materials.push(material);
 
         // Create an array of geometries
         geometries = [];

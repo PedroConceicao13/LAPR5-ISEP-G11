@@ -202,7 +202,7 @@ export default class Maze extends THREE.Group {
             let mergedGeometry1, mesh1;
             for (let i = 0; i < 2; i++) {
                 mergedGeometry1 = BufferGeometryUtils.mergeGeometries(elevatorGeometries[i], false);
-                mesh1 = new THREE.Mesh(mergedGeometry1, wall.materials[i]);
+                mesh1 = new THREE.Mesh(mergedGeometry1, elevator.materials[i]);
                 mesh1.castShadow = true;
                 mesh1.receiveShadow = true;
                 this.add(mesh1);
