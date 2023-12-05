@@ -175,7 +175,7 @@ export default class Maze extends THREE.Group {
                         }
                         this.helper.add(new THREE.Box3Helper(this.aabb[i][j][1], this.helpersColor));
                     }
-                    if (this.map[i][j] == 4 || this.map[i][j] == 5) {
+                    if (this.map[i][j] == 4) {
                         this.aabb[i][j][2] = new THREE.Box3();
                         for (let k = 0; k < 2; k++) {
                             geometry = elevator.geometries[k].clone();
@@ -186,6 +186,18 @@ export default class Maze extends THREE.Group {
                             this.aabb[i][j][2].union(geometry.boundingBox);
                         }
                         this.helper.add(new THREE.Box3Helper(this.aabb[i][j][2], this.helpersColor));
+                    }
+                    if(this.map[i][j] == 5){
+                      this.aabb[i][j][3] = new THREE.Box3();
+                      for (let k = 0; k < 2; k++){
+                        geometry = elevator.geometries[k].clone();
+                        geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI/2.0));
+                        geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width, 0.25, i - this.halfSize.depth + 0.5));
+                        geometry.computeBoundingBox();
+                        geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
+                        elevatorGeometries[k].push(geometry);
+                        this.aabb[i][j][3].union(geometry.boundingBox);
+                      }
                     }
                 }
             }
@@ -207,15 +219,6 @@ export default class Maze extends THREE.Group {
                 mesh1.receiveShadow = true;
                 this.add(mesh1);
             }
-
-            /*let mergedGeometry2, mesh2;
-            for (let i = 0; i < 2; i++) {
-                mergedGeometry2 = BufferGeometryUtils.mergeGeometries(geometries[i], false);
-                mesh2 = new THREE.Mesh(mergedGeometry2, elevator.materials[i]);
-                mesh2.castShadow = true;
-                mesh2.receiveShadow = true;
-                this.add(mesh2);
-            } */
 
             // Store the player's initial position and direction
             this.initialPosition = this.cellToCartesian(description.player.initialPosition);
@@ -302,6 +305,26 @@ export default class Maze extends THREE.Group {
         return false;
     }
 
+    // Detect coliision with elevators (method: BC/AABB)
+    elevatorCollision(indices, offsets, orientation, position, delta, radius, name){
+      const row = indices[0] + offsets[0];
+      const column = indices[1] + offsets[1];
+      if (this.map[row][column] == 4 || this.map[row][column] == 5){
+        if (orientation != 0){
+          if (Math.abs(position.x - (this.cellToCartesian([row, column]).x + delta.x * this.scale.x)) < radius){
+            console.log("Collision with " + name + ".");
+            return true;
+          }
+        } else {
+          if (Math.abs(position.z - (this.cellToCartesian([row, column]).z + delta.z * this.scale.z)) < radius){
+            console.log("Collision with " + name + ".");
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
     // Detect collision with walls and corners (method: OBB/AABB)
     wallAndCornerCollision(indices, offsets, orientation, obb, name) {
         const row = indices[0] + offsets[0];
@@ -320,6 +343,10 @@ export default class Maze extends THREE.Group {
         const indices = this.cartesianToCell(position);
         if (method != "obb-aabb") {
             if (
+                this.elevatorCollision(indices, [0, 0], 4, position, {x: 0.0, z: -0.475}, halfSize, "north elevator") || // Collision with north elevator
+                this.elevatorCollision(indices, [0, 0], 5, position, {x: -0.475, z: 0.0}, halfSize, "west elevator") || // Collision with west elevator
+                this.elevatorCollision(indices, [1, 0], 4, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
+                this.elevatorCollision(indices, [0, 1], 5, position, {x: -0.525, z: 0.0}, halfSize, "east elevator") || // Collision with east elevator
                 this.wallCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall") || // Collision with north wall
                 this.wallCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall") || // Collision with west wall
                 this.wallCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall") || // Collision with south wall
