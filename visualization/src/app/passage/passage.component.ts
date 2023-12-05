@@ -31,7 +31,7 @@ import { Passage } from "../model/passage";
             <p><strong>Floor B:</strong> {{ passage.floorNumberB }}</p>
           </div>
         </div>
-        <a [routerLink]="['/passageEdit', passage.id]" data-item="passageEdit">
+        <a [routerLink]="['/passageEdit', passage.passageId]" data-item="passageEdit">
           <button class="btn btn-primary">
             <i class="fas fa-pencil"></i> Edit
           </button>

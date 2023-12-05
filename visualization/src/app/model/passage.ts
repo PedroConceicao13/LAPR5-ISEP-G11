@@ -1,5 +1,5 @@
 export interface Passage {
-    id: number;
+    passageId: number;
     buildingCodeA: string;
     floorNumberA: number;
     buildingCodeB: string;
