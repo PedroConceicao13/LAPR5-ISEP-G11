@@ -14,7 +14,6 @@ export class MapMap extends Mapper<FloorMap> {
             //_id: floorMap.id.toString(),
             floorId: floorMap.floorId,
             maze: JSON.stringify(floorMap.maze),
-            rooms: JSON.stringify(floorMap.rooms),
             ground: JSON.stringify(floorMap.ground),
             wall: JSON.stringify(floorMap.wall),
             player: JSON.stringify(floorMap.player)
@@ -27,7 +26,6 @@ export class MapMap extends Mapper<FloorMap> {
             {
                 floorId: raw.floorId,
                 maze: JSON.parse(raw.maze),
-                rooms: JSON.parse(raw.rooms),
                 ground: JSON.parse(raw.ground),
                 wall: JSON.parse(raw.wall),
                 player: JSON.parse(raw.player)
@@ -49,7 +47,6 @@ export class MapMap extends Mapper<FloorMap> {
             domainId: floorMap.id.toString(),
             floorId: floorMap.floorId,
             maze: JSON.stringify(floorMap.maze),
-            rooms: JSON.stringify(floorMap.rooms),
             ground: JSON.stringify(floorMap.ground),
             wall: JSON.stringify(floorMap.wall),
             player: JSON.stringify(floorMap.player)

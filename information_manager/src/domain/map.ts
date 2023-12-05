@@ -12,6 +12,7 @@ interface MazeSizeProps {
 interface MazeProps {
     size: MazeSizeProps;
     map: string[][];
+    rooms: RoomProps[];
     exits: string[][];
     elevators: string[];
     exitLocation: string[];
@@ -127,7 +128,6 @@ interface PlayerProps {
 interface FloorMapProps {
     floorId: string;
     maze: MazeProps;
-    rooms: RoomProps;
     ground: GroundProps;
     wall: WallProps;
     player: PlayerProps;
@@ -148,8 +148,8 @@ export class FloorMap extends AggregateRoot<FloorMapProps> {
         return this.props.maze;
     }
 
-    get rooms(): RoomProps {
-        return this.props.rooms;
+    get rooms(): RoomProps[] {
+        return this.props.maze.rooms;
     }
 
     get ground(): GroundProps {
@@ -174,7 +174,6 @@ export class FloorMap extends AggregateRoot<FloorMapProps> {
         const guardedProps = [
             {argument: props.floorId, argumentName: "floorId"},
             {argument: props.maze, argumentName: "maze"},
-            {argument: props.rooms, argumentName: "rooms"},
             {argument: props.ground, argumentName: "ground"},
             {argument: props.wall, argumentName: "wall"},
             {argument: props.player, argumentName: "player"}

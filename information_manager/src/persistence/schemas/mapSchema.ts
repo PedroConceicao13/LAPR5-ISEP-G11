@@ -7,7 +7,6 @@ const mapSchema = new mongoose.Schema(
     domainId: { type: String, unique: true },
     floorId: { type: String, unique: true },
     maze: { type: String},
-    rooms: { type: String},
     ground: { type: String},
     wall: { type: String},
     player: { type: String},

@@ -28,14 +28,12 @@ export default class MapService implements IMapService {
             }
 
             const maze = floorMap.getValue().maze;
-            const rooms = floorMap.getValue().rooms;
             const ground = floorMap.getValue().ground;
             const wall = floorMap.getValue().wall;
             const player = floorMap.getValue().player;
 
             const combinedJSON = {
                 maze: maze,
-                rooms: rooms,
                 ground: ground,
                 wall: wall,
                 player: player
@@ -89,27 +87,29 @@ export default class MapService implements IMapService {
                 return Result.fail<MapDTO>("Floor not found");
             }
 
-            let fileContent: { maze: any; rooms: any; ground: any; wall: any; player: any; };
+            let fileContent: { maze: any; ground: any; wall: any; player: any; };
 
             await readJSONFile(file.path).then((content) => {
                 fileContent = content;
                 console.log(fileContent);
             }).catch((error) => {
-                    console.log(error);
+                    console.log("DEU ERRO" + error);
                     return Result.fail<MapDTO>(error);
                 }
             );
 
-            console.log(fileContent);
-
             const floorProps = {
                 floorId: floorId,
                 maze: fileContent.maze,
-                rooms: fileContent.rooms || [],
                 ground: fileContent.ground,
                 wall: fileContent.wall,
                 player: fileContent.player
             };
+
+            console.log("rooms test:");
+            console.log(floorProps.maze.rooms);
+            console.log(floorProps.maze.elevators);
+            console.log("rooms test end");
 
             const floorMapOrError = FloorMap.create(floorProps);
 
