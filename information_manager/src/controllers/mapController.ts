@@ -70,4 +70,21 @@ export default class FloorMapController implements IMapController {
     }
   }
 
+  public async getPaths(req: Request, res: Response, next: NextFunction) {
+    try {
+      const roomNumberA = req.params.roomNumberA;
+      const roomNumberB = req.params.roomNumberB;
+
+      const floorMapOrError = await this.floorMapService.getPaths(roomNumberA, roomNumberB) as Result<String>;
+      if (floorMapOrError.isFailure) {
+        return res.status(400).send(floorMapOrError.errorValue());
+      } else {
+        return res.status(200).send(floorMapOrError);
+      }
+
+    } catch (e) {
+      return next(e);
+    }
+  }
+
 }

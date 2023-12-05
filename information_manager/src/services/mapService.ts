@@ -9,6 +9,7 @@ import {FloorMap} from "../domain/map";
 import {MapMap} from "../mappers/MapMap";
 import * as fs from "fs";
 import path from "path";
+import * as http from "http";
 
 @Service()
 export default class MapService implements IMapService {
@@ -181,6 +182,48 @@ export default class MapService implements IMapService {
 
 
     }
+
+
+
+  // @ts-ignore
+  public async getPaths(roomNumberA: string, roomNumberB: string)  {
+    const url = `http://127.0.0.1:5000/rooms?param1=${roomNumberA}&param2=${roomNumberB}`;
+    console.log(url);
+    return new Promise((resolve, reject) => {
+      http.get(url, (res) => {
+        let data = '';
+
+        // A chunk of data has been received.
+        res.on('data', (chunk) => {
+          data += chunk;
+        });
+
+        // The whole response has been received.
+        res.on('end', () => {
+          console.log(data);
+          const index = data.indexOf('{');
+          const jsonString = data.substring(index);
+          const pathData = JSON.parse(jsonString);
+
+          const building = pathData.building;
+          const floor = pathData.floor;
+          const path = pathData.path;
+          const pathJSON = {
+            building: building,
+            floor: floor,
+            path: path
+          };
+          console.log(pathJSON);
+          resolve(pathJSON);
+        });
+
+      }).on('error', (err) => {
+        console.log("Error: " + err.message);
+        reject(err.message);
+      });
+    });
+  }
+
 
 
     /* public async importMap(floorMapDTO: MapDTO): Promise<Result<MapDTO>> {

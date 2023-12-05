@@ -26,7 +26,6 @@ export default (app: Router) => {
       (req, res, next) =>
 
       {
-        console.log(req.body); // For debugging purposes
         ctrl.createFloor(req,res,next);
       })
 
@@ -42,7 +41,6 @@ export default (app: Router) => {
       (req, res, next) =>
 
       {
-        console.log(req.body); // For debugging purposes
         ctrl.editFloor(req,res,next);
       })
 

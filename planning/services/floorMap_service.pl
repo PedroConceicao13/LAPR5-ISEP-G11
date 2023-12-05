@@ -21,17 +21,26 @@ get_positions(From, To) :-
 cria_grafo(_,0):-!.
 cria_grafo(Col,Lin):-cria_grafo_lin(Col,Lin),Lin1 is Lin-1,cria_grafo(Col,Lin1).
 
+
 cria_grafo_lin(0,_):-!.
 cria_grafo_lin(Col,Lin):-m(Col,Lin,0),!,ColS is Col+1, ColA is Col-1, LinS is Lin+1,LinA is Lin-1,
-    ((m(ColS,Lin,0),assertz(ligacel(cel(Col,Lin),cel(ColS,Lin)));true)),
-    ((m(ColA,Lin,0),assertz(ligacel(cel(Col,Lin),cel(ColA,Lin)));true)),
-    ((m(Col,LinS,0),assertz(ligacel(cel(Col,Lin),cel(Col,LinS)));true)),
-    ((m(Col,LinA,0),assertz(ligacel(cel(Col,Lin),cel(Col,LinA)));true)),
-    %diagonais
-    ((m(ColS,LinS,0),assertz(ligacel(cel(Col,Lin),cel(ColS,LinS)));true)),
-    ((m(ColA,LinA,0),assertz(ligacel(cel(Col,Lin),cel(ColA,LinA)));true)),
-    ((m(ColS,LinA,0),assertz(ligacel(cel(Col,Lin),cel(ColS,LinA)));true)),
-    ((m(ColA,LinS,0),assertz(ligacel(cel(Col,Lin),cel(ColA,LinS)));true)),
+        ((m(ColS,Lin,0),assertz(ligacel(cel(Col,Lin),cel(ColS,Lin)));true)),
+        ((m(ColS,Lin,0),assertz(edge(cel(Col,Lin),cel(ColS,Lin),1));true)),
+        ((m(ColA,Lin,0),assertz(ligacel(cel(Col,Lin),cel(ColA,Lin)));true)),
+        ((m(ColA,Lin,0),assertz(edge(cel(Col,Lin),cel(ColA,Lin),1));true)),
+        ((m(Col,LinS,0),assertz(ligacel(cel(Col,Lin),cel(Col,LinS)));true)),
+        ((m(Col,LinS,0),assertz(edge(cel(Col,Lin),cel(Col,LinS),1));true)),
+        ((m(Col,LinA,0),assertz(ligacel(cel(Col,Lin),cel(Col,LinA)));true)),
+        ((m(Col,LinA,0),assertz(edge(cel(Col,Lin),cel(Col,LinA),1));true)),
+        %diagonais
+        ((m(ColS,LinS,0),assertz(ligacel(cel(Col,Lin),cel(ColS,LinS)));true)),
+        ((m(ColS,LinS,0),assertz(edge(cel(Col,Lin),cel(ColS,LinS),1.4));true)),
+        ((m(ColA,LinA,0),assertz(ligacel(cel(Col,Lin),cel(ColA,LinA)));true)),
+        ((m(ColA,LinA,0),assertz(edge(cel(Col,Lin),cel(ColA,LinA),1.4));true)),
+        ((m(ColS,LinA,0),assertz(ligacel(cel(Col,Lin),cel(ColS,LinA)));true)),
+        ((m(ColS,LinA,0),assertz(edge(cel(Col,Lin),cel(ColS,LinA),1.4));true)),
+        ((m(ColA,LinS,0),assertz(ligacel(cel(Col,Lin),cel(ColA,LinS)));true)),
+        ((m(ColA,LinS,0),assertz(edge(cel(Col,Lin),cel(ColA,LinS),1.4));true)),
     Col1 is Col-1,
     cria_grafo_lin(Col1,Lin).
 cria_grafo_lin(Col,Lin):-Col1 is Col-1,cria_grafo_lin(Col1,Lin).
@@ -94,3 +103,36 @@ bfs2(Dest,[LA|Outros],Cam):-
       assertz(m(ColNum, RowNum, Cell)),
       NextColNum is ColNum + 1,
       convert_cols(Cells, RowNum, NextColNum).
+
+
+aStar(Orig,Dest,Cam,Custo):-
+    aStar2(Dest,[(_,0,[Orig])],Cam,Custo).
+
+aStar2(Dest,[(_,Custo,[Dest|T])|_],Cam,Custo):-
+	reverse([Dest|T],Cam).
+
+aStar2(Dest,[(_,Ca,LA)|Outros],Cam,Custo):-
+	LA=[Act|_],
+	findall((CEX,CaX,[X|LA]),
+		(Dest\==Act,(edge(Act,X,CustoX);edge(Act,X,CustoX)),\+ member(X,LA),
+		CaX is CustoX + Ca, estimativa(X,Dest,EstX),
+		CEX is CaX +EstX),Novos),
+	append(Outros,Novos,Todos),
+	sort(Todos,TodosOrd),
+	aStar2(Dest,TodosOrd,Cam,Custo).
+
+estimativa(Nodo1,Nodo2,Estimativa):-
+	node(Nodo1,X1,Y1),
+	node(Nodo2,X2,Y2),
+	Estimativa is sqrt((X1-X2)^2+(Y1-Y2)^2).
+
+
+
+	transform_node :-
+      findall(m(X,Y,Z), m(X,Y,Z), Ms),
+      transform_list(Ms).
+
+  transform_list([]).
+  transform_list([m(X,Y,_)|Ms]) :-
+      assertz(node(cel(X,Y),X,Y)),
+      transform_list(Ms).

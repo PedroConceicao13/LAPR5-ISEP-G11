@@ -12,16 +12,18 @@ export class PathsService {
   getPaths(roomNumberA: string | null, roomNumberB: string | null) {
     return new Promise((resolve, reject) => {
 
-      const url = 'http://localhost:5000/rooms?param1='+roomNumberA+'&param2='+roomNumberB ;
       const httpRequest = new XMLHttpRequest();
-      httpRequest.open('GET', url, true);
 
-      //let response;
-      httpRequest.onload = function () {
+      httpRequest.open("GET", "http://localhost:4000/api/floorMap/" + roomNumberA + "/" + roomNumberB, true);
+      httpRequest.setRequestHeader("Content-Type", "application/json");
 
-        resolve(httpRequest.responseText);
-
-      }
+      httpRequest.onload = () => {
+        if (httpRequest.status === 200) {
+          resolve((httpRequest.response));
+        } else {
+          reject(httpRequest.status);
+        }
+      };
       httpRequest.send();
 
     });
