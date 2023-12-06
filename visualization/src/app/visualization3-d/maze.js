@@ -343,10 +343,10 @@ export default class Maze extends THREE.Group {
         const indices = this.cartesianToCell(position);
         if (method != "obb-aabb") {
             if (
-                this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north elevator") || // Collision with north elevator
-                this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west elevator") || // Collision with west elevator
-                this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
-                this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east elevator") || // Collision with east elevator
+                //this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north elevator") || // Collision with north elevator
+                //this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west elevator") || // Collision with west elevator
+                //this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
+                //this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east elevator") || // Collision with east elevator
                 this.wallCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall") || // Collision with north wall
                 this.wallCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall") || // Collision with west wall
                 this.wallCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall") || // Collision with south wall
