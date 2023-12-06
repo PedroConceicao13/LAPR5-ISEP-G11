@@ -875,6 +875,7 @@ export default class ThumbRaiser {
 
     setCollisionDetectionMethod(method) {
         if (this.collisionDetectionParameters.method != method) {
+          console.log("hello");
             const visible = this.collisionDetectionParameters.boundingVolumes.visible;
             if (visible) {
                 this.setBoundingVolumesVisibility(false);
@@ -1416,6 +1417,13 @@ export default class ThumbRaiser {
                     if (this.maze.collision(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize, directionRad - this.player.defaultDirection)) {
                         this.audio.play(this.audio.deathClips, false);
                         this.animations.fadeToAction("Death", 0.2);
+                    }
+                    else if (this.maze.elevatorEntrance(position)) {
+                        const fileName = this.mazeParameters.url.split("/")[5];
+                        console.log(fileName);
+                        const floor_id = fileName.split(".")[0];
+                        console.log(floor_id);
+                        this.userInterface.showSelectionFloors(this.build, floor_id);
                     }
                     else if (this.player.keyStates.jump) {
                         this.audio.play(this.audio.jumpClips, true);
