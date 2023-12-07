@@ -121,6 +121,8 @@ export default class Maze extends THREE.Group {
                 secondaryColor: new THREE.Color(parseInt(description.wall.secondaryColor, 16))
             })
 
+
+
             // Build the maze
             let geometry;
 
@@ -260,6 +262,14 @@ export default class Maze extends THREE.Group {
         );
     }
 
+    elevatorEntrance(position) {
+        const indices = this.cartesianToCell(position);
+        if (this.map[indices[0]][indices[1]] == 4 || this.map[indices[0]][indices[1]] == 5) {
+            return true;
+        }
+        return false;
+    }
+
     // Convert cell [row, column] coordinates to cartesian (x, y, z) coordinates
     cellToCartesian(position) {
         return new THREE.Vector3((position[1] - this.halfSize.width + 0.5) * this.scale.x, 0.0, (position[0] - this.halfSize.depth + 0.5) * this.scale.z)
@@ -309,7 +319,7 @@ export default class Maze extends THREE.Group {
     elevatorCollision(indices, offsets, orientation, position, delta, radius, name){
       const row = indices[0] + offsets[0];
       const column = indices[1] + offsets[1];
-      if (this.map[row][column] == 4){
+      if (this.map[row][column] == 4 || this.map[row][column] == 5){
         if (orientation != 0){
           if (Math.abs(position.x - (this.cellToCartesian([row, column]).x + delta.x * this.scale.x)) < radius){
             console.log("Collision with " + name + ".");
@@ -327,15 +337,15 @@ export default class Maze extends THREE.Group {
 
     // Detect collision with walls and corners (method: OBB/AABB)
     wallAndCornerCollision(indices, offsets, orientation, obb, name) {
-        const row = indices[0] + offsets[0];
-        const column = indices[1] + offsets[1];
-        if (this.map[row][column] == 2 - orientation || this.map[row][column] == 3) {
-            if (obb.intersectsBox3(this.aabb[row][column][orientation])) {
-                console.log("Collision with " + name + ".");
-                return true;
-            }
+      const row = indices[0] + offsets[0];
+      const column = indices[1] + offsets[1];
+      if (this.map[row][column] == 2 - orientation || this.map[row][column] == 3) {
+        if (obb.intersectsBox3(this.aabb[row][column][orientation])) {
+          console.log("Collision with " + name + ".");
+          return true;
         }
-        return false;
+      }
+      return false;
     }
 
     // Detect collisions
@@ -343,9 +353,9 @@ export default class Maze extends THREE.Group {
         const indices = this.cartesianToCell(position);
         if (method != "obb-aabb") {
             if (
-                this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north elevator") || // Collision with north elevator
-                this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west elevator") || // Collision with west elevator
-                this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
+                //this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north elevator") || // Collision with north elevator
+                //this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west elevator") || // Collision with west elevator
+                //this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
                 this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east elevator") || // Collision with east elevator
                 this.wallCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall") || // Collision with north wall
                 this.wallCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall") || // Collision with west wall

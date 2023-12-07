@@ -4,12 +4,16 @@ import {IMapPersistence} from "../dataschema/IMapPersistence";
 import IFloorMapDTO from "../dto/IMapDTO";
 
 import {UniqueEntityID} from "../core/domain/UniqueEntityID";
-import {floor} from "lodash";
-import {FloorMap} from "../domain/map";
+import { FloorMap } from "../domain/map";
 
 export class MapMap extends Mapper<FloorMap> {
 
     public static toDTO(floorMap: FloorMap): IFloorMapDTO {
+      /*console.log(JSON.stringify(floorMap.maze));
+      console.log(JSON.stringify(floorMap.rooms));
+      console.log(JSON.stringify(floorMap.ground));
+      console.log(JSON.stringify(floorMap.wall));
+      console.log(JSON.stringify(floorMap.player)); */
         return {
             //_id: floorMap.id.toString(),
             floorId: floorMap.floorId,

@@ -1,12 +1,17 @@
 import * as THREE from "three";
 import Orientation from "./orientation.js";
 import CubeTexture from "./cubetexture.js";
-import { GUI } from "three/addons/libs/lil-gui.module.min.js";
+import {GUI} from "three/addons/libs/lil-gui.module.min.js";
 import {mazeData} from "./default_data";
 
 export default class UserInterface extends GUI {
+
+    thumbRaiser;
+
     constructor(thumbRaiser, build) {
         super();
+
+        this.thumbRaiser = thumbRaiser;
 
         const audioCallback = function (enabled) {
             if (!enabled) {
@@ -57,7 +62,7 @@ export default class UserInterface extends GUI {
         // Create the skyboxes folder and add cube textures
         const skyboxesFolder = this.addFolder("Skyboxes");
         skyboxesFolder.domElement.style.fontSize = fontSize;
-        const cubeTexturesParameters = { name: thumbRaiser.cubeTexturesParameters.skyboxes[thumbRaiser.cubeTexturesParameters.selected].name };
+        const cubeTexturesParameters = {name: thumbRaiser.cubeTexturesParameters.skyboxes[thumbRaiser.cubeTexturesParameters.selected].name};
         const cubeTexturesOptions = [];
         for (let i = 0; i < thumbRaiser.cubeTexturesParameters.skyboxes.length; i++) {
             cubeTexturesOptions[i] = thumbRaiser.cubeTexturesParameters.skyboxes[i].name;
@@ -96,7 +101,7 @@ export default class UserInterface extends GUI {
         // Create the ambient light folder
         const ambientLightFolder = lightsFolder.addFolder("Ambient light");
         ambientLightFolder.domElement.style.fontSize = fontSize;
-        const ambientLightParameters = { color: "#" + new THREE.Color(thumbRaiser.ambientLight.color).getHexString() };
+        const ambientLightParameters = {color: "#" + new THREE.Color(thumbRaiser.ambientLight.color).getHexString()};
         ambientLightFolder.add(thumbRaiser.ambientLight, "visible").listen();
         ambientLightFolder.addColor(ambientLightParameters, "color").onChange(color => thumbRaiser.ambientLight.color.set(color));
         ambientLightFolder.add(thumbRaiser.ambientLight, "intensity", thumbRaiser.ambientLight.intensityMin, thumbRaiser.ambientLight.intensityMax, thumbRaiser.ambientLight.intensityStep);
@@ -105,7 +110,7 @@ export default class UserInterface extends GUI {
         // Create the directional light folder
         const directionalLightFolder = lightsFolder.addFolder("Directional light");
         directionalLightFolder.domElement.style.fontSize = fontSize;
-        const directionalLightParameters = { color: "#" + new THREE.Color(thumbRaiser.directionalLight.color).getHexString() };
+        const directionalLightParameters = {color: "#" + new THREE.Color(thumbRaiser.directionalLight.color).getHexString()};
         directionalLightFolder.add(thumbRaiser.directionalLight, "visible").listen();
         directionalLightFolder.addColor(directionalLightParameters, "color").onChange(color => thumbRaiser.directionalLight.color.set(color));
         directionalLightFolder.add(thumbRaiser.directionalLight, "intensity", thumbRaiser.directionalLight.intensityMin, thumbRaiser.directionalLight.intensityMax, thumbRaiser.directionalLight.intensityStep);
@@ -116,7 +121,10 @@ export default class UserInterface extends GUI {
         // Create the spotlight folder
         const spotLightFolder = lightsFolder.addFolder("Spotlight");
         spotLightFolder.domElement.style.fontSize = fontSize;
-        const spotLightParameters = { color: "#" + new THREE.Color(thumbRaiser.spotLight.color).getHexString(), angle: THREE.MathUtils.radToDeg(thumbRaiser.spotLight.angle) };
+        const spotLightParameters = {
+            color: "#" + new THREE.Color(thumbRaiser.spotLight.color).getHexString(),
+            angle: THREE.MathUtils.radToDeg(thumbRaiser.spotLight.angle)
+        };
         spotLightFolder.add(thumbRaiser.spotLight, "visible").listen();
         spotLightFolder.addColor(spotLightParameters, "color").onChange(color => thumbRaiser.spotLight.color.set(color));
         spotLightFolder.add(thumbRaiser.spotLight, "intensity", thumbRaiser.spotLight.intensityMin, thumbRaiser.spotLight.intensityMax, thumbRaiser.spotLight.intensityStep);
@@ -131,7 +139,10 @@ export default class UserInterface extends GUI {
         // Create the flashlight folder
         const flashLightFolder = lightsFolder.addFolder("Flashlight");
         flashLightFolder.domElement.style.fontSize = fontSize;
-        const flashLightParameters = { color: "#" + new THREE.Color(thumbRaiser.flashLight.color).getHexString(), angle: THREE.MathUtils.radToDeg(thumbRaiser.flashLight.angle) };
+        const flashLightParameters = {
+            color: "#" + new THREE.Color(thumbRaiser.flashLight.color).getHexString(),
+            angle: THREE.MathUtils.radToDeg(thumbRaiser.flashLight.angle)
+        };
         flashLightFolder.add(thumbRaiser.flashLight, "visible").listen();
         flashLightFolder.addColor(flashLightParameters, "color").onChange(color => thumbRaiser.flashLight.color.set(color));
         flashLightFolder.add(thumbRaiser.flashLight, "intensity", thumbRaiser.flashLight.intensityMin, thumbRaiser.flashLight.intensityMax, thumbRaiser.flashLight.intensityStep);
@@ -153,7 +164,10 @@ export default class UserInterface extends GUI {
         // Create the fog folder
         const fogFolder = this.addFolder("Fog");
         fogFolder.domElement.style.fontSize = fontSize;
-        this.fogParameters = { color: "#" + new THREE.Color(thumbRaiser.fog.color).getHexString(), density: thumbRaiser.activeViewCamera.fogDensity };
+        this.fogParameters = {
+            color: "#" + new THREE.Color(thumbRaiser.fog.color).getHexString(),
+            density: thumbRaiser.activeViewCamera.fogDensity
+        };
         fogFolder.add(thumbRaiser.fog, "enabled").listen();
         fogFolder.addColor(this.fogParameters, "color").onChange(color => thumbRaiser.fog.color.set(color));
         fogFolder.add(this.fogParameters, "density", thumbRaiser.fog.densityMin, thumbRaiser.fog.densityMax, thumbRaiser.fog.densityStep).onChange(density => thumbRaiser.activeViewCamera.fogDensity = density).listen();
@@ -162,7 +176,7 @@ export default class UserInterface extends GUI {
         // Create the collision detection folder
         const collisionDetectionFolder = this.addFolder("Collision detection");
         collisionDetectionFolder.domElement.style.fontSize = fontSize;
-        const collisionDetectionParameters = { method: thumbRaiser.collisionDetectionParameters.method == "bc-aabb" ? "BC / AABB" : "OBB / AABB" };
+        const collisionDetectionParameters = {method: thumbRaiser.collisionDetectionParameters.method == "bc-aabb" ? "BC / AABB" : "OBB / AABB"};
         const collisionDetectionOptions = ["BC / AABB", "OBB / AABB"];
         collisionDetectionFolder.add(collisionDetectionParameters, "method").options(collisionDetectionOptions).onChange(name => thumbRaiser.setCollisionDetectionMethod(["bc-aabb", "obb-aabb"][collisionDetectionOptions.indexOf(name)]));
         collisionDetectionFolder.add(thumbRaiser.collisionDetectionParameters.boundingVolumes, "visible").onChange(visible => thumbRaiser.setBoundingVolumesVisibility(visible)).listen();
@@ -173,6 +187,7 @@ export default class UserInterface extends GUI {
         let floorControl = null;
         const buildings = build.build;
         console.log(buildings);
+
         function createGUI(building) {
             // Remova a GUI antiga, se existir
             if (gui) {
@@ -180,60 +195,154 @@ export default class UserInterface extends GUI {
             }
 
             // Crie uma nova GUI
-            gui = new GUI({ hideable: false });
+            gui = new GUI({hideable: false});
 
             // Crie uma pasta para a seleção do edifício
-            const buildingNames =  buildings.map(b => b.buildingCode);
+            const buildingNames = buildings.map(b => b.buildingCode);
 
-            buildingControl = gui.add({ building }, 'building', buildingNames).onChange(createGUI);
-            let i=3;
+            buildingControl = gui.add({building}, 'building', buildingNames).onChange(createGUI);
+            let i = 3;
             for (let index = 0; index < buildings.length; index++) {
-                if(buildings[index].buildingCode==building ){
-                    i=index;
+                if (buildings[index].buildingCode == building) {
+                    i = index;
                 }
             }
             // Crie uma pasta para a seleção do piso, se houver pisos disponíveis
             const floors = buildings[i].floors;
             if (floors.length > 1 && floors[0].floorNumber !== '') {
                 console.log(floors.map(floor => floor.floorNumber));
-                floorControl = gui.add({ floor: floors[0].floorNumber }, 'floor', floors.map(floor => floor.floorNumber));
-                floorControl.onChange(function(floorNumber) {
+                floorControl = gui.add({floor: floors[0].floorNumber}, 'floor', floors.map(floor => floor.floorNumber));
+                floorControl.onChange(function (floorNumber) {
                     console.log('Piso selecionado:', floorNumber);
                     const floor = floors.find(floor => floor.floorNumber === floorNumber);
                     thumbRaiser.loadMap(floor.domain_id);  // Carregue o mapa quando o piso for alterado
                 });
             } else if (floors.length === 1 && floors[0].floorNumber !== '') {
                 console.log(floors.map(floor => floor.floorNumber));
-                floorControl = gui.add({ floor: floors[0].floorNumber }, 'floor', floors.map(floor => floor.floorNumber));
+                floorControl = gui.add({floor: floors[0].floorNumber}, 'floor', floors.map(floor => floor.floorNumber));
                 console.log('Piso selecionado:', floors[0].floorNumber);
                 thumbRaiser.loadMap(floors[0].domain_id);  // Carregue o mapa quando o piso for alterado
             } else {
-                gui.add({ message: 'Este edifício não tem pisos' }, 'message');
+                gui.add({message: 'Este edifício não tem pisos'}, 'message');
             }
         }
 
         createGUI(Object.keys(buildings)[0]);
 
         // Create the reset button
-        this.add({ reset: () => this.resetUserInterface() }, "reset");
+        this.add({reset: () => this.resetUserInterface()}, "reset");
 
         this.close();
+    }
+
+    showSelectionFloors(building, currentFloor) {
+
+        const buildings = building.build;
+
+        console.log(buildings);
+        const popUp = document.createElement('div');
+        popUp.style.position = 'absolute';
+        popUp.style.top = '50%';
+        popUp.style.left = '50%';
+        popUp.style.transform = 'translate(-50%, -50%)';
+        popUp.style.backgroundColor = 'white';
+        popUp.style.padding = '20px';
+        popUp.style.zIndex = '100';
+        popUp.style.borderRadius = '10px';
+        popUp.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.25)';
+        popUp.style.display = 'flex';
+        popUp.style.flexDirection = 'column';
+        popUp.style.alignItems = 'center';
+        popUp.style.justifyContent = 'center';
+        popUp.style.fontFamily = 'sans-serif';
+
+        // create a title
+        const title = document.createElement('h1');
+        title.style.fontSize = '32px';
+        title.style.margin = '0';
+        title.style.marginBottom = '20px';
+        title.style.textAlign = 'center';
+        title.style.color = '#333';
+        title.textContent = 'Select the Floor';
+        popUp.appendChild(title);
+
+        // create a select
+        const select = document.createElement('select');
+        select.style.fontSize = '16px';
+        select.style.padding = '10px';
+        select.style.marginBottom = '20px';
+        select.style.borderRadius = '5px';
+        select.style.border = '1px solid #ccc';
+        select.style.backgroundColor = '#fff';
+        select.style.outline = 'none';
+        select.style.color = '#333';
+        select.style.fontFamily = 'sans-serif';
+
+        const buildingNames = buildings.map(b => b.buildingCode);
+        console.log(buildingNames);
+
+        let i = 3;
+        for (let index = 0; index < buildings.length; index++) {
+            if (buildings[index].buildingCode == building) {
+                i = index;
+            }
+        }
+        // Crie uma pasta para a seleção do piso, se houver pisos disponíveis
+        const floors = buildings[i].floors;
+        console.log(floors);
+        // create options
+        console.log(currentFloor);
+
+        const floorOptions = floors.map(floor => floor.floorNumber);
+        console.log(floorOptions);
+
+        for (let i = 0; i < floorOptions.length; i++) {
+            const option = document.createElement('option');
+            option.textContent = floors[i].floorNumber;
+            option.value = floors[i].domain_id;
+            select.appendChild(option);
+        }
+
+        popUp.appendChild(select);
+
+        // create a button
+        const button = document.createElement('button');
+        button.style.fontSize = '16px';
+        button.style.padding = '10px';
+        button.style.borderRadius = '5px';9
+        button.style.border = '1px solid #ccc';
+        button.style.backgroundColor = '#d04409';
+        button.style.outline = 'none';
+        button.style.color = '#333';
+        button.style.fontFamily = 'sans-serif';
+        button.textContent = 'Select';
+        popUp.appendChild(button);
+
+        // add the popup to the document
+
+        document.body.appendChild(popUp);
+
+        // add an event listener to the button
+
+        button.addEventListener('click', () => {
+            const floor = select.value;
+            console.log(floor);
+            this.thumbRaiser.loadMap(floor);  // Load the map of the selected floor
+            this.document.body.removeChild(popUp);
+        });
     }
 
     setVisibility(visible) {
         if ("show" in this && "hide" in this) {
             if (visible) {
                 this.show();
-            }
-            else {
+            } else {
                 this.hide();
             }
-        }
-        else { // Some lil-gui versions do not implement show() / hide() methods
+        } else { // Some lil-gui versions do not implement show() / hide() methods
             if (visible) {
                 this.domElement.style.display = "block";
-            }
-            else {
+            } else {
                 this.domElement.style.display = "none";
             }
         }
