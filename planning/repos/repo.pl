@@ -66,11 +66,11 @@ save_lifts([_|Rest]) :-
 % save Maps
 save_maps([]).
 save_maps([Map|Rest]) :-
-    Map = json([floorId=FloorId, maze=Maze | _]),
+    Map = json([floorId=FloorId, maze=Maze, passages=Passages, rooms=Rooms, elevators=Elevators | _]),
     % Verifica se já está no sistema
-    \+ bc:map(FloorId, _), !,
+    \+ bc:map(FloorId, _,_,_,_), !,
     % Se não estiver salva
-    assertz(bc:map(FloorId, Maze)),
+    assertz(bc:map(FloorId, Maze, Passages, Rooms, Elevators)),
     save_maps(Rest).
 save_maps([_|Rest]) :-
     save_maps(Rest).

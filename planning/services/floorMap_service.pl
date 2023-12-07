@@ -136,3 +136,22 @@ estimativa(Nodo1,Nodo2,Estimativa):-
   transform_list([m(X,Y,_)|Ms]) :-
       assertz(node(cel(X,Y),X,Y)),
       transform_list(Ms).
+
+  %    % Predicate to transform m/3 facts with Z = 5 to Z = 0
+  %    transform_m :-
+  %        findall(m(X, Y, Z), (m(X, Y, Z), Z = 5), Facts),
+  %        transform_facts(Facts).
+
+  %    % Base case: No more facts to transform
+  %    transform_facts([]).
+
+  %    % Recursive case: Transform the first fact and continue with the rest
+  %    transform_facts([m(X, Y, 5) | Rest]) :-
+  %        retract(m(X, Y, 5)),
+  %        assertz(m(X, Y, 0)),
+  %        transform_facts(Rest).
+
+  %    % Recursive case: Skip facts that don't match the transformation condition
+  %    transform_facts([NotMatching | Rest]) :-
+  %        NotMatching \= m(_, _, 5),
+  %        transform_facts(Rest).

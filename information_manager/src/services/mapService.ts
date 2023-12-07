@@ -10,6 +10,8 @@ import {MapMap} from "../mappers/MapMap";
 import * as fs from "fs";
 import path from "path";
 import * as http from "http";
+import {toString} from "lodash";
+import {UniqueEntityID} from "../core/domain/UniqueEntityID";
 
 @Service()
 export default class MapService implements IMapService {
@@ -167,12 +169,20 @@ export default class MapService implements IMapService {
             for (let i = 0; i < floorMaps.getValue().length; i++) {
                 const floorId = floorMaps.getValue()[i].floorId;
                 const maze = floorMaps.getValue()[i].maze.map;
+                const passages = floorMaps.getValue()[i].maze.exitLocation;
+                const rooms = floorMaps.getValue()[i].maze.rooms;
+                const elevators = floorMaps.getValue()[i].maze.elevators;
+                let floor = await this.floorRepo.findByDomainId(floorId.toString());
+                let str = floor.buildingCode+toString(floor.floorNumber);
 
-                const initialJSON = {
-                    floorId: floorId,
+                  const initialJSON = {
+                    floorId: str,
                     maze: maze,
-                };
-                combinedJSON.push(initialJSON);
+                    passages: passages,
+                    rooms: rooms,
+                    elevators: elevators
+                  };
+                  combinedJSON.push(initialJSON);
             }
 
             return Result.ok<String[]>(combinedJSON);
