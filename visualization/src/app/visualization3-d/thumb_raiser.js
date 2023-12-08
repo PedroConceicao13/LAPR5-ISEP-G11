@@ -1425,6 +1425,13 @@ export default class ThumbRaiser {
                         console.log(floor_id);
                         this.userInterface.showSelectionFloors(this.build, floor_id);
                     }
+                    if(this.maze.passageEntrance(position)){
+                      const fileName = this.mazeParameters.url.split("/")[5];
+                      console.log(fileName);
+                      const floor_id = fileName.split(".")[0];
+                      console.log(floor_id);
+                      this.userInterface.showSelectionFloorsPassage(this.build, floor_id);
+                    }
                     else if (this.player.keyStates.jump) {
                         this.audio.play(this.audio.jumpClips, true);
                         this.animations.fadeToAction("Jump", 0.2);

@@ -6,6 +6,7 @@ import { ActivatedRoute } from "@angular/router";
 import { BuildingService } from "../service/building-service.service";
 import { FloorService } from "../service/floor-service.service";
 import { combineLatest, map, Observable } from "rxjs";
+import {PassageService} from "../service/passage-service.service";
 
 declare var _: any;
 
@@ -21,25 +22,37 @@ export class Visualization3DComponent implements AfterViewInit {
   private data: any;
   buildingService: BuildingService;
   floorService: FloorService;
+  passageService: PassageService;
 
-  constructor(private route: ActivatedRoute, buildingService: BuildingService, floorService: FloorService) {
+  constructor(private route: ActivatedRoute, buildingService: BuildingService, floorService: FloorService, passageService: PassageService) {
     this.buildingService = buildingService;
     this.floorService = floorService;
+    this.passageService = passageService;
   };
 
   getData(): Observable<any> {
     const buildings1 = this.buildingService.listBuildings();
-
     const floors1 = this.floorService;
     let floors = floors1.listFloors();
-    return combineLatest([buildings1, floors]).pipe(
-      map(([buildings, floors]) => {
+    const passages = this.passageService.listPassages();
+
+    return combineLatest([buildings1, floors, passages]).pipe(
+      map(([buildings, floors, passages]) => {
         // @ts-ignore
         return buildings.map(building => {
+          // @ts-ignore
+          const buildingFloors = floors.filter((floor) => floor.buildingCode === building.buildingCode);
           return {
             ...building,
-            //@ts-ignore
-            floors: floors.filter((floor) => floor.buildingCode === building.buildingCode)
+            // @ts-ignore
+            floors: buildingFloors.map(floor => {
+              return {
+                ...floor,
+                // @ts-ignore
+                passages: passages.filter((passage) => (passage.buildingCodeA === floor.buildingCode || passage.buildingCodeB === floor.buildingCode)
+                  && (passage.floorNumberA === floor.floorNumber || passage.floorNumberB === floor.floorNumber))
+              };
+            })
           };
         });
       })

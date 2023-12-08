@@ -113,6 +113,11 @@ export default class MapService implements IMapService {
             console.log(floorProps.maze.elevators);
             console.log("rooms test end");
 
+            console.log("Exit/PassageWay test:");
+            console.log(floorProps.maze.exitLocation[0].passageId);
+            console.log(floorProps.maze.exitLocation[0].position);
+            console.log("Exit/PassageWay test end");
+
             const floorMapOrError = FloorMap.create(floorProps);
 
             console.log(floorMapOrError);

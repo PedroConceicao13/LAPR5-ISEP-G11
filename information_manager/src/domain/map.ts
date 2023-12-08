@@ -15,7 +15,7 @@ interface MazeProps {
     rooms: RoomProps[];
     exits: string[][];
     elevators: string[];
-    exitLocation: string[];
+    exitLocation: ExitLocationProps[];
 }
 
 interface RoomProps {
@@ -25,6 +25,11 @@ interface RoomProps {
         width: number;
         height: number;
     };
+}
+
+interface ExitLocationProps {
+  passageId: string;
+  position: number[];
 }
 
 interface GroundSizeProps {

@@ -5,6 +5,7 @@ import {merge} from "./merge.js";
 import Ground from "./ground.js";
 import Wall from "./wall.js";
 import Elevator from "./elevator";
+import Passage from "./passage";
 
 /*
  * parameters = {
@@ -32,7 +33,7 @@ export default class Maze extends THREE.Group {
             this.size = description.maze.size;
             this.halfSize = {width: this.size.width / 2.0, depth: this.size.depth / 2.0};
             this.map = description.maze.map;
-            this.exitLocation = this.cellToCartesian(description.maze.exitLocation);
+            this.exitLocation = this.cellToCartesian(description.maze.exitLocation[0].position);
 
             // Create the helpers
             this.helper = new THREE.Group();
@@ -119,9 +120,34 @@ export default class Maze extends THREE.Group {
                     minFilter: minificationFilters[description.wall.minFilter]
                 },
                 secondaryColor: new THREE.Color(parseInt(description.wall.secondaryColor, 16))
+            });
+
+            // Create a passage
+            const passage = new Passage({
+              groundHeight: description.ground.size.height,
+              segments: new THREE.Vector2(description.wall.segments.width, description.wall.segments.height),
+              materialParameters: {
+                mapUrl: "./assets/textures/newtxt/passage.jpg",
+                aoMapUrl: description.wall.maps.ao.url,
+                aoMapIntensity: description.wall.maps.ao.intensity,
+                displacementMapUrl: description.wall.maps.displacement.url,
+                displacementScale: description.wall.maps.displacement.scale,
+                displacementBias: description.wall.maps.displacement.bias,
+                normalMapUrl: description.wall.maps.normal.url,
+                normalMapType: normalMapTypes[description.wall.maps.normal.type],
+                normalScale: new THREE.Vector2(description.wall.maps.normal.scale.x, description.wall.maps.normal.scale.y),
+                bumpMapUrl: description.wall.maps.bump.url,
+                bumpScale: description.wall.maps.bump.scale,
+                roughnessMapUrl: description.wall.maps.roughness.url,
+                roughness: description.wall.maps.roughness.rough,
+                wrapS: wrappingModes[description.wall.wrapS],
+                wrapT: wrappingModes[description.wall.wrapT],
+                repeat: new THREE.Vector2(description.wall.repeat.u, description.wall.repeat.v),
+                magFilter: magnificationFilters[description.wall.magFilter],
+                minFilter: minificationFilters[description.wall.minFilter]
+              },
+              secondaryColor: new THREE.Color(parseInt(description.wall.secondaryColor, 16))
             })
-
-
 
             // Build the maze
             let geometry;
@@ -134,10 +160,13 @@ export default class Maze extends THREE.Group {
             elevatorGeometries[0] = [];
             elevatorGeometries[1] = [];
 
+            let passageGeometries = [];
+            passageGeometries[0] = [];
+            passageGeometries[1] = [];
 
-            /*let geometries = [];
+            let geometries = [];
             geometries[0] = [];
-            geometries[1] = []; */
+            geometries[1] = [];
 
             this.aabb = [];
             for (let i = 0; i <= this.size.depth; i++) { // In order to represent the southmost walls, the map depth is one row greater than the actual maze depth
@@ -201,6 +230,30 @@ export default class Maze extends THREE.Group {
                         this.aabb[i][j][3].union(geometry.boundingBox);
                       }
                     }
+                    if(this.map[i][j] == 6){
+                      this.aabb[i][j][4] = new THREE.Box3();
+                      for(let k = 0; k < 2; k++){
+                        geometry = passage.geometries[k].clone();
+                        geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI/2.0));
+                        geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width, 0.25, i - this.halfSize.depth + 0.5));
+                        geometry.computeBoundingBox();
+                        geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
+                        passageGeometries[k].push(geometry);
+                        this.aabb[i][j][4].union(geometry.boundingBox);
+                      }
+                    }
+                  if(this.map[i][j] == 7){
+                    this.aabb[i][j][4] = new THREE.Box3();
+                    for(let k = 0; k < 2; k++){
+                      geometry = passage.geometries[k].clone();
+                      geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI/2.0));
+                      geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width, 0.25, i - this.halfSize.depth + 0.5));
+                      geometry.computeBoundingBox();
+                      geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
+                      passageGeometries[k].push(geometry);
+                      this.aabb[i][j][4].union(geometry.boundingBox);
+                    }
+                  }
                 }
             }
 
@@ -220,6 +273,15 @@ export default class Maze extends THREE.Group {
                 mesh1.castShadow = true;
                 mesh1.receiveShadow = true;
                 this.add(mesh1);
+            }
+
+            let mergedGeometry2, mesh2;
+            for(let i = 0; i < 2; i++){
+              mergedGeometry2 = BufferGeometryUtils.mergeGeometries(passageGeometries[i], false);
+              mesh2 = new THREE.Mesh(mergedGeometry2, passage.materials[i]);
+              mesh2.castShadow = true;
+              mesh2.receiveShadow = true;
+              this.add(mesh2);
             }
 
             // Store the player's initial position and direction
@@ -268,6 +330,13 @@ export default class Maze extends THREE.Group {
             return true;
         }
         return false;
+    }
+
+    passageEntrance(position){
+      const indices = this.cartesianToCell(position);
+      if(this.map[indices[0]][indices[1]] == 6 || this.map[indices[0]][indices[1]] == 7){
+        return true;
+      }
     }
 
     // Convert cell [row, column] coordinates to cartesian (x, y, z) coordinates
