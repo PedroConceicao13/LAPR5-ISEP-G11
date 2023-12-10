@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import * as BufferGeometryUtils from "three/addons/utils/BufferGeometryUtils.js";
-import { OBB } from "three/addons/math/OBB.js";
-import { merge } from "./merge.js";
+import {OBB} from "three/addons/math/OBB.js";
+import {merge} from "./merge.js";
 import Ground from "./ground.js";
 import Wall from "./wall.js";
 import Elevator from "./elevator";
@@ -23,7 +23,7 @@ export default class Maze extends THREE.Group {
     merge(this, parameters);
     this.loaded = false;
 
-    this.onLoad = function(description) {
+    this.onLoad = function (description) {
       const normalMapTypes = [THREE.TangentSpaceNormalMap, THREE.ObjectSpaceNormalMap];
       const wrappingModes = [THREE.ClampToEdgeWrapping, THREE.RepeatWrapping, THREE.MirroredRepeatWrapping];
       const magnificationFilters = [THREE.NearestFilter, THREE.LinearFilter];
@@ -31,10 +31,13 @@ export default class Maze extends THREE.Group {
 
       // Store the maze's size, map and exit location
       this.size = description.maze.size;
-      this.halfSize = { width: this.size.width / 2.0, depth: this.size.depth / 2.0 };
+      this.halfSize = {width: this.size.width / 2.0, depth: this.size.depth / 2.0};
       this.map = description.maze.map;
-      this.exitLocation = this.cellToCartesian(description.maze.exitLocation[0].position);
-      this.destination = description.maze.exitLocation[0].passageId;
+      this.exitLocation = description.maze.exitLocation;
+      console.log("---");
+      console.log(this.exitLocation);
+      console.log("---");
+
 
       // Create the helpers
       this.helper = new THREE.Group();
@@ -285,18 +288,37 @@ export default class Maze extends THREE.Group {
         this.add(mesh2);
       }
 
+
+
       // Store the player's initial position and direction
-      this.initialPosition = this.cellToCartesian(description.player.initialPosition);
-      this.initialDirection = description.player.initialDirection;
+      if (this.thumbRaiser != null) {
+        if (this.thumbRaiser.usedPassageway != null) {
+
+          forEach(this.exitLocation, (passageway) => {
+
+            if (passageway.passageId == this.thumbRaiser.usedPassageway) {
+              const positions = [];
+              positions.push(Number(passageway.position[0]));
+              positions.push(Number(passageway.position[1]));
+              this.thumbRaiser.setPlayerPosition(this.cellToCartesian(positions));
+            }
+          });
+        }
+      }else{
+        // Store the player's initial position and direction
+        this.initialPosition = this.cellToCartesian(description.player.initialPosition);
+        console.log(this.initialPosition);
+        this.initialDirection = description.player.initialDirection;
+      }
 
       this.loaded = true;
     };
 
-    const onProgress = function(url, xhr) {
+    const onProgress = function (url, xhr) {
       console.log("Resource '" + url + "' " + (100.0 * xhr.loaded / xhr.total).toFixed(0) + "% loaded.");
     };
 
-    const onError = function(url, error) {
+    const onError = function (url, error) {
       console.error("Error loading resource '" + url + "' (" + error + ").");
     };
 
@@ -329,15 +351,29 @@ export default class Maze extends THREE.Group {
     const indices = this.cartesianToCell(position);
     if (method != "obb-aabb") {
       if (
-        this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall",0.2) ||
-        this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall",0.2) ||
-        this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall",0.2) ||
-        this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall",0.2)
-        ) {
+        this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.2) ||
+        this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.2) ||
+        this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2) ||
+        this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.2)
+      ) {
         return true;
       }
     }
 
+  }
+
+  passageEntrance(method, position, halfSize) {
+    const indices = this.cartesianToCell(position);
+    if (method != "obb-aabb") {
+      if (
+        this.passageCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.2) ||
+        this.passageCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.2) ||
+        this.passageCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2) ||
+        this.passageCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.2)
+      ) {
+        return true;
+      }
+    }
   }
 
   isInElevatorEntrance(position) {
@@ -346,19 +382,74 @@ export default class Maze extends THREE.Group {
       return true;
     }
     return false;
-
   }
 
-  passageEntrance(position) {
+  isInPassageEntrance(position) {
     const indices = this.cartesianToCell(position);
-    if (this.map[indices[0]][indices[1]] == 6 || this.map[indices[0]][indices[1]] == 7) {
+    if (this.map[indices[0]][indices[1]] == 6 || this.map[indices[0]][indices[1]] == 7
+    || this.map[indices[0]+1][indices[1]] == 6 || this.map[indices[0]+1][indices[1]] == 7 ||
+    this.map[indices[0]][indices[1]+1] == 6 || this.map[indices[0]][indices[1]+1] == 7) {
       return true;
     }
+    return false;
   }
 
-  passageExecution(){
-    const destination = this.destination;
-    return destination;
+  checkIfIsPassageWay(position) {
+    const indices = this.cartesianToCell(position);
+    let foundPassage;
+    console.log (indices[0] + " " + indices[1])
+    for(let i = 0; i < this.exitLocation.length; i++){
+      console.log(this.exitLocation[i].position[0] + " " + this.exitLocation[i].position[1])
+      if (this.exitLocation[i].position[0] == indices[0] && this.exitLocation[i].position[1] == indices[1]) {
+        foundPassage = this.exitLocation[i];
+      }
+      console.log("----");
+      console.log(foundPassage);
+      console.log("....");
+    }
+    /*forEach(this.exitLocation, (passage) => {
+      if (passage.position[0] == indices[0] && passage.position[1] == indices[1]) {
+        foundPassage = passage;
+      }
+
+    });*/
+    return foundPassage;
+  }
+
+  passageCollision(indices, offsets, orientation, position, delta, radius, name, proximityDistance) {
+    const row = indices[0] + offsets[0];
+    const column = indices[1] + offsets[1];
+
+    // Verifica se o objeto está próximo do elevador
+    if (this.isObjectNearPassage(row, column, proximityDistance, position, delta, radius, orientation)) {
+      console.log("Object near " + name + ".");
+      return true;
+    }
+    return false;
+  }
+
+  isObjectNearPassage(row, column, proximityDistance, position, delta, radius, orientation) {
+    // Verifica se a posição está dentro dos limites do mapa
+    if (
+      row >= 0 &&
+      column >= 0 &&
+      row < this.map.length &&
+      column < this.map[0].length
+    ) {
+      // Verifica se a posição está perto do elevador
+      if (this.map[row][column] == 6 || this.map[row][column] == 7) {
+        if (orientation != 0) {
+          if (Math.abs(position.x - (this.cellToCartesian([row, column]).x + delta.x * this.scale.x)) < proximityDistance + radius) {
+            return true;
+          }
+        } else {
+          if (Math.abs(position.z - (this.cellToCartesian([row, column]).z + delta.z * this.scale.z)) < proximityDistance + radius) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
   }
 
 
@@ -487,10 +578,10 @@ export default class Maze extends THREE.Group {
         //this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west elevator") || // Collision with west elevator
         //this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
         //this.elevatorCollision(indices, [0, 1], 1, position, { x: -0.525, z: 0.0 }, halfSize, "east elevator") || // Collision with east elevator
-        this.wallCollision(indices, [0, 0], 0, position, { x: 0.0, z: -0.475 }, halfSize, "north wall") || // Collision with north wall
-        this.wallCollision(indices, [0, 0], 1, position, { x: -0.475, z: 0.0 }, halfSize, "west wall") || // Collision with west wall
-        this.wallCollision(indices, [1, 0], 0, position, { x: 0.0, z: -0.525 }, halfSize, "south wall") || // Collision with south wall
-        this.wallCollision(indices, [0, 1], 1, position, { x: -0.525, z: 0.0 }, halfSize, "east wall") || // Collision with east wall
+        this.wallCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall") || // Collision with north wall
+        this.wallCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall") || // Collision with west wall
+        this.wallCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall") || // Collision with south wall
+        this.wallCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall") || // Collision with east wall
         this.cornerCollision(indices, [1, 0], 1, position, {
           x: -0.475,
           z: -0.5
