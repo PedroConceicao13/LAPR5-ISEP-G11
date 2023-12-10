@@ -49,8 +49,8 @@ export class Visualization3DComponent implements AfterViewInit {
               return {
                 ...floor,
                 // @ts-ignore
-                passages: passages.filter((passage) => (passage.buildingCodeA === floor.buildingCode || passage.buildingCodeB === floor.buildingCode)
-                  && (passage.floorNumberA === floor.floorNumber || passage.floorNumberB === floor.floorNumber))
+                passages: passages.filter((passage) => floor.buildingCode === passage.buildingCodeA && floor.floorNumber === passage.floorNumberA
+                || floor.buildingCode === passage.buildingCodeB && floor.floorNumber === passage.floorNumberB)
               };
             })
           };

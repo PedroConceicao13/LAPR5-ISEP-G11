@@ -16,18 +16,31 @@
 import * as THREE from "three";
 import Stats from "three/addons/libs/stats.module.js";
 import Orientation from "./orientation.js";
-import { generalData, audioData, cubeTextureData, mazeData, playerData, ambientLightData, directionalLightData, spotLightData, flashLightData, shadowsData, fogData, collisionDetectionData, cameraData } from "./default_data.js";
+import {
+    generalData,
+    audioData,
+    cubeTextureData,
+    mazeData,
+    playerData,
+    ambientLightData,
+    directionalLightData,
+    spotLightData,
+    flashLightData,
+    shadowsData,
+    fogData,
+    collisionDetectionData,
+    cameraData
+} from "./default_data.js";
 import { merge } from "./merge.js";
 import Audio from "./audio.js";
 import CubeTexture from "./cubetexture.js";
 import Animations from "./animations.js";
-import Maze from "./maze.js";
 import Player from "./player.js";
 import { AmbientLight, DirectionalLight, SpotLight, FlashLight } from "./lights.js";
 import Fog from "./fog.js";
 import Camera from "./camera.js";
 import UserInterface from "./user_interface.js";
-import {ViewMapComponent} from "../floor/floor-load-map/viewMap.component";
+import Maze from "./maze";
 
 /*
  * generalParameters = {
@@ -432,7 +445,7 @@ export default class ThumbRaiser {
         document.body.appendChild(this.statistics.dom);
 
         // Create a renderer and turn on shadows in the renderer
-        this.renderer = new THREE.WebGLRenderer({antialias: true});
+        this.renderer = new THREE.WebGLRenderer({ antialias: true });
         if (this.generalParameters.setDevicePixelRatio) {
             this.renderer.setPixelRatio(window.devicePixelRatio);
         }
@@ -457,7 +470,7 @@ export default class ThumbRaiser {
         this.keyboardHelpPanel = document.getElementById("keyboard-help-panel");
         this.creditsPanel = document.getElementById("credits-panel");
         this.subwindowsPanel = document.getElementById("subwindows-panel");
-        this.realisticViewMode = {checkBox: document.getElementById("realistic")};
+        this.realisticViewMode = { checkBox: document.getElementById("realistic") };
         this.realisticViewMode.checkBox.checked = false;
         this.fixedViewCamera.checkBox = document.getElementById("fixed");
         this.fixedViewCamera.checkBox.checked = true;
@@ -471,7 +484,7 @@ export default class ThumbRaiser {
         this.miniMapCamera.checkBox.checked = true;
         this.statistics.checkBox = document.getElementById("statistics");
         this.statistics.checkBox.checked = false;
-        this.help = {checkBox: document.getElementById("help")};
+        this.help = { checkBox: document.getElementById("help") };
         this.help.checkBox.checked = false;
 
         // Create an ordered list containing the cameras whose viewports are currently visible
@@ -491,7 +504,7 @@ export default class ThumbRaiser {
             actionInProgress: false, // Dragging, resizing, orbiting around a target or panning the mini-map camera: true; otherwise: false
             camera: "none", // Camera whose viewport is currently being pointed
             frame: "none" // Viewport frame currently being pointed
-        }
+        };
 
         // Build the help panels
         this.buildHelpPanels();
@@ -613,41 +626,41 @@ export default class ThumbRaiser {
 
         console.log(mapFile);
 
-      // Initialize this.mazeParameters
-      this.mazeParameters = {
-        url: mapFile, // You may want to set other properties here as needed
-      };
+        // Initialize this.mazeParameters
+        this.mazeParameters = {
+            url: mapFile // You may want to set other properties here as needed
+        };
 
         fetch(mapFile)
             .then(response => {
                 if (!response.ok) {
-                  console.log("error fetching map")
+                    console.log("error fetching map");
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
-                console.log('File exists. Fetching from local storage...')
+                console.log("File exists. Fetching from local storage...");
                 this.mazeParameters.url = mapFile;
                 this.maze = new Maze(this.mazeParameters);
                 this.scene.add(this.maze);
             })
             .catch(e => {
-                console.log('File does not exist. Fetching from API...');
+                console.log("File does not exist. Fetching from API...");
                 // Fetch from API
                 const httprequest = new XMLHttpRequest();
-                httprequest.open('GET', 'http://localhost:4000/api/floorMap/' + floorId, true);
+                httprequest.open("GET", "http://localhost:4000/api/floorMap/" + floorId, true);
 
-                httprequest.onload = function () {
+                httprequest.onload = function() {
                     if (httprequest.status === 201) {
-                        console.log('Success: File uploaded');
+                        console.log("Success: File uploaded");
                         this.mazeParameters.url = mapFile;
                         this.maze = new Maze(this.mazeParameters);
                         this.scene.add(this.maze);
                     } else {
-                        console.log('Error: File upload failed');
+                        console.log("Error: File upload failed");
                     }
                 };
 
-                httprequest.onerror = function () {
-                    console.error('Error: There was a problem with the request');
+                httprequest.onerror = function() {
+                    console.error("Error: There was a problem with the request");
                 };
 
                 httprequest.send(); // Send the form data (including the file)
@@ -693,11 +706,12 @@ export default class ThumbRaiser {
                 this.mazeParameters.url = mapFile;
             });
         }*/
-        /* this.maze = new Maze(this.mazeParameters);
-        /* this.maze.loadMap(floorMap);
-        this.player.position.copy(this.maze.cellToCartesian(floorMap.player.initialPosition)); */
-        /*this.scene.add(this.maze);
-    } */
+    /* this.maze = new Maze(this.mazeParameters);
+    /* this.maze.loadMap(floorMap);
+    this.player.position.copy(this.maze.cellToCartesian(floorMap.player.initialPosition)); */
+
+    /*this.scene.add(this.maze);
+} */
 
     getPointedFrame(mouse, camera) {
         const deltaX = camera.dragOrResizeThreshold * window.innerWidth;
@@ -709,32 +723,24 @@ export default class ThumbRaiser {
         if (west) {
             if (south) {
                 mouse.frame = "southwest"; // Southwest corner
-            }
-            else if (north) {
+            } else if (north) {
                 mouse.frame = "northwest"; // Northwest corner
-            }
-            else {
+            } else {
                 mouse.frame = "west"; // West edge
             }
-        }
-        else if (east) {
+        } else if (east) {
             if (south) {
                 mouse.frame = "southeast"; // Southeast corner
-            }
-            else if (north) {
+            } else if (north) {
                 mouse.frame = "northeast"; // Northeast corner
-            }
-            else {
+            } else {
                 mouse.frame = "east"; // East edge
             }
-        }
-        else if (south) {
+        } else if (south) {
             mouse.frame = "south"; // South / north edge
-        }
-        else if (north) {
+        } else if (north) {
             mouse.frame = "north"; // South / north edge
-        }
-        else {
+        } else {
             mouse.frame = "none"; // No frame corner or edge is being pointed
         }
     }
@@ -821,12 +827,10 @@ export default class ThumbRaiser {
         if (camera != this.activeViewCamera) { // Currently not the topmost viewport
             camera.checkBox.checked = true; // Make it visible
             this.setActiveViewCamera(camera); // Set it as the topmost viewport
-        }
-        else {
+        } else {
             if (this.visibleViewportCameras.length == 1) { // This is the only visible viewport
                 camera.checkBox.checked = true; // Keep it visible
-            }
-            else { // At least two viewports are currently visible
+            } else { // At least two viewports are currently visible
                 camera.checkBox.checked = false; // Make the viewport invisible
                 // Find the next visible viewport
                 let i = 1;
@@ -854,19 +858,16 @@ export default class ThumbRaiser {
         if (visible) {
             this.help.checkBox.checked = true;
             this.mouseHelpPanel.style.display = "block";
-        }
-        else {
+        } else {
             if (this.mouseHelpPanel.style.display != "none") {
                 this.help.checkBox.checked = true;
                 this.mouseHelpPanel.style.display = "none";
                 this.keyboardHelpPanel.style.display = "block";
-            }
-            else if (this.keyboardHelpPanel.style.display != "none") {
+            } else if (this.keyboardHelpPanel.style.display != "none") {
                 this.help.checkBox.checked = true;
                 this.keyboardHelpPanel.style.display = "none";
                 this.creditsPanel.style.display = "block";
-            }
-            else {
+            } else {
                 this.help.checkBox.checked = false;
                 this.creditsPanel.style.display = "none";
             }
@@ -875,7 +876,7 @@ export default class ThumbRaiser {
 
     setCollisionDetectionMethod(method) {
         if (this.collisionDetectionParameters.method != method) {
-          console.log("hello");
+            console.log("hello");
             const visible = this.collisionDetectionParameters.boundingVolumes.visible;
             if (visible) {
                 this.setBoundingVolumesVisibility(false);
@@ -892,17 +893,14 @@ export default class ThumbRaiser {
             this.scene.add(this.maze.helper);
             if (this.collisionDetectionParameters.method != "obb-aabb") {
                 this.player.body.add(this.player.cylinderHelper);
-            }
-            else {
+            } else {
                 this.player.body.add(this.player.boxHelper);
             }
-        }
-        else {
+        } else {
             this.scene.remove(this.maze.helper);
             if (this.collisionDetectionParameters.method != "obb-aabb") {
                 this.player.body.remove(this.player.cylinderHelper);
-            }
-            else {
+            } else {
                 this.player.body.remove(this.player.boxHelper);
             }
         }
@@ -918,8 +916,7 @@ export default class ThumbRaiser {
         if (enabled) {
             this.scene.background = null;
             this.scene.fog = this.fog;
-        }
-        else {
+        } else {
             this.scene.background = this.cubeTexture.textures;
             this.scene.fog = null;
         }
@@ -940,81 +937,56 @@ export default class ThumbRaiser {
             }
             if (event.code == this.player.keyCodes.realisticViewMode && state) { // Stabilized view mode / realistic view mode
                 this.setRealisticViewMode(!this.realisticViewMode.checkBox.checked);
-            }
-            else if (event.code == this.player.keyCodes.fixedView && state) { // Display / select / hide fixed view
+            } else if (event.code == this.player.keyCodes.fixedView && state) { // Display / select / hide fixed view
                 this.setViewportVisibility(this.fixedViewCamera);
-            }
-            else if (event.code == this.player.keyCodes.firstPersonView && state) { // Display / select / hide first-person view
+            } else if (event.code == this.player.keyCodes.firstPersonView && state) { // Display / select / hide first-person view
                 this.setViewportVisibility(this.firstPersonViewCamera);
-            }
-            else if (event.code == this.player.keyCodes.thirdPersonView && state) { // Display / select / hide third-person view
+            } else if (event.code == this.player.keyCodes.thirdPersonView && state) { // Display / select / hide third-person view
                 this.setViewportVisibility(this.thirdPersonViewCamera);
-            }
-            else if (event.code == this.player.keyCodes.topView && state) { // Display / select / hide top view
+            } else if (event.code == this.player.keyCodes.topView && state) { // Display / select / hide top view
                 this.setViewportVisibility(this.topViewCamera);
-            }
-            else if (event.code == this.player.keyCodes.miniMap && state) { // Display / hide mini-map
+            } else if (event.code == this.player.keyCodes.miniMap && state) { // Display / hide mini-map
                 this.miniMapCamera.checkBox.checked = !this.miniMapCamera.checkBox.checked;
-            }
-            else if (event.code == this.player.keyCodes.statistics && state) { // Display / hide statistics
+            } else if (event.code == this.player.keyCodes.statistics && state) { // Display / hide statistics
                 this.setStatisticsVisibility(!this.statistics.checkBox.checked);
-            }
-            else if (event.code == this.player.keyCodes.userInterface && state) { // Display / hide user interface
+            } else if (event.code == this.player.keyCodes.userInterface && state) { // Display / hide user interface
                 this.setUserInterfaceVisibility(!this.userInterface.checkBox.checked);
-            }
-            else if (event.code == this.player.keyCodes.help && state) { // Display / hide help
+            } else if (event.code == this.player.keyCodes.help && state) { // Display / hide help
                 this.setHelpVisibility(!this.help.checkBox.checked);
-            }
-            else if (event.code == this.player.keyCodes.boundingVolumes && state) { // Display / hide bounding volumes
+            } else if (event.code == this.player.keyCodes.boundingVolumes && state) { // Display / hide bounding volumes
                 this.collisionDetectionParameters.boundingVolumes.visible = !this.collisionDetectionParameters.boundingVolumes.visible;
                 this.setBoundingVolumesVisibility(this.collisionDetectionParameters.boundingVolumes.visible);
-            }
-            else if (event.code == this.player.keyCodes.ambientLight && state) { // Turn on / off ambient light
+            } else if (event.code == this.player.keyCodes.ambientLight && state) { // Turn on / off ambient light
                 this.ambientLight.visible = !this.ambientLight.visible;
-            }
-            else if (event.code == this.player.keyCodes.directionalLight && state) { // Turn on / off directional light
+            } else if (event.code == this.player.keyCodes.directionalLight && state) { // Turn on / off directional light
                 this.directionalLight.visible = !this.directionalLight.visible;
-            }
-            else if (event.code == this.player.keyCodes.spotLight && state) { // Turn on / off spotlight
+            } else if (event.code == this.player.keyCodes.spotLight && state) { // Turn on / off spotlight
                 this.spotLight.visible = !this.spotLight.visible;
-            }
-            else if (event.code == this.player.keyCodes.flashLight && state) { // Turn on / off flashlight
+            } else if (event.code == this.player.keyCodes.flashLight && state) { // Turn on / off flashlight
                 this.flashLight.visible = !this.flashLight.visible;
-            }
-            else if (event.code == this.player.keyCodes.shadows && state) { // Turn on / off shadows
+            } else if (event.code == this.player.keyCodes.shadows && state) { // Turn on / off shadows
                 this.shadowsParameters.enabled = !this.shadowsParameters.enabled;
-            }
-            else if (event.code == this.player.keyCodes.fog && state) { // Turn on / off fog
+            } else if (event.code == this.player.keyCodes.fog && state) { // Turn on / off fog
                 this.fog.enabled = !this.fog.enabled;
-            }
-            else if (event.code == this.player.keyCodes.left) {
+            } else if (event.code == this.player.keyCodes.left) {
                 this.player.keyStates.left = state;
-            }
-            else if (event.code == this.player.keyCodes.right) {
+            } else if (event.code == this.player.keyCodes.right) {
                 this.player.keyStates.right = state;
-            }
-            else if (event.code == this.player.keyCodes.backward) {
+            } else if (event.code == this.player.keyCodes.backward) {
                 this.player.keyStates.backward = state;
-            }
-            else if (event.code == this.player.keyCodes.forward) {
+            } else if (event.code == this.player.keyCodes.forward) {
                 this.player.keyStates.forward = state;
-            }
-            else if (event.code == this.player.keyCodes.jump) {
+            } else if (event.code == this.player.keyCodes.jump) {
                 this.player.keyStates.jump = state;
-            }
-            else if (event.code == this.player.keyCodes.yes) {
+            } else if (event.code == this.player.keyCodes.yes) {
                 this.player.keyStates.yes = state;
-            }
-            else if (event.code == this.player.keyCodes.no) {
+            } else if (event.code == this.player.keyCodes.no) {
                 this.player.keyStates.no = state;
-            }
-            else if (event.code == this.player.keyCodes.wave) {
+            } else if (event.code == this.player.keyCodes.wave) {
                 this.player.keyStates.wave = state;
-            }
-            else if (event.code == this.player.keyCodes.punch) {
+            } else if (event.code == this.player.keyCodes.punch) {
                 this.player.keyStates.punch = state;
-            }
-            else if (event.code == this.player.keyCodes.thumbsUp) {
+            } else if (event.code == this.player.keyCodes.thumbsUp) {
                 this.player.keyStates.thumbsUp = state;
             }
             this.player.shiftKey = event.shiftKey;
@@ -1035,12 +1007,10 @@ export default class ThumbRaiser {
                             this.setCursor("dragging"); // Change the cursor from "grab" to "grabbing"
                         }
                         // Otherwise it is a resizing event, but no action is needed here; so, no else {} here
-                    }
-                    else { // Secondary button down
+                    } else { // Secondary button down
                         if (this.mouse.camera != this.miniMapCamera) { // Start orbiting around a target
                             this.setCursor("orbit"); // Change the cursor to "orbit"
-                        }
-                        else { // Start panning the mini-map camera
+                        } else { // Start panning the mini-map camera
                             this.setCursor("pan"); // Change the cursor to "all-scroll"
                         }
                     }
@@ -1062,25 +1032,21 @@ export default class ThumbRaiser {
                 this.mouse.currentPosition = new THREE.Vector2(event.clientX, window.innerHeight - event.clientY - 1);
                 if (event.buttons == 0) { // No button down
                     this.getPointedViewport(this.mouse);
-                }
-                else if (this.mouse.actionInProgress) { // Primary or secondary button down and action in progress
+                } else if (this.mouse.actionInProgress) { // Primary or secondary button down and action in progress
                     if (this.mouse.camera != "none") { // Mouse action in progress
                         // Compute mouse movement and update mouse position
                         const mouseIncrement = this.mouse.currentPosition.clone().sub(this.mouse.previousPosition);
                         if (event.buttons == 1) { // Primary button down
                             if (this.mouse.frame == "none") { // Dragging the viewport
                                 this.mouse.camera.dragViewport(this.mouse);
-                            }
-                            else { // Resizing the viewport
+                            } else { // Resizing the viewport
                                 this.mouse.camera.resizeViewport(this.mouse.frame, this.mouse);
                             }
-                        }
-                        else { // Secondary button down
+                        } else { // Secondary button down
                             if (this.mouse.camera != this.miniMapCamera) { // Orbiting around a target
                                 this.mouse.camera.updateOrientation(mouseIncrement.multiply(new THREE.Vector2(-0.5, 0.5)));
                                 this.updateViewsPanel();
-                            }
-                            else { // Panning the mini-map camera
+                            } else { // Panning the mini-map camera
                                 const targetIncrement = new THREE.Vector3(
                                     mouseIncrement.x / this.miniMapCamera.viewport.width * (this.miniMapCamera.orthographic.left - this.miniMapCamera.orthographic.right) / this.miniMapCamera.orthographic.zoom,
                                     0.0,
@@ -1093,8 +1059,7 @@ export default class ThumbRaiser {
                     }
                 }
             }
-        }
-        else {
+        } else {
             this.setCursor("auto");
         }
     }
@@ -1123,12 +1088,10 @@ export default class ThumbRaiser {
                 if (this.mouse.camera != this.firstPersonViewCamera && this.mouse.camera != this.miniMapCamera) { // Dollying is not allowed in first-person view or in mini-map
                     this.setCursor(event.deltaY < 0 ? "dolly-in" : "dolly-out"); // Change the cursor to "dolly-in" or "dolly-out"
                     this.mouse.camera.updateDistance(0.005 * event.deltaY); // Dollying
-                }
-                else {
+                } else {
                     this.setCursor("not-allowed"); // Dollying not allowed
                 }
-            }
-            else { // The shift key is not being pressed
+            } else { // The shift key is not being pressed
                 this.setCursor(event.deltaY < 0 ? "zoom-in" : "zoom-out"); // Change the cursor to "zoom-in" or "zoom-out"
                 this.mouse.camera.updateZoom(-0.001 * event.deltaY); // Zooming
             }
@@ -1212,6 +1175,7 @@ export default class ThumbRaiser {
     }
 
     finalSequence() {
+        console.log("Into the final sequence");
         // Enable ambient light
         this.ambientLight.visible = true;
         // Enable directional light
@@ -1262,27 +1226,22 @@ export default class ThumbRaiser {
                                 this.scene.add(clip.source);
                                 clip.source.position.set(position[0], position[1], position[2]);
                             }
-                        }
-                        else if (position.length == 3 && position[0] == "maze") { // Positional audio object (maze specific position in cell coordinates)
+                        } else if (position.length == 3 && position[0] == "maze") { // Positional audio object (maze specific position in cell coordinates)
                             position = position.slice(1).map(Number);
                             if (!Number.isNaN(position[0]) && !Number.isNaN(position[1])) {
                                 this.scene.add(clip.source);
                                 position = this.maze.cellToCartesian(position);
                                 clip.source.position.set(position.x, position.y, position.z);
                             }
-                        }
-                        else if (clip.position == "exit") { // Positional audio object (maze exit location)
+                        } else if (clip.position == "exit") { // Positional audio object (maze exit location)
                             this.scene.add(clip.source);
                             clip.source.position.set(this.maze.exitLocation.x, this.maze.exitLocation.y, this.maze.exitLocation.z);
-                        }
-                        else if (clip.position == "initial") { // Positional audio object (player initial position)
+                        } else if (clip.position == "initial") { // Positional audio object (player initial position)
                             this.scene.add(clip.source);
                             clip.source.position.set(this.maze.initialPosition.x, this.maze.initialPosition.y, this.maze.initialPosition.z);
-                        }
-                        else if (clip.position == "player") { // Positional audio object (player current position)
+                        } else if (clip.position == "player") { // Positional audio object (player current position)
                             this.player.add(clip.source);
-                        }
-                        else if (clip.position == "spotlight") { // Positional audio object (spotlight current position)
+                        } else if (clip.position == "spotlight") { // Positional audio object (spotlight current position)
                             this.spotLight.add(clip.source);
                         }
                     });
@@ -1374,19 +1333,19 @@ export default class ThumbRaiser {
                 // Start the game
                 this.gameRunning = true;
             }
-        }
-        else {
+        } else {
             // Update the model animations
             const deltaT = this.clock.getDelta();
             this.animations.update(deltaT);
 
             // Update the player
             if (!this.animations.actionInProgress) {
+                let elevator = true;
+                let passage = true;
                 // Check if the player found the exit
                 if (this.maze.foundExit(this.player.position)) {
                     this.finalSequence();
-                }
-                else {
+                } else {
                     let coveredDistance = this.player.walkingSpeed * deltaT;
                     let directionIncrement = this.player.turningSpeed * deltaT;
                     if (this.player.shiftKey) {
@@ -1398,8 +1357,7 @@ export default class ThumbRaiser {
                     if (this.player.keyStates.left) {
                         playerTurned = true;
                         directionDeg += directionIncrement;
-                    }
-                    else if (this.player.keyStates.right) {
+                    } else if (this.player.keyStates.right) {
                         playerTurned = true;
                         directionDeg -= directionIncrement;
                     }
@@ -1409,57 +1367,68 @@ export default class ThumbRaiser {
                     if (this.player.keyStates.backward) {
                         playerMoved = true;
                         position.sub(new THREE.Vector3(coveredDistance * Math.sin(directionRad), 0.0, coveredDistance * Math.cos(directionRad)));
-                    }
-                    else if (this.player.keyStates.forward) {
+                    } else if (this.player.keyStates.forward) {
                         playerMoved = true;
                         position.add(new THREE.Vector3(coveredDistance * Math.sin(directionRad), 0.0, coveredDistance * Math.cos(directionRad)));
                     }
                     if (this.maze.collision(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize, directionRad - this.player.defaultDirection)) {
                         this.audio.play(this.audio.deathClips, false);
                         this.animations.fadeToAction("Death", 0.2);
+                    } else if (this.maze.elevatorEntrance(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)) {
+                        if (elevator) {
+                            elevator = false;
+                            const fileName = this.mazeParameters.url.split("/")[5];
+                            const floor = fileName.split(".")[0];
+                            this.userInterface.showSelectionFloors(this.build, floor);
+
+                            // Assuming a function to check if the player is still in the elevator area
+                            function isPlayerInPosition(maze, player, method, halfSize) {
+                                if (maze.isInElevatorEntrance(player.position)) {
+                                    console.log("Player is in the elevator area");
+                                    return true;
+                                } else {
+                                    console.log("Player is not in the elevator area");
+                                    return false;
+                                }
+                            }
+                            // Active waiting loop
+                            const waitingInterval = setInterval(() => {
+                                if (!isPlayerInPosition(this.maze, this.player, this.collisionDetectionParameters.method, this.player.halfSize)) {
+                                    elevator = true;
+                                    this.userInterface.hideSelectionFloors();
+                                    clearInterval(waitingInterval); // Stop the active waiting
+                                }
+                            }, 1000); // Check every second (you can adjust the interval)
+                        }
+
                     }
-                    else if (this.maze.elevatorEntrance(position)) {
-                        const fileName = this.mazeParameters.url.split("/")[5];
-                        console.log(fileName);
-                        const floor_id = fileName.split(".")[0];
-                        console.log(floor_id);
-                        this.userInterface.showSelectionFloors(this.build, floor_id);
-                    }
-                    if(this.maze.passageEntrance(position)){
-                      const fileName = this.mazeParameters.url.split("/")[5];
-                      console.log(fileName);
-                      const floor_id = fileName.split(".")[0];
-                      console.log(floor_id);
-                      this.userInterface.showSelectionFloorsPassage(this.build, floor_id);
-                    }
-                    else if (this.player.keyStates.jump) {
+                    if (this.maze.passageEntrance(position)) {
+                      if(passage){
+                        console.log(this.maze.destination);
+                        this.loadMap(this.maze.destination);
+                      }
+                        //this.userInterface.showSelectionFloorsPassage(this.maze.destination);
+                    } else if (this.player.keyStates.jump) {
                         this.audio.play(this.audio.jumpClips, true);
                         this.animations.fadeToAction("Jump", 0.2);
-                    }
-                    else if (this.player.keyStates.yes) {
+                    } else if (this.player.keyStates.yes) {
                         this.animations.fadeToAction("Yes", 0.2);
-                    }
-                    else if (this.player.keyStates.no) {
+                    } else if (this.player.keyStates.no) {
                         this.animations.fadeToAction("No", 0.2);
-                    }
-                    else if (this.player.keyStates.wave) {
+                    } else if (this.player.keyStates.wave) {
                         this.animations.fadeToAction("Wave", 0.2);
-                    }
-                    else if (this.player.keyStates.punch) {
+                    } else if (this.player.keyStates.punch) {
                         this.animations.fadeToAction("Punch", 0.2);
-                    }
-                    else if (this.player.keyStates.thumbsUp) {
+                    } else if (this.player.keyStates.thumbsUp) {
                         this.animations.fadeToAction("ThumbsUp", 0.2);
-                    }
-                    else {
+                    } else {
                         if (playerTurned) {
                             this.player.direction = directionDeg;
                         }
                         if (playerMoved) {
                             this.animations.fadeToAction(this.player.shiftKey ? "Running" : "Walking", 0.2);
                             this.player.position.set(position.x, position.y, position.z);
-                        }
-                        else {
+                        } else {
                             if (this.animations.idleTimeOut()) {
                                 this.animations.resetIdleTime();
                                 this.audio.play(this.audio.idleClips, false);
@@ -1487,8 +1456,7 @@ export default class ThumbRaiser {
                 this.flashLight.playerOrientation = orientation;
                 target = new THREE.Vector3(this.player.position.x + this.player.radius * Math.sin(directionRad), this.player.position.y + this.player.size.y, this.player.position.z + this.player.radius * Math.cos(directionRad));
                 this.flashLight.setTarget(target);
-            }
-            else {
+            } else {
                 this.player.headEnd.getWorldQuaternion(orientation);
                 this.player.face.getWorldPosition(target);
                 this.firstPersonViewCamera.playerOrientation = orientation;

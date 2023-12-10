@@ -1,49 +1,50 @@
 import * as THREE from "three";
 import Orientation from "./orientation.js";
 import CubeTexture from "./cubetexture.js";
-import {GUI} from "three/addons/libs/lil-gui.module.min.js";
-import {mazeData} from "./default_data";
+import { GUI } from "three/addons/libs/lil-gui.module.min.js";
+import { mazeData } from "./default_data";
 
 export default class UserInterface extends GUI {
 
   thumbRaiser;
+  isPopUpCreated = false;
 
   constructor(thumbRaiser, build) {
     super();
 
     this.thumbRaiser = thumbRaiser;
 
-    const audioCallback = function (enabled) {
+    const audioCallback = function(enabled) {
       if (!enabled) {
         thumbRaiser.audio.stopAll();
       }
-    }
+    };
 
-    const textureCallback = function (options, name) {
+    const textureCallback = function(options, name) {
       thumbRaiser.cubeTexture = new CubeTexture(thumbRaiser.cubeTexturesParameters.skyboxes[options.indexOf(name)]);
       thumbRaiser.buildCreditsPanel();
-    }
+    };
 
-    const createEmoteCallback = function (animations, name) {
-      callbacks[name] = function () {
+    const createEmoteCallback = function(animations, name) {
+      callbacks[name] = function() {
         animations.fadeToAction(name, 0.2);
       };
       emotesFolder.add(callbacks, name);
-    }
+    };
 
-    const positionCallback = function (light, distance, orientation) {
+    const positionCallback = function(light, distance, orientation) {
       const position = light.orientationToPosition(distance, orientation);
       light.position.set(position.x, position.y, position.z);
-    }
+    };
 
-    this.resetUserInterface = function () {
+    this.resetUserInterface = function() {
       this.reset();
       thumbRaiser.fixedViewCamera.fogDensity = thumbRaiser.fixedViewCamera.initialFogDensity;
       thumbRaiser.firstPersonViewCamera.fogDensity = thumbRaiser.firstPersonViewCamera.initialFogDensity;
       thumbRaiser.thirdPersonViewCamera.fogDensity = thumbRaiser.thirdPersonViewCamera.initialFogDensity;
       thumbRaiser.topViewCamera.fogDensity = thumbRaiser.topViewCamera.initialFogDensity;
       this.fogParameters.density = thumbRaiser.activeViewCamera.fogDensity;
-    }
+    };
 
     const fontSize = "1.5vmin";
 
@@ -62,7 +63,7 @@ export default class UserInterface extends GUI {
     // Create the skyboxes folder and add cube textures
     const skyboxesFolder = this.addFolder("Skyboxes");
     skyboxesFolder.domElement.style.fontSize = fontSize;
-    const cubeTexturesParameters = {name: thumbRaiser.cubeTexturesParameters.skyboxes[thumbRaiser.cubeTexturesParameters.selected].name};
+    const cubeTexturesParameters = { name: thumbRaiser.cubeTexturesParameters.skyboxes[thumbRaiser.cubeTexturesParameters.selected].name };
     const cubeTexturesOptions = [];
     for (let i = 0; i < thumbRaiser.cubeTexturesParameters.skyboxes.length; i++) {
       cubeTexturesOptions[i] = thumbRaiser.cubeTexturesParameters.skyboxes[i].name;
@@ -101,7 +102,7 @@ export default class UserInterface extends GUI {
     // Create the ambient light folder
     const ambientLightFolder = lightsFolder.addFolder("Ambient light");
     ambientLightFolder.domElement.style.fontSize = fontSize;
-    const ambientLightParameters = {color: "#" + new THREE.Color(thumbRaiser.ambientLight.color).getHexString()};
+    const ambientLightParameters = { color: "#" + new THREE.Color(thumbRaiser.ambientLight.color).getHexString() };
     ambientLightFolder.add(thumbRaiser.ambientLight, "visible").listen();
     ambientLightFolder.addColor(ambientLightParameters, "color").onChange(color => thumbRaiser.ambientLight.color.set(color));
     ambientLightFolder.add(thumbRaiser.ambientLight, "intensity", thumbRaiser.ambientLight.intensityMin, thumbRaiser.ambientLight.intensityMax, thumbRaiser.ambientLight.intensityStep);
@@ -110,7 +111,7 @@ export default class UserInterface extends GUI {
     // Create the directional light folder
     const directionalLightFolder = lightsFolder.addFolder("Directional light");
     directionalLightFolder.domElement.style.fontSize = fontSize;
-    const directionalLightParameters = {color: "#" + new THREE.Color(thumbRaiser.directionalLight.color).getHexString()};
+    const directionalLightParameters = { color: "#" + new THREE.Color(thumbRaiser.directionalLight.color).getHexString() };
     directionalLightFolder.add(thumbRaiser.directionalLight, "visible").listen();
     directionalLightFolder.addColor(directionalLightParameters, "color").onChange(color => thumbRaiser.directionalLight.color.set(color));
     directionalLightFolder.add(thumbRaiser.directionalLight, "intensity", thumbRaiser.directionalLight.intensityMin, thumbRaiser.directionalLight.intensityMax, thumbRaiser.directionalLight.intensityStep);
@@ -176,7 +177,7 @@ export default class UserInterface extends GUI {
     // Create the collision detection folder
     const collisionDetectionFolder = this.addFolder("Collision detection");
     collisionDetectionFolder.domElement.style.fontSize = fontSize;
-    const collisionDetectionParameters = {method: thumbRaiser.collisionDetectionParameters.method == "bc-aabb" ? "BC / AABB" : "OBB / AABB"};
+    const collisionDetectionParameters = { method: thumbRaiser.collisionDetectionParameters.method == "bc-aabb" ? "BC / AABB" : "OBB / AABB" };
     const collisionDetectionOptions = ["BC / AABB", "OBB / AABB"];
     collisionDetectionFolder.add(collisionDetectionParameters, "method").options(collisionDetectionOptions).onChange(name => thumbRaiser.setCollisionDetectionMethod(["bc-aabb", "obb-aabb"][collisionDetectionOptions.indexOf(name)]));
     collisionDetectionFolder.add(thumbRaiser.collisionDetectionParameters.boundingVolumes, "visible").onChange(visible => thumbRaiser.setBoundingVolumesVisibility(visible)).listen();
@@ -195,12 +196,12 @@ export default class UserInterface extends GUI {
       }
 
       // Crie uma nova GUI
-      gui = new GUI({hideable: false});
+      gui = new GUI({ hideable: false });
 
       // Crie uma pasta para a seleção do edifício
       const buildingNames = buildings.map(b => b.buildingCode);
 
-      buildingControl = gui.add({building}, 'building', buildingNames).onChange(createGUI);
+      buildingControl = gui.add({ building }, "building", buildingNames).onChange(createGUI);
       let i = 0;
       for (let index = 0; index < buildings.length; index++) {
         if (buildings[index].buildingCode == building) {
@@ -210,147 +211,162 @@ export default class UserInterface extends GUI {
       }
       // Crie uma pasta para a seleção do piso, se houver pisos disponíveis
       const floors = buildings[i].floors;
-      if (floors.length > 1 && floors[0].floorNumber !== '') {
+      if (floors.length > 1 && floors[0].floorNumber !== "") {
         console.log(floors.map(floor => floor.floorNumber));
-        floorControl = gui.add({floor: floors[0].floorNumber}, 'floor', floors.map(floor => floor.floorNumber));
-        floorControl.onChange(function (floorNumber) {
-          console.log('Piso selecionado:', floorNumber);
+        floorControl = gui.add({ floor: floors[0].floorNumber }, "floor", floors.map(floor => floor.floorNumber));
+        floorControl.onChange(function(floorNumber) {
+          console.log("Piso selecionado:", floorNumber);
           const floor = floors.find(floor => floor.floorNumber === floorNumber);
           thumbRaiser.loadMap(floor.domain_id);  // Carregue o mapa quando o piso for alterado
         });
-      } else if (floors.length === 1 && floors[0].floorNumber !== '') {
+      } else if (floors.length === 1 && floors[0].floorNumber !== "") {
         console.log(floors.map(floor => floor.floorNumber));
-        floorControl = gui.add({floor: floors[0].floorNumber}, 'floor', floors.map(floor => floor.floorNumber));
-        console.log('Piso selecionado:', floors[0].floorNumber);
+        floorControl = gui.add({ floor: floors[0].floorNumber }, "floor", floors.map(floor => floor.floorNumber));
+        console.log("Piso selecionado:", floors[0].floorNumber);
         thumbRaiser.loadMap(floors[0].domain_id);  // Carregue o mapa quando o piso for alterado
       } else {
-        gui.add({message: 'Este edifício não tem pisos'}, 'message');
+        gui.add({ message: "Este edifício não tem pisos" }, "message");
       }
     }
 
     createGUI(Object.keys(buildings)[0]);
 
     // Create the reset button
-    this.add({reset: () => this.resetUserInterface()}, "reset");
+    this.add({ reset: () => this.resetUserInterface() }, "reset");
 
     this.close();
   }
 
   showSelectionFloors(building, currentFloor) {
 
-    const buildings = building.build;
-    console.log(buildings);
+    if(!this.isPopUpCreated) {
 
-    const popUp = document.createElement('div');
-    popUp.style.position = 'absolute';
-    popUp.style.top = '50%';
-    popUp.style.left = '50%';
-    popUp.style.transform = 'translate(-50%, -50%)';
-    popUp.style.backgroundColor = 'white';
-    popUp.style.padding = '20px';
-    popUp.style.zIndex = '100';
-    popUp.style.borderRadius = '10px';
-    popUp.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.25)';
-    popUp.style.display = 'flex';
-    popUp.style.flexDirection = 'column';
-    popUp.style.alignItems = 'center';
-    popUp.style.justifyContent = 'center';
-    popUp.style.fontFamily = 'sans-serif';
+      const buildings = building.build;
+      console.log(buildings);
 
-    // create a title
-    const title = document.createElement('h1');
-    title.style.fontSize = '32px';
-    title.style.margin = '0';
-    title.style.marginBottom = '20px';
-    title.style.textAlign = 'center';
-    title.style.color = '#333';
-    title.textContent = 'Select the Floor';
-    popUp.appendChild(title);
+      const popUp = document.createElement("div");
+      popUp.id = "popUp";
+      popUp.style.position = "absolute";
+      popUp.style.top = "50%";
+      popUp.style.left = "50%";
+      popUp.style.transform = "translate(-50%, -50%)";
+      popUp.style.backgroundColor = "white";
+      popUp.style.padding = "20px";
+      popUp.style.zIndex = "100";
+      popUp.style.borderRadius = "10px";
+      popUp.style.boxShadow = "0 0 10px rgba(0, 0, 0, 0.25)";
+      popUp.style.display = "flex";
+      popUp.style.flexDirection = "column";
+      popUp.style.alignItems = "center";
+      popUp.style.justifyContent = "center";
+      popUp.style.fontFamily = "sans-serif";
 
-    // create a select
-    const select = document.createElement('select');
-    select.style.fontSize = '16px';
-    select.style.padding = '10px';
-    select.style.marginBottom = '20px';
-    select.style.borderRadius = '5px';
-    select.style.border = '1px solid #ccc';
-    select.style.backgroundColor = '#fff';
-    select.style.outline = 'none';
-    select.style.color = '#333';
-    select.style.fontFamily = 'sans-serif';
+      // create a title
+      const title = document.createElement("h1");
+      title.style.fontSize = "32px";
+      title.style.margin = "0";
+      title.style.marginBottom = "20px";
+      title.style.textAlign = "center";
+      title.style.color = "#333";
+      title.textContent = "Select the Floor";
+      popUp.appendChild(title);
 
-    const buildingNames = buildings.map(b => b.buildingCode);
-    console.log("O que é isto?")
-    console.log(buildingNames);
+      // create a select
+      const select = document.createElement("select");
+      select.style.fontSize = "16px";
+      select.style.padding = "10px";
+      select.style.marginBottom = "20px";
+      select.style.borderRadius = "5px";
+      select.style.border = "1px solid #ccc";
+      select.style.backgroundColor = "#fff";
+      select.style.outline = "none";
+      select.style.color = "#333";
+      select.style.fontFamily = "sans-serif";
 
-    let i = 0;
-    for (let index = 0; index < buildings.length; index++) {
-      console.log(index);
-      if (buildings[index].buildingCode == building) {
-        i = index;
-        break;
+      let i = 0;
+      for (let index = 0; index < buildings.length; index++) {
+        if (buildings[index].buildingCode == building) {
+          i = index;
+          break;
+        }
       }
-    }
 
-    let currentBuildingCode = buildings.map(b => b.buildingCode)
-    console.log(currentBuildingCode)
-    // Crie uma pasta para a seleção do piso, se houver pisos disponíveis
-    for (let j = 0; j < buildings[i].floors.length; j++) {
-      console.log(buildings[i].floors[j].domain_id)
-      if (buildings[i].floors[j].domain_id == currentFloor) {
-        currentBuildingCode = buildings[i].floors[j].buildingCode;
-        console.log(currentBuildingCode)
+      let buildingCode;
+      // Get the current building by finding all the floors of each building and compare with the parameter (currentFloor)
+      for (let j = 0; j < buildings.length; j++) {
+        for (let k = 0; k < buildings[j].floors.length; k++) {
+          if (buildings[j].floors[k].domain_id == currentFloor) {
+            i = j; //Q: Why is this necessary? A: Because the index of the building is not the same as the index of the floor
+            buildingCode = buildings[j].buildingCode;
+            break;
+          }
+        }
       }
-    }
 
-    let floors = [];
-    for (let j = 0; j < buildings[i].floors.length; j++) {
-      if (buildings[i].floors[j].buildingCode == currentBuildingCode) {
-        floors.push(buildings[i].floors[j]);
+      let currentBuilding;
+      for (let j = 0; j < buildings.length; j++) {
+        if (buildings[j].buildingCode == buildingCode) {
+          currentBuilding = buildings[j];
+          break;
+        }
       }
+
+      console.log("CURRENT BUILDING");
+      console.log(currentBuilding);
+      console.log("CURRENT BUILDING");
+
+      let floors = currentBuilding.floors;
+      console.log(floors)
+
+      const floorOptions = floors.map(floor => floor.floorNumber);
+      console.log(floorOptions);
+
+      for (let i = 0; i < floorOptions.length; i++) {
+        const option = document.createElement("option");
+        option.textContent = floors[i].floorNumber;
+        option.value = floors[i].domain_id;
+        select.appendChild(option);
+      }
+
+      popUp.appendChild(select);
+
+      // create a button
+      const button = document.createElement("button");
+      button.style.fontSize = "16px";
+      button.style.padding = "10px";
+      button.style.borderRadius = "5px";
+      button.style.border = "1px solid #ccc";
+      button.style.backgroundColor = "#d04409";
+      button.style.outline = "none";
+      button.style.color = "#333";
+      button.style.fontFamily = "sans-serif";
+      button.textContent = "Select";
+      popUp.appendChild(button);
+
+      // add the popup to the document
+
+      document.body.appendChild(popUp);
+
+      // add an event listener to the button
+
+      button.addEventListener("click", () => {
+        const floor = select.value;
+        console.log(floor);
+        this.thumbRaiser.loadMap(floor);  // Load the map of the selected floor
+        this.document.body.removeChild(popUp);
+        this.isPopUpCreated = false;
+      });
+
+      this.isPopUpCreated = true;
     }
+  }
 
-    console.log("MAIN TEST")
-    console.log(floors);
-    console.log("MAIN TEST")
-
-    const floorOptions = floors.map(floor => floor.floorNumber);
-    console.log(floorOptions);
-
-    for (let i = 0; i < floorOptions.length; i++) {
-      const option = document.createElement('option');
-      option.textContent = floors[i].floorNumber;
-      option.value = floors[i].domain_id;
-      select.appendChild(option);
+  hideSelectionFloors(){
+    const popUp = document.getElementById('popUp');
+    if (popUp){
+      document.body.removeChild(popUp);
+      this.isPopUpCreated = false;
     }
-
-    popUp.appendChild(select);
-
-    // create a button
-    const button = document.createElement('button');
-    button.style.fontSize = '16px';
-    button.style.padding = '10px';
-    button.style.borderRadius = '5px';
-    button.style.border = '1px solid #ccc';
-    button.style.backgroundColor = '#d04409';
-    button.style.outline = 'none';
-    button.style.color = '#333';
-    button.style.fontFamily = 'sans-serif';
-    button.textContent = 'Select';
-    popUp.appendChild(button);
-
-    // add the popup to the document
-
-    document.body.appendChild(popUp);
-
-    // add an event listener to the button
-
-    button.addEventListener('click', () => {
-      const floor = select.value;
-      console.log(floor);
-      this.thumbRaiser.loadMap(floor);  // Load the map of the selected floor
-      this.document.body.removeChild(popUp);
-    });
   }
 
   showSelectionFloorsPassage(building, currentFloor) {
@@ -358,21 +374,21 @@ export default class UserInterface extends GUI {
     const buildings = building.build;
     console.log(buildings);
 
-    const popUp = document.createElement('div');
-    popUp.style.position = 'absolute';
-    popUp.style.top = '50%';
-    popUp.style.left = '50%';
-    popUp.style.transform = 'translate(-50%, -50%)';
-    popUp.style.backgroundColor = 'white';
-    popUp.style.padding = '20px';
-    popUp.style.zIndex = '100';
-    popUp.style.borderRadius = '10px';
-    popUp.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.25)';
-    popUp.style.display = 'flex';
-    popUp.style.flexDirection = 'column';
-    popUp.style.alignItems = 'center';
-    popUp.style.justifyContent = 'center';
-    popUp.style.fontFamily = 'sans-serif';
+    const popUp = document.createElement("div");
+    popUp.style.position = "absolute";
+    popUp.style.top = "50%";
+    popUp.style.left = "50%";
+    popUp.style.transform = "translate(-50%, -50%)";
+    popUp.style.backgroundColor = "white";
+    popUp.style.padding = "20px";
+    popUp.style.zIndex = "100";
+    popUp.style.borderRadius = "10px";
+    popUp.style.boxShadow = "0 0 10px rgba(0, 0, 0, 0.25)";
+    popUp.style.display = "flex";
+    popUp.style.flexDirection = "column";
+    popUp.style.alignItems = "center";
+    popUp.style.justifyContent = "center";
+    popUp.style.fontFamily = "sans-serif";
 
     let i = 3;
     for (let index = 0; index < buildings.length; index++) {
@@ -381,31 +397,30 @@ export default class UserInterface extends GUI {
       }
     }
 
-
     const floors = buildings[i].floors;
     console.log(floors);
 
     // create a title
-    const title = document.createElement('h1');
-    title.style.fontSize = '32px';
-    title.style.margin = '0';
-    title.style.marginBottom = '20px';
-    title.style.textAlign = 'center';
-    title.style.color = '#333';
-    title.textContent = 'Select a Path';
+    const title = document.createElement("h1");
+    title.style.fontSize = "32px";
+    title.style.margin = "0";
+    title.style.marginBottom = "20px";
+    title.style.textAlign = "center";
+    title.style.color = "#333";
+    title.textContent = "Select a Path";
     popUp.appendChild(title);
 
     // create a select
-    const select = document.createElement('select');
-    select.style.fontSize = '16px';
-    select.style.padding = '10px';
-    select.style.marginBottom = '20px';
-    select.style.borderRadius = '5px';
-    select.style.border = '1px solid #ccc';
-    select.style.backgroundColor = '#fff';
-    select.style.outline = 'none';
-    select.style.color = '#333';
-    select.style.fontFamily = 'sans-serif';
+    const select = document.createElement("select");
+    select.style.fontSize = "16px";
+    select.style.padding = "10px";
+    select.style.marginBottom = "20px";
+    select.style.borderRadius = "5px";
+    select.style.border = "1px solid #ccc";
+    select.style.backgroundColor = "#fff";
+    select.style.outline = "none";
+    select.style.color = "#333";
+    select.style.fontFamily = "sans-serif";
 
 
     for (let i = 0; i < floors.length; i++) {
@@ -414,7 +429,7 @@ export default class UserInterface extends GUI {
       for (let j = 0; j < passages.length; j++) {
         const passage = passages[j];
         console.log(passage);
-        const passageOption = document.createElement('option');
+        const passageOption = document.createElement("option");
         passageOption.textContent = `Passage to ${passage.buildingCodeB + passage.floorNumberB}`;
         passageOption.value = passage.passageId;
         console.log(passageOption.value);
@@ -425,17 +440,17 @@ export default class UserInterface extends GUI {
     popUp.appendChild(select);
 
     // create a button
-    const button = document.createElement('button');
-    button.style.fontSize = '16px';
-    button.style.padding = '10px';
-    button.style.borderRadius = '5px';
-    9
-    button.style.border = '1px solid #ccc';
-    button.style.backgroundColor = '#d04409';
-    button.style.outline = 'none';
-    button.style.color = '#333';
-    button.style.fontFamily = 'sans-serif';
-    button.textContent = 'Select';
+    const button = document.createElement("button");
+    button.style.fontSize = "16px";
+    button.style.padding = "10px";
+    button.style.borderRadius = "5px";
+    9;
+    button.style.border = "1px solid #ccc";
+    button.style.backgroundColor = "#d04409";
+    button.style.outline = "none";
+    button.style.color = "#333";
+    button.style.fontFamily = "sans-serif";
+    button.textContent = "Select";
     popUp.appendChild(button);
 
     // add the popup to the document
@@ -444,7 +459,7 @@ export default class UserInterface extends GUI {
 
     // add an event listener to the button
 
-    button.addEventListener('click', () => {
+    button.addEventListener("click", () => {
       const floor = select.value;
       console.log(floor);
       this.thumbRaiser.loadMap(floor);  // Load the map of the selected floor
