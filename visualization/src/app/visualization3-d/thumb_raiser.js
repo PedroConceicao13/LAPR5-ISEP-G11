@@ -642,6 +642,7 @@ export default class ThumbRaiser {
         console.log("File exists. Fetching from local storage...");
         this.mazeParameters.url = mapFile;
         this.maze = new Maze(this.mazeParameters);
+        this.maze.thumbRaiser = this;
         this.scene.add(this.maze);
       })
       .catch(e => {
@@ -1266,6 +1267,7 @@ export default class ThumbRaiser {
         // Create model animations (states, emotes and expressions)
         this.animations = new Animations(this.player);
 
+        //TODO: SET THE POSITION WHEN CHANGING FLOOR
         // Set the player's position and direction
         this.player.position.set(this.maze.initialPosition.x, this.maze.initialPosition.y, this.maze.initialPosition.z);
         this.player.direction = this.maze.initialDirection;
@@ -1459,7 +1461,7 @@ export default class ThumbRaiser {
               }
 
               let previousFloor = buildingCode + actualFloorNumber;
-              console.log(previousFloor);
+              console.log("PREVIOUS FLOOR" + previousFloor);
               this.usedPassageway = previousFloor;
               this.userInterface.showSelectionFloorsPassage(this.build, floor, destination);
 
