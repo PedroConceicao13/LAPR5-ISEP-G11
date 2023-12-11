@@ -1,6 +1,6 @@
 import { Component } from '@angular/core'
-import {LoginComponent} from "./login/login.component";
-import { HomeComponent } from './home/home.component';
+import {LoginComponent} from "./components/login/login.component";
+import { HomeComponent } from './components/home/home.component';
 import {RouterModule } from '@angular/router'
 @Component({
   selector: 'app-root',

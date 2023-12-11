@@ -38,7 +38,7 @@ export default (app: Router) => {
           logger.debug(userOrError.errorValue())
           return res.status(401).send(userOrError.errorValue());
         }
-    
+
         const {userDTO, token} = userOrError.getValue();
 
         return res.status(201).json({ userDTO, token });
@@ -64,7 +64,7 @@ export default (app: Router) => {
         const { email, password } = req.body;
         const authServiceInstance = Container.get(AuthService);
         const result = await authServiceInstance.SignIn(email, password);
-        
+
         if( result.isFailure )
           return res.json().status(403);
 

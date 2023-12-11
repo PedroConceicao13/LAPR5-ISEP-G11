@@ -18,7 +18,7 @@ const attachCurrentUser = async (req, res, next) => {
 
     const userRepo = Container.get(config.repos.user.name) as IUserRepo
 
-    if( !req.token || req.token == undefined )
+    if( !req.token )
       next( new Error("Token inexistente ou inválido ") );
 
     const id = req.token.id;

@@ -1,14 +1,14 @@
 import { HttpMethod } from "./http_methods";
 
 export class HttpRequestFactory {
-  private static SERVER_URL = "https://localhost:4000/api";
+  private static SERVER_URL = "http://localhost:4000/api";
   private readonly httpRequest: XMLHttpRequest;
 
   constructor(method: HttpMethod, path: string) {
     this.httpRequest = new XMLHttpRequest();
 
-    // ignoring self-signed certificate
-    //this.httpRequest.withCredentials = true;
+    // // ignoring self-signed certificate
+    // this.httpRequest.withCredentials = true;
 
     this.httpRequest.open(method.toString(), HttpRequestFactory.SERVER_URL + path, true);
     this.httpRequest.setRequestHeader("Content-Type", "application/json");
