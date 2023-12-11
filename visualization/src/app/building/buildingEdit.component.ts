@@ -68,7 +68,7 @@ export class BuildingEditComponent{
   buildingService: BuildingService;
   route: ActivatedRoute;
   router: Router;
-  buildingCode: string | null = "";
+  buildingCode: string;
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
   // Success box variables
@@ -79,7 +79,7 @@ export class BuildingEditComponent{
     this.buildingService = buildingService;
     this.route = route;
     this.router = router;
-    this.buildingCode = this.route.snapshot.paramMap.get('id');
+    this.buildingCode = this.route.snapshot.paramMap.get('id') ?? "";
   }
 
   editBuilding(){

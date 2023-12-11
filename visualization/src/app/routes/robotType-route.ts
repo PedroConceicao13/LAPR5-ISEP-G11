@@ -1,0 +1,14 @@
+import { HttpRequestFactory } from "./core/http_request_factory";
+import { HttpMethod } from "./core/http_methods";
+
+export default class RobotTypeRoute {
+  createRobotType(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/robotTypes");
+    return requestFactory.sendRequest(data);
+  }
+
+  listRobotTypes() {
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/robotTypes");
+    return requestFactory.sendRequest("");
+  }
+}

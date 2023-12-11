@@ -43,18 +43,18 @@ export class PassageListComponent {
   passageList: Passage[] = [];
   route: ActivatedRoute;
   passageService: PassageService;
-  buildingCodeA: string | null = "";
-  buildingCodeB: string | null = "";
+  buildingCodeA: string;
+  buildingCodeB: string;
 
   constructor(passageService: PassageService, route: ActivatedRoute) {
     this.passageService = passageService;
     this.route = route;
-    this.buildingCodeA = this.route.snapshot.paramMap.get("buildingCodeA");
-    this.buildingCodeB = this.route.snapshot.paramMap.get("buildingCodeB");
+    this.buildingCodeA = this.route.snapshot.paramMap.get("buildingCodeA") ?? "";
+    this.buildingCodeB = this.route.snapshot.paramMap.get("buildingCodeB") ?? "";
     this.listPassages(this.buildingCodeA, this.buildingCodeB);
   }
 
-  listPassages(buildingCodeA: string | null, buildingCodeB: string | null) {
+  listPassages(buildingCodeA: string, buildingCodeB: string) {
     this.passageService.listPassagesFromBuilding(buildingCodeA, buildingCodeB)
       .then((passageList: any) => {
         this.passageList = passageList;

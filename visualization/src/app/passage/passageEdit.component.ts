@@ -90,7 +90,7 @@ export class PassageEditComponent {
   }
 
   editPassage() {
-    const passageId = this.route.snapshot.paramMap.get("passageId");
+    const passageId = this.route.snapshot.paramMap.get("passageId") ?? "";
     let floorA = document.getElementsByTagName("select")[0].value;
     let floorB = document.getElementsByTagName("select")[1].value;
 

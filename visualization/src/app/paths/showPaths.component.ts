@@ -37,24 +37,22 @@ export class ShowPathsComponent {
   showInformation: boolean = false;
   route: ActivatedRoute;
   pathService: PathsService;
-  roomNumberA: string | null = "";
-  roomNumberB: string | null = "";
+  roomNumberA: string;
+  roomNumberB: string;
   paths: any[] = [];
   building: string = "";
   floor: string = "";
   path: string = "";
 
-
-
   constructor(pathsService: PathsService, route: ActivatedRoute) {
     this.pathService = pathsService;
     this.route = route;
-    this.roomNumberA = this.route.snapshot.paramMap.get('roomNumberA');
-    this.roomNumberB = this.route.snapshot.paramMap.get('roomNumberB');
+    this.roomNumberA = this.route.snapshot.paramMap.get('roomNumberA') ?? "";
+    this.roomNumberB = this.route.snapshot.paramMap.get('roomNumberB') ?? "";
     this.getPaths(this.roomNumberA, this.roomNumberB);
   }
 
-  getPaths(roomNumberA: string | null, roomNumberB: string | null) {
+  getPaths(roomNumberA: string, roomNumberB: string) {
     this.pathService.getPaths(roomNumberA, roomNumberB)
       .then((paths: any) => {
 
@@ -75,6 +73,4 @@ export class ShowPathsComponent {
         this.showInformation = true;
       });
   }
-
-
 }

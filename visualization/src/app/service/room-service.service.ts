@@ -1,63 +1,30 @@
 import { Injectable } from "@angular/core";
+import RoomRoute from "../routes/room-route";
 
 @Injectable({
   providedIn: "root"
 })
 export class RoomService {
+  private route: RoomRoute;
 
   constructor() {
+    this.route = new RoomRoute();
   }
 
   createRoom(roomNumber: string, floorId: string | null, roomCategory: string, length: number, width: number, description: string) {
-
-    return new Promise((resolve, reject) => {
-
-      const jsonMessage = JSON.stringify({
-        roomNumber: roomNumber,
-        floorId: floorId,
-        roomCategory: roomCategory,
-        length: length,
-        width: width,
-        ...(description !== "" && { description })
-      });
-
-      console.log(jsonMessage);
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("POST", "http://localhost:4000/api/rooms", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 201) {
-          resolve(httpRequest.status);
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send(jsonMessage);
+    const jsonMessage = JSON.stringify({
+      roomNumber: roomNumber,
+      floorId: floorId,
+      roomCategory: roomCategory,
+      length: length,
+      width: width,
+      ...(description !== "" && { description })
     });
+
+    return this.route.createRoom(jsonMessage);
   }
 
   listRooms() {
-
-    return new Promise((resolve, reject) => {
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("GET", "http://localhost:4000/api/rooms", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(JSON.parse(httpRequest.response));
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send();
-    });
+    return this.route.listRooms();
   }
-
-
 }

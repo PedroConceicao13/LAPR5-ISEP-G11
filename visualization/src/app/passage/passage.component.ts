@@ -17,7 +17,7 @@ import { Passage } from "../model/passage";
       <!-- <a href="#about">About Us</a> -->
       <a [routerLink]="['/passageSelectBuildings']" data-item="listPassages">List Passages of Building</a>
       <a [routerLink]="['/listBuildingsToSelect']" data-item="listFloorsOfBuildingsWithPassages">
-        <i class="fa fa-table-cells" aria-hidden="true"></i>List floors of building with passages</a>
+        <i class="fa fa-table-cells" aria-hidden="true"></i> List floors of building with passages</a>
       <img src="../../assets/isepinho.png" alt="ISEP" class="isep">
     </nav>
     <div class="card-container">

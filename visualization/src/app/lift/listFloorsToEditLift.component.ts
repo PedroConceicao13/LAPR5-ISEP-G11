@@ -44,19 +44,19 @@ export class ListFloorsToEditLiftComponent {
   floorList: Floor[] = [];
   floorService : FloorService;
   route : ActivatedRoute;
-  buildingCode: string | null;
-  domain_id : string | null;
+  buildingCode: string;
+  domain_id : string;
   selectedFloors: Floor[] = [];
 
   constructor(floorService: FloorService, route: ActivatedRoute) {
     this.floorService = floorService;
     this.route = route;
-    this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
-    this.domain_id = this.route.snapshot.paramMap.get('domain_id');
+    this.buildingCode = this.route.snapshot.paramMap.get('buildingCode') ?? "";
+    this.domain_id = this.route.snapshot.paramMap.get('domain_id') ?? "";
     this.listFloors(this.buildingCode);
   }
 
-  listFloors(buildingCode: string | null) {
+  listFloors(buildingCode: string) {
     this.floorService.listFloorsOfABuilding(buildingCode)
       .then((floorList: any) => {
         this.floorList = floorList;

@@ -1,109 +1,44 @@
 import { Injectable } from "@angular/core";
+import BuildingRoute from "../routes/building-route";
 
 @Injectable({
   providedIn: "root"
 })
 export class BuildingService {
+  private route: BuildingRoute;
 
   constructor() {
+    this.route = new BuildingRoute();
   }
 
   createBuilding(buildingCode: string, name: string, maxLength: number, maxWidth: number, description: string) {
-
-    return new Promise((resolve, reject) => {
-
-      const jsonMessage = JSON.stringify({
-        buildingCode: buildingCode,
-        ...(name !== "" && { name }),
-        maxLength: maxLength,
-        maxWidth: maxWidth,
-        ...(description !== "" && { description })
-      });
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("POST", "http://localhost:4000/api/buildings", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 201) {
-          resolve(httpRequest.status);
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send(jsonMessage);
+    const jsonMessage = JSON.stringify({
+      buildingCode: buildingCode,
+      ...(name !== "" && { name }),
+      maxLength: maxLength,
+      maxWidth: maxWidth,
+      ...(description !== "" && { description })
     });
+
+    return this.route.createBuilding(jsonMessage);
   }
 
   listBuildings() {
-
-    return new Promise((resolve, reject) => {
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("GET", "http://localhost:4000/api/buildings", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(JSON.parse(httpRequest.response));
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send();
-    });
+    return this.route.listBuildings();
   }
 
-  editBuilding(buildingCode: string | null, name: string, maxLength: number, maxWidth: number, description: string | null) {
-
-    return new Promise((resolve, reject) => {
-
-      const jsonMessage = JSON.stringify({
-        ...(name !== "" && { name }),
-        maxLength: maxLength,
-        maxWidth: maxWidth,
-        ...(description !== "" && { description })
-      });
-
-      console.log(buildingCode);
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("PATCH", "http://localhost:4000/api/buildings/" + buildingCode, true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(httpRequest.status);
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send(jsonMessage);
+  editBuilding(buildingCode: string, name: string, maxLength: number, maxWidth: number, description: string | null) {
+    const jsonMessage = JSON.stringify({
+      ...(name !== "" && { name }),
+      maxLength: maxLength,
+      maxWidth: maxWidth,
+      ...(description !== "" && { description })
     });
 
+    return this.route.editBuilding(buildingCode, jsonMessage);
   }
 
   listBuildingsWithMaxAndMinFloors(min: number, max: number) {
-
-      return new Promise((resolve, reject) => {
-
-        const httpRequest = new XMLHttpRequest();
-
-        httpRequest.open("GET", "http://localhost:4000/api/buildings/" + min + "/" + max, true);
-        httpRequest.setRequestHeader("Content-Type", "application/json");
-
-        httpRequest.onload = () => {
-          if (httpRequest.status === 200) {
-            resolve(JSON.parse(httpRequest.response));
-          } else {
-            reject(httpRequest.status);
-          }
-        };
-        httpRequest.send();
-      });
+    return this.route.listBuildingsWithMaxAndMinFloors(min, max);
   }
-
 }

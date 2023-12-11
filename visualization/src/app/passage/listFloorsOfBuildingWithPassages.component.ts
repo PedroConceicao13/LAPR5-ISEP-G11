@@ -45,16 +45,16 @@ export class ListFloorsOfBuildingWithPassagesComponent {
   showInformation: boolean = false;
   floorList: Floor[] = [];
   route: ActivatedRoute;
-  buildingCode: string | null = "";
+  buildingCode: string;
 
 
   constructor(private passageService: PassageService, route: ActivatedRoute) {
     this.route = route;
-    this.buildingCode = this.route.snapshot.paramMap.get("buildingCode");
+    this.buildingCode = this.route.snapshot.paramMap.get("buildingCode") ?? "";
     this.listFloorsOfBuildingWithPassages(this.buildingCode);
   }
 
-  listFloorsOfBuildingWithPassages(buildingCode: string | null) {
+  listFloorsOfBuildingWithPassages(buildingCode: string) {
     this.passageService.listFloorsOfBuildingWithPassages(buildingCode)
       .then((floorList: any) => {
         console.log(floorList);

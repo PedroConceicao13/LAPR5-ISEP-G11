@@ -1,79 +1,33 @@
 import { Injectable } from "@angular/core";
+import RobotRoute from "../routes/robot-route";
 
 @Injectable({
   providedIn: "root"
 })
 export class RobotService {
+  private route: RobotRoute;
 
   constructor() {
+    this.route = new RobotRoute();
   }
 
   createRobot(nickname: string, serialNumber: string, code: string, description: string, robotTypeCode: string | null) {
-
-    return new Promise((resolve, reject) => {
-
-      const jsonMessage = JSON.stringify({
-        nickname: nickname,
-        serialNumber: serialNumber,
-        code: code,
-        description: description,
-        robotTypeCode: robotTypeCode
-      });
-
-      console.log(jsonMessage);
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("POST", "http://localhost:4000/api/robots", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 201) {
-          resolve(httpRequest.status);
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send(jsonMessage);
+    const jsonMessage = JSON.stringify({
+      nickname: nickname,
+      serialNumber: serialNumber,
+      code: code,
+      description: description,
+      robotTypeCode: robotTypeCode
     });
+
+    return this.route.createRobot(jsonMessage);
   }
 
   listRobots() {
-
-    return new Promise((resolve, reject) => {
-
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("GET", "http://localhost:4000/api/robots", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(JSON.parse(httpRequest.response));
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send();
-    });
+    return this.route.listRobots();
   }
 
   disableRobot(code: string){
-
-    const httpRequest = new XMLHttpRequest();
-
-    httpRequest.open("PATCH", "http://localhost:4000/api/robots/" + code, true);
-    httpRequest.setRequestHeader("Content-Type", "application/json");
-
-    console.log(code);
-
-    httpRequest.onload = () => {
-      if (httpRequest.status === 200) {
-        return httpRequest.status;
-      } else {
-        return httpRequest.status;
-      }
-    };
-    httpRequest.send();
+    return this.route.disableRobot(code);
   }
 }

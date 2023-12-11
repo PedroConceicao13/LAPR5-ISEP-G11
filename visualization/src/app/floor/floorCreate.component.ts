@@ -65,7 +65,7 @@ export class FloorCreateComponent {
   floorService: FloorService
   route: ActivatedRoute
   router: Router;
-  buildingCode: string | null = "";
+  buildingCode: string;
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
@@ -76,7 +76,7 @@ export class FloorCreateComponent {
       this.floorService = floorService;
       this.route = route;
       this.router = router;
-      this.buildingCode = this.route.snapshot.paramMap.get('buildingCode');
+      this.buildingCode = this.route.snapshot.paramMap.get('buildingCode') ?? "";
     }
 
    createFloor() {

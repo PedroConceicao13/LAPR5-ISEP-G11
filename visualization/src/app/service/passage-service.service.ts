@@ -1,117 +1,43 @@
 import { Injectable } from "@angular/core";
+import PassageRoute from "../routes/passage-route";
 
 @Injectable({
   providedIn: "root"
 })
 export class PassageService {
+  private route: PassageRoute;
+
   constructor() {
+    this.route = new PassageRoute();
   }
 
   listPassages() {
-    return new Promise((resolve, reject) => {
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("GET", "http://localhost:4000/api/passages", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(JSON.parse(httpRequest.response));
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send();
-    });
+    return this.route.listPassages();
   }
 
-  listPassagesFromBuilding(buildingCodeA: string | null, buildingCodeB: string | null) {
-    return new Promise((resolve, reject) => {
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("GET", `http://localhost:4000/api/passages/${buildingCodeA}/${buildingCodeB}`, true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(JSON.parse(httpRequest.response));
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-      httpRequest.send();
-    });
+  listPassagesFromBuilding(buildingCodeA: string, buildingCodeB: string) {
+    return this.route.listPassagesFromBuilding(buildingCodeA, buildingCodeB);
   }
 
-    listFloorsOfBuildingWithPassages(buildingCode: string | null) {
-        return new Promise((resolve, reject) => {
-        const httpRequest = new XMLHttpRequest();
-
-        httpRequest.open("GET", `http://localhost:4000/api/passages/${buildingCode}`, true);
-        httpRequest.setRequestHeader("Content-Type", "application/json");
-
-        httpRequest.onload = () => {
-            if (httpRequest.status === 200) {
-            resolve(JSON.parse(httpRequest.response));
-            } else {
-            reject(httpRequest.status);
-            }
-        };
-        httpRequest.send();
-        });
-    }
+  listFloorsOfBuildingWithPassages(buildingCode: string) {
+    return this.route.listFloorsOfBuildingWithPassages(buildingCode);
+  }
 
   createPassage(floorA: any, floorB: any) {
-    return new Promise((resolve, reject) => {
-      const httpRequest = new XMLHttpRequest();
+    const jsonMessage = JSON.stringify({
+      floorAId: floorA.domain_id,
+      floorBId: floorB.domain_id
+    });
 
-      httpRequest.open("POST", "http://localhost:4000/api/passages", true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 201) {
-          resolve(httpRequest.status);
-        } else {
-          reject(httpRequest.status);
-        }
-      };
-
-      httpRequest.send(JSON.stringify({
-        floorAId: floorA.domain_id,
-        floorBId: floorB.domain_id,
-      }));
-    })
+    return this.route.createPassage(jsonMessage);
   }
 
-  editPassage(passageId: string | null, floorA: any, floorB: any) {
-    return new Promise((resolve, reject) => {
-      const httpRequest = new XMLHttpRequest();
-
-      httpRequest.open("PATCH", `http://localhost:4000/api/passages/${passageId}`, true);
-      httpRequest.setRequestHeader("Content-Type", "application/json");
-
-      httpRequest.onload = () => {
-        if (httpRequest.status === 200) {
-          resolve(httpRequest.status);
-        } else {
-          reject(httpRequest.status);
-        }
-      }
-
-      if (floorA != '' && floorB != '') {
-        httpRequest.send(JSON.stringify({
-          floorAId: floorA,
-          floorBId: floorB
-        }));
-      } else if (floorA != '') {
-        httpRequest.send(JSON.stringify({
-          floorAId: floorA
-        }));
-      } else if (floorB != '') {
-        httpRequest.send(JSON.stringify({
-          floorBId: floorB
-        }));
-      }
+  editPassage(passageId: string, floorA: any, floorB: any) {
+    const jsonMessage = JSON.stringify({
+      floorAId: floorA.domain_id,
+      floorBId: floorB.domain_id
     });
+
+    return this.route.editPassage(passageId, jsonMessage);
   }
 }

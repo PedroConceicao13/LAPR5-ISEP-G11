@@ -12,6 +12,18 @@ if (!envFound) {
 
 export default {
   /**
+   * The path to the private SSL key for your server
+   */
+  // can I make the default (second) value log a warning?
+
+  key: process.env.key || "./certificates/selfsigned.key",
+
+  /**
+   * The path to the private SSL certificate for your server
+   */
+  cert: process.env.cert || "./certificates/selfsigned.crt",
+
+  /**
    * Your favorite port : optional change to 4000 by JRT
    */
   port: parseInt(process.env.PORT, 10) || 4000,

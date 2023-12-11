@@ -66,7 +66,7 @@ export class FloorEditComponent {
   floorService: FloorService
   route: ActivatedRoute
   router: Router
-  domain_id: string | null = "";
+  domain_id: string;
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
@@ -77,7 +77,7 @@ export class FloorEditComponent {
     this.router = router;
     this.floorService = floorService;
     this.route = route;
-    this.domain_id = this.route.snapshot.paramMap.get('domain_id');
+    this.domain_id = this.route.snapshot.paramMap.get('domain_id') ?? "";
   }
 
   editFloor() {

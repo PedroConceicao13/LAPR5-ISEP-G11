@@ -1,0 +1,14 @@
+import { HttpRequestFactory } from "./core/http_request_factory";
+import { HttpMethod } from "./core/http_methods";
+
+export default class RoomRoute {
+  createRoom(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/rooms");
+    return requestFactory.sendRequest(data);
+  }
+
+  listRooms() {
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/rooms");
+    return requestFactory.sendRequest("");
+  }
+}

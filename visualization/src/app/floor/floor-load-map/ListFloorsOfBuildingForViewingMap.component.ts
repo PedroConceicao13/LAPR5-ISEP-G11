@@ -46,13 +46,13 @@ export class ListFloorsOfBuildingForViewingMapComponent {
   floorList: Floor[] = [];
   floorService : FloorService = inject(FloorService);
   route : ActivatedRoute = inject(ActivatedRoute);
-  buildingCode: string | null = this.route.snapshot.paramMap.get('buildingCode');
+  buildingCode: string = this.route.snapshot.paramMap.get('buildingCode') ?? "";
 
   constructor(){
     this.listFloors(this.buildingCode);
   }
 
-  listFloors(buildingCode: string | null) {
+  listFloors(buildingCode: string) {
     this.floorService.listFloorsOfABuilding(buildingCode)
       .then((floorList: any) => {
         this.floorList = floorList;

@@ -69,7 +69,7 @@ export class LiftEditComponent{
   liftService: LiftService;
   route: ActivatedRoute;
   router: Router;
-  domain_id: string | null = "";
+  domain_id: string = "";
   str : string = "";
   // Error box variables
   showError: boolean = false;

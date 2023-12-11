@@ -45,16 +45,16 @@ export class ListFloorsOfBuildingForRoomComponent {
   floorList: Floor[] = [];
   floorService: FloorService;
   route: ActivatedRoute;
-  buildingCode: string | null = "";
+  buildingCode: string;
 
   constructor(floorService: FloorService, route: ActivatedRoute) {
     this.floorService = floorService;
     this.route = route;
-    this.buildingCode = this.route.snapshot.paramMap.get("buildingCode");
+    this.buildingCode = this.route.snapshot.paramMap.get("buildingCode") ?? "";
     this.listFloors(this.buildingCode);
   }
 
-  listFloors(buildingCode: string | null) {
+  listFloors(buildingCode: string) {
     this.floorService.listFloorsOfABuilding(buildingCode)
       .then((floorList: any) => {
         this.floorList = floorList;

@@ -40,12 +40,14 @@ export class LoginComponent {
   constructor() { }
 
   onclick() {
-    if (document.getElementsByTagName("input")[0].value == "admin" &&
-      document.getElementsByTagName("input")[1].value == "admin"){
+    const id = document.getElementsByTagName("input")[0].value;
+    const password = document.getElementsByTagName("input")[1].value;
+    console.log(id, " - ", password)
+
+    if (id == "admin" && password == "admin"){
       window.location.href = "/home";
 
-    } else if(document.getElementsByTagName("input")[0].value == "fleetadm" &&
-      document.getElementsByTagName("input")[1].value == "fleetadm"){
+    } else if(id == "fleetadm" && password == "fleetadm"){
       window.location.href = "/homeFleet";
     } else {
       alert("Login Failed");
