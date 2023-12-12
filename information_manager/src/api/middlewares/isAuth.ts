@@ -1,5 +1,5 @@
 // remove by JRT : import jwt from 'express-jwt';
-var { expressjwt: jwt } = require("express-jwt");
+const { expressjwt: jwt } = require("express-jwt");
 import config from '../../../config';
 
 /**
@@ -12,17 +12,17 @@ import config from '../../../config';
  * Luckily this API follow _common sense_ ergo a _good design_ and don't allow that ugly stuff
  */
 const getTokenFromHeader = req => {
-  /**
-   * @TODO Edge and Internet Explorer do some weird things with the headers
-   * So I believe that this should handle more 'edge' cases ;)
-   */
-  if (
-    (req.headers.authorization && req.headers.authorization.split(' ')[0] === 'Token') ||
-    (req.headers.authorization && req.headers.authorization.split(' ')[0] === 'Bearer')
-  ) {
-    return req.headers.authorization.split(' ')[1];
-  }
-  return null;
+  let authHeader = req.headers.authorization;
+  if (!authHeader) return null;
+
+  // Remove weird characters added by some browsers
+  authHeader = authHeader.replace(/\s+/g, '').toLowerCase();
+
+  let token = null;
+  if (authHeader.startsWith('token')) token = authHeader.substring(5);
+  else if (authHeader.startsWith('bearer')) token = authHeader.substring(6);
+
+  return token;
 };
 
 const isAuth = jwt({

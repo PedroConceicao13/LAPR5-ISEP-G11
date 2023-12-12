@@ -8,15 +8,15 @@ import middlewares from '../middlewares';
 import { celebrate, Joi } from 'celebrate';
 import winston = require('winston');
 
-var user_controller = require('../../controllers/userController');
+const user_controller = require("../../controllers/userController");
 
 const route = Router();
 
 export default (app: Router) => {
   app.use('/auth', route);
 
-  route.post(
-    '/signup',
+  route.post('/register',
+
     celebrate({
       body: Joi.object({
         firstName: Joi.string().required(),
@@ -99,7 +99,8 @@ export default (app: Router) => {
     }
   });
 
-  app.use('/users', route);
+  // profile
+  app.use('/profile', route);
 
-  route.get('/me', middlewares.isAuth, middlewares.attachCurrentUser, user_controller.getMe);
+  route.get('', middlewares.isAuth, middlewares.attachCurrentUser, user_controller.getMe);
 };

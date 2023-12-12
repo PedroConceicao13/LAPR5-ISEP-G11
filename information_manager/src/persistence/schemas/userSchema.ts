@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 
 const User = new mongoose.Schema(
   {
-    domainId: { 
+    domainId: {
       type: String,
       unique: true
     },
@@ -22,18 +22,34 @@ const User = new mongoose.Schema(
 
     email: {
       type: String,
-      lowercase: true,  
+      lowercase: true,
       unique: true,
       index: true,
     },
 
-    password: String,
+    phone: {
+      type: String,
+      required: [true, 'Please enter phone number'],
+    },
 
-    salt: String,
+    nif: {
+      type: String,
+      required: false,
+    },
+
+    password: {
+      type: String,
+      required: true
+    },
+
+    salt: {
+      type: String,
+      required: true
+    },
 
     role: {
       type: String,
-      default: 'user',
+      default: UserRole.USER,
     },
   },
   { timestamps: true },

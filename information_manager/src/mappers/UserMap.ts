@@ -1,5 +1,3 @@
-import { Container } from "typedi";
-
 import { Mapper } from "../core/infra/Mapper";
 
 import { IUserDTO } from "../dto/IUserDTO";
@@ -9,49 +7,49 @@ import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
 import { UserEmail } from "../domain/user/userEmail";
 import { UserPassword } from "../domain/user/userPassword";
-
-import RoleRepo from "../repos/roleRepo";
+import { UserPhoneNumber } from "../domain/user/userPhoneNumber";
+import { UserNIF } from "../domain/user/userNIF";
 
 export class UserMap extends Mapper<User> {
 
-  public static toDTO( user: User): IUserDTO {
+  public static toDTO(user: User): IUserDTO {
     return {
-      //id: user.id.toString(),
       firstName: user.firstName,
       lastName: user.lastName,
       email: user.email.value,
+      phone: user.phone.value,
+      nif: user.nif.value,
       password: "",
-      role: user.role.id.toString()
+      role: user.role
     } as IUserDTO;
   }
 
-  public static async toDomain (raw: any): Promise<User> {
-    const userEmailOrError = UserEmail.create(raw.email);
-    const userPasswordOrError = UserPassword.create({value: raw.password, hashed: true});
-    const repo = Container.get(RoleRepo);
-    const role = await repo.findByDomainId(raw.role);
-
+  public static async toDomain(raw: any): Promise<User> {
     const userOrError = User.create({
       firstName: raw.firstName,
       lastName: raw.lastName,
-      email: userEmailOrError.getValue(),
-      password: userPasswordOrError.getValue(),
-      role: role,
-    }, new UniqueEntityID(raw.domainId))
+      email: UserEmail.create(raw.email).getValue(),
+      phone: UserPhoneNumber.create(raw.phone).getValue(),
+      nif: raw.nif ? UserNIF.create(raw.nif).getValue() : null,
+      password: UserPassword.create({ value: raw.password, hashed: true }).getValue(),
+      role: raw.role
+    }, new UniqueEntityID(raw.domainId));
 
-    userOrError.isFailure ? console.log(userOrError.error) : '';
+    userOrError.isFailure ? console.log(userOrError.error) : "";
 
     return userOrError.isSuccess ? userOrError.getValue() : null;
   }
 
-  public static toPersistence (user: User): any {
+  public static toPersistence(user: User): any {
     return {
       domainId: user.id.toString(),
       email: user.email.value,
       password: user.password.value,
       firstName: user.firstName,
       lastName: user.lastName,
-      role: user.role.id.toValue(),
+      phone: user.phone.value,
+      nif: user.nif ? user.nif.value : null,
+      role: user.role
     };
   }
 }

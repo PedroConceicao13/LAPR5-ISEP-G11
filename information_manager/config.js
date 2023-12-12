@@ -52,6 +52,8 @@ export default {
     prefix: '/api',
   },
 
+  emailDomain: process.env.EMAIL_DOMAIN || 'isep.ipp.pt',
+
   controllers: {
     role: {
       name: "RoleController",

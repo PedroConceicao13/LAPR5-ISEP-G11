@@ -65,8 +65,17 @@ export class UserPassword extends ValueObject<UserPasswordProps> {
     })
   }
 
-  public static isAppropriateLength (value: string): boolean {
-    return value.length >= 8;
+  public static isValid (value: string): boolean {
+    /**
+     * Minimum requirements:
+     *  - 10 characters minimum (length)
+     *  - 1 uppercase letter
+     *  - 1 lowercase letter
+     *  - 1 digit
+     *  - 1 special character
+     */
+    const regex = /^(?=.*\d)(?=.*[!@#$%^&*()-=_+{};':"\\|,.<>/?])(?=.*[a-z])(?=.*[A-Z]).{10,}$/;
+    return regex.test(value);
   }
 
   public static create (props: UserPasswordProps): Result<UserPassword> {
@@ -77,9 +86,9 @@ export class UserPassword extends ValueObject<UserPasswordProps> {
     } else {
 
       if (!props.hashed) {
-        if (!this.isAppropriateLength(props.value)
+        if (!this.isValid(props.value)
         ) {
-          return Result.fail<UserPassword>('Password doesnt meet criteria [1 uppercase, 1 lowercase, one digit or symbol and 8 chars min].');
+          return Result.fail<UserPassword>('Password doesnt meet criteria [1 uppercase, 1 lowercase, 1 digit, 1 symbol and 10 chars min].');
         }
       }
 
