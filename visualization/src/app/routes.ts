@@ -55,6 +55,8 @@ import {
 import { RobotTypeSelectTasksComponent } from "./robot_type/robotTypeSelectTasks.component";
 import {SelectTwoRoomsComponent} from "./paths/selectTwoRooms.component";
 import {ShowPathsComponent} from "./paths/showPaths.component";
+import {ConsentPopupComponent} from "./home/consentPopup.component";
+import {PrivacyPolicyComponent} from "./home/privacyPolicy.component";
 
 
 const routeConfig: Routes = [
@@ -322,6 +324,16 @@ const routeConfig: Routes = [
     path: "floorsForViewMap/:buildingCode",
     component: ListFloorsOfBuildingForViewingMapComponent,
     title: "RobDroneGo - Choose a Floor"
+  },
+  {
+    path: "consentPopup",
+    component: ConsentPopupComponent,
+    title: "RobDroneGo - Consent Popup"
+  },
+  {
+    path: "privacyPolicy",
+    component: PrivacyPolicyComponent,
+    title: "RobDroneGo - Privacy Policy"
   }
 
 ];

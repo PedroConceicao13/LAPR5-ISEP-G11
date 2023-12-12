@@ -4,10 +4,11 @@ import { HousingLocationComponent } from '../housing-location/housing-location.c
 import { HousingLocation } from '../houselocation';
 import { HousingService } from '../housing.service';
 import {RouterLink} from '@angular/router';
+import {ConsentPopupComponent} from "./consentPopup.component";
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, HousingLocationComponent, RouterLink],
+  imports: [CommonModule, HousingLocationComponent, RouterLink, ConsentPopupComponent],
   template: `
     <nav>
       <a [routerLink]="['/home']">
@@ -28,6 +29,7 @@ import {RouterLink} from '@angular/router';
         </a>
       </div>
     </nav>
+    <app-consent-popup *ngIf="showPopup" (consentGiven)="handleConsent($event)"></app-consent-popup>
     <div class="background">
       <div class="shape"></div>
       <div class="shape"></div>
@@ -56,7 +58,7 @@ import {RouterLink} from '@angular/router';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
-
+  showPopup = true;
   //<app-housing-location *ngFor="let housingLocation of filteredLocationList" [housingLocation]="housingLocation"></app-housing-location>
 
   housingLocationList: HousingLocation[] = [];
@@ -77,6 +79,17 @@ export class HomeComponent {
     this.filteredLocationList = this.housingLocationList.filter(
       housingLocation => housingLocation?.name.toLowerCase().includes(text.toLowerCase())
     );
+  }
+
+  handleConsent(consent: boolean) {
+    this.showPopup = false;
+    if (consent) {
+      console.log('O usuário deu consentimento.');
+      // Adicione o código para lidar com o consentimento aqui
+    } else {
+      console.log('O usuário recusou o consentimento.');
+      // Adicione o código para lidar com a recusa aqui
+    }
   }
 
 }

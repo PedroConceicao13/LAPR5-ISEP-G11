@@ -1,0 +1,109 @@
+body {
+    height: 100%;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: left;
+    background-color: #d04409;
+    padding: 10px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+
+nav a:hover {
+    background-color: #973407;
+    border-radius: 20px;
+}
+
+.isep {
+    height: 40px;
+    margin-left: auto;
+    margin-top: 10px; /* Adjust the top margin as needed */
+    margin-bottom: 23px; /* Adjust the bottom margin as needed */
+}
+
+/* CSS para o pop-up de consentimento */
+
+#privacy-policy {
+    position: fixed;
+    width: 700px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup div {
+    margin-bottom: 20px; /* Ajuste o valor de 20px conforme necessário */
+}
+
+.popup p{
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+
+.popup-content {
+  font-size: 13px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.popup h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.popup-content h2 {
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+
+
+.popup button {
+    background-color: #d04409;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+    display: block;
+    margin: 10px auto;
+}
+
+.popup button:hover {
+    background-color: #973407;
+}
+
+ul.custom-list {
+  list-style-type: none; /* Remove os marcadores padrão */
+  padding-left: 0; /* Remove o padding padrão */
+}
+
+ul.custom-list li:before {
+  content: "•"; /* Adicione o caractere que você quer usar como marcador */
+  padding-right: 10px; /* Adicione algum espaço entre o marcador e o texto */
+}
