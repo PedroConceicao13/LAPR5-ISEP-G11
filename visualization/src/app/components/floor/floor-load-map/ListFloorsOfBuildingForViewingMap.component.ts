@@ -2,7 +2,7 @@ import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {FloorService} from "../../../service/floor-service.service";
-import { Floor } from "../../model/floor";
+import { Floor } from "../../../model/floor";
 
 
 @Component({

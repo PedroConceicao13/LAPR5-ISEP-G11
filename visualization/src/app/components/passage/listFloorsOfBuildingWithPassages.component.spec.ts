@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { PassageService } from "../../service/passage-service.service";
 import { ActivatedRoute } from "@angular/router";
 import { ListFloorsOfBuildingWithPassagesComponent } from "./listFloorsOfBuildingWithPassages.component";
-import { Floor } from "../model/floor";
+import { Floor } from "../../model/floor";
 
 describe("ListFloorsOfBuildingWithPassagesComponent", () => {
   let component: ListFloorsOfBuildingWithPassagesComponent;

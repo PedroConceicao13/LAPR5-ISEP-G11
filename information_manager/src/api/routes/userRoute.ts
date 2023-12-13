@@ -19,7 +19,7 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.auth.name) as IAuthController;
 
   route.post("/register",
-
+    // TODO: add auth middleware (ADMIN)
     celebrate({
       body: Joi.object({
         firstName: Joi.string().required(),
@@ -34,6 +34,16 @@ export default (app: Router) => {
       ctrl.register(req, res, next);
     }
   );
+
+  route.get("/roles",
+    // TODO: add auth middleware (ADMIN)
+    (req: Request, res: Response, next: NextFunction) => {
+      ctrl.getRoles(req, res, next);
+    }
+  );
+
+
+  /////
 
   route.post(
     "/signin",

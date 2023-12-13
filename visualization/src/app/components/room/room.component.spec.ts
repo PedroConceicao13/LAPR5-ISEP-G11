@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { RoomComponent } from "./room.component";
 import { RoomService } from "../../service/room-service.service";
-import { Room } from "../model/room";
+import { Room } from "../../model/room";
 
 describe("RoomComponent", () => {
   let component: RoomComponent;

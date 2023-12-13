@@ -6,6 +6,7 @@ import { IUserDTO } from "../dto/IUserDTO";
 import { Result } from "../core/logic/Result";
 import { User } from "../domain/user/user";
 import { UserMap } from "../mappers/UserMap";
+import {UserRole} from "../domain/user/userRole";
 
 @Service()
 export default class AuthService implements IAuthService {
@@ -36,6 +37,14 @@ export default class AuthService implements IAuthService {
       return Result.fail<IUserDTO>(e);
     }
   }
+
+  public getRoles() {
+    // get all roles from enum and remove USER role
+    return Object.values(UserRole).filter((item) => {
+      return isNaN(Number(item)) && item !== UserRole.USER.toString();
+    });
+  }
+
 
   // private generateToken(user: User) {
   //   const today = new Date();

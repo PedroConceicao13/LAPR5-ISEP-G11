@@ -22,4 +22,13 @@ export default class AuthController implements IAuthController {
       return next(e);
     }
   }
+
+  public getRoles(req: Request, res: Response, next: NextFunction) {
+    try {
+      const roles = this.authServiceInstance.getRoles();
+      return res.status(200).json(roles);
+    } catch (e) {
+      return next(e);
+    }
+  }
 }

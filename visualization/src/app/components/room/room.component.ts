@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { RoomService } from "../../service/room-service.service";
-import { Room } from "../model/room";
+import { Room } from "../../model/room";
 
 @Component({
   selector: "app-room-list",

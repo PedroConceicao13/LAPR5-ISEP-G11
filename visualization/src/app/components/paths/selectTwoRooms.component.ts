@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { HousingLocationComponent } from "../housing-location/housing-location.component";
 import { RoomService } from "../../service/room-service.service";
-import { Room } from "../model/room";
+import { Room } from "../../model/room";
 
 @Component({
   selector: "app-floor-list",

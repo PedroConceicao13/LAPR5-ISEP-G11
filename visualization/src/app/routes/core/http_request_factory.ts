@@ -17,10 +17,10 @@ export class HttpRequestFactory {
   sendRequest(data: string): Promise<any> {
     return new Promise((resolve, reject) => {
       this.httpRequest.onload = () => {
-        if (this.httpRequest.status / 100 === 2) {
+        if (((this.httpRequest.status / 100)|0) === 2) {
           resolve(JSON.parse(this.httpRequest.response));
         } else {
-          reject(JSON.parse(this.httpRequest.response));
+          reject(this.httpRequest.response);
         }
       }
 

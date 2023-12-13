@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { LiftService } from "../../service/lift-service.service";
-import { Lift } from "../model/lift";
+import { Lift } from "../../model/lift";
 
 @Component({
   selector: "app-lift",

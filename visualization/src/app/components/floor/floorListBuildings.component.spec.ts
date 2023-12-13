@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { FloorListBuildingsComponent } from "./floorListBuildings.component";
 import { BuildingService } from "../../service/building-service.service";
-import { Building } from "../model/building";
+import { Building } from "../../model/building";
 
 describe("FloorListBuildingsComponent", () => {
   let component: FloorListBuildingsComponent;

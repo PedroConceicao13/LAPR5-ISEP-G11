@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { HousingLocationComponent } from "../housing-location/housing-location.component";
 import { PassageService } from "../../service/passage-service.service";
-import { Floor } from "../model/floor";
+import { Floor } from "../../model/floor";
 
 @Component({
   selector: "app-list-floors-of-building-with-passages",

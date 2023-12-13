@@ -2,7 +2,7 @@ import { TestBed } from "@angular/core/testing";
 import { ListFloorsOfBuildingComponent } from "./ListFloorsOfBuilding.component";
 import { FloorService } from "../../service/floor-service.service";
 import { ActivatedRoute } from "@angular/router";
-import { Floor } from "../model/floor";
+import { Floor } from "../../model/floor";
 
 describe("ListFloorOfBuildingComponent", () => {
   let component: ListFloorsOfBuildingComponent;

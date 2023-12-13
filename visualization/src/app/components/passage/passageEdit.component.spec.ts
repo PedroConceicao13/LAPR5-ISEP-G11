@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import { FloorService } from '../../service/floor-service.service';
 import { PassageService } from '../../service/passage-service.service';
 import {PassageEditComponent} from "./passageEdit.component";
-import { Floor } from "../model/floor";
+import { Floor } from "../../model/floor";
 
 describe('PassageEditComponent', () => {
   let component: PassageEditComponent;

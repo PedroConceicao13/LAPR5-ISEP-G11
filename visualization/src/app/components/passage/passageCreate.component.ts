@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
 import { FloorService } from "../../service/floor-service.service";
 import { PassageService } from "../../service/passage-service.service";
-import { Floor } from "../model/floor";
+import { Floor } from "../../model/floor";
 
 @Component({
   selector: "app-floor-create",

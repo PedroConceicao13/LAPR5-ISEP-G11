@@ -20,12 +20,13 @@ import { RouterLink } from "@angular/router";
           <h2>RobDroneGo</h2>
           <h3>Login Here</h3>
 
-          <label for="username">Username</label>
-          <input type="text" placeholder="Email or Phone" id="username" (keydown.enter)='onclick()'>
+          <label for="username">Email</label>
+          <input type="text" placeholder="Email" id="username" (keydown.enter)='onclick()'>
 
           <label for="password">Password</label>
           <input type="password" placeholder="Password" id="password" (keydown.enter)='onclick()'>
           <button (click)="onclick()">Log In</button>
+          <button (click)="onclick()">Sign Up</button>
           <div class="social">
               <div class="go"><i class="fa-brands fa-google"></i></div>
               <div class="fb"><i class="fa-brands fa-facebook"></i></div>

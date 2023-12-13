@@ -2,10 +2,10 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { PassageService } from "../../service/passage-service.service";
-import { Passage } from "../model/passage";
+import { Passage } from "../../model/passage";
 
 @Component({
-  selector: "app-building",
+  selector: "app-passage",
   standalone: true,
   imports: [CommonModule, RouterLink],
   styleUrls: ["./passage.component.scss"],

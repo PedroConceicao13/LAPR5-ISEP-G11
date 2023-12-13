@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { BuildingService } from "../../../service/building-service.service";
-import { Building } from "../../model/building";
+import { Building } from "../../../model/building";
 
 @Component({
   selector: "app-building-list",

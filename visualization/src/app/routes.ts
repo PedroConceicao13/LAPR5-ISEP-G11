@@ -47,13 +47,19 @@ import {ListFloorsOfBuildingForViewingMapComponent} from "./components/floor/flo
 import {RobotTypeSelectTasksComponent} from "./components/robot_type/robotTypeSelectTasks.component";
 import {SelectTwoRoomsComponent} from "./components/paths/selectTwoRooms.component";
 import {ShowPathsComponent} from "./components/paths/showPaths.component";
+import {RegistrationComponent} from "./components/registration/registration.component";
 
 
 const routeConfig: Routes = [
   {
-    path: "",
+    path: "login",
     component: LoginComponent,
     title: "RobDroneGo - LogIn"
+  },
+  {
+    path: "register",
+    component: RegistrationComponent,
+    title: "RobDroneGo - Register"
   },
   {
     path: "lift",

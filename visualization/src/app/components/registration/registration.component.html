@@ -1,0 +1,63 @@
+<nav>
+  <a href="/home">Welcome</a>
+  <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
+</nav>
+<div class="form" onclick='onclick'>
+  <h2>Register User</h2>
+
+  <div class="form-row">
+    <div class="input-field">
+      <label for="firstName">First Name</label>
+      <input type="text" placeholder="First Name" id="firstName">
+    </div>
+
+    <div class="input-field">
+      <label for="lastName">Last Name</label>
+      <input type="text" placeholder="Last Name" id="lastName">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-field">
+      <label for="email">Email</label>
+      <input type="text" placeholder="Email" id="email">
+    </div>
+
+    <div class="input-field">
+      <label for="phone">Phone Number</label>
+      <input type="text" placeholder="Phone Number" id="phone">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-field">
+      <label for="password">Password</label>
+      <input type="password" placeholder="Password" id="password">
+    </div>
+
+    <div class="input-field">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" placeholder="Confirm Password" id="confirmPassword">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-field" style="flex: 1">
+      <label for="role">Role</label>
+      <select id="role">
+        <option value="" disabled selected>Select your role</option>
+        <option *ngFor="let role of availableRoles" [value]="role">{{role}}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="error-box" [ngClass]="{'show': showError}">
+    <p>{{ errorText }}</p>
+  </div>
+  <div class="success-box" [ngClass]="{'show': showSuccess}">
+    <p>User registered successfully!</p>
+  </div>
+
+  <button data-cy="create-button" class="dynamic-button" (click)="submit()">Submit</button>
+</div>
+```

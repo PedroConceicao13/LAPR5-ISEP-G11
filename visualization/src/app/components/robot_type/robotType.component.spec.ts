@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { RobotTypeService } from "../../service/robotType-service.service";
 import { RobotTypeComponent } from "./robotType.component";
-import { RobotType } from "../model/robotType";
+import { RobotType } from "../../model/robotType";
 
 describe("RobotTypeComponent", () => {
   let component: RobotTypeComponent;
