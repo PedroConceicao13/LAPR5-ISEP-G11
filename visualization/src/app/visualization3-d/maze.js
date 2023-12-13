@@ -288,21 +288,24 @@ export default class Maze extends THREE.Group {
         this.add(mesh2);
       }
 
-
-
       // Store the player's initial position and direction
       if (this.thumbRaiser != null) {
+        console.log("I am here");
         if (this.thumbRaiser.usedPassageway != null) {
-
-          forEach(this.exitLocation, (passageway) => {
-
-            if (passageway.passageId == this.thumbRaiser.usedPassageway) {
+          console.log("HELLO");
+          for(let i = 0; i < this.exitLocation.length; i++){
+            if(this.exitLocation[i].passageId == this.thumbRaiser.usedPassageway){
+              console.log("passageID");
+              console.log(this.exitLocation[i].passageId);
+              console.log(this.thumbRaiser.usedPassageway);
+              console.log("end test");
               const positions = [];
-              positions.push(Number(passageway.position[0]));
-              positions.push(Number(passageway.position[1]));
+              console.log(this.exitLocation[i].positions);
+              positions.push(this.exitLocation[i].position[0]);
+              positions.push(this.exitLocation[i].position[1]);
               this.thumbRaiser.setPlayerPosition(this.cellToCartesian(positions));
             }
-          });
+          }
         }
       }else{
         // Store the player's initial position and direction

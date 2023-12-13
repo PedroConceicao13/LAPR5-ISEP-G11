@@ -478,7 +478,7 @@ export default class UserInterface extends GUI {
       title.style.marginBottom = "20px";
       title.style.textAlign = "center";
       title.style.color = "#333";
-      title.textContent = "Confirm Exit";
+      title.textContent = "Confirm exit to " + destination.passageId;
       popUp.appendChild(title);
 
       // create a select
