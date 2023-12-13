@@ -4,7 +4,7 @@ export interface IUserDTO {
   lastName: string;
   email: string;
   phone: string;
-  nif?: string;
+  nif: string;
   password: string;
   role: string
 }

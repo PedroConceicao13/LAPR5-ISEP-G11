@@ -12,8 +12,8 @@ export default class PassageRepo implements IPassageRepo {
   ) {
   }
 
-  public async exists(passage: Passage): Promise<boolean> {
-    const query = {domainId: passage.id.toString()};
+  public async exists(passageId: string): Promise<boolean> {
+    const query = {domainId: passageId.toString()};
     const passageDocument = await this.passageSchema.findOne(query as FilterQuery<IPassagePersistence & Document>);
 
     return !!passageDocument;

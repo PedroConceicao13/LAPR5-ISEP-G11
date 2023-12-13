@@ -1,43 +1,40 @@
-import { Container, Service, Inject } from 'typedi';
+import { Inject, Service } from "typedi";
 
-import jwt from 'jsonwebtoken';
-import config from '../../config';
-import argon2 from 'argon2';
-import { randomBytes } from 'crypto';
+import jwt from "jsonwebtoken";
+import config from "../../config";
+import argon2 from "argon2";
 
 //import MailerService from './mailer.ts.bak';
-
-import IUserService from './IServices/IUserService';
+import IUserService from "./IServices/IUserService";
 import { UserMap } from "../mappers/UserMap";
-import { IUserDTO } from '../dto/IUserDTO';
+import { IUserDTO } from "../dto/IUserDTO";
 
-import IUserRepo from './IRepos/IUserRepo';
-import IRoleRepo from './IRepos/IRoleRepo';
+import IUserRepo from "./IRepos/IUserRepo";
+import IRoleRepo from "./IRepos/IRoleRepo";
+import { UserPassword } from "../domain/user/userPassword";
+import { UserEmail } from "../domain/user/userEmail";
 
-import { User } from '../domain/user/user';
-import { UserPassword } from '../domain/user/userPassword';
-import { UserEmail } from '../domain/user/userEmail';
-
-import { Role } from '../domain/role/role';
+import { Role } from "../domain/role/role";
 
 import { Result } from "../core/logic/Result";
 
 @Service()
-export default class UserService implements IUserService{
+export default class UserService implements IUserService {
   constructor(
-      @Inject(config.repos.user.name) private userRepo : IUserRepo,
-      @Inject(config.repos.role.name) private roleRepo : IRoleRepo,
-      @Inject('logger') private logger,
-  ) {}
+    @Inject(config.repos.user.name) private userRepo: IUserRepo,
+    @Inject(config.repos.role.name) private roleRepo: IRoleRepo,
+    @Inject("logger") private logger
+  ) {
+  }
 
 
   public async SignUp(userDTO: IUserDTO): Promise<Result<{ userDTO: IUserDTO, token: string }>> {
     try {
-      const userDocument = await this.userRepo.findByEmail( userDTO.email );
+      const userDocument = await this.userRepo.findByEmail(userDTO.email);
       const found = !!userDocument;
 
       if (found) {
-        return Result.fail<{userDTO: IUserDTO, token: string}>("User already exists with email=" + userDTO.email);
+        return Result.fail<{ userDTO: IUserDTO, token: string }>("User already exists with email=" + userDTO.email);
       }
 
       /**
@@ -58,29 +55,26 @@ export default class UserService implements IUserService{
        */
 
 
-      const salt = randomBytes(32);
-      this.logger.silly('Hashing password');
-      const hashedPassword = await argon2.hash(userDTO.password, { salt });
-      this.logger.silly('Creating user db record');
-
-      const password = await UserPassword.create({ value: hashedPassword, hashed: true}).getValue();
-      const email = await UserEmail.create( userDTO.email ).getValue();
+      const password = await UserPassword.valueOf(userDTO.password);
+      const email = await UserEmail.valueOf(userDTO.email);
       let role: Role;
 
       const roleOrError = await this.getRole(userDTO.role);
       if (roleOrError.isFailure) {
-        return Result.fail<{userDTO: IUserDTO; token: string}>(roleOrError.error);
+        return Result.fail<{ userDTO: IUserDTO; token: string }>(roleOrError.error);
       } else {
         role = roleOrError.getValue();
       }
 
-      const userOrError = await User.create({
-        firstName: userDTO.firstName,
-        lastName: userDTO.lastName,
-        email: email,
-        role: role,
-        password: password,
-      });
+      // const userOrError = await User.create({
+      //   firstName: userDTO.firstName,
+      //   lastName: userDTO.lastName,
+      //   email: userDTO.email,
+      //   role: userDTO.role,
+      //   password: userDTO.password,
+      // });
+
+      const userOrError = null;
 
       if (userOrError.isFailure) {
         throw Result.fail<IUserDTO>(userOrError.errorValue());
@@ -88,17 +82,17 @@ export default class UserService implements IUserService{
 
       const userResult = userOrError.getValue();
 
-      this.logger.silly('Generating JWT');
+      this.logger.silly("Generating JWT");
       const token = this.generateToken(userResult);
 
-      this.logger.silly('Sending welcome email');
+      this.logger.silly("Sending welcome email");
       //await this.mailer.SendWelcomeEmail(userResult);
 
       //this.eventDispatcher.dispatch(events.user.signUp, { user: userResult });
 
       await this.userRepo.save(userResult);
-      const userDTOResult = UserMap.toDTO( userResult ) as IUserDTO;
-      return Result.ok<{userDTO: IUserDTO, token: string}>( {userDTO: userDTOResult, token: token} )
+      const userDTOResult = UserMap.toDTO(userResult) as IUserDTO;
+      return Result.ok<{ userDTO: IUserDTO, token: string }>({ userDTO: userDTOResult, token: token });
 
     } catch (e) {
       this.logger.error(e);
@@ -108,26 +102,26 @@ export default class UserService implements IUserService{
 
   public async SignIn(email: string, password: string): Promise<Result<{ userDTO: IUserDTO, token: string }>> {
 
-    const user = await this.userRepo.findByEmail( email );
+    const user = await this.userRepo.findByEmail(email);
 
     if (!user) {
-      throw new Error('User not registered');
+      throw new Error("User not registered");
     }
 
     /**
      * We use verify from argon2 to prevent 'timing based' attacks
      */
-    this.logger.silly('Checking password');
+    this.logger.silly("Checking password");
     const validPassword = await argon2.verify(user.password.value, password);
     if (validPassword) {
-      this.logger.silly('Password is valid!');
-      this.logger.silly('Generating JWT');
+      this.logger.silly("Password is valid!");
+      this.logger.silly("Generating JWT");
       const token = this.generateToken(user) as string;
 
-      const userDTO = UserMap.toDTO( user ) as IUserDTO;
-      return Result.ok<{userDTO: IUserDTO, token: string}>( {userDTO: userDTO, token: token} );
+      const userDTO = UserMap.toDTO(user) as IUserDTO;
+      return Result.ok<{ userDTO: IUserDTO, token: string }>({ userDTO: userDTO, token: token });
     } else {
-      throw new Error('Invalid Password');
+      throw new Error("Invalid Password");
     }
   }
 
@@ -160,16 +154,16 @@ export default class UserService implements IUserService{
         role: role,
         firstName: firstName,
         lastName: lastName,
-        exp: exp.getTime() / 1000,
+        exp: exp.getTime() / 1000
       },
-      config.jwtSecret,
+      config.jwtSecret
     );
   }
 
 
-  private async getRole (roleId: string): Promise<Result<Role>> {
+  private async getRole(roleId: string): Promise<Result<Role>> {
 
-    const role = await this.roleRepo.findByDomainId( roleId );
+    const role = await this.roleRepo.findByDomainId(roleId);
     const found = !!role;
 
     if (found) {

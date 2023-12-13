@@ -1,5 +1,4 @@
 import { ValueObject } from "../../core/domain/ValueObject";
-import { Result } from "../../core/logic/Result";
 import { Guard } from "../../core/logic/Guard";
 import config from "../../../config";
 
@@ -16,13 +15,13 @@ export class UserEmail extends ValueObject<UserEmailProps> {
     super(props);
   }
 
-  public static create(email: string): Result<UserEmail> {
+  public static valueOf(email: string): UserEmail {
     const guardResult = Guard.againstNullOrUndefined(email, "email");
-    if (!guardResult.succeeded) return Result.fail<UserEmail>(guardResult.message);
+    if (!guardResult.succeeded) throw new Error(guardResult.message);
     email = email.trim();
-    if (!email.indexOf("@")) return Result.fail<UserEmail>("Email is not valid");
-    if (!email.endsWith(config.emailDomain)) return Result.fail<UserEmail>("Email must be from ISEP");
+    if (!email.indexOf("@")) throw new Error("Email is not valid");
+    if (!email.endsWith(config.emailDomain)) throw new Error("Email must be from ISEP");
 
-    return Result.ok<UserEmail>(new UserEmail({ value: email }));
+    return new UserEmail({ value: email });
   }
 }

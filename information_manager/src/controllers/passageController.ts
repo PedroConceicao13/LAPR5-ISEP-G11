@@ -1,13 +1,12 @@
-import {NextFunction, Request, Response} from 'express';
+import { NextFunction, Request, Response } from "express";
 
 import IPassageController from "./IControllers/IPassageController";
-import {Inject, Service} from "typedi";
+import { Inject, Service } from "typedi";
 import IPassageService from "../services/IServices/IPassageService";
 import config from "../../config";
-import {Result} from "../core/logic/Result";
-import IFloorDTO from "../dto/IFloorDTO";
+import { Result } from "../core/logic/Result";
 import InputPassageDTO from "../dto/IInputPassageDTO";
-import {FloorWithPassagesDTO} from "../dto/IFloorWithPassagesDTO";
+import { FloorWithPassagesDTO } from "../dto/IFloorWithPassagesDTO";
 
 
 @Service()

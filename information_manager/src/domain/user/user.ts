@@ -3,9 +3,10 @@ import { UniqueEntityID } from "../../core/domain/UniqueEntityID";
 import { Result } from "../../core/logic/Result";
 import { UserEmail } from "./userEmail";
 import { UserPassword } from "./userPassword";
-import { Guard } from "../../core/logic/Guard";
 import { UserPhoneNumber } from "./userPhoneNumber";
 import { UserNIF } from "./userNIF";
+import { IUserDTO } from "../../dto/IUserDTO";
+import { UserRole } from "./userRole";
 
 interface UserProps {
   firstName: string;
@@ -54,26 +55,24 @@ export class User extends AggregateRoot<UserProps> {
     super(props, id);
   }
 
-  public static create(props: UserProps, id?: UniqueEntityID): Result<User> {
-    const guardedProps = [
-      { argument: props.firstName, argumentName: "First Name" },
-      { argument: props.lastName, argumentName: "Last Name" },
-      { argument: props.email, argumentName: "Email" },
-      { argument: props.phone, argumentName: "Phone" },
-      { argument: props.role, argumentName: "Role" },
-      { argument: props.password, argumentName: "Password" }
-    ];
+  public static async create(props: IUserDTO, id?: UniqueEntityID): Promise<Result<User>> {
+    try {
+      // If role is user, nif is required
+      if (props.role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
 
-    const guardResult = Guard.againstNullOrUndefinedBulk(guardedProps);
-    if (!guardResult.succeeded) return Result.fail<User>(guardResult.message);
+      const user = new User({
+        firstName: props.firstName,
+        lastName: props.lastName,
+        email: UserEmail.valueOf(props.email),
+        phone: UserPhoneNumber.valueOf(props.phone),
+        nif: props.nif ? UserNIF.valueOf(props.nif) : null,
+        password: await UserPassword.valueOf(props.password),
+        role: UserRole[props.role]
+      }, id);
 
-    // If role is user, nif is required
-    if (props.role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
-
-    const user = new User({
-      ...props
-    }, id);
-
-    return Result.ok<User>(user);
+      return Result.ok<User>(user);
+    } catch (e) {
+      return Result.fail<User>(e.message);
+    }
   }
 }

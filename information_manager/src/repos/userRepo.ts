@@ -10,7 +10,6 @@ import { UserMap } from "../mappers/UserMap";
 
 @Service()
 export default class UserRepo implements IUserRepo {
-  private models: any;
 
   constructor(
     @Inject("userSchema") private userSchema: Model<IUserPersistence & Document>,
@@ -18,17 +17,11 @@ export default class UserRepo implements IUserRepo {
   ) {
   }
 
-  private createBaseQuery(): any {
-    return {
-      where: {}
-    };
-  }
-
   public async exists(userId: string): Promise<boolean> {
     const query = { domainId: userId };
     const userDocument = await this.userSchema.findOne(query);
 
-    return !!userDocument === true;
+    return !!userDocument;
   }
 
   public async save(user: User): Promise<User> {
@@ -36,42 +29,35 @@ export default class UserRepo implements IUserRepo {
 
     const userDocument = await this.userSchema.findOne(query);
 
-    try {
-      if (userDocument === null) {
-        const rawUser: any = UserMap.toPersistence(user);
-
-        const userCreated = await this.userSchema.create(rawUser);
-
-        return UserMap.toDomain(userCreated);
-      } else {
-        userDocument.firstName = user.firstName;
-        userDocument.lastName = user.lastName;
-        await userDocument.save();
-
-        return user;
-      }
-    } catch (err) {
-      throw err;
+    if (userDocument === null) {
+      const rawUser: any = UserMap.toPersistence(user);
+      const userCreated = await this.userSchema.create(rawUser);
+      return UserMap.toDomain(userCreated);
     }
+
+    if (user.firstName) userDocument.firstName = user.firstName;
+    if (user.lastName) userDocument.lastName = user.lastName;
+    if (user.email) userDocument.email = user.email.toString();
+    if (user.phone) userDocument.phone = user.phone.toString();
+    if (user.nif) userDocument.nif = user.nif.toString();
+    if (user.password) userDocument.password = user.password.value;
+    if (user.role) userDocument.role = user.role;
+    await userDocument.save();
+
+    return user;
   }
 
   public async findByEmail(email: UserEmail | string): Promise<User> {
     const query = { email: email.toString() };
     const userRecord = await this.userSchema.findOne(query);
 
-    if (userRecord != null) {
-      return UserMap.toDomain(userRecord);
-    } else
-      return null;
+    return UserMap.toDomain(userRecord);
   }
 
   public async findById(userId: string): Promise<User> {
     const query = { domainId: userId };
     const userRecord = await this.userSchema.findOne(query);
 
-    if (userRecord != null) {
-      return UserMap.toDomain(userRecord);
-    } else
-      return null;
+    return UserMap.toDomain(userRecord);
   }
 }

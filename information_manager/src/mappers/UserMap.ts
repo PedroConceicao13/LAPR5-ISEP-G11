@@ -5,33 +5,32 @@ import { IUserDTO } from "../dto/IUserDTO";
 import { User } from "../domain/user/user";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
 
-import { UserEmail } from "../domain/user/userEmail";
-import { UserPassword } from "../domain/user/userPassword";
-import { UserPhoneNumber } from "../domain/user/userPhoneNumber";
-import { UserNIF } from "../domain/user/userNIF";
-
 export class UserMap extends Mapper<User> {
 
   public static toDTO(user: User): IUserDTO {
+    if (user == null) return null;
+
     return {
       firstName: user.firstName,
       lastName: user.lastName,
       email: user.email.value,
       phone: user.phone.value,
-      nif: user.nif.value,
+      nif: user.nif?.value,
       password: "",
       role: user.role
     } as IUserDTO;
   }
 
   public static async toDomain(raw: any): Promise<User> {
-    const userOrError = User.create({
+    if (raw == null) return null;
+
+    const userOrError = await User.create({
       firstName: raw.firstName,
       lastName: raw.lastName,
-      email: UserEmail.create(raw.email).getValue(),
-      phone: UserPhoneNumber.create(raw.phone).getValue(),
-      nif: raw.nif ? UserNIF.create(raw.nif).getValue() : null,
-      password: UserPassword.create({ value: raw.password, hashed: true }).getValue(),
+      email: raw.email,
+      phone: raw.phone,
+      nif: raw.nif,
+      password: raw.password,
       role: raw.role
     }, new UniqueEntityID(raw.domainId));
 
@@ -41,6 +40,8 @@ export class UserMap extends Mapper<User> {
   }
 
   public static toPersistence(user: User): any {
+    if (user == null) return null;
+
     return {
       domainId: user.id.toString(),
       email: user.email.value,

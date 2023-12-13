@@ -55,6 +55,10 @@ export default {
   emailDomain: process.env.EMAIL_DOMAIN || 'isep.ipp.pt',
 
   controllers: {
+    auth: {
+      name: "AuthController",
+      path: "../controllers/authController"
+    },
     role: {
       name: "RoleController",
       path: "../controllers/roleController"
@@ -137,6 +141,10 @@ export default {
   },
 
   services: {
+    auth: {
+      name: "AuthService",
+      path: "../services/authService"
+    },
     role: {
       name: "RoleService",
       path: "../services/roleService"

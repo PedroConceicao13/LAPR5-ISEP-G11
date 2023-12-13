@@ -1,5 +1,4 @@
 import { Guard } from "../../core/logic/Guard";
-import { Result } from "../../core/logic/Result";
 import { ValueObject } from "../../core/domain/ValueObject";
 
 interface UserNIFProps {
@@ -15,13 +14,13 @@ export class UserNIF extends ValueObject<UserNIFProps> {
     super(props);
   }
 
-  public static create(nif: string): Result<UserNIF> {
+  public static valueOf(nif: string): UserNIF {
     const guardResult = Guard.againstNullOrUndefined(nif, "nif");
-    if (!guardResult.succeeded) return Result.fail<UserNIF>(guardResult.message);
+    if (!guardResult.succeeded) throw new Error(guardResult.message);
     nif = nif.trim();
-    if (nif.length !== 9) return Result.fail<UserNIF>("NIF must have 9 digits");
+    if (!this.isValid(nif)) throw new Error("NIF must have 9 digits and start with 1, 2, 3 or 45");
 
-    return Result.ok<UserNIF>(new UserNIF({ value: nif }));
+    return new UserNIF({ value: nif });
   }
 
   private static isValid(nif: string): boolean {

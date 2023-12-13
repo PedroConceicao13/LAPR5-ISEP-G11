@@ -9,6 +9,16 @@ export default async ({ expressApp }) => {
   const mongoConnection = await mongooseLoader();
   Logger.info('✌️ DB loaded and connected!');
 
+  const authController = {
+    name: config.controllers.auth.name,
+    path: config.controllers.auth.path
+  };
+
+  const authService = {
+    name: config.services.auth.name,
+    path: config.services.auth.path
+  };
+
   const userSchema = {
     // compare with the approach followed in repos and services
     name: 'userSchema',
@@ -224,6 +234,7 @@ export default async ({ expressApp }) => {
       robotSchema
     ],
     controllers: [
+      authController,
       roleController,
       buildingController,
       floorController,
@@ -247,6 +258,7 @@ export default async ({ expressApp }) => {
       robotRepo
     ],
     services: [
+      authService,
       roleService,
       buildingService,
       floorService,
