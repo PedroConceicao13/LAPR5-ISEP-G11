@@ -1,6 +1,6 @@
 <nav>
   <a href="/home">Welcome</a>
-  <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
+  <img src="./assets/isepinho.png" alt="ISEP" class="isep">
 </nav>
 <div class="form" onclick='onclick'>
   <h2>Register User</h2>
@@ -46,7 +46,7 @@
       <label for="role">Role</label>
       <select id="role">
         <option value="" disabled selected>Select your role</option>
-        <option *ngFor="let role of availableRoles" [value]="role">{{role}}</option>
+        <option *ngFor="let role of availableRoles" [value]="role[0]">{{role[1]}}</option>
       </select>
     </div>
   </div>

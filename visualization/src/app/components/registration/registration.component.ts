@@ -20,7 +20,7 @@ export class RegistrationComponent {
 
   router: Router;
   userService: UserService;
-  availableRoles: string[] = [];
+  availableRoles: [string, string][] = [];
 
   constructor(userService: UserService, router: Router) {
     this.userService = userService;
@@ -30,7 +30,7 @@ export class RegistrationComponent {
 
   getRoles() {
     this.userService.getRoles().then(
-      (roles: string[]) => {
+      (roles: [string, string][]) => {
         this.availableRoles = roles;
       }
     ).catch((err: any) => {

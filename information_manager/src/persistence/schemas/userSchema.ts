@@ -46,7 +46,7 @@ const User = new mongoose.Schema(
     role: {
       type: String,
       enum: Object.values(UserRole),
-      default: UserRole.USER,
+      required: true
     },
   },
   { timestamps: true },

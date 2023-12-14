@@ -57,6 +57,9 @@ export class User extends AggregateRoot<UserProps> {
 
   public static async create(props: IUserDTO, id?: UniqueEntityID): Promise<Result<User>> {
     try {
+      // Check if role is valid
+      if (!Object.keys(UserRole).includes(props.role)) return Result.fail<User>("Invalid role");
+
       // If role is user, nif is required
       if (props.role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
 

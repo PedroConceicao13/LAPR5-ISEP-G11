@@ -34,7 +34,7 @@ export class UserMap extends Mapper<User> {
       role: raw.role
     }, new UniqueEntityID(raw.domainId));
 
-    userOrError.isFailure ? console.log(userOrError.error) : "";
+    if (userOrError.isFailure) console.log(userOrError.error);
 
     return userOrError.isSuccess ? userOrError.getValue() : null;
   }

@@ -26,7 +26,6 @@ export default class AuthService implements IAuthService {
 
       if (userOrError.isFailure) return Result.fail(userOrError.errorValue());
 
-
       const createdUser = userOrError.getValue();
 
       await this.userRepo.save(createdUser);
@@ -40,8 +39,8 @@ export default class AuthService implements IAuthService {
 
   public getRoles() {
     // get all roles from enum and remove USER role
-    return Object.values(UserRole).filter((item) => {
-      return isNaN(Number(item)) && item !== UserRole.USER.toString();
+    return Object.entries(UserRole).filter((item) => {
+      return item[1] !== UserRole.USER.toString();
     });
   }
 
