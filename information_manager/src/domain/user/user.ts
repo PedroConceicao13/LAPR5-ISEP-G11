@@ -57,11 +57,17 @@ export class User extends AggregateRoot<UserProps> {
 
   public static async create(props: IUserDTO, id?: UniqueEntityID): Promise<Result<User>> {
     try {
+      if (!props) return Result.fail<User>("User props must be defined");
+
+      if (!props.firstName.trim()) return Result.fail<User>("First name is required");
+      if (!props.lastName.trim()) return Result.fail<User>("Last name is required");
+
       // Check if role is valid
-      if (!Object.keys(UserRole).includes(props.role)) return Result.fail<User>("Invalid role");
+      if (!Object.values(UserRole).map((role) => role.toString()).includes(props.role)) return Result.fail<User>("Invalid role");
 
       // If role is user, nif is required
       if (props.role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
+
 
       const user = new User({
         firstName: props.firstName,

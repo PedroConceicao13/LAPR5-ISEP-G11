@@ -17,6 +17,7 @@ export class UserPhoneNumber extends ValueObject<UserPhoneNumberProps> {
   public static valueOf(phoneNumber: string): UserPhoneNumber {
     const guardResult = Guard.againstNullOrUndefined(phoneNumber, "Phone Number");
     if (!guardResult.succeeded) throw new Error(guardResult.message);
+    phoneNumber = phoneNumber.split(" ").join("");
     if (!this.isValidPhoneNumber(phoneNumber)) throw new Error("Phone Number is not valid");
 
     return new UserPhoneNumber({ value: phoneNumber });

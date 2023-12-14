@@ -1,6 +1,6 @@
 import { ValueObject } from "../../core/domain/ValueObject";
 import { Guard } from "../../core/logic/Guard";
-import argon2 from "argon2";
+import * as argon2 from "argon2";
 
 interface UserPasswordProps {
   value: string;
@@ -34,7 +34,7 @@ export class UserPassword extends ValueObject<UserPasswordProps> {
    *  - 1 digit
    *  - 1 special character
    */
-  public static isValid(value: string): boolean {
+  private static isValid(value: string): boolean {
     const regex = /^(?=.*\d)(?=.*[!@#$%^&*()-=_+{};':"\\|,.<>/?])(?=.*[a-z])(?=.*[A-Z]).{10,}$/;
     return regex.test(value);
   }
@@ -42,7 +42,7 @@ export class UserPassword extends ValueObject<UserPasswordProps> {
   public static async valueOf(value: string): Promise<UserPassword> {
     const propsResult = Guard.againstNullOrUndefined(value, "Password");
     if (!propsResult.succeeded || !this.isValid(value)) {
-      throw new Error("Password doesnt meet criteria [1 uppercase, 1 lowercase, 1 digit, 1 symbol and 10 chars min].");
+      throw new Error("Password doesnt meet criteria:\n\t- 1 uppercase\n\t- 1 lowercase\n\t- 1 digit\n\t- 1 symbol\n\t- 10 chars min].");
     }
 
     // Hash password

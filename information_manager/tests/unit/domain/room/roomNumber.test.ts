@@ -1,3 +1,4 @@
+// @ts-ignore
 import assert from "assert";
 import { RoomNumber } from "../../../../src/domain/room/roomNumber";
 
