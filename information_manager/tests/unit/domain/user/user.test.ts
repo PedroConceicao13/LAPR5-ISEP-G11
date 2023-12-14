@@ -12,7 +12,7 @@ describe("User", () => {
       email: "admin@isep.ipp.pt",
       phone: "912345678",
       password: "P@ssw0rd10",
-      role: UserRole.ADMIN
+      role: "ADMIN"
     } as IUserDTO);
 
     assert(user.isSuccess);
@@ -26,10 +26,33 @@ describe("User", () => {
       phone: "912345678",
       nif: "123456789",
       password: "P@ssw0rd10",
-      role: UserRole.USER
+      role: "USER"
+    } as IUserDTO);
+    assert(user.isSuccess);
+  });
+
+  it("should create a user with parameters", async () => {
+    const userResult = await User.create({
+      firstName: "User",
+      lastName: "User",
+      email: "user@isep.ipp.pt",
+      phone: "912345678",
+      nif: "123456789",
+      password: "P@ssw0rd10",
+      role: "USER"
     } as IUserDTO);
 
-    assert(user.isSuccess);
+    assert(userResult.isSuccess);
+    const user = userResult.getValue();
+    assert(user.id);
+    assert(user.firstName === "User");
+    assert(user.lastName === "User");
+    assert(user.email.value === "user@isep.ipp.pt");
+    assert(user.phone.value === "912345678");
+    assert(user.nif.value === "123456789");
+    assert(user.password.value);
+
+    assert(user.role === UserRole.USER);
   });
 
 

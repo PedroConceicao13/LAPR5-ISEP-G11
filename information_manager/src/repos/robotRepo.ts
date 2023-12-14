@@ -14,8 +14,8 @@ export default class RobotRepo implements IRobotRepo {
   ) {
   }
 
-  public async exists(robot: Robot): Promise<boolean> {
-    const query = { domainId: robot.id };
+  public async exists(robotId: string): Promise<boolean> {
+    const query = { domainId: robotId };
     const robotDocument = await this.robotSchema.findOne(query as FilterQuery<IRobotPersistence & Document>);
 
     return !!robotDocument === true;

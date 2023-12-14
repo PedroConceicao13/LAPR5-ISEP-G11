@@ -13,8 +13,8 @@ export default class LiftRepo implements ILiftRepo{
         @Inject('liftSchema') private liftSchema : Model<ILiftPersistence & Document>,
     ){}
 
-    public async exists(lift: Lift): Promise<boolean> {
-            const query = { domainId: lift.id};
+    public async exists(liftId: string): Promise<boolean> {
+            const query = { domainId: liftId};
             const liftDocument = await this.liftSchema.findOne(query as FilterQuery<ILiftPersistence & Document>);
 
             return !!liftDocument === true;

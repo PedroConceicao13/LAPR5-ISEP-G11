@@ -13,8 +13,8 @@ export default class FloorRepo implements IFloorRepo {
   ) {
   }
 
-  public async exists(floor: Floor): Promise<boolean> {
-    const query = { domainId: floor.domain_id };
+  public async exists(floorId: string): Promise<boolean> {
+    const query = { domainId: floorId };
     const floorDocument = await this.floorSchema.findOne(query as FilterQuery<IFloorPersistence & Document>);
 
     return !!floorDocument === true;

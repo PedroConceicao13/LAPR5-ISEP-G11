@@ -17,8 +17,8 @@ export default class RoomRepo implements IRoomRepo {
   ) {
   }
 
-  public async exists(room: Room): Promise<boolean> {
-    const query = { domainId: room.id };
+  public async exists(roomId: string): Promise<boolean> {
+    const query = { domainId: roomId };
     const roomDocument = await this.roomSchema.findOne(query as FilterQuery<IRoomPersistence & Document>);
 
     return !!roomDocument === true;

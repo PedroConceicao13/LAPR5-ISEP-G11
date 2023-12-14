@@ -10,6 +10,10 @@ describe('UserEmail', () => {
     assert(email.value === value);
   });
 
+  it('should not create a valid email with non email string', () => {
+    assert.throws(() => UserEmail.valueOf('email'));
+  });
+
   it('should throw an error if email is invalid', () => {
     const value = 'email@isep';
 

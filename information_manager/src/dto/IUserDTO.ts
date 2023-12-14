@@ -6,5 +6,5 @@ export interface IUserDTO {
   phone: string;
   nif: string;
   password: string;
-  role: string
+  role: string;
 }
