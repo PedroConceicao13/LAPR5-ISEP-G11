@@ -1,8 +1,11 @@
+// @ts-ignore
 import sinonChai from "sinon-chai";
 import IBuildingService from "../../../src/services/IServices/IBuildingService";
 import BuildingController from "../../../src/controllers/buildingController";
 import BuildingService from "../../../src/services/buildingService";
+// @ts-ignore
 import sinon from "sinon";
+// @ts-ignore
 import chai from "chai";
 import { Request, Response } from "express";
 import IBuildingDTO from "../../../src/dto/IBuildingDTO";
