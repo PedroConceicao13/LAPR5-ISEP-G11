@@ -1,7 +1,7 @@
 import {Request, Response} from 'express';
 import {Result} from '../../../src/core/logic/Result';
 import IAuthService from '../../../src/services/IServices/IAuthService';
-import AuthController from '../../../src/controllers/AuthController';
+import AuthController from '../../../src/controllers/authController';
 import AuthService from "../../../src/services/authService";
 // @ts-ignore
 import sinon from "sinon";
