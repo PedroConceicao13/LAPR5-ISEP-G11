@@ -2,7 +2,7 @@ import { IUserPersistence } from '../../dataschema/IUserPersistence';
 import mongoose from 'mongoose';
 import { UserRole } from "../../domain/user/userRole";
 
-const User = new mongoose.Schema(
+const UserSchema = new mongoose.Schema(
   {
     domainId: {
       type: String,
@@ -52,4 +52,4 @@ const User = new mongoose.Schema(
   { timestamps: true },
 );
 
-export default mongoose.model<IUserPersistence & mongoose.Document>('User', User);
+export default mongoose.model<IUserPersistence & mongoose.Document>('User', UserSchema);

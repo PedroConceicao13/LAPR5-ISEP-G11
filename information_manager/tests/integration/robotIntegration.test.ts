@@ -14,7 +14,7 @@ import { Request, Response } from "express";
 import {Robot} from "../../src/domain/robot/robot";
 import {Result} from "../../src/core/logic/Result";
 
-describe('Robot Test Integration Test', function () {
+describe('Robot Integration Test', function () {
   let robotRepo: IRobotRepo;
   let robotTypeRepo: IRobotTypeRepo;
   let robotService: IRobotService;
