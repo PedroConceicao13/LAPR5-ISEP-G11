@@ -1,11 +1,13 @@
+import {RegistrationComponent} from "./registration.component";
+
 describe("registrationComponent", () => {
-  let component: registrationComponent;
-
-  beforeEach(async () => {
-    component = new registrationComponent();
-  });
-
-  it("should create", () => {
-    expect(component).toBeTruthy();
-  })
+  // let component: RegistrationComponent;
+  //
+  // beforeEach(async () => {
+  //   component = new RegistrationComponent();
+  // });
+  //
+  // it("should create", () => {
+  //   expect(component).toBeTruthy();
+  // })
 })

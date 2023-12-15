@@ -1,6 +1,7 @@
 import { RobotTypeService } from "../../service/robotType-service.service";
 import { ListRobotTypeComponent } from "./listRobotTypes.component";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
+import {RobotType} from "../../model/robotType";
 
 describe('ListRobotTypeComponent', () => {
   let component: ListRobotTypeComponent;
@@ -26,7 +27,13 @@ describe('ListRobotTypeComponent', () => {
   });
 
   it('should fill robotTypeList after listRobotTypes call', fakeAsync(() => {
-    const robotTypeList = [{code: 1, brand: 'brand', model: 'model', taskType: 'taskType'}];
+    const robotTypeList : RobotType[] = [{
+      domainId: '1',
+      code: '1',
+      brand: 'brand',
+      model: 'model',
+      taskType: ['taskType']
+    }];
     spyOn(robotTypeService, 'listRobotTypes').and.returnValue(Promise.resolve(robotTypeList));
     component.listRobotTypes();
     tick();

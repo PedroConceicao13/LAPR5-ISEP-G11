@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { BuildingService } from '../../service/building-service.service';
 import {ListBuildingsToSelectComponent} from "./listBuildingsToSelect.component";
+import {Building} from "../../model/building";
 
 describe('ListBuildingsToSelectComponent', () => {
   let component: ListBuildingsToSelectComponent;
@@ -28,7 +29,13 @@ describe('ListBuildingsToSelectComponent', () => {
   });
 
   it('should set buildingList on listBuildings call', (done) => {
-    const buildings = [{buildingCode: 'B1', name: 'Building 1'}];
+    const buildings : Building[] = [{
+      buildingCode: 'B1',
+      name: 'Building 1',
+      maxLength: 10,
+      maxWidth: 10,
+      description: 'Description'
+    }];
     spyOn(buildingService, 'listBuildings').and.returnValue(Promise.resolve(buildings));
     component.listBuildings();
     setTimeout(() => {

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { PassageComponent } from './passage.component';
 import { PassageService } from '../../service/passage-service.service';
+import {Passage} from "../../model/passage";
 
 describe('PassageComponent', () => {
   let component: PassageComponent;
@@ -27,7 +28,13 @@ describe('PassageComponent', () => {
   });
 
   it('should set passageSelect on listPassages call', (done) => {
-    const passages = [{buildingCodeA: 'B1', floorNumberA: 'F1', buildingCodeB: 'B2', floorNumberB: 'F2'}];
+    const passages : Passage[] = [{
+      passageId: 1,
+      buildingCodeA: 'B1',
+      floorNumberA: 1,
+      buildingCodeB: 'B2',
+      floorNumberB: 2
+    }];
     spyOn(passageService, 'listPassages').and.returnValue(Promise.resolve(passages));
     component.listPassages();
     setTimeout(() => {

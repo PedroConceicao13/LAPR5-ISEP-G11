@@ -44,7 +44,10 @@ describe('ListBuildingWithMinAndMaxComponent', () => {
   it('should set buildingList on listBuildingsWithMaxAndMinFloors call', (done) => {
     const buildings = [{
       buildingCode: "B1",
-      numberOfFloors: 3
+      name: "Building 1",
+      maxLength: 10,
+      maxWidth: 10,
+      description: "Building 1"
     }];
 
     spyOn(buildingService, "listBuildingsWithMaxAndMinFloors").and.returnValue(Promise.resolve(buildings));

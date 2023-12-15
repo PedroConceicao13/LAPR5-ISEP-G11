@@ -2,6 +2,7 @@ import { RobotComponent } from "./robot.component";
 import { RobotService } from "../../service/robot-service.service";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 import { Router } from "@angular/router";
+import {Robot} from "../../model/robot";
 
 describe('RobotComponent', () => {
   let component: RobotComponent;
@@ -39,10 +40,13 @@ describe('RobotComponent', () => {
   });
 
   it("should set robotList on listRobots call success", function() {
-    const robots = [{
-      buildingCode: 'B1',
-      robotCode: 'asd',
-      floorIds: ['id1', 'id2']
+    const robots : Robot[] = [{
+      nickname: 'nickname',
+      serialNumber: 'serialNumber',
+      code: 'code',
+      description: 'description',
+      status: 'status',
+      robotTypeCode: 'robotTypeCode'
     }];
 
     spyOn(robotService, 'listRobots').and.returnValue(Promise.resolve(robots));

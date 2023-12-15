@@ -27,7 +27,13 @@ describe('PassageSelectBuildingsComponent', () => {
   });
 
   it('should set buildingList on listBuildings call in passageSelectBuildings', (done) => {
-    const buildings = [{buildingCode: 'B1', name: 'Building 1'}];
+    const buildings = [{
+      buildingCode: 'B1',
+      name: 'Building 1',
+      maxLength: 10,
+      maxWidth: 10,
+      description: 'Description'
+    }];
     spyOn(buildingService, 'listBuildings').and.returnValue(Promise.resolve(buildings));
     component.listBuildings();
     setTimeout(() => {
@@ -49,7 +55,13 @@ describe('PassageSelectBuildingsComponent', () => {
   });
 
   it('should toggle selection of buildings', () => {
-    const building = {buildingCode: 'B1', name: 'Building 1'};
+    const building = {
+      buildingCode: 'B1',
+      name: 'Building 1',
+      maxLength: 10,
+      maxWidth: 10,
+      description: 'Description'
+    };
     component.toggleSelection(building);
     expect(component.selectedBuildings).toContain(building);
     component.toggleSelection(building);
@@ -68,14 +80,32 @@ describe('PassageSelectBuildingsComponent', () => {
   });
 
   it('should correctly check if a building is selected', () => {
-    const building = {buildingCode: 'B1', name: 'Building 1'};
+    const building = {
+      buildingCode: 'B1',
+      name: 'Building 1',
+      maxLength: 10,
+      maxWidth: 10,
+      description: 'Description'
+    };
     component.selectedBuildings.push(building);
     expect(component.isCardSelected(building)).toBeTrue();
   });
 
   it('should correctly check if choose is disabled', () => {
-    const building1 = {buildingCode: 'B1', name: 'Building 1'};
-    const building2 = {buildingCode: 'B2', name: 'Building 2'};
+    const building1 = {
+      buildingCode: 'B1',
+      name: 'Building 1',
+      maxLength: 10,
+      maxWidth: 10,
+      description: 'Description'
+    };
+    const building2 = {
+      buildingCode: 'B2',
+      name: 'Building 2',
+      maxLength: 10,
+      maxWidth: 10,
+      description: 'Description'
+    };
     component.selectedBuildings.push(building1, building2);
     expect(component.isChooseDisabled()).toBeFalse();
   });

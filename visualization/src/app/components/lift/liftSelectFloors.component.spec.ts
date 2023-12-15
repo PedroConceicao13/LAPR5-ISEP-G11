@@ -41,11 +41,13 @@ describe('LiftSelectFloorsComponent', () => {
 
   it('should set floorList on listFloors call', (done) => {
     const floors = [{
-      buildingCode: 'B1',
+      domain_id: 1,
+      buildingCode: "B1",
       floorNumber: 1,
       length: 10,
       width: 10,
-      description: 'description'
+      description: "Floor 1",
+      passages: []
     }];
 
     spyOn(floorService, 'listFloorsOfABuilding').and.returnValue(Promise.resolve(floors));
@@ -68,9 +70,16 @@ describe('LiftSelectFloorsComponent', () => {
   });
 
   it('should toggle selection', () => {
-    const floor = { domain_id: 1 };
+    const floor = {
+      domain_id: 1,
+      buildingCode: "B1",
+      floorNumber: 1,
+      length: 10,
+      width: 10,
+      description: "Floor 1",
+      passages: [] };
     component.toggleSelection(floor);
-    expect(component.selectedFloors).toEqual(['1']);
+    expect(component.selectedFloors).toEqual([floor]);
     component.toggleSelection(floor);
     expect(component.selectedFloors).toEqual([]);
   });
@@ -91,8 +100,23 @@ describe('LiftSelectFloorsComponent', () => {
   });
 
   it('should return false if submit is not disabled', () => {
-    const floor1 = { domain_id: 1 };
-    const floor2 = { domain_id: 2 };
+    const floor1 = {
+      domain_id: 1,
+      buildingCode: "B1",
+      floorNumber: 1,
+      length: 10,
+      width: 10,
+      description: "Floor 1",
+      passages: [] };
+    const floor2 = {
+      domain_id: 2,
+      buildingCode: "B2",
+      floorNumber: 1,
+      length: 10,
+      width: 10,
+      description: "Floor 1",
+      passages: []
+    };
     component.toggleSelection(floor1);
     component.toggleSelection(floor2);
     expect(component.isSubmitDisabled()).toBeFalse();

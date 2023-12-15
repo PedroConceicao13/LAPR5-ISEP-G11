@@ -27,7 +27,13 @@ describe('ListBuildingToListFloorsComponent', () => {
   });
 
   it('should set buildingList on listBuildings call for listBuildingToListFloors', (done) => {
-    const buildings = [{buildingCode: 'B1', maxLength: 100, maxWidth: 50}];
+    const buildings = [{
+      buildingCode: "B1",
+      name: "Building 1",
+      maxLength: 10,
+      maxWidth: 10,
+      description: "Building 1"
+    }];
     spyOn(buildingService, 'listBuildings').and.returnValue(Promise.resolve(buildings));
     component.listBuildings();
     setTimeout(() => {

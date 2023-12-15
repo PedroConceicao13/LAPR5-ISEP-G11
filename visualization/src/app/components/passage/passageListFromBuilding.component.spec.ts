@@ -31,7 +31,12 @@ describe('PassageListComponent', () => {
   });
 
   it('should set passageList on listPassages call', (done) => {
-    const passages = [{id: 1, name: 'Passage 1'}];
+    const passages = [{
+      passageId: 1,
+      buildingCodeA: 'B1',
+      floorNumberA: 1,
+      buildingCodeB: 'B2',
+      floorNumberB: 2}];
     spyOn(passageService, 'listPassagesFromBuilding').and.returnValue(Promise.resolve(passages));
     component.listPassages('building_code', 'building_code');
     setTimeout(() => {

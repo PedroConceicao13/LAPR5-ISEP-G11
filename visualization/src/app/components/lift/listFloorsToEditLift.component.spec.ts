@@ -2,6 +2,7 @@ import { ListFloorsToEditLiftComponent } from "./listFloorsToEditLift.component"
 import { FloorService } from "../../service/floor-service.service";
 import { ActivatedRoute } from "@angular/router";
 import { TestBed } from "@angular/core/testing";
+import {Floor} from "../../model/floor";
 
 describe("ListFloorsToEditLiftComponent", function() {
   let component: ListFloorsToEditLiftComponent;
@@ -49,12 +50,14 @@ describe("ListFloorsToEditLiftComponent", function() {
   });
 
   it("should set floorList on listFloors call", function(done) {
-    const floors = [{
-      domain_id: 'D1',
-      name: 'name',
+    const floors : Floor[] = [{
+      domain_id: 1,
+      buildingCode: "B1",
+      floorNumber: 1,
       length: 10,
       width: 10,
-      description: 'description'
+      description: "Floor 1",
+      passages: []
     }];
 
     spyOn(floorService, 'listFloorsOfABuilding').and.returnValue(Promise.resolve(floors));
@@ -77,9 +80,17 @@ describe("ListFloorsToEditLiftComponent", function() {
   });
 
   it('should toggle selection', () => {
-    const floor = { domain_id: 'D1' };
+    const floor = {
+      domain_id: 1,
+      buildingCode: "B1",
+      floorNumber: 1,
+      length: 10,
+      width: 10,
+      description: "Floor 1",
+      passages: []
+    };
     component.toggleSelection(floor);
-    expect(component.selectedFloors).toEqual(['D1']);
+    expect(component.selectedFloors).toEqual([floor]);
     component.toggleSelection(floor);
     expect(component.selectedFloors).toEqual([]);
   });
@@ -92,10 +103,30 @@ describe("ListFloorsToEditLiftComponent", function() {
   });
 
   it('should check if submit is disabled', () => {
+    const floor1 : Floor = {
+      domain_id: 1,
+      buildingCode: 'D1',
+      floorNumber: 1,
+      length: 10,
+      width: 10,
+      description: 'Floor 1',
+      passages: []
+    };
+
+    const floor2 : Floor = {
+      domain_id: 2,
+      buildingCode: 'D2',
+      floorNumber: 2,
+      length: 10,
+      width: 10,
+      description: 'Floor 2',
+      passages: []
+    };
+
     expect(component.isSubmitDisabled()).toBeTruthy();
-    component.selectedFloors.push('D1');
+    component.selectedFloors.push(floor1);
     expect(component.isSubmitDisabled()).toBeTruthy();
-    component.selectedFloors.push('D2');
+    component.selectedFloors.push(floor2);
     expect(component.isSubmitDisabled()).toBeFalsy();
   });
 });

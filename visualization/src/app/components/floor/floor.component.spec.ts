@@ -1,6 +1,7 @@
 import {TestBed } from '@angular/core/testing';
 import { FloorComponent } from './floor.component';
 import { FloorService } from '../../service/floor-service.service';
+import {Floor} from "../../model/floor";
 
 describe('FloorComponent', () => {
   let component: FloorComponent;
@@ -27,11 +28,14 @@ describe('FloorComponent', () => {
   });
 
   it('should set floorList on listFloors call', (done) => {
-    const floors = [{
-      floorNumber: "1",
+    const floors: Floor[] = [{
+      domain_id: 1,
+      buildingCode: "B1",
+      floorNumber: 1,
       length: 10,
       width: 10,
-      buildingCode: "B1"
+      description: "Floor 1",
+      passages: []
     }];
 
     spyOn(floorService, 'listFloors').and.returnValue(Promise.resolve(floors));

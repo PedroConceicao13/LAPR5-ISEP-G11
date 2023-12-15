@@ -1,6 +1,7 @@
 import { LiftComponent } from "./lift.component";
 import { LiftService } from "../../service/lift-service.service";
 import { TestBed } from "@angular/core/testing";
+import {Lift} from "../../model/lift";
 
 describe('LiftComponent', () => {
   let component: LiftComponent;
@@ -26,10 +27,15 @@ describe('LiftComponent', () => {
   });
 
   it("should set liftList on listLifts call", function(done) {
-    const lifts = [{
+    const lifts: Lift[] = [{
+      domain_id: '1',
       buildingCode: 'B1',
       liftCode: 'asd',
-      floorIds: ['id1', 'id2']
+      floorIds: ['id1', 'id2'],
+      brand: 'brand',
+      model: 'model',
+      serialNumber: 'serialNumber',
+      description: 'description'
     }];
 
     spyOn(liftService, 'listLifts').and.returnValue(Promise.resolve(lifts));
