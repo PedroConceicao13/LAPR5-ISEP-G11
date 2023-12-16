@@ -1,17 +1,22 @@
 import IAuthService from "./IServices/IAuthService";
-import { Inject, Service } from "typedi";
+import {Inject, Service} from "typedi";
 import config from "../../config";
 import IUserRepo from "./IRepos/IUserRepo";
-import { IUserDTO } from "../dto/IUserDTO";
-import { Result } from "../core/logic/Result";
-import { User } from "../domain/user/user";
-import { UserMap } from "../mappers/UserMap";
+import {IUserDTO} from "../dto/IUserDTO";
+import {Result} from "../core/logic/Result";
+import {User} from "../domain/user/user";
+import {UserMap} from "../mappers/UserMap";
 import {UserRole} from "../domain/user/userRole";
+import ISignupRequestRepo from "./IRepos/ISignupRequestRepo";
+import {SignupRequest} from "../domain/user/signupRequest";
+import {SignupRequestMap} from "../mappers/SignupRequestMap";
+import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
 
 @Service()
 export default class AuthService implements IAuthService {
   constructor(
-    @Inject(config.repos.user.name) private userRepo: IUserRepo
+    @Inject(config.repos.user.name) private userRepo: IUserRepo,
+    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo
   ) {
   }
 
@@ -26,12 +31,12 @@ export default class AuthService implements IAuthService {
 
       if (userOrError.isFailure) return Result.fail(userOrError.errorValue());
 
+
       const createdUser = userOrError.getValue();
 
       await this.userRepo.save(createdUser);
 
-      let userDTOResult = UserMap.toDTO(createdUser);
-      return Result.ok<IUserDTO>(userDTOResult);
+      return Result.ok<IUserDTO>(UserMap.toDTO(createdUser));
     } catch (e) {
       return Result.fail<IUserDTO>(e);
     }
@@ -42,6 +47,30 @@ export default class AuthService implements IAuthService {
     return Object.entries(UserRole).filter((item) => {
       return item[1] !== UserRole.USER.toString();
     });
+  }
+
+  public async signup(signupRequest: ISignupRequestDTO): Promise<Result<ISignupRequestDTO>> {
+    try {
+      // check if user already exists
+      const user = await this.userRepo.findByEmail(signupRequest.email);
+      if (user !== null) return Result.fail("User already exists");
+
+      // check if request already exists
+      const request = await this.signupRequestRepo.findByEmail(signupRequest.email);
+      if (request !== null) return Result.fail("Request already exists");
+
+      // create request
+      const requestOrError = await SignupRequest.create(signupRequest);
+      if (requestOrError.isFailure) return Result.fail(requestOrError.errorValue());
+
+      const createdRequest = requestOrError.getValue();
+
+      await this.signupRequestRepo.save(createdRequest);
+
+      return Result.ok(SignupRequestMap.toDTO(createdRequest));
+    } catch (e) {
+      return Result.fail<ISignupRequestDTO>(e);
+    }
   }
 
 

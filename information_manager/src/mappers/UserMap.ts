@@ -13,9 +13,9 @@ export class UserMap extends Mapper<User> {
     return {
       firstName: user.firstName,
       lastName: user.lastName,
-      email: user.email.value,
-      phone: user.phone.value,
-      nif: user.nif?.value,
+      email: user.email,
+      phone: user.phone,
+      nif: user.nif,
       password: "",
       role: user.role
     } as IUserDTO;
@@ -44,12 +44,12 @@ export class UserMap extends Mapper<User> {
 
     return {
       domainId: user.id.toString(),
-      email: user.email.value,
-      password: user.password.value,
+      email: user.email,
+      password: user.password,
       firstName: user.firstName,
       lastName: user.lastName,
-      phone: user.phone.value,
-      nif: user.nif ? user.nif.value : null,
+      phone: user.phone,
+      nif: user.nif ? user.nif : null,
       role: user.role
     };
   }

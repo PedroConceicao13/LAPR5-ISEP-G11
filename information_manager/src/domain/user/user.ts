@@ -7,10 +7,10 @@ import { UserPhoneNumber } from "./userPhoneNumber";
 import { UserNIF } from "./userNIF";
 import { IUserDTO } from "../../dto/IUserDTO";
 import { UserRole } from "./userRole";
+import {UserName} from "./userName";
 
 interface UserProps {
-  firstName: string;
-  lastName: string;
+  name: UserName;
   email: UserEmail;
   phone: UserPhoneNumber;
   nif?: UserNIF;
@@ -24,30 +24,30 @@ export class User extends AggregateRoot<UserProps> {
   }
 
   get firstName(): string {
-    return this.props.firstName;
+    return this.props.name.firstName;
   }
 
   get lastName(): string {
-    return this.props.lastName;
+    return this.props.name.lastName;
   }
 
-  get email(): UserEmail {
-    return this.props.email;
+  get email(): string {
+    return this.props.email.value;
   }
 
-  get phone(): UserPhoneNumber {
-    return this.props.phone;
+  get phone(): string {
+    return this.props.phone.value;
   }
 
-  get nif(): UserNIF {
-    return this.props.nif;
+  get nif(): string {
+    return this.props.nif.value;
   }
 
-  get password(): UserPassword {
-    return this.props.password;
+  get password(): string {
+    return this.props.password.value;
   }
 
-  get role(): UserRole {
+  get role(): string {
     return this.props.role;
   }
 
@@ -59,16 +59,11 @@ export class User extends AggregateRoot<UserProps> {
     try {
       if (!props) return Result.fail<User>("User props must be defined");
 
-      if (!props.firstName.trim()) return Result.fail<User>("First name is required");
-      if (!props.lastName.trim()) return Result.fail<User>("Last name is required");
-
       // If role is user, nif is required
       if (props.role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
 
-
       const user = new User({
-        firstName: props.firstName,
-        lastName: props.lastName,
+        name: UserName.valueOf(props.firstName, props.lastName),
         email: UserEmail.valueOf(props.email),
         phone: UserPhoneNumber.valueOf(props.phone),
         nif: props.nif ? UserNIF.valueOf(props.nif) : null,
@@ -81,4 +76,9 @@ export class User extends AggregateRoot<UserProps> {
       return Result.fail<User>(e.message);
     }
   }
+
+  // TODO: uncomment this when login is implemented
+  // public async verifyPassword(password: string): Promise<boolean> {
+  //   return await this.props.password.verifyPassword(password);
+  // }
 }

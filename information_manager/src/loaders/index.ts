@@ -9,22 +9,7 @@ export default async ({ expressApp }) => {
   const mongoConnection = await mongooseLoader();
   Logger.info('✌️ DB loaded and connected!');
 
-  const authController = {
-    name: config.controllers.auth.name,
-    path: config.controllers.auth.path
-  };
-
-  const authService = {
-    name: config.services.auth.name,
-    path: config.services.auth.path
-  };
-
-  const userSchema = {
-    // compare with the approach followed in repos and services
-    name: 'userSchema',
-    schema: '../persistence/schemas/userSchema',
-  };
-
+  // FIXME: OUTDATED
   const roleSchema = {
     // compare with the approach followed in repos and services
     name: 'roleSchema',
@@ -41,15 +26,44 @@ export default async ({ expressApp }) => {
     path: config.repos.role.path
   }
 
+  const roleService = {
+    name: config.services.role.name,
+    path: config.services.role.path
+  }
+
+
+  // Authentication and Authorization
+  const authController = {
+    name: config.controllers.auth.name,
+    path: config.controllers.auth.path
+  };
+
+  const authService = {
+    name: config.services.auth.name,
+    path: config.services.auth.path
+  };
+
   const userRepo = {
     name: config.repos.user.name,
     path: config.repos.user.path
   }
 
-  const roleService = {
-    name: config.services.role.name,
-    path: config.services.role.path
+  const signupRequestRepo = {
+    name: config.repos.signupRequest.name,
+    path: config.repos.signupRequest.path
   }
+
+  const userSchema = {
+    name: config.schemas.user.name,
+    schema: config.schemas.user.schema
+  }
+
+  const signupRequestSchema = {
+    name: config.schemas.signupRequest.name,
+    schema: config.schemas.signupRequest.schema
+  }
+
+
 
   const buildingSchema = {
     // compare with the approach followed in repos and services
@@ -223,6 +237,7 @@ export default async ({ expressApp }) => {
     mongoConnection,
     schemas: [
       userSchema,
+      signupRequestSchema,
       roleSchema,
       buildingSchema,
       floorSchema,
@@ -248,6 +263,7 @@ export default async ({ expressApp }) => {
     repos: [
       roleRepo,
       userRepo,
+      signupRequestRepo,
       buildingRepo,
       floorRepo,
       roomRepo,

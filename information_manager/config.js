@@ -106,6 +106,10 @@ export default {
       name: "UserRepo",
       path: "../repos/userRepo"
     },
+    signupRequest: {
+      name: "SignupRequestRepo",
+      path: "../repos/signupRequestRepo"
+    },
     building: {
       name: "BuildingRepo",
       path: "../repos/buildingRepo"
@@ -180,6 +184,17 @@ export default {
     robot: {
       name: "RobotService",
       path: "../services/robotService"
+    }
+  },
+
+  schemas: {
+    user: {
+      name: 'userSchema',
+      schema: '../persistence/schemas/userSchema',
+    },
+    signupRequest: {
+      name: 'signupRequestSchema',
+      schema: '../persistence/schemas/signupRequestSchema',
     }
   },
 };
