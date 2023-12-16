@@ -11,12 +11,15 @@ import ISignupRequestRepo from "./IRepos/ISignupRequestRepo";
 import {SignupRequest} from "../domain/user/signupRequest";
 import {SignupRequestMap} from "../mappers/SignupRequestMap";
 import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
+import {Session} from "../domain/user/session";
+import ISessionRepo from "./IRepos/ISessionRepo";
 
 @Service()
 export default class AuthService implements IAuthService {
   constructor(
     @Inject(config.repos.user.name) private userRepo: IUserRepo,
-    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo
+    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo,
+    @Inject(config.repos.session.name) private session: ISessionRepo,
   ) {
   }
 
@@ -73,17 +76,26 @@ export default class AuthService implements IAuthService {
     }
   }
 
+  public async login(email: string, password: string): Promise<Result<string>> {
+    try {
+      const user = await this.userRepo.findByEmail(email);
+      if (user === null) return Result.fail("Invalid email or password");
 
-  // private generateToken(user: User) {
-  //   const today = new Date();
-  //   const exp = new Date(today);
-  //   exp.setDate(today.getDate() + 60);
-  //
-  //   return jwt.sign(
-  //     {
-  //       id: user.id.toString()
-  //     },
-  //     config.jwtSecret,
-  //   );
-  // }
+      const passwordValid = await user.verifyPassword(password);
+      if (!passwordValid) return Result.fail("Invalid email or password");
+
+      // generate the session
+      const sessionResult = Session.create({ userId: user.id.toString() });
+      if (sessionResult.isFailure) return Result.fail(sessionResult.errorValue());
+
+      const session = sessionResult.getValue();
+
+      // save session
+      await this.session.save(session);
+
+      return Result.ok(session.token);
+    } catch (e) {
+      return Result.fail<string>(e);
+    }
+  }
 }

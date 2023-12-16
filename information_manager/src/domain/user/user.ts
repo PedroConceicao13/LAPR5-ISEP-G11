@@ -40,7 +40,7 @@ export class User extends AggregateRoot<UserProps> {
   }
 
   get nif(): string {
-    return this.props.nif.value;
+    return this.props.nif?.value;
   }
 
   get password(): string {
@@ -77,8 +77,7 @@ export class User extends AggregateRoot<UserProps> {
     }
   }
 
-  // TODO: uncomment this when login is implemented
-  // public async verifyPassword(password: string): Promise<boolean> {
-  //   return await this.props.password.verifyPassword(password);
-  // }
+  public async verifyPassword(password: string): Promise<boolean> {
+    return await this.props.password.verifyPassword(password);
+  }
 }

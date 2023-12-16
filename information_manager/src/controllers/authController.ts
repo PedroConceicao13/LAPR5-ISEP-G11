@@ -44,4 +44,15 @@ export default class AuthController implements IAuthController {
       return next(e);
     }
   }
+
+  public async login(req: Request, res: Response, next: NextFunction) {
+    try {
+      const token = await this.authServiceInstance.login(req.body.email, req.body.password);
+      if (token.isFailure) return res.status(400).send(token.errorValue());
+
+      return res.status(200).json({ token: token.getValue() });
+    } catch (e) {
+      return next(e);
+    }
+  }
 }

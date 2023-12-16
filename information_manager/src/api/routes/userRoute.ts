@@ -58,6 +58,18 @@ export default (app: Router) => {
     }
   );
 
+  route.post("/login",
+    celebrate({
+      body: Joi.object({
+        email: Joi.string().required(),
+        password: Joi.string().required()
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      ctrl.login(req, res, next);
+    }
+  );
+
 
   /////
 
