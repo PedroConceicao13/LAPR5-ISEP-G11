@@ -21,6 +21,8 @@ export default class SignupRequestRepo implements ISignupRequestRepo {
   }
 
   public async save(signupRequest: SignupRequest): Promise<SignupRequest> {
+    console.log()
+
     const query = {domainId: signupRequest.id.toString()};
     const signupRequestDocument = await this.signupRequestSchema.findOne(query);
 

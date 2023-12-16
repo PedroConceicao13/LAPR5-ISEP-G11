@@ -11,4 +11,9 @@ export default class UserRoute {
     const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/auth/roles");
     return requestFactory.sendRequest("");
   }
+
+  signup(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/signup");
+    return requestFactory.sendRequest(data);
+  }
 }

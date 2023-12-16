@@ -64,7 +64,7 @@ export class SignupRequest extends AggregateRoot<SignupRequestProps> {
 
       return Result.ok<SignupRequest>(request);
     } catch (error) {
-      return Result.fail<SignupRequest>(error);
+      return Result.fail<SignupRequest>(error.message);
     }
   }
 }

@@ -1,6 +1,7 @@
 import {SignupRequest} from "../domain/user/signupRequest";
 import {Mapper} from "../core/infra/Mapper";
 import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
+import {UniqueEntityID} from "../core/domain/UniqueEntityID";
 
 export class SignupRequestMap extends Mapper<SignupRequest> {
   public static toDTO(signupRequest: SignupRequest): ISignupRequestDTO {
@@ -26,7 +27,7 @@ export class SignupRequestMap extends Mapper<SignupRequest> {
       phone: raw.phone,
       nif: raw.nif,
       password: raw.password
-    });
+    }, new UniqueEntityID(raw.domainId));
 
     if (signupRequestOrError.isFailure) console.log(signupRequestOrError.error);
 
@@ -37,6 +38,7 @@ export class SignupRequestMap extends Mapper<SignupRequest> {
     if (signupRequest == null) return null;
 
     return {
+      domainId: signupRequest.id.toString(),
       firstName: signupRequest.firstName,
       lastName: signupRequest.lastName,
       email: signupRequest.email,

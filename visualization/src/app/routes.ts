@@ -50,12 +50,18 @@ import {ShowPathsComponent} from "./components/paths/showPaths.component";
 import {RegistrationComponent} from "./components/registration/registration.component";
 import {ConsentPopupComponent} from "./components/home/consentPopup.component";
 import {PrivacyPolicyComponent} from "./components/home/privacyPolicy.component";
+import {SignupComponent} from "./components/signup/signup.component";
 
 const routeConfig: Routes = [
   {
     path: "login",
     component: LoginComponent,
     title: "RobDroneGo - LogIn"
+  },
+  {
+    path: "signup",
+    component: SignupComponent,
+    title: "RobDroneGo - SignUp"
   },
   {
     path: "register",
