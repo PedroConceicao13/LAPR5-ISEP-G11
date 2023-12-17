@@ -18,7 +18,7 @@ export class UserEmail extends ValueObject<UserEmailProps> {
   public static valueOf(email: string): UserEmail {
     const guardResult = Guard.againstNullOrUndefined(email, "email");
     if (!guardResult.succeeded) throw new Error(guardResult.message);
-    email = email.trim();
+    email = email.toLowerCase().trim();
     if (email.indexOf("@") == -1) throw new Error("Email is not valid");
     if (!email.endsWith(config.emailDomain)) throw new Error("Email must be from ISEP");
 

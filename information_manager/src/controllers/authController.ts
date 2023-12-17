@@ -4,6 +4,7 @@ import { NextFunction, Request, Response } from "express";
 import IAuthController from "./IControllers/IAuthController";
 import { IUserDTO } from "../dto/IUserDTO";
 import IAuthService from "../services/IServices/IAuthService";
+import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
 
 @Service()
 export default class AuthController implements IAuthController {
@@ -23,10 +24,33 @@ export default class AuthController implements IAuthController {
     }
   }
 
+  public async signup(req: Request, res: Response, next: NextFunction) {
+    try {
+      const signupRequestOrError = await this.authServiceInstance.signup(req.body as ISignupRequestDTO);
+
+      if (signupRequestOrError.isFailure) return res.status(400).send(signupRequestOrError.errorValue());
+
+      return res.status(201).json(signupRequestOrError.getValue());
+    } catch (e) {
+      return next(e);
+    }
+  }
+
   public getRoles(req: Request, res: Response, next: NextFunction) {
     try {
       const roles = this.authServiceInstance.getRoles();
       return res.status(200).json(roles);
+    } catch (e) {
+      return next(e);
+    }
+  }
+
+  public async login(req: Request, res: Response, next: NextFunction) {
+    try {
+      const token = await this.authServiceInstance.login(req.body.email, req.body.password);
+      if (token.isFailure) return res.status(400).send(token.errorValue());
+
+      return res.status(200).json({ token: token.getValue() });
     } catch (e) {
       return next(e);
     }

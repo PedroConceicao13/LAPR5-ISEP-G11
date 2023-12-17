@@ -35,15 +35,19 @@ export class UserPassword extends ValueObject<UserPasswordProps> {
    *  - 1 special character
    */
   private static isValid(value: string): boolean {
+    const guardResult = Guard.againstNullOrUndefined(value, "Password");
+    if (!guardResult.succeeded) throw new Error(guardResult.message);
     const regex = /^(?=.*\d)(?=.*[!@#$%^&*()-=_+{};':"\\|,.<>/?])(?=.*[a-z])(?=.*[A-Z]).{10,}$/;
     return regex.test(value);
   }
 
   public static async valueOf(value: string): Promise<UserPassword> {
-    const propsResult = Guard.againstNullOrUndefined(value, "Password");
-    if (!propsResult.succeeded || !this.isValid(value)) {
-      throw new Error("Password doesnt meet criteria:\n\t- 1 uppercase\n\t- 1 lowercase\n\t- 1 digit\n\t- 1 symbol\n\t- 10 chars min].");
-    }
+    if (!this.isValid(value)) throw new Error("Password doesnt meet criteria:\n\t- 1 uppercase\n\t- 1 lowercase\n\t- 1 digit\n\t- 1 symbol\n\t- 10 chars min].");
+
+
+    // If password is already hashed, return it
+    if (value.startsWith("$argon2")) return new UserPassword({ value });
+
 
     // Hash password
     const hashed = await argon2.hash(value);

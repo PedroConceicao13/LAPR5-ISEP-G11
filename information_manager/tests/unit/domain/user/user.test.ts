@@ -47,11 +47,11 @@ describe("User", () => {
     assert(user.id);
     assert(user.firstName === "User");
     assert(user.lastName === "User");
-    assert(user.email.value === "user@isep.ipp.pt");
-    assert(user.phone.value === "912345678");
-    assert(user.nif.value === "123456789");
-    assert(user.password.value);
-
+    assert(user.email === "user@isep.ipp.pt");
+    assert(user.phone === "912345678");
+    assert(user.nif === "123456789");
+    assert(user.password);
+    assert(user.password !== "P@ssw0rd10"); // make sure password is hashed
     assert(user.role === UserRole.USER);
   });
 

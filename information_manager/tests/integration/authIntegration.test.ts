@@ -9,15 +9,19 @@ import AuthService from "../../src/services/authService";
 import AuthController from "../../src/controllers/authController";
 import IUserRepo from "../../src/services/IRepos/IUserRepo";
 import UserRepo from "../../src/repos/userRepo";
+import SignupRequestRepo from "../../src/repos/signupRequestRepo";
+import ISignupRequestRepo from "../../src/services/IRepos/ISignupRequestRepo";
 
 describe('Auth Integration Test', function () {
   let userRepo: IUserRepo;
+  let signupRequestRepo: ISignupRequestRepo;
   let authService: IAuthService;
   let authController: IAuthController;
 
   beforeEach(function () {
     userRepo = sinon.createStubInstance(UserRepo);
-    authService = new AuthService(userRepo as any);
+    signupRequestRepo = sinon.createStubInstance(SignupRequestRepo);
+    authService = new AuthService(userRepo as any, signupRequestRepo as any);
     authController = new AuthController(authService as any);
   });
 

@@ -42,6 +42,34 @@ export default (app: Router) => {
     }
   );
 
+  route.post("/signup",
+    celebrate({
+      body: Joi.object({
+        firstName: Joi.string().required(),
+        lastName: Joi.string().required(),
+        email: Joi.string().required(),
+        phone: Joi.string().required(),
+        nif: Joi.string().required(),
+        password: Joi.string().required()
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      ctrl.signup(req, res, next);
+    }
+  );
+
+  route.post("/login",
+    celebrate({
+      body: Joi.object({
+        email: Joi.string().required(),
+        password: Joi.string().required()
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      ctrl.login(req, res, next);
+    }
+  );
+
 
   /////
 

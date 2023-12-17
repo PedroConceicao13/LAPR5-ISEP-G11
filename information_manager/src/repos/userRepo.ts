@@ -37,10 +37,10 @@ export default class UserRepo implements IUserRepo {
 
     if (user.firstName) userDocument.firstName = user.firstName;
     if (user.lastName) userDocument.lastName = user.lastName;
-    if (user.email) userDocument.email = user.email.toString();
-    if (user.phone) userDocument.phone = user.phone.toString();
-    if (user.nif) userDocument.nif = user.nif.toString();
-    if (user.password) userDocument.password = user.password.value;
+    if (user.email) userDocument.email = user.email;
+    if (user.phone) userDocument.phone = user.phone;
+    if (user.nif) userDocument.nif = user.nif;
+    if (user.password) userDocument.password = user.password;
     if (user.role) userDocument.role = user.role;
     await userDocument.save();
 

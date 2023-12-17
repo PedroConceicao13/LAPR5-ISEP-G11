@@ -8,14 +8,17 @@ import { User } from "../../../src/domain/user/user";
 import AuthService from "../../../src/services/authService";
 // @ts-ignore
 import assert from "assert";
+import ISignupRequestRepo from "../../../src/services/IRepos/ISignupRequestRepo";
 
 describe("AuthService", function () {
   let authService: IAuthService;
   let userRepo: IUserRepo;
+  let signupRequestRepo: ISignupRequestRepo;
 
   beforeEach(() => {
     userRepo = mock<IUserRepo>();
-    authService = new AuthService(instance(userRepo));
+    signupRequestRepo = mock<ISignupRequestRepo>();
+    authService = new AuthService(instance(userRepo), instance(signupRequestRepo));
   });
 
   it("should register a new user", async () => {

@@ -23,4 +23,17 @@ export class UserService {
   getRoles() {
     return this.route.getRoles();
   }
+
+  signup(firstName: string, lastName: string, email: string, phone: string, password: string, nif: string) {
+    const jsonMessage = JSON.stringify({
+      firstName,
+      lastName,
+      email,
+      phone,
+      nif,
+      password
+    });
+
+    return this.route.signup(jsonMessage);
+  }
 }
