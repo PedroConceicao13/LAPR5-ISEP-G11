@@ -70,4 +70,8 @@ export class Session extends AggregateRoot<SessionProps> {
     exp.setTime(today.getTime() + (minutes * 60 * 1000));
     return exp;
   }
+
+  public expired() {
+    return this.props.expirationDate < new Date();
+  }
 }

@@ -1,12 +1,14 @@
-import { NextFunction, Request, Response, Router } from "express";
-import { Container } from "typedi";
+import {NextFunction, Request, Response, Router} from "express";
+import {Container} from "typedi";
 
 import AuthService from "../../services/userService";
 
 import middlewares from "../middlewares";
-import { celebrate, Joi } from "celebrate";
+import {celebrate, Joi} from "celebrate";
 import IAuthController from "../../controllers/IControllers/IAuthController";
 import config from "../../../config";
+import {AuthMiddleware} from "../middlewares/auth";
+import {UserRole} from "../../domain/user/userRole";
 import winston = require("winston");
 
 const user_controller = require("../../controllers/userController");
@@ -36,7 +38,7 @@ export default (app: Router) => {
   );
 
   route.get("/roles",
-    // TODO: add auth middleware (ADMIN)
+    AuthMiddleware.auth([UserRole.ADMIN]),
     (req: Request, res: Response, next: NextFunction) => {
       ctrl.getRoles(req, res, next);
     }
