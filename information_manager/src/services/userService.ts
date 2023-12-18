@@ -4,7 +4,6 @@ import jwt from "jsonwebtoken";
 import config from "../../config";
 import argon2 from "argon2";
 
-//import MailerService from './mailer.ts.bak';
 import IUserService from "./IServices/IUserService";
 import { UserMap } from "../mappers/UserMap";
 import { IUserDTO } from "../dto/IUserDTO";
@@ -112,7 +111,7 @@ export default class UserService implements IUserService {
      * We use verify from argon2 to prevent 'timing based' attacks
      */
     this.logger.silly("Checking password");
-    const validPassword = await argon2.verify(user.password, password);
+    const validPassword = await argon2.verify(user.password.value, password);
     if (validPassword) {
       this.logger.silly("Password is valid!");
       this.logger.silly("Generating JWT");

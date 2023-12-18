@@ -110,10 +110,6 @@ export default {
       name: "SignupRequestRepo",
       path: "../repos/signupRequestRepo"
     },
-    session: {
-      name: "SessionRepo",
-      path: "../repos/sessionRepo"
-    },
     building: {
       name: "BuildingRepo",
       path: "../repos/buildingRepo"
@@ -199,10 +195,6 @@ export default {
     signupRequest: {
       name: 'signupRequestSchema',
       schema: '../persistence/schemas/signupRequestSchema',
-    },
-    session: {
-      name: 'sessionSchema',
-      schema: '../persistence/schemas/sessionSchema',
     },
   },
 };

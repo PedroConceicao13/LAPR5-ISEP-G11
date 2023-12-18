@@ -1,25 +1,23 @@
 import IAuthService from "./IServices/IAuthService";
-import {Inject, Service} from "typedi";
+import { Inject, Service } from "typedi";
 import config from "../../config";
 import IUserRepo from "./IRepos/IUserRepo";
-import {IUserDTO} from "../dto/IUserDTO";
-import {Result} from "../core/logic/Result";
-import {User} from "../domain/user/user";
-import {UserMap} from "../mappers/UserMap";
-import {UserRole} from "../domain/user/userRole";
+import { IUserDTO } from "../dto/IUserDTO";
+import { Result } from "../core/logic/Result";
+import { User } from "../domain/user/user";
+import { UserMap } from "../mappers/UserMap";
+import { UserRole } from "../domain/user/userRole";
 import ISignupRequestRepo from "./IRepos/ISignupRequestRepo";
-import {SignupRequest} from "../domain/user/signupRequest";
-import {SignupRequestMap} from "../mappers/SignupRequestMap";
-import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
-import {Session} from "../domain/user/session";
-import ISessionRepo from "./IRepos/ISessionRepo";
+import { SignupRequest } from "../domain/user/signupRequest";
+import { SignupRequestMap } from "../mappers/SignupRequestMap";
+import { ISignupRequestDTO } from "../dto/ISignupRequestDTO";
+import jwt from "jsonwebtoken";
 
 @Service()
 export default class AuthService implements IAuthService {
   constructor(
     @Inject(config.repos.user.name) private userRepo: IUserRepo,
-    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo,
-    @Inject(config.repos.session.name) private session: ISessionRepo,
+    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo
   ) {
   }
 
@@ -84,18 +82,22 @@ export default class AuthService implements IAuthService {
       const passwordValid = await user.verifyPassword(password);
       if (!passwordValid) return Result.fail("Invalid email or password");
 
-      // generate the session
-      const sessionResult = Session.create({ userId: user.id.toString() });
-      if (sessionResult.isFailure) return Result.fail(sessionResult.errorValue());
+      const token = this.generateToken(user);
 
-      const session = sessionResult.getValue();
-
-      // save session
-      await this.session.save(session);
-
-      return Result.ok(session.token);
+      return Result.ok(token);
     } catch (e) {
-      return Result.fail<string>(e);
+      return Result.fail<string>(e.message);
     }
+  }
+
+  private generateToken(user: User) {
+    return jwt.sign(
+      {
+        id: user.id.toString(),
+        role: user.role.toString(),
+      },
+      config.jwtSecret,
+      { expiresIn: 60 * 60 }
+    );
   }
 }

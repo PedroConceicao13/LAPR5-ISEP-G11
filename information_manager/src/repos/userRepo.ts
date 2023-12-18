@@ -7,6 +7,7 @@ import IUserRepo from "../services/IRepos/IUserRepo";
 import { User } from "../domain/user/user";
 import { UserEmail } from "../domain/user/userEmail";
 import { UserMap } from "../mappers/UserMap";
+import { UserRole } from "../domain/user/userRole";
 
 @Service()
 export default class UserRepo implements IUserRepo {

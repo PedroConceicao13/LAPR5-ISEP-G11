@@ -45,7 +45,7 @@ const UserSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: Object.values(UserRole),
+      enum: Object.keys(UserRole),
       required: true
     },
   },

@@ -1,12 +1,12 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { Container } from "typedi";
 
-import AuthService from "../../services/userService";
-
 import middlewares from "../middlewares";
 import { celebrate, Joi } from "celebrate";
 import IAuthController from "../../controllers/IControllers/IAuthController";
 import config from "../../../config";
+import { AuthMiddleware } from "../middlewares/auth";
+import { UserRole } from "../../domain/user/userRole";
 import winston = require("winston");
 
 const user_controller = require("../../controllers/userController");
@@ -19,7 +19,7 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.auth.name) as IAuthController;
 
   route.post("/register",
-    // TODO: add auth middleware (ADMIN)
+    AuthMiddleware.auth([UserRole.ADMIN]),
     celebrate({
       body: Joi.object({
         firstName: Joi.string().required(),
@@ -36,7 +36,7 @@ export default (app: Router) => {
   );
 
   route.get("/roles",
-    // TODO: add auth middleware (ADMIN)
+    AuthMiddleware.auth([UserRole.ADMIN]),
     (req: Request, res: Response, next: NextFunction) => {
       ctrl.getRoles(req, res, next);
     }
@@ -70,37 +70,6 @@ export default (app: Router) => {
     }
   );
 
-
-  /////
-
-  route.post(
-    "/signin",
-    celebrate({
-      body: Joi.object({
-        email: Joi.string().required(),
-        password: Joi.string().required()
-      })
-    }),
-    async (req: Request, res: Response, next: NextFunction) => {
-      const logger = Container.get("logger") as winston.Logger;
-      logger.debug("Calling Sign-In endpoint with body: %o", req.body);
-      try {
-        const { email, password } = req.body;
-        const authServiceInstance = Container.get(AuthService);
-        const result = await authServiceInstance.SignIn(email, password);
-
-        if (result.isFailure)
-          return res.json().status(403);
-
-        const { userDTO, token } = result.getValue();
-        return res.json({ userDTO, token }).status(200);
-
-      } catch (e) {
-        logger.error("🔥 error: %o", e);
-        return next(e);
-      }
-    }
-  );
 
   /**
    * @TODO Let's leave this as a place holder for now

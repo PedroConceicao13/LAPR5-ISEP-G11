@@ -4,6 +4,7 @@ import { IUserDTO } from "../dto/IUserDTO";
 
 import { User } from "../domain/user/user";
 import { UniqueEntityID } from "../core/domain/UniqueEntityID";
+import { UserRole } from "../domain/user/userRole";
 
 export class UserMap extends Mapper<User> {
 
@@ -23,7 +24,6 @@ export class UserMap extends Mapper<User> {
 
   public static async toDomain(raw: any): Promise<User> {
     if (raw == null) return null;
-
     const userOrError = await User.create({
       firstName: raw.firstName,
       lastName: raw.lastName,
@@ -50,7 +50,7 @@ export class UserMap extends Mapper<User> {
       lastName: user.lastName,
       phone: user.phone,
       nif: user.nif ? user.nif : null,
-      role: user.role
+      role: Object.keys(UserRole).find((key) => UserRole[key] === user.role)
     };
   }
 }
