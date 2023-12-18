@@ -4,7 +4,6 @@ import mongooseLoader from './mongoose';
 import Logger from './logger';
 
 import config from '../../config';
-import sessionSchema from "../persistence/schemas/sessionSchema";
 
 export default async ({ expressApp }) => {
   const mongoConnection = await mongooseLoader();
@@ -54,11 +53,6 @@ export default async ({ expressApp }) => {
     path: config.repos.signupRequest.path
   }
 
-  const sessionRepo = {
-    name: config.repos.session.name,
-    path: config.repos.session.path
-  }
-
   const userSchema = {
     name: config.schemas.user.name,
     schema: config.schemas.user.schema
@@ -66,11 +60,6 @@ export default async ({ expressApp }) => {
   const signupRequestSchema = {
     name: config.schemas.signupRequest.name,
     schema: config.schemas.signupRequest.schema
-  }
-
-  const sessionSchema = {
-    name: config.schemas.session.name,
-    schema: config.schemas.session.schema
   }
 
 
@@ -248,7 +237,6 @@ export default async ({ expressApp }) => {
     schemas: [
       userSchema,
       signupRequestSchema,
-      sessionSchema,
       roleSchema,
       buildingSchema,
       floorSchema,
@@ -275,7 +263,6 @@ export default async ({ expressApp }) => {
       roleRepo,
       userRepo,
       signupRequestRepo,
-      sessionRepo,
       buildingRepo,
       floorRepo,
       roomRepo,

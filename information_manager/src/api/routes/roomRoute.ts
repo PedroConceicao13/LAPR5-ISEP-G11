@@ -6,6 +6,8 @@ import { Container } from "typedi";
 import IRoomController from "../../controllers/IControllers/IRoomController";
 
 import config from "../../../config";
+import { AuthMiddleware } from "../middlewares/auth";
+import { UserRole } from "../../domain/user/userRole";
 
 const route = Router();
 
@@ -13,28 +15,30 @@ const route = Router();
 
 export default (app: Router) => {
 
-    app.use("/rooms", route);
+  app.use("/rooms", route);
 
-    const ctrl = Container.get(config.controllers.room.name) as IRoomController;
+  const ctrl = Container.get(config.controllers.room.name) as IRoomController;
 
-    route.post('',
+  route.post("",
+    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
-        body: Joi.object({
-            roomNumber: Joi.string().max(50).required(),
-            floorId: Joi.string().required(),
-            roomCategory: Joi.string().required(),
-            length: Joi.number().required(),
-            width: Joi.number().required(),
-            description: Joi.string().max(250).optional()
-            })
-        }),
-        (req, res, next) =>
-        {
-            console.log(req.body);
-            ctrl.createRoom(req, res, next);
-        })
+      body: Joi.object({
+        roomNumber: Joi.string().max(50).required(),
+        floorId: Joi.string().required(),
+        roomCategory: Joi.string().required(),
+        length: Joi.number().required(),
+        width: Joi.number().required(),
+        description: Joi.string().max(250).optional()
+      })
+    }),
+    (req, res, next) => {
+      console.log(req.body);
+      ctrl.createRoom(req, res, next);
+    });
 
-    route.get('', (req, res, next) => {
-        ctrl.getAllRooms(req, res, next);
-    })
+  route.get("",
+    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    (req, res, next) => {
+      ctrl.getAllRooms(req, res, next);
+    });
 }

@@ -5,6 +5,8 @@ import { Container } from "typedi";
 
 import config from "../../../config";
 import IRobotController from "../../controllers/IControllers/IRobotController";
+import { AuthMiddleware } from "../middlewares/auth";
+import { UserRole } from "../../domain/user/userRole";
 
 const route = Router();
 
@@ -16,6 +18,7 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.robot.name) as IRobotController;
 
   route.post('',
+    AuthMiddleware.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
     celebrate({
       body: Joi.object({
         nickname: Joi.string().max(30).required(),
@@ -31,12 +34,14 @@ export default (app: Router) => {
   )
 
   route.patch('/:code',
+    AuthMiddleware.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
     (req, res, next) => {
       ctrl.disableRobot(req,res,next);
     }
   )
 
   route.get('',
+    AuthMiddleware.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
     (req, res, next) => {
       ctrl.listAllRobots(req, res, next);
     }
