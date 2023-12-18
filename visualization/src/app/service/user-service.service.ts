@@ -1,6 +1,6 @@
-import {Injectable} from "@angular/core";
+import { Injectable } from "@angular/core";
 import UserRoute from "../routes/user-route";
-import {User} from "../model/user";
+import { User } from "../model/user";
 
 @Injectable({
   providedIn: "root"
@@ -35,5 +35,14 @@ export class UserService {
     });
 
     return this.route.signup(jsonMessage);
+  }
+
+  login(email: string, password: string) {
+    const jsonMessage = JSON.stringify({
+      email,
+      password
+    });
+
+    return this.route.login(jsonMessage);
   }
 }

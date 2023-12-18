@@ -259,7 +259,7 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Create Robot"
   },
   {
-    path: "home",
+    path: "",
     component: HomeComponent,
     title: "RobDroneGo - Home Campus"
   },
