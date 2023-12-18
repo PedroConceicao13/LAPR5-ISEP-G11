@@ -2,7 +2,8 @@
   <a href="/home">Welcome</a>
   <img src="./assets/isepinho.png" alt="ISEP" class="isep">
 </nav>
-<div class="form" onclick='onclick'>
+<app-consent-popup *ngIf="!consentGiven" (consentGiven)="onConsentGiven($event)"></app-consent-popup>
+<div class="form" *ngIf="consentGiven" onclick='onclick'>
   <h2>Sign Up</h2>
 
   <div class="form-row">

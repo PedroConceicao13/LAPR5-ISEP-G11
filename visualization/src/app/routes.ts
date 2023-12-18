@@ -48,8 +48,8 @@ import {RobotTypeSelectTasksComponent} from "./components/robot_type/robotTypeSe
 import {SelectTwoRoomsComponent} from "./components/paths/selectTwoRooms.component";
 import {ShowPathsComponent} from "./components/paths/showPaths.component";
 import {RegistrationComponent} from "./components/registration/registration.component";
-import {ConsentPopupComponent} from "./components/home/consentPopup.component";
-import {PrivacyPolicyComponent} from "./components/home/privacyPolicy.component";
+import {ConsentPopupComponent} from "./components/signup/consentPopup.component";
+import {PrivacyPolicyComponent} from "./components/signup/privacyPolicy.component";
 import {SignupComponent} from "./components/signup/signup.component";
 
 const routeConfig: Routes = [
