@@ -2,6 +2,9 @@ import { HttpRequestFactory } from "./core/http_request_factory";
 import { HttpMethod } from "./core/http_methods";
 
 export default class MapRoute {
+  constructor() {
+  }
+
   load(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/floorMap");
     return requestFactory.sendRequest(data);

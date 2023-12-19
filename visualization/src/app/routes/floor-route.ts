@@ -2,6 +2,9 @@ import { HttpMethod } from "./core/http_methods";
 import { HttpRequestFactory } from "./core/http_request_factory";
 
 export default class FloorRoute {
+  constructor() {
+  }
+
   createFloor(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/floors");
     return requestFactory.sendRequest(data);

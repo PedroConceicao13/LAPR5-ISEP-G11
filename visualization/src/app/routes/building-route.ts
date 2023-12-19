@@ -2,6 +2,9 @@ import { HttpRequestFactory } from "./core/http_request_factory";
 import { HttpMethod } from "./core/http_methods";
 
 export default class BuildingRoute {
+  constructor() {
+  }
+
   createBuilding(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/buildings");
     return requestFactory.sendRequest(data);
