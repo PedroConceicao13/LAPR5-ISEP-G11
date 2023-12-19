@@ -132,7 +132,7 @@ import {Router, RouterLink} from '@angular/router'; // Importe o Router
                         they were collected, that is, until you cease to have a functional link with ISEP, unless there
                         is a legal or contractual obligation that requires their maintenance for a longer period.</p>
                 </div>
-                <button (click)="closePopup()">Close</button>
+                <button data-cy=close-button (click)="closePopup()">Close</button>
             </div>
         </div>
     `,

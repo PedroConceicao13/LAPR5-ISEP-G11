@@ -26,7 +26,7 @@ import { RouterLink } from "@angular/router";
           <label for="password">Password</label>
           <input type="password" placeholder="Password" id="password" (keydown.enter)='onclick()'>
           <button (click)="onclick()">Log In</button>
-          <button (click)="onclick()">Sign Up</button>
+          <button data-cy=signup-button (click)="onSignupClick()">Sign Up</button>
           <div class="social">
               <div class="go"><i class="fa-brands fa-google"></i></div>
               <div class="fb"><i class="fa-brands fa-facebook"></i></div>
@@ -53,5 +53,8 @@ export class LoginComponent {
     } else {
       alert("Login Failed");
     }
+  }
+  onSignupClick() {
+    window.location.href = "/signup";
   }
 }
