@@ -9,8 +9,8 @@
   <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
   <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
   <a [routerLink]="['/selectTwoRooms']" data-item='Path'>Path</a>
+  <a [routerLink]="['/taskRequisitions']" data-item='Robot'>Tasks</a>
   <img src="./assets/isepinho.png" alt="ISEP" class="isep">
-  <app-consent-popup *ngIf="showPopup" (consentGiven)="handleConsent($event)"></app-consent-popup>
 <!--  <div *ngIf="user">-->
 <!--    <a [routerLink]="['/profile']">-->
 <!--      <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.name }}!-->
@@ -30,21 +30,4 @@
   <div class="shape"></div>
   <div class="shape"></div>
 </div>
-
-<!--
-<div class="form" onclick="onclick">
-  <h2>RobDroneGo</h2>
-  <h3>Login Here</h3>
-
-  <label for="username">Username</label>
-  <input type="text" placeholder="Email or Phone" id="username">
-
-  <label for="password">Password</label>
-  <input type="password" placeholder="Password" id="password">
-  <div class="social">
-    <div class="go"><i class="fa-brands fa-google"></i></div>
-    <div class="fb"><i class="fa-brands fa-facebook"></i></div>
-  </div>
-</div>
-
 -->

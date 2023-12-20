@@ -10,7 +10,7 @@ import { switchMap, tap } from "rxjs";
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, HousingLocationComponent, RouterLink, ConsentPopupComponent],
+  imports: [CommonModule, HousingLocationComponent, RouterLink],
   templateUrl: 'home.component.html',
   styleUrls: ['./home.component.css']
 })
