@@ -26,7 +26,7 @@ import {PathsService} from "../../service/path-service.service";
           </div>
       </div>
       <div class="information-text" [ngClass]="{'show': showInformation}">
-          <p>There is no possible path between this rooms!</p>
+          <p>There is no possible path between these rooms!</p>
       </div>
   `,
   styleUrls: ["./showPaths.component.scss"]
@@ -55,10 +55,23 @@ export class ShowPathsComponent {
   getPaths(roomNumberA: string, roomNumberB: string) {
     this.pathService.getPaths(roomNumberA, roomNumberB)
       .then((paths: any) => {
+        console.log(paths);
 
-        const index = paths.indexOf('{');
-        const jsonString = paths.substring(index);
-        const pathData = JSON.parse(jsonString);
+        let jsonString: string;
+
+        if (typeof paths === 'string') {
+          jsonString = paths;
+        } else if (typeof paths === 'object') {
+          // Assuming paths is an object and you want to convert it to JSON
+          jsonString = JSON.stringify(paths);
+        } else {
+          console.error('Unexpected type for paths:', typeof paths);
+          this.showInformation = true;
+          return;
+        }
+
+        const index = jsonString.indexOf('{');
+        const pathData = JSON.parse(jsonString.substring(index));
 
         this.building = pathData.building;
         this.floor = pathData.floor;
@@ -69,7 +82,8 @@ export class ShowPathsComponent {
         }
 
       })
-      .catch(() => {
+      .catch((error: any) => {
+        console.log(error);
         this.showInformation = true;
       });
   }
