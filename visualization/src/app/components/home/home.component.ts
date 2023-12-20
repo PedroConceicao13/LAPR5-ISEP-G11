@@ -22,6 +22,7 @@ import {ConsentPopupComponent} from "../signup/consentPopup.component";
       <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
       <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
       <a [routerLink]="['/selectTwoRooms']" data-item='Path'>Path</a>
+      <a [routerLink]="['/taskRequisitions']" data-item='Robot'>Tasks</a>
       <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
       <div class="logout">
         <a [routerLink]="['/']">

@@ -1,0 +1,114 @@
+/* Add this to your existing CSS */
+
+nav {
+  display: flex;
+  justify-content: space-between; /* Adjust spacing between items */
+  background-color: #d04409;
+  padding: 10px;
+}
+
+.search-bar {
+  margin-top: 27px;
+  margin-left: 900px;
+  align-items: center;
+  margin-right: 10px; /* Adjust the right margin for spacing */
+}
+
+.search-bar input {
+  height: 40px;
+  width: 250px;
+  background-color: rgba(255, 255, 255, 0.0);
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 550;
+  border: none;
+  border-bottom: 3px solid #0b2141; /* Add a line underneath */
+  color: black;
+  margin-right: 5px; /* Adjust the right margin for spacing */
+  outline: none;
+}
+
+.search-bar button {
+  background-color: #0b2141;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 25px;
+  cursor: pointer;
+  height: 40px;
+  width: 75px;
+}
+
+.search-bar input:hover,
+.search-bar input:focus {
+  border-bottom: 3px solid #0b2141; /* Add a line underneath */
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+nav a:hover {
+  background-color: #973407;
+  border-radius: 15px;
+}
+
+.isep {
+  height: 40px;
+  margin-left: auto;
+  margin-top: 10px;
+  margin-bottom: 23px;
+}
+
+.card{
+  height: 350px;
+  width: 450px;
+}
+
+.power-off{
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+}
+
+.power-off i{
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.power-off.disabled i{
+  background-color: red;
+  color: white;
+}
+
+.power-off.disabled i:hover{
+  background-color: #760000;
+  color: white;
+}
+
+.power-off i:hover{
+  background-color: #014301;
+  color: white;
+}
+
+.card-body p{
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: left;
+  background-color: #d04409;
+  padding: 10px;
+  height: 115px;
+}
