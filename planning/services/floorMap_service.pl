@@ -137,21 +137,40 @@ estimativa(Nodo1,Nodo2,Estimativa):-
       assertz(node(cel(X,Y),X,Y)),
       transform_list(Ms).
 
-  %    % Predicate to transform m/3 facts with Z = 5 to Z = 0
-  %    transform_m :-
-  %        findall(m(X, Y, Z), (m(X, Y, Z), Z = 5), Facts),
-  %        transform_facts(Facts).
+     % Predicate to transform m/3 facts with Z = 5 to Z = 0
+     transform_m :-
+         findall(m(X, Y, Z), (m(X, Y, Z), Z = 5), Facts),
+         transform_facts(Facts).
 
-  %    % Base case: No more facts to transform
-  %    transform_facts([]).
+     % Base case: No more facts to transform
+     transform_facts([]).
 
-  %    % Recursive case: Transform the first fact and continue with the rest
-  %    transform_facts([m(X, Y, 5) | Rest]) :-
-  %        retract(m(X, Y, 5)),
-  %        assertz(m(X, Y, 0)),
-  %        transform_facts(Rest).
+     % Recursive case: Transform the first fact and continue with the rest
+     transform_facts([m(X, Y, 5) | Rest]) :-
+         retract(m(X, Y, 5)),
+         assertz(m(X, Y, 0)),
+         transform_facts(Rest).
 
-  %    % Recursive case: Skip facts that don't match the transformation condition
-  %    transform_facts([NotMatching | Rest]) :-
-  %        NotMatching \= m(_, _, 5),
-  %        transform_facts(Rest).
+     % Recursive case: Skip facts that don't match the transformation condition
+     transform_facts([NotMatching | Rest]) :-
+         NotMatching \= m(_, _, 5),
+         transform_facts(Rest).
+
+          % Predicate to transform m/3 facts with Z = 7 to Z = 0
+          transform_m7 :-
+              findall(m(X, Y, Z), (m(X, Y, Z), Z = 7), Facts),
+              transform_facts7(Facts).
+
+          % Base case: No more facts to transform
+          transform_facts7([]).
+
+          % Recursive case: Transform the first fact and continue with the rest
+          transform_facts7([m(X, Y, 7) | Rest]) :-
+              retract(m(X, Y, 7)),
+              assertz(m(X, Y, 0)),
+              transform_facts7(Rest).
+
+          % Recursive case: Skip facts that don't match the transformation condition
+          transform_facts7([NotMatching | Rest]) :-
+              NotMatching \= m(_, _, 7),
+              transform_facts7(Rest).
