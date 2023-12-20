@@ -10,11 +10,21 @@
   <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
   <a [routerLink]="['/selectTwoRooms']" data-item='Path'>Path</a>
   <img src="./assets/isepinho.png" alt="ISEP" class="isep">
-  <div class="logout">
-    <a [routerLink]="['/']">
-      <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
-    </a>
-  </div>
+  <app-consent-popup *ngIf="showPopup" (consentGiven)="handleConsent($event)"></app-consent-popup>
+<!--  <div *ngIf="user">-->
+<!--    <a [routerLink]="['/profile']">-->
+<!--      <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.name }}!-->
+<!--    </a>-->
+<!--    <p>Welcome, {{ user.name }}!</p>-->
+<!--    &lt;!&ndash; Display other user information as needed &ndash;&gt;-->
+<!--  </div>-->
+<!--  <ng-template #loginLink>-->
+<!--    <div>-->
+<!--      <a style="cursor: pointer; user-select: none" (click)="login()">-->
+<!--        <i class="fa fa-sign-in" aria-hidden="true"></i> Login-->
+<!--      </a>-->
+<!--    </div>-->
+<!--  </ng-template>-->
 </nav>
 <div class="background">
   <div class="shape"></div>

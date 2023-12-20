@@ -1,15 +1,18 @@
 import { Injectable } from "@angular/core";
 import UserRoute from "../routes/user-route";
 import { User } from "../model/user";
+import { AuthService } from "@auth0/auth0-angular";
 
 @Injectable({
   providedIn: "root"
 })
 export class UserService {
   private route: UserRoute;
+  private auth: AuthService;
 
-  constructor() {
+  constructor(auth: AuthService) {
     this.route = new UserRoute();
+    this.auth = auth;
   }
 
   registerUser(user: User) {

@@ -51,8 +51,14 @@ import {RegistrationComponent} from "./components/registration/registration.comp
 import {ConsentPopupComponent} from "./components/home/consentPopup.component";
 import {PrivacyPolicyComponent} from "./components/home/privacyPolicy.component";
 import {SignupComponent} from "./components/signup/signup.component";
+import { MenuComponent } from "./components/menu/menu.component";
 
 const routeConfig: Routes = [
+  {
+    path: "",
+    component: MenuComponent,
+    title: "RobDroneGo - Menu"
+  },
   {
     path: "login",
     component: LoginComponent,
@@ -259,7 +265,7 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Create Robot"
   },
   {
-    path: "",
+    path: "home",
     component: HomeComponent,
     title: "RobDroneGo - Home Campus"
   },
