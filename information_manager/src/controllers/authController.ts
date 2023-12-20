@@ -50,7 +50,8 @@ export default class AuthController implements IAuthController {
       const token = await this.authServiceInstance.login(req.body.email, req.body.password);
       if (token.isFailure) return res.status(400).send(token.errorValue());
 
-      return res.status(200).json({ token: token.getValue() });
+      res.setHeader('Set-Cookie', [`token=${token.getValue()}`]);
+      return res.status(200).json("Login successful");
     } catch (e) {
       return next(e);
     }

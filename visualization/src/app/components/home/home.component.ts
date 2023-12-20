@@ -4,10 +4,8 @@ import { HousingLocationComponent } from '../housing-location/housing-location.c
 import { HousingLocation } from '../../houselocation';
 import { HousingService } from '../../housing.service';
 import {RouterLink} from '@angular/router';
-import {ConsentPopupComponent} from "./consentPopup.component";
 import { AuthService } from "@auth0/auth0-angular";
 import { switchMap, tap } from "rxjs";
-import { UserService } from "../../service/user-service.service";
 
 @Component({
   selector: 'app-home',
@@ -55,18 +53,8 @@ export class HomeComponent {
     }
 
     this.filteredLocationList = this.housingLocationList.filter(
-      housingLocation => housingLocation?.name.toLowerCase().includes(text.toLowerCase())
+        housingLocation => housingLocation?.name.toLowerCase().includes(text.toLowerCase())
     );
   }
 
-  handleConsent(consent: boolean) {
-    this.showPopup = false;
-    if (consent) {
-      console.log('O usuário deu consentimento.');
-      // Adicione o código para lidar com o consentimento aqui
-    } else {
-      console.log('O usuário recusou o consentimento.');
-      // Adicione o código para lidar com a recusa aqui
-    }
-  }
 }

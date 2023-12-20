@@ -41,7 +41,8 @@ nav a:hover {
 
 .popup {
   position: fixed;
-  width: 400px;
+  width: 700px;
+  height: 470px;
   padding: 20px;
   background-color: #fff;
   border: 1px solid #ccc;
@@ -80,16 +81,22 @@ nav a:hover {
   margin-bottom: 20px;
 }
 
+.popup label{
+  font-size: 0.8em;
+}
+
 .popup button {
+  font-size: 0.8em; /* Ajuste o tamanho da fonte conforme necessário */
   background-color: #d04409;
   color: #fff;
   border: none;
   border-radius: 5px;
-  padding: 10px 20px;
+  padding: 0.5em 1em; /* Ajuste o preenchimento conforme necessário */
   cursor: pointer;
   transition: background-color 0.3s ease-in-out;
   display: block;
-  margin: 10px auto;
+  margin-top: 1em;
+  margin-bottom: -0.9em;
 }
 
 .popup button:hover {

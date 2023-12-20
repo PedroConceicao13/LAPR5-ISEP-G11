@@ -2,15 +2,17 @@ import {Component} from "@angular/core";
 import {Router, RouterLink} from "@angular/router";
 import {UserService} from "../../service/user-service.service";
 import {CommonModule} from "@angular/common";
+import {ConsentPopupComponent} from "./consentPopup.component";
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ConsentPopupComponent],
   templateUrl: 'signup.component.html',
   styleUrls: ['../../../styles.css', './signup.component.scss']
 })
 export class SignupComponent {
+  consentGiven = false;
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
@@ -25,6 +27,9 @@ export class SignupComponent {
     this.router = router;
   }
 
+  onConsentGiven(given: boolean) {
+    this.consentGiven = given;
+  }
   submit() {
     // get the values from the form
     const values = document.getElementsByTagName('input');

@@ -59,4 +59,8 @@ export class LoginComponent {
   hideError() {
     this.showError = false;
   }
+
+  onSignupClick() {
+    window.location.href = "/signup";
+  }
 }

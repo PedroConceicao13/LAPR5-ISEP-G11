@@ -42,7 +42,7 @@ nav a:hover {
 #privacy-policy {
     position: fixed;
     width: 700px;
-    padding: 20px;
+    padding: 0 20px;
     background-color: #fff;
     border: 1px solid #ccc;
     border-radius: 10px;
@@ -54,6 +54,7 @@ nav a:hover {
 }
 
 .popup div {
+
     margin-bottom: 20px; /* Ajuste o valor de 20px conforme necessário */
 }
 
@@ -70,7 +71,7 @@ nav a:hover {
 }
 
 .popup h2 {
-    margin-top: 0;
+    margin-top: 20px;
     margin-bottom: 20px;
 }
 
