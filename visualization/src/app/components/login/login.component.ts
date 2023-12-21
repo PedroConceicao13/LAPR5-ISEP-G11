@@ -35,16 +35,16 @@ export class LoginComponent {
       return;
     }
 
-    this.userService.login(id, password)
-      .then(() => {
-        this.showSuccess = true;
-        setTimeout(() => {
-          this.router.navigate(["/"])
-        }, 2000)
-      })
-      .catch((err: any) => {
-        this.showErrorMessage(err);
-      })
+    // this.userService.login(id, password)
+    //   .then(() => {
+    //     this.showSuccess = true;
+    //     setTimeout(() => {
+    //       this.router.navigate(["/"])
+    //     }, 2000)
+    //   })
+    //   .catch((err: any) => {
+    //     this.showErrorMessage(err);
+    //   })
   }
 
   showErrorMessage(message: string) {

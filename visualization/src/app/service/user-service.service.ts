@@ -40,12 +40,20 @@ export class UserService {
     return this.route.signup(jsonMessage);
   }
 
-  login(email: string, password: string) {
-    const jsonMessage = JSON.stringify({
-      email,
-      password
-    });
+  // login(email: string, password: string) {
+  //   const jsonMessage = JSON.stringify({
+  //     email,
+  //     password
+  //   });
+  //
+  //   return this.route.login(jsonMessage);
+  // }
 
-    return this.route.login(jsonMessage);
+  login() {
+    this.auth.loginWithRedirect({
+      appState: {
+        target: '/home'
+      }
+    });
   }
 }

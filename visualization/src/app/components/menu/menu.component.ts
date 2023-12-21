@@ -1,20 +1,26 @@
-import { Component } from "@angular/core";
-import { AuthService } from "@auth0/auth0-angular";
+import {Component} from "@angular/core";
+import {Router} from "@angular/router";
+import {UserService} from "../../service/user-service.service";
 
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
-  styleUrls: ['./menu.component.scss']
+  styleUrls: ['../../../styles.css', './menu.component.scss']
 })
 export class MenuComponent {
-  constructor(public authService: AuthService) {
+  router: Router;
+  userService: UserService;
+
+  constructor(router: Router, userService: UserService) {
+    this.router = router;
+    this.userService = userService;
   }
 
   login() {
-    this.authService.loginWithRedirect({
-      appState: {
-        target: '/home'
-      }
-    });
+    this.userService.login();
+  }
+
+  signup() {
+    this.router.navigate(['/signup']);
   }
 }
