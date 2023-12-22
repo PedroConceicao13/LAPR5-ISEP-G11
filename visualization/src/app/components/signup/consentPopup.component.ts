@@ -14,7 +14,7 @@ import {NgClass} from "@angular/common";
                     <h2><u>Personal Data</u></h2>
                     <p>The personal data to be used to register will be:</p>
                     <ul class="custom-list">
-                        <li>Full Name</li>
+                        <li>First name and last name</li>
                         <li>Digital identifier (e-mail)</li>
                         <li>Phone number</li>
                         <li>Image capture</li>
@@ -23,7 +23,7 @@ import {NgClass} from "@angular/common";
                     </ul>
                     <h2><u>Purposes to which you will be linked</u></h2>
                     <ul class="custom-list">
-                        <li>The collection of your full name for unique identification and communication.</li>
+                        <li>The collection of your name for unique identification and communication.</li>
                         <li>The use of your email address as a unique identifier for authentication.</li>
                         <li>The use of your phone number for direct communication, alternative authentication, and robot notifications.</li>
                         <li>The collection of image captures for visual identification, security, and monitoring.</li>

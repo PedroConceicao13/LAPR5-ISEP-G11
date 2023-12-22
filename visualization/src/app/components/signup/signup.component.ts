@@ -12,6 +12,7 @@ import {ConsentPopupComponent} from "./consentPopup.component";
   styleUrls: ['../../../styles.css', './signup.component.scss']
 })
 export class SignupComponent {
+  passwordInfoVisible: boolean = false;
   consentGiven = false;
   // Error box variables
   showError: boolean = false;
@@ -25,6 +26,14 @@ export class SignupComponent {
   constructor(userService: UserService, router: Router) {
     this.userService = userService;
     this.router = router;
+  }
+
+  showPasswordInfo() {
+    this.passwordInfoVisible = true;
+  }
+
+  hidePasswordInfo() {
+    this.passwordInfoVisible = false;
   }
 
   onConsentGiven(given: boolean) {
