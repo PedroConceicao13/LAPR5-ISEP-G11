@@ -1,4 +1,89 @@
 /* Add this to your existing CSS */
+.error-box {
+  position: fixed;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ff4d4d;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  user-select: none;
+  z-index: 4;
+}
+
+.error-box.show {
+  opacity: 1;
+}
+
+/* Success message */
+.success-box {
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #33aa33;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  user-select: none;
+  z-index: 4;
+}
+
+.success-box.show {
+  opacity: 1;
+}
+
+.approval-buttons {
+  display: flex;
+  justify-content: center; /* Adjust spacing between items */
+}
+
+.approve-button,
+.decline-button {
+  margin-left: 5px; /* Adjust the margin as needed */
+}
+
+.approve-button {
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.decline-button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.approve-button:hover {
+  background-color: #014301;
+  color: white;
+}
+
+.decline-button:hover {
+  background-color: #760000;
+  color: white;
+}
 
 nav {
   display: flex;
@@ -23,7 +108,7 @@ nav {
   font-weight: 550;
   border: none;
   border-bottom: 3px solid #0b2141; /* Add a line underneath */
-  color: black;
+  color: #0b2141;
   margin-right: 5px; /* Adjust the right margin for spacing */
   outline: none;
 }
@@ -65,18 +150,18 @@ nav a:hover {
   margin-bottom: 23px;
 }
 
-.card{
+.card {
   height: 350px;
   width: 450px;
 }
 
-.power-off{
+.power-off {
   position: absolute;
   bottom: 15px;
   left: 15px;
 }
 
-.power-off i{
+.power-off i {
   background-color: green;
   color: white;
   border: none;
@@ -86,22 +171,22 @@ nav a:hover {
   transition: background-color 0.5s ease-in-out;
 }
 
-.power-off.disabled i{
+.power-off.disabled i {
   background-color: red;
   color: white;
 }
 
-.power-off.disabled i:hover{
+.power-off.disabled i:hover {
   background-color: #760000;
   color: white;
 }
 
-.power-off i:hover{
+.power-off i:hover {
   background-color: #014301;
   color: white;
 }
 
-.card-body p{
+.card-body p {
   color: white;
 }
 
@@ -112,3 +197,5 @@ nav {
   padding: 10px;
   height: 115px;
 }
+
+

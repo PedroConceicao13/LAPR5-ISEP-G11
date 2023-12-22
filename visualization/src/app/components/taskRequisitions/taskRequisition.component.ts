@@ -111,7 +111,7 @@ export class TaskRequisitionComponent {
       return searchTerms.every(term =>
           taskRequisition.status.toLowerCase().includes(term) ||
           taskRequisition.type.toLowerCase().includes(term)
-        // todo: Add more criteria for the userId search
+          // todo: Add more criteria for the userId search
       );
     });
   }
