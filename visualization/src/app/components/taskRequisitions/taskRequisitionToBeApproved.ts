@@ -51,23 +51,23 @@ import { TaskRequisitionService } from "../../service/taskRequisition-service.se
                       <p><strong>StartPosition: </strong> {{ taskRequisition.roomPickUpID }}</p>
                       <p><strong>EndPosition: </strong> {{ taskRequisition.roomDeliveryID }}</p>
                       <p><strong>EmergencyNumber: </strong> {{ taskRequisition.phoneNumber }}</p>
+                      <p data-cy="status"><strong>Status:</strong> {{ taskRequisition.status }}</p>
                   </div>
-                  <!-- <div class="approval-buttons">
+                  <div class="approval-buttons">
                       <button (click)="approveTask(taskRequisition)" class="approve-button">
                           <i class="fas fa-check"></i> Approve
                       </button>
                       <button (click)="declineTask(taskRequisition)" class="decline-button">
                           <i class="fas fa-times"></i> Decline
                       </button>
-                  </div> -->
+                  </div>
               </div>
           </div>
-          <div class="card">
-              <a [routerLink]="['/listRobotType']" data-item="Create">
-                  <div class="createIcon">
-                      <i class="fa fa-plus"></i>
-                  </div>
-              </a>
+          <div class="error-box" [ngClass]="{'show': showError}">
+              <p>{{ errorText }}</p>
+          </div>
+          <div class="success-box" [ngClass]="{'show': showSuccess}">
+              <p>Task Request was updated with success!</p>
           </div>
       </div>
 
@@ -78,6 +78,10 @@ import { TaskRequisitionService } from "../../service/taskRequisition-service.se
 export class TaskRequisitionToBeApprovedComponent {
 
   taskRequisitionList: any[] = [];
+  showError: boolean = false;
+  errorText: string = "Error: Something went wrong!";
+  // Success box variables
+  showSuccess: boolean = false;
 
   constructor(private taskRequisitionService: TaskRequisitionService, private router: Router) {
     this.listTaskRequisitions();
@@ -105,22 +109,47 @@ export class TaskRequisitionToBeApprovedComponent {
     }
   }
 
-  // approveTask(taskRequisition: any) {
-  //   this.taskRequisitionService.approveTask(taskRequisition.confirmationCode);
-  //   // Refresh page
-  //   const currentUrl = this.router.url;
-  //   this.router.navigateByUrl("/", { skipLocationChange: true }).then(() => {
-  //     this.router.navigate([currentUrl]);
-  //   });
-  // }
+  approveTask(taskRequisition: any) {
+    console.log(taskRequisition.id);
+    this.taskRequisitionService.approveTask(taskRequisition.id).then(() => {
+      this.showSuccess = true;
+      const destinationUrl = '/taskRequisitions';
+      setTimeout(() => {
+        this.router.navigateByUrl("/", { skipLocationChange: true }).then(() => {
+          this.router.navigate([destinationUrl]);
+        });
+      }, 1500); // 1500 milliseconds = 1.5 seconds
+    }).catch((error: any) => {
+      this.showErrorMessage(error.errorText);
+    });
+  }
 
-  // declineTask(taskRequisition: any) {
-  //   this.taskRequisitionService.declineTask(taskRequisition.confirmationCode);
-  //   // Refresh page
-  //   const currentUrl = this.router.url;
-  //   this.router.navigateByUrl("/", { skipLocationChange: true }).then(() => {
-  //     this.router.navigate([currentUrl]);
-  //   });
-  // }
+  declineTask(taskRequisition: any) {
+    console.log(taskRequisition.id);
+    this.taskRequisitionService.declineTask(taskRequisition.id).then(() => {
+      this.showSuccess = true;
+      const destinationUrl = '/taskRequisitions';
+      setTimeout(() => {
+        this.router.navigateByUrl("/", { skipLocationChange: true }).then(() => {
+          this.router.navigate([destinationUrl]);
+        });
+      }, 1500); // 1500 milliseconds = 1.5 seconds
+    }).catch((error: any) => {
+      this.showErrorMessage(error.errorText);
+    });
+  }
+
+  showErrorMessage(message: string) {
+    this.errorText = message;
+    this.showError = true;
+
+    setTimeout(() => {
+      this.hideError();
+    }, 3000);
+  }
+
+  hideError() {
+    this.showError = false;
+  }
 
 }
