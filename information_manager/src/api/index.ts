@@ -10,6 +10,7 @@ import passage from './routes/passageRoute';
 import robotTypeRoute from './routes/robotTypeRoute';
 import robotRoute from "./routes/robotRoute";
 import map from "./routes/mapRoute";
+import taskRequisitionRoute from "./routes/taskRequisitionRoute";
 
 export default () => {
 	const app = Router();
@@ -25,6 +26,7 @@ export default () => {
   map(app);
 	robotTypeRoute(app);
 	robotRoute(app);
+  taskRequisitionRoute(app);
 
 
 	return app
