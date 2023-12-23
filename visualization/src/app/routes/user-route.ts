@@ -1,10 +1,38 @@
-import {HttpMethod} from "./core/http_methods";
-import {HttpRequestFactory} from "./core/http_request_factory";
+import { HttpMethod } from "./core/http_methods";
+import { HttpRequestFactory } from "./core/http_request_factory";
 
 export default class UserRoute {
-  registerUser(data: string) {
+  constructor() {
+  }
+
+  registerUserData(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/register");
     return requestFactory.sendRequest(data);
+  }
+
+  registerUserAuth(email: string, password: string) {
+    const auth0Body = {
+      client_id: 'ByXDMPJRnf34rpvPJe8KTD9cVlVlgxne',
+      email: email,
+      password: password,
+      connection: 'Username-Password-Authentication',
+    };
+
+    const httpRequest = new XMLHttpRequest();
+    httpRequest.open(HttpMethod.POST, "https://dev-5ftvd0oxhbm7r5lu.us.auth0.com/dbconnections/signup", true);
+    httpRequest.setRequestHeader("Content-Type", "application/json");
+
+    return new Promise((resolve, reject) => {
+      httpRequest.onload = () => {
+        if (((httpRequest.status / 100) | 0) === 2) {
+          resolve(JSON.parse(httpRequest.response));
+        } else {
+          reject(httpRequest.response);
+        }
+      };
+
+      httpRequest.send(JSON.stringify(auth0Body));
+    });
   }
 
   getRoles() {
@@ -15,5 +43,15 @@ export default class UserRoute {
   signup(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/signup");
     return requestFactory.sendRequest(data);
+  }
+
+  login(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/login");
+    return requestFactory.sendRequest(data);
+  }
+
+  profile() {
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/profile");
+    return requestFactory.sendRequest("");
   }
 }

@@ -1,10 +1,10 @@
-import { Mapper } from "../core/infra/Mapper";
+import {Mapper} from "../core/infra/Mapper";
 
-import { IUserDTO } from "../dto/IUserDTO";
+import {IUserDTO} from "../dto/IUserDTO";
 
-import { User } from "../domain/user/user";
-import { UniqueEntityID } from "../core/domain/UniqueEntityID";
-import { UserRole } from "../domain/user/userRole";
+import {User} from "../domain/user/user";
+import {UniqueEntityID} from "../core/domain/UniqueEntityID";
+import {UserRole} from "../domain/user/userRole";
 
 export class UserMap extends Mapper<User> {
 
@@ -17,7 +17,6 @@ export class UserMap extends Mapper<User> {
       email: user.email,
       phone: user.phone,
       nif: user.nif,
-      password: "",
       role: user.role
     } as IUserDTO;
   }
@@ -30,7 +29,6 @@ export class UserMap extends Mapper<User> {
       email: raw.email,
       phone: raw.phone,
       nif: raw.nif,
-      password: raw.password,
       role: raw.role
     }, new UniqueEntityID(raw.domainId));
 
@@ -45,7 +43,6 @@ export class UserMap extends Mapper<User> {
     return {
       domainId: user.id.toString(),
       email: user.email,
-      password: user.password,
       firstName: user.firstName,
       lastName: user.lastName,
       phone: user.phone,

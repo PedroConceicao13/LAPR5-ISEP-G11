@@ -1,7 +1,6 @@
-import { Router } from 'express';
+import {Router} from 'express';
 import auth from './routes/userRoute';
 import user from './routes/userRoute';
-import role from './routes/roleRoute';
 import building from './routes/buildingRoute';
 import floor from './routes/floorRoute';
 import room from './routes/roomRoute';
@@ -10,22 +9,23 @@ import passage from './routes/passageRoute';
 import robotTypeRoute from './routes/robotTypeRoute';
 import robotRoute from "./routes/robotRoute";
 import map from "./routes/mapRoute";
+import taskRequisitionRoute from "./routes/taskRequisitionRoute";
 
 export default () => {
-	const app = Router();
+  const app = Router();
 
-	auth(app);
-	user(app);
-	role(app);
-	building(app);
-	floor(app);
-	room(app);
-	lift(app);
-	passage(app);
+  auth(app);
+  user(app);
+  building(app);
+  floor(app);
+  room(app);
+  lift(app);
+  passage(app);
   map(app);
 	robotTypeRoute(app);
 	robotRoute(app);
+  taskRequisitionRoute(app);
 
 
-	return app
+  return app
 }

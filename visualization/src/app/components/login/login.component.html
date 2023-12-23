@@ -1,0 +1,32 @@
+<nav>
+  <a href="/home">Welcome</a>
+  <img src="./assets/isepinho.png" alt="ISEP" class="isep">
+</nav>
+<div class="background">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <img src="./assets/pngimg.com%20-%20robot_PNG82.png" alt="ROBOT" class="robot_style">
+</div>
+<div class="form" onclick='onclick'>
+  <h2>RobDroneGo</h2>
+  <h3>Login Here</h3>
+
+  <label for="username">Email</label>
+  <input type="text" placeholder="Email" id="username" (keydown.enter)='onclick()'>
+
+  <label for="password">Password</label>
+  <input type="password" placeholder="Password" id="password" (keydown.enter)='onclick()'>
+  <button (click)="onclick()">Log In</button>
+  <button (click)="onclick()">Sign Up</button>
+  <div class="social">
+    <div class="go"><i class="fa-brands fa-google"></i></div>
+    <div class="fb"><i class="fa-brands fa-facebook"></i></div>
+  </div>
+
+  <div class="error-box" [ngClass]="{'show': showError}">
+    <p>{{ errorText }}</p>
+  </div>
+  <div class="success-box" [ngClass]="{'show': showSuccess}">
+    <p>Login successful!</p>
+  </div>
+</div>

@@ -1,9 +1,12 @@
 import { Component } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { LoaderService } from "../../../service/map-service.service";
+import { CommonModule } from "@angular/common";
 
 @Component({
   selector: 'app-floor-load-map',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   styleUrls: ['../floorCreate.component.css', './floor-load-map.component.css'],
   template: `
       <nav>
@@ -33,6 +36,8 @@ import { LoaderService } from "../../../service/map-service.service";
       </div>
   `
 })
+
+
 export class FloorLoadMapComponent {
   loaderService : LoaderService
   route : ActivatedRoute

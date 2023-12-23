@@ -1,17 +1,17 @@
 import IAuthService from "./IServices/IAuthService";
-import { Inject, Service } from "typedi";
+import {Inject, Service} from "typedi";
 import config from "../../config";
 import IUserRepo from "./IRepos/IUserRepo";
-import { IUserDTO } from "../dto/IUserDTO";
-import { Result } from "../core/logic/Result";
-import { User } from "../domain/user/user";
-import { UserMap } from "../mappers/UserMap";
-import { UserRole } from "../domain/user/userRole";
+import {IUserDTO} from "../dto/IUserDTO";
+import {Result} from "../core/logic/Result";
+import {User} from "../domain/user/user";
+import {UserMap} from "../mappers/UserMap";
+import {UserRole} from "../domain/user/userRole";
 import ISignupRequestRepo from "./IRepos/ISignupRequestRepo";
-import { SignupRequest } from "../domain/user/signupRequest";
-import { SignupRequestMap } from "../mappers/SignupRequestMap";
-import { ISignupRequestDTO } from "../dto/ISignupRequestDTO";
-import jwt from "jsonwebtoken";
+import {SignupRequest} from "../domain/user/signupRequest";
+import {SignupRequestMap} from "../mappers/SignupRequestMap";
+import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
+import {UserPassword} from "../domain/user/userPassword";
 
 @Service()
 export default class AuthService implements IAuthService {
@@ -27,11 +27,12 @@ export default class AuthService implements IAuthService {
       const user = await this.userRepo.findByEmail(userDTO.email);
       if (user !== null) return Result.fail("User already exists");
 
+      // check password requirements
+      await UserPassword.valueOf(userDTO.password);
+
       // create user
       const userOrError = await User.create(userDTO);
-
       if (userOrError.isFailure) return Result.fail(userOrError.errorValue());
-
 
       const createdUser = userOrError.getValue();
 
@@ -39,7 +40,7 @@ export default class AuthService implements IAuthService {
 
       return Result.ok<IUserDTO>(UserMap.toDTO(createdUser));
     } catch (e) {
-      return Result.fail<IUserDTO>(e);
+      return Result.fail<IUserDTO>(e.message);
     }
   }
 
@@ -74,30 +75,14 @@ export default class AuthService implements IAuthService {
     }
   }
 
-  public async login(email: string, password: string): Promise<Result<string>> {
+  public async profile(email: string): Promise<Result<IUserDTO>> {
     try {
       const user = await this.userRepo.findByEmail(email);
-      if (user === null) return Result.fail("Invalid email or password");
+      if (user === null) return Result.fail("User not found");
 
-      const passwordValid = await user.verifyPassword(password);
-      if (!passwordValid) return Result.fail("Invalid email or password");
-
-      const token = this.generateToken(user);
-
-      return Result.ok(token);
+      return Result.ok<IUserDTO>(UserMap.toDTO(user));
     } catch (e) {
-      return Result.fail<string>(e.message);
+      return Result.fail<IUserDTO>(e);
     }
-  }
-
-  private generateToken(user: User) {
-    return jwt.sign(
-      {
-        id: user.id.toString(),
-        role: user.role.toString(),
-      },
-      config.jwtSecret,
-      { expiresIn: 60 * 60 }
-    );
   }
 }

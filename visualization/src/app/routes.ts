@@ -48,11 +48,20 @@ import {RobotTypeSelectTasksComponent} from "./components/robot_type/robotTypeSe
 import {SelectTwoRoomsComponent} from "./components/paths/selectTwoRooms.component";
 import {ShowPathsComponent} from "./components/paths/showPaths.component";
 import {RegistrationComponent} from "./components/registration/registration.component";
+import { TaskRequisitionComponent } from "./components/taskRequisitions/taskRequisition.component";
 import {ConsentPopupComponent} from "./components/signup/consentPopup.component";
 import {PrivacyPolicyComponent} from "./components/signup/privacyPolicy.component";
 import {SignupComponent} from "./components/signup/signup.component";
+import { MenuComponent } from "./components/menu/menu.component";
+import { TaskRequisitionToBeApprovedComponent } from "./components/taskRequisitions/taskRequisitionToBeApproved";
+import {TaskRequisitionCreateComponent} from "./components/taskRequisitions/taskRequisitionCreate.component";
 
 const routeConfig: Routes = [
+  {
+    path: "",
+    component: MenuComponent,
+    title: "RobDroneGo - Menu"
+  },
   {
     path: "login",
     component: LoginComponent,
@@ -337,8 +346,22 @@ const routeConfig: Routes = [
     path: "privacyPolicy",
     component: PrivacyPolicyComponent,
     title: "RobDroneGo - Privacy Policy"
-  }
-
+  },
+  {
+    path: "taskRequisitions",
+    component: TaskRequisitionComponent,
+    title: "RobDroneGo - Task Requisitions"
+  },
+  {
+    path: "createTaskRequisitions",
+    component: TaskRequisitionCreateComponent,
+    title: "RobDroneGo - Task Requisitions"
+  },
+  {
+    path: "requisitionsToBeApproved",
+    component: TaskRequisitionToBeApprovedComponent,
+    title: "RobDroneGo - Task Requisitions To Approve"
+  },
 ];
 
 export default routeConfig;

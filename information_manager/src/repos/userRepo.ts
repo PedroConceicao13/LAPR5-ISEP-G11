@@ -1,13 +1,12 @@
-import { Inject, Service } from "typedi";
+import {Inject, Service} from "typedi";
 
-import { Document, Model } from "mongoose";
-import { IUserPersistence } from "../dataschema/IUserPersistence";
+import {Document, Model} from "mongoose";
+import {IUserPersistence} from "../dataschema/IUserPersistence";
 
 import IUserRepo from "../services/IRepos/IUserRepo";
-import { User } from "../domain/user/user";
-import { UserEmail } from "../domain/user/userEmail";
-import { UserMap } from "../mappers/UserMap";
-import { UserRole } from "../domain/user/userRole";
+import {User} from "../domain/user/user";
+import {UserEmail} from "../domain/user/userEmail";
+import {UserMap} from "../mappers/UserMap";
 
 @Service()
 export default class UserRepo implements IUserRepo {
@@ -19,14 +18,14 @@ export default class UserRepo implements IUserRepo {
   }
 
   public async exists(userId: string): Promise<boolean> {
-    const query = { domainId: userId };
+    const query = {domainId: userId};
     const userDocument = await this.userSchema.findOne(query);
 
     return !!userDocument;
   }
 
   public async save(user: User): Promise<User> {
-    const query = { domainId: user.id.toString() };
+    const query = {domainId: user.id.toString()};
 
     const userDocument = await this.userSchema.findOne(query);
 
@@ -41,7 +40,6 @@ export default class UserRepo implements IUserRepo {
     if (user.email) userDocument.email = user.email;
     if (user.phone) userDocument.phone = user.phone;
     if (user.nif) userDocument.nif = user.nif;
-    if (user.password) userDocument.password = user.password;
     if (user.role) userDocument.role = user.role;
     await userDocument.save();
 
@@ -49,14 +47,14 @@ export default class UserRepo implements IUserRepo {
   }
 
   public async findByEmail(email: UserEmail | string): Promise<User> {
-    const query = { email: email.toString() };
+    const query = {email: email.toString()};
     const userRecord = await this.userSchema.findOne(query);
 
     return UserMap.toDomain(userRecord);
   }
 
   public async findById(userId: string): Promise<User> {
-    const query = { domainId: userId };
+    const query = {domainId: userId};
     const userRecord = await this.userSchema.findOne(query);
 
     return UserMap.toDomain(userRecord);

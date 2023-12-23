@@ -94,6 +94,10 @@ export default {
     robot:{
       name: "RobotController",
       path: "../controllers/robotController"
+    },
+    taskRequisition: {
+      name: "TaskRequisitionController",
+      path: "../controllers/taskRequisitionController"
     }
     },
 
@@ -184,9 +188,12 @@ export default {
     robot: {
       name: "RobotService",
       path: "../services/robotService"
+    },
+    taskRequisition: {
+      name: "TaskRequisitionService",
+      path: "../services/taskRequisitionService"
     }
   },
-
   schemas: {
     user: {
       name: 'userSchema',

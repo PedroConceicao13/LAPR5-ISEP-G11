@@ -12,17 +12,21 @@ export class HttpRequestFactory {
 
     this.httpRequest.open(method.toString(), HttpRequestFactory.SERVER_URL + path, true);
     this.httpRequest.setRequestHeader("Content-Type", "application/json");
+
+    // add token to request if it exists
+    const token = localStorage.getItem("token");
+    if (token) this.httpRequest.setRequestHeader("Authorization", `Bearer ${token}`);
   }
 
   sendRequest(data: string): Promise<any> {
     return new Promise((resolve, reject) => {
       this.httpRequest.onload = () => {
-        if (((this.httpRequest.status / 100)|0) === 2) {
+        if (((this.httpRequest.status / 100) | 0) === 2) {
           resolve(JSON.parse(this.httpRequest.response));
         } else {
           reject(this.httpRequest.response);
         }
-      }
+      };
 
       if (data) this.httpRequest.send(data);
       else this.httpRequest.send();

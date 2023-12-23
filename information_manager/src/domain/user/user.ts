@@ -1,12 +1,11 @@
-import { AggregateRoot } from "../../core/domain/AggregateRoot";
-import { UniqueEntityID } from "../../core/domain/UniqueEntityID";
-import { Result } from "../../core/logic/Result";
-import { UserEmail } from "./userEmail";
-import { UserPassword } from "./userPassword";
-import { UserPhoneNumber } from "./userPhoneNumber";
-import { UserNIF } from "./userNIF";
-import { IUserDTO } from "../../dto/IUserDTO";
-import { UserRole } from "./userRole";
+import {AggregateRoot} from "../../core/domain/AggregateRoot";
+import {UniqueEntityID} from "../../core/domain/UniqueEntityID";
+import {Result} from "../../core/logic/Result";
+import {UserEmail} from "./userEmail";
+import {UserPhoneNumber} from "./userPhoneNumber";
+import {UserNIF} from "./userNIF";
+import {IUserDTO} from "../../dto/IUserDTO";
+import {UserRole} from "./userRole";
 import {UserName} from "./userName";
 
 interface UserProps {
@@ -14,7 +13,6 @@ interface UserProps {
   email: UserEmail;
   phone: UserPhoneNumber;
   nif?: UserNIF;
-  password: UserPassword;
   role: UserRole;
 }
 
@@ -43,10 +41,6 @@ export class User extends AggregateRoot<UserProps> {
     return this.props.nif?.value;
   }
 
-  get password(): string {
-    return this.props.password.value;
-  }
-
   get role(): string {
     return this.props.role;
   }
@@ -67,17 +61,12 @@ export class User extends AggregateRoot<UserProps> {
         email: UserEmail.valueOf(props.email),
         phone: UserPhoneNumber.valueOf(props.phone),
         nif: props.nif ? UserNIF.valueOf(props.nif) : null,
-        password: await UserPassword.valueOf(props.password),
         role: UserRole[props.role]
       }, id);
 
       return Result.ok<User>(user);
     } catch (e) {
-      return Result.fail<User>(e.message);
+      return Result.fail<User>(e);
     }
-  }
-
-  public async verifyPassword(password: string): Promise<boolean> {
-    return await this.props.password.verifyPassword(password);
   }
 }

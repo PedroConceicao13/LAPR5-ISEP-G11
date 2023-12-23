@@ -1,35 +1,39 @@
 // remove by JRT : import jwt from 'express-jwt';
-const { expressjwt: jwt } = require("express-jwt");
-import config from '../../../config';
+import jwksRsa from "jwks-rsa";
+
+const {expressjwt: jwt} = require("express-jwt");
 
 /**
  * We are assuming that the JWT will come in a header with the form
  *
  * Authorization: Bearer ${JWT}
  *
- * But it could come in a query parameter with the name that you want like
- * GET https://my-bulletproof-api.com/stats?apiKey=${JWT}
- * Luckily this API follow _common sense_ ergo a _good design_ and don't allow that ugly stuff
+ * Extracted token will be stored in req.auth
  */
 const getTokenFromHeader = req => {
   let authHeader = req.headers.authorization;
-  if (!authHeader) return null;
+  if (!authHeader) throw new Error("You must be logged in to access this route");
 
   // Remove weird characters added by some browsers
-  authHeader = authHeader.replace(/\s+/g, '').toLowerCase();
+  authHeader = authHeader.replace(/\s+/g, "");
 
-  let token = null;
-  if (authHeader.startsWith('token')) token = authHeader.substring(5);
-  else if (authHeader.startsWith('bearer')) token = authHeader.substring(6);
+  if (!authHeader.startsWith("Bearer")) throw new Error("Token schema not supported");
 
-  return token;
+  return authHeader.substring(6);
 };
 
 const isAuth = jwt({
-  secret: config.jwtSecret, // The _secret_ to sign the JWTs
-  userProperty: 'token', // Use req.token to store the JWT
-  getToken: getTokenFromHeader, // How to extract the JWT from the request
-  algorithms: ["HS256"],  // Added by JRT
+  secret: jwksRsa.expressJwtSecret({
+    cache: true,
+    rateLimit: true,
+    jwksRequestsPerMinute: 5,
+    jwksUri: 'https://dev-5ftvd0oxhbm7r5lu.us.auth0.com/.well-known/jwks.json',
+  }),
+  audience: 'ByXDMPJRnf34rpvPJe8KTD9cVlVlgxne',
+  issuer: 'https://dev-5ftvd0oxhbm7r5lu.us.auth0.com/',
+  algorithms: ['RS256'],
+  userProperty: 'user',
+  getToken: getTokenFromHeader
 });
 
 export default isAuth;

@@ -1,23 +1,44 @@
-import {Injectable} from "@angular/core";
+import { Injectable } from "@angular/core";
 import UserRoute from "../routes/user-route";
-import {User} from "../model/user";
+import { User } from "../model/user";
+import { AuthService } from "@auth0/auth0-angular";
 
 @Injectable({
   providedIn: "root"
 })
 export class UserService {
   private route: UserRoute;
+  private auth: AuthService;
 
-  constructor() {
+  constructor(auth: AuthService) {
     this.route = new UserRoute();
+    this.auth = auth;
   }
 
   registerUser(user: User) {
-    const jsonMessage = JSON.stringify({
-      ...user
+    return new Promise((resolve, reject) => {
+      this.registerUserData(user)
+        .then(() => {
+          this.registerUserAuth(user.email, user.password)
+            .then((response:any) => {
+              resolve(response);
+            })
+            .catch((err: any) => {
+              reject(err);
+            });
+        })
+        .catch((err: any) => {
+          reject(err);
+        });
     });
+  }
 
-    return this.route.registerUser(jsonMessage);
+  private registerUserData(user: User) {
+    return this.route.registerUserData(JSON.stringify({...user}));
+  }
+
+  private registerUserAuth(email: string, password: string) {
+    return this.route.registerUserAuth(email, password);
   }
 
   getRoles() {
@@ -35,5 +56,17 @@ export class UserService {
     });
 
     return this.route.signup(jsonMessage);
+  }
+
+  login() {
+    this.auth.loginWithRedirect({
+      appState: {
+        target: '/home'
+      }
+    });
+  }
+
+  profile() {
+    return this.route.profile();
   }
 }

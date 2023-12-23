@@ -11,7 +11,6 @@ describe("User", () => {
       lastName: "Administrator",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: "ADMIN"
     } as IUserDTO);
 
@@ -25,7 +24,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: "USER"
     } as IUserDTO);
     assert(user.isSuccess);
@@ -38,7 +36,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: "USER"
     } as IUserDTO);
 
@@ -50,8 +47,6 @@ describe("User", () => {
     assert(user.email === "user@isep.ipp.pt");
     assert(user.phone === "912345678");
     assert(user.nif === "123456789");
-    assert(user.password);
-    assert(user.password !== "P@ssw0rd10"); // make sure password is hashed
     assert(user.role === UserRole.USER);
   });
 
@@ -72,7 +67,6 @@ describe("User", () => {
       lastName: "Administrator",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -85,7 +79,6 @@ describe("User", () => {
       lastName: "Administrator",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -97,7 +90,6 @@ describe("User", () => {
       lastName: "Administrator",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -109,7 +101,6 @@ describe("User", () => {
       lastName: "Administrator",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -122,7 +113,6 @@ describe("User", () => {
       lastName: null,
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -134,7 +124,6 @@ describe("User", () => {
       lastName: undefined,
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -146,7 +135,6 @@ describe("User", () => {
       lastName: "",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -158,7 +146,6 @@ describe("User", () => {
       lastName: "    ",
       email: "admin@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -171,7 +158,6 @@ describe("User", () => {
       lastName: "Doe",
       email: null,
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -183,7 +169,6 @@ describe("User", () => {
       lastName: "Doe",
       email: undefined,
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -195,7 +180,6 @@ describe("User", () => {
       lastName: "Doe",
       email: "",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -220,7 +204,6 @@ describe("User", () => {
       lastName: "Doe",
       email: "admin@isep.ipp.pt",
       phone: null,
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -232,7 +215,6 @@ describe("User", () => {
       lastName: "Doe",
       email: "admin@isep.ipp.pt",
       phone: undefined,
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -244,7 +226,6 @@ describe("User", () => {
       lastName: "Doe",
       email: "admin@isep.ipp.pt",
       phone: "",
-      password: "P@ssw0rd10",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -256,56 +237,6 @@ describe("User", () => {
       lastName: "Doe",
       email: "admin@isep.ipp.pt",
       phone: "    ",
-      password: "P@ssw0rd10",
-      role: UserRole.ADMIN
-    } as IUserDTO);
-    assert(user.isFailure);
-  });
-
-  // Tests for password (admin)
-  it("should not create an administrator with null password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "admin@isep.ipp.pt",
-      phone: "912345678",
-      password: null,
-      role: UserRole.ADMIN
-    } as IUserDTO);
-    assert(user.isFailure);
-  });
-
-  it("should not create an administrator with undefined password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "admin@isep.ipp.pt",
-      phone: "912345678",
-      password: undefined,
-      role: UserRole.ADMIN
-    } as IUserDTO);
-    assert(user.isFailure);
-  });
-
-  it("should not create an administrator with empty password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "admin@isep.ipp.pt",
-      phone: "912345678",
-      password: "",
-      role: UserRole.ADMIN
-    } as IUserDTO);
-    assert(user.isFailure);
-  });
-
-  it("should not create an administrator with blank (whitespace-only) password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "admin@isep.ipp.pt",
-      phone: "912345678",
-      password: "    ",
       role: UserRole.ADMIN
     } as IUserDTO);
     assert(user.isFailure);
@@ -317,7 +248,6 @@ describe("User", () => {
       lastName: "User",
       email: "user@isep.ipp.pt",
       phone: "912345678",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -332,7 +262,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -346,7 +275,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -360,7 +288,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -374,7 +301,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -389,7 +315,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -403,7 +328,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -417,7 +341,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -431,7 +354,6 @@ describe("User", () => {
       email: "user@isep.ipp.pt",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -446,7 +368,6 @@ describe("User", () => {
       email: null,
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -460,7 +381,6 @@ describe("User", () => {
       email: undefined,
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -474,7 +394,6 @@ describe("User", () => {
       email: "",
       phone: "912345678",
       nif: "123456789",
-      password: "P@ssw0rd10",
       role: UserRole.USER
     } as IUserDTO);
 
@@ -603,63 +522,6 @@ describe("User", () => {
       phone: "912345678",
       nif: "    ",
       password: "P@ssw0rd10",
-      role: UserRole.USER
-    } as IUserDTO);
-
-    assert(user.isFailure);
-  });
-
-  // Tests for password (user)
-  it("should not create a user with null password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "user@isep.ipp.pt",
-      phone: "912345678",
-      nif: "123456789",
-      password: null,
-      role: UserRole.USER
-    } as IUserDTO);
-
-    assert(user.isFailure);
-  });
-
-  it("should not create a user with undefined password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "user@isep.ipp.pt",
-      phone: "912345678",
-      nif: "123456789",
-      password: undefined,
-      role: UserRole.USER
-    } as IUserDTO);
-
-    assert(user.isFailure);
-  });
-
-  it("should not create a user with empty password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "user@isep.ipp.pt",
-      phone: "912345678",
-      nif: "123456789",
-      password: "",
-      role: UserRole.USER
-    } as IUserDTO);
-
-    assert(user.isFailure);
-  });
-
-  it("should not create a user with blank (whitespace-only) password", async () => {
-    const user = await User.create({
-      firstName: "John",
-      lastName: "Doe",
-      email: "user@isep.ipp.pt",
-      phone: "912345678",
-      nif: "123456789",
-      password: "    ",
       role: UserRole.USER
     } as IUserDTO);
 

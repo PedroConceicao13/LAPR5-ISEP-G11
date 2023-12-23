@@ -2,6 +2,9 @@ import { HttpRequestFactory } from "./core/http_request_factory";
 import { HttpMethod } from "./core/http_methods";
 
 export default class LiftRoute {
+  constructor() {
+  }
+
   createLift(data: string) {
     const reqFactory = new HttpRequestFactory(HttpMethod.POST, "/lifts");
     return reqFactory.sendRequest(data);

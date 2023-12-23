@@ -1,7 +1,11 @@
 import { HttpRequestFactory } from "./core/http_request_factory";
 import { HttpMethod } from "./core/http_methods";
+import { CookieService } from "ngx-cookie-service";
 
 export default class PassageRoute {
+  constructor() {
+  }
+
   listPassages() {
     const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/passages");
     return requestFactory.sendRequest("");
