@@ -40,7 +40,7 @@ import {Router, RouterLink} from '@angular/router'; // Importe o Router
 
                     <h2><u>Categories of personal data</u></h2>
                     <ul class="custom-list">
-                        <li>Full name: identification</li>
+                        <li>First and last name: identification</li>
                         <li>Digital identifier: authentication</li>
                         <li>Phone number: communication and identification</li>
                         <li>Image capture: identification, security, and monitoring</li>

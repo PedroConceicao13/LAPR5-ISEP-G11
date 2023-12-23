@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+/* generic css */
+.body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+a{
+    text-decoration: none;
+}
+
+*,
+*:before,
+*:after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0f0a33;
+}
+
+.background {
+    width: 430px;
+    height: 520px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+}
+
+.background .shape {
+    height: 210px;
+    width: 200px;
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* Icon */
+
+.createIcon{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.createIcon i{
+    font-size: 4em;
+    color: #d04409;
+}
+
+.createIcon:hover i {
+    color: #a93a07;
+    font-size: 4.5em;
+    transition: font-size 0.4s ease-in-out;
+}
+
+/* Navigation bar */
+
+nav {
+    display: flex;
+    justify-content: left;
+    background-color: #d04409;
+    padding: 10px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+
+nav a:hover {
+    background-color: #973407;
+    border-radius: 15px;
+}
+
+.isep {
+    height: 40px;
+    margin-left: auto;
+    margin-top: 10px; /* Adjust the top margin as needed */
+    margin-bottom: 23px; /* Adjust the bottom margin as needed */
+}
+
+
+/* Error message */
+.error-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ff4d4d;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0; /* Start with 0 opacity */
+    transition: opacity 0.3s ease-in-out; /* Add transitions */
+}
+
+.error-box.show {
+    opacity: 1; /* Fade in by setting opacity to 1 */
+}
+
+/* Success message */
+.success-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #33aa33;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0; /* Start with 0 opacity */
+    transition: opacity 0.3s ease-in-out; /* Add transitions */
+}
+
+.success-box.show {
+    opacity: 1; /* Fade in by setting opacity to 1 */
+}
+
+input {
+    display: block;
+    height: 50px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 0 10px;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 550;
+    position: relative;
+    z-index: 2;
+    border-radius: 25px;
+    color: black;
+}
+.form pickup-delivery {
+    height: 50%;
+    width: 50%; /* Ajuste este valor conforme necessário */
+}
+
+.pickup-delivery .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* Adicione espaço entre os campos */
+}
+
+.pickup-delivery .input-field {
+    flex: 1 0 30%; /* Isso fará com que os campos passem para novas linhas a cada 3 campos */
+}
+
+.form {
+    height: auto;
+    width: 600px;
+    background-color: rgba(255, 255, 255, 0.05); /* aumente a transparência aqui */
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 40px rgba(8, 7, 16, 0.6);
+    padding: 20px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+
+.form * {
+    letter-spacing: 0.5px;
+    outline: none;
+    border: none;
+}
+
+.form h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 42px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.form h2 {
+    font-family: "SFMono-Regular", sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 42px;
+    text-align: center;
+    color: white;
+}
+
+label {
+    display: block;
+    margin-top: 30px;
+    font-size: 14px;
+    font-weight: 550;
+    color: white;
+}
+
+.description-field {
+    width: 100%; /* Adjust the width for the description field */
+    text-align: center; /* Align text within the input field to the left */
+    margin-top: 15px; /* Add space above the description field */
+    padding: 0 35px;
+    box-sizing: border-box;
+}
+
+.description-field textarea {
+    display: block;
+    height: 90px; /* Adjust the height as needed */
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 0 10px;
+    font-size: 16px;
+    font-weight: 550;
+    border-radius: 20px;
+    color: black;
+    font-family: "SFMono-Regular", sans-serif;
+    resize: none
+}
+
+.description-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 550;
+    color: white;
+    text-align: left; /* Align text within the label to the left */
+}
+
+::placeholder {
+    font-size: 15px;
+    color: #0a162c;
+}
+
+.input-field {
+    text-align: center;
+    width: 100%; /* Adjust the width for each field, leaving some space between them */
+    margin-right: 20px;
+}
+.input-field label {
+    margin-bottom: 8px;
+    display: block;
+    font-size: 14px;
+    font-weight: 550;
+    color: white;
+}
+
+.input-field input {
+    display: block;
+    height: 40px; /* Adjust the height as needed */
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    padding: 0 10px;
+    font-size: 16px;
+    font-weight: 550;
+    border-radius: 25px;
+    color: black;
+}
+
+.form-row {
+    display: flex;
+    justify-content: space-between; /* Add space between fields */
+    margin-top: 20px; /* Adjust the top margin as needed */
+    width: 100%
+}
+
+.submit-button{
+    margin-top: 30px;
+    width: 25%;
+    background-color: #d04409;
+    color: #ffffff;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 25px;
+    align-self: center;
+}
+
+.submit-button:hover{
+    background-color: #973407;
+    transition: background-color 0.5s ease-in-out;
+}
+
+select{
+  height: 40px;
+  width: 52%;
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 550;
+  border-radius: 25px;
+  color: #0a162c;
+  margin-top: 8px;
+  font-family: "SFMono-Regular", sans-serif;
+}

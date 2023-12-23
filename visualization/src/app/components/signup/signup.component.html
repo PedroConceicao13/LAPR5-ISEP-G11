@@ -34,6 +34,17 @@
     <div class="input-field">
       <label for="password">Password</label>
       <input type="password" placeholder="Password" id="password">
+      <span class="info-icon" (mouseover)="showPasswordInfo()" (mouseout)="hidePasswordInfo()"><i class="fa fa-info-circle"></i></span>
+      <div class="tooltip" *ngIf="passwordInfoVisible">
+        <p>The password must contain:</p>
+        <ul class="custom-list">
+          <li>10 characters minimum (length)</li>
+          <li>1 uppercase letter</li>
+          <li>1 lowercase letter</li>
+          <li>1 digit</li>
+          <li>1 special character</li>
+        </ul>
+      </div>
     </div>
 
     <div class="input-field">

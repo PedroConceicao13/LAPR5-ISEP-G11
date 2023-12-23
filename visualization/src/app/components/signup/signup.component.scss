@@ -7,6 +7,36 @@ body {
   font-family: "Raleway", sans-serif;
 }
 
+.info-icon {
+  position: absolute;
+  top: 59.7%;
+  right: 297px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 2;
+  color: black;
+}
+
+.tooltip {
+  font-family: "Raleway", sans-serif;
+  display: block;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%); //
+  background-color: white;
+  border: 7px solid #ccc;
+  padding: 20px;
+  z-index: 9999;
+}
+
+
 .container {
   position: absolute;
   width: 100%;

@@ -54,6 +54,7 @@ import {PrivacyPolicyComponent} from "./components/signup/privacyPolicy.componen
 import {SignupComponent} from "./components/signup/signup.component";
 import { MenuComponent } from "./components/menu/menu.component";
 import { TaskRequisitionToBeApprovedComponent } from "./components/taskRequisitions/taskRequisitionToBeApproved";
+import {TaskRequisitionCreateComponent} from "./components/taskRequisitions/taskRequisitionCreate.component";
 
 const routeConfig: Routes = [
   {
@@ -352,11 +353,15 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Task Requisitions"
   },
   {
+    path: "createTaskRequisitions",
+    component: TaskRequisitionCreateComponent,
+    title: "RobDroneGo - Task Requisitions"
+  },
+  {
     path: "requisitionsToBeApproved",
     component: TaskRequisitionToBeApprovedComponent,
     title: "RobDroneGo - Task Requisitions To Approve"
-  }
-
+  },
 ];
 
 export default routeConfig;

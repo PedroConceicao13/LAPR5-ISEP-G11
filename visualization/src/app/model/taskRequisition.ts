@@ -1,4 +1,5 @@
 export interface TaskRequisition {
+  id: string;
   description: string;
   type: string;
   status: string;

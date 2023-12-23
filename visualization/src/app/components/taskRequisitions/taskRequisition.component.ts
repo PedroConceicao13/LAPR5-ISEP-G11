@@ -61,7 +61,7 @@ import { FormsModule } from "@angular/forms";
               </div>
           </div>
           <div class="card">
-              <a [routerLink]="['/listRobotType']" data-item="Create">
+              <a [routerLink]="['/createTaskRequisitions']" data-item="Create">
                   <div class="createIcon">
                       <i class="fa fa-plus"></i>
                   </div>
@@ -111,7 +111,7 @@ export class TaskRequisitionComponent {
       return searchTerms.every(term =>
           taskRequisition.status.toLowerCase().includes(term) ||
           taskRequisition.type.toLowerCase().includes(term)
-        // todo: Add more criteria for the userId search
+          // todo: Add more criteria for the userId search
       );
     });
   }
