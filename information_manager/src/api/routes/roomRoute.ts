@@ -1,13 +1,13 @@
-import { Router } from "express";
-import { celebrate, Joi } from "celebrate";
+import {Router} from "express";
+import {celebrate, Joi} from "celebrate";
 
-import { Container } from "typedi";
+import {Container} from "typedi";
 
 import IRoomController from "../../controllers/IControllers/IRoomController";
 
 import config from "../../../config";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 const route = Router();
 
@@ -20,7 +20,8 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.room.name) as IRoomController;
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         roomNumber: Joi.string().max(50).required(),
@@ -37,7 +38,8 @@ export default (app: Router) => {
     });
 
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.getAllRooms(req, res, next);
     });

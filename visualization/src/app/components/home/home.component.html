@@ -14,7 +14,7 @@
 
   <div *ngIf="user; else loginLink">
     <a [routerLink]="['/profile']">
-      <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.nickname }}!
+      <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.firstName ?? user.nickname ?? "Not Found" }}!
     </a>
   </div>
   <ng-template #loginLink>

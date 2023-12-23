@@ -6,8 +6,6 @@ import { AppComponent } from "./app.component";
 import routes from "./routes";
 import { FloorLoadMapComponent } from "./components/floor/floor-load-map/floor-load-map.component";
 import { AuthModule } from "@auth0/auth0-angular";
-import { AuthInterceptor } from "./routes/core/auth_interceptor";
-import { HTTP_INTERCEPTORS } from "@angular/common/http";
 import { MenuComponent } from "./components/menu/menu.component";
 
 @NgModule({
@@ -27,7 +25,7 @@ import { MenuComponent } from "./components/menu/menu.component";
     })
   ],
   bootstrap: [AppComponent],
-  providers: [ { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true } ]
+  providers: []
 })
 export class AppModule {
 }

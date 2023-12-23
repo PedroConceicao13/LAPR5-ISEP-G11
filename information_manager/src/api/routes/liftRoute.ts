@@ -1,12 +1,12 @@
-import { Router } from "express";
-import { celebrate, Joi } from "celebrate";
+import {Router} from "express";
+import {celebrate, Joi} from "celebrate";
 
-import { Container } from "typedi";
+import {Container} from "typedi";
 import ILiftController from "../../controllers/IControllers/ILiftController";
 
 import config from "../../../config";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 const route = Router();
 
@@ -17,7 +17,8 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.lift.name) as ILiftController;
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         buildingCode: Joi.string().max(5).required(),
@@ -38,7 +39,8 @@ export default (app: Router) => {
     });
 
   route.patch("/:domainID",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         floorIds: Joi.array().items(Joi.string().max(50)).required(),
@@ -58,13 +60,15 @@ export default (app: Router) => {
     });
 
   route.get("/:buildingCode",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listLiftsOfABuilding(req, res, next);
     });
 
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listLifts(req, res, next);
     });

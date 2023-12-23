@@ -16,11 +16,29 @@ export class UserService {
   }
 
   registerUser(user: User) {
-    const jsonMessage = JSON.stringify({
-      ...user
+    return new Promise((resolve, reject) => {
+      this.registerUserData(user)
+        .then(() => {
+          this.registerUserAuth(user.email, user.password)
+            .then((response:any) => {
+              resolve(response);
+            })
+            .catch((err: any) => {
+              reject(err);
+            });
+        })
+        .catch((err: any) => {
+          reject(err);
+        });
     });
+  }
 
-    return this.route.registerUser(jsonMessage);
+  private registerUserData(user: User) {
+    return this.route.registerUserData(JSON.stringify({...user}));
+  }
+
+  private registerUserAuth(email: string, password: string) {
+    return this.route.registerUserAuth(email, password);
   }
 
   getRoles() {
@@ -40,20 +58,15 @@ export class UserService {
     return this.route.signup(jsonMessage);
   }
 
-  // login(email: string, password: string) {
-  //   const jsonMessage = JSON.stringify({
-  //     email,
-  //     password
-  //   });
-  //
-  //   return this.route.login(jsonMessage);
-  // }
-
   login() {
     this.auth.loginWithRedirect({
       appState: {
         target: '/home'
       }
     });
+  }
+
+  profile() {
+    return this.route.profile();
   }
 }

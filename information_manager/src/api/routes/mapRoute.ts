@@ -1,11 +1,11 @@
-import { Router } from "express";
-import { celebrate, Joi } from "celebrate";
+import {Router} from "express";
+import {celebrate, Joi} from "celebrate";
 
-import { Container } from "typedi";
+import {Container} from "typedi";
 import config from "../../../config";
 import IMapController from "../../controllers/IControllers/IMapController";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 
 const route = Router();
@@ -15,10 +15,11 @@ export default (app: Router) => {
 
   const floorMapController = Container.get(config.controllers.map.name) as IMapController;
   const multer = require("multer");
-  const upload = multer({ dest: "uploads/" });
+  const upload = multer({dest: "uploads/"});
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     upload.single("file"),
     celebrate({
       body: Joi.object({
@@ -35,15 +36,18 @@ export default (app: Router) => {
     }
   );
   route.get("/:floorId",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getFloorMap(req, res, next));
 
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
 
   route.get("/:roomNumberA/:roomNumberB",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getPaths(req, res, next));
 
 }

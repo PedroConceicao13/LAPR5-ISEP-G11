@@ -1,10 +1,10 @@
 import config from "../../../config";
-import { Router } from "express";
-import { Container } from "typedi";
+import {Router} from "express";
+import {Container} from "typedi";
 import IPassageController from "../../controllers/IControllers/IPassageController";
-import { celebrate, Joi } from "celebrate";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {celebrate, Joi} from "celebrate";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 const route = Router();
 
@@ -16,7 +16,8 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.passage.name) as IPassageController;
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         floorAId: Joi.string().required(),
@@ -29,7 +30,8 @@ export default (app: Router) => {
   );
 
   route.patch("/:passageId",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         floorAId: Joi.string().optional(),
@@ -42,21 +44,24 @@ export default (app: Router) => {
   );
 
   route.get("/:buildingCodeA/:buildingCodeB",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listPassagesBetweenBuildings(req, res, next);
     }
   );
 
   route.get("/:buildingCode",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listFloorsWithPassages(req, res, next);
     }
   );
 
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listPassages(req, res, next);
     }

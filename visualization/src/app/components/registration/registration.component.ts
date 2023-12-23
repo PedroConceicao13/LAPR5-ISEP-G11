@@ -73,7 +73,7 @@ export class RegistrationComponent {
       .then(() => {
         this.showSuccess = true;
         setTimeout(() => {
-          this.router.navigate(["/login"]);
+          this.router.navigate(["/home"]);
         }, 2000);
       })
       .catch((err: any) => {

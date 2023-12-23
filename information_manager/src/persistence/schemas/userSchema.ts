@@ -38,11 +38,6 @@ const UserSchema = new mongoose.Schema(
       required: false,
     },
 
-    password: {
-      type: String,
-      required: true
-    },
-
     role: {
       type: String,
       enum: Object.keys(UserRole),

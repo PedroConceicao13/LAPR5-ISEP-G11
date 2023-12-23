@@ -1,12 +1,12 @@
-import { Router } from "express";
-import { celebrate, Joi } from "celebrate";
+import {Router} from "express";
+import {celebrate, Joi} from "celebrate";
 
-import { Container } from "typedi";
+import {Container} from "typedi";
 import IFloorController from "../../controllers/IControllers/IFloorController";
 
 import config from "../../../config";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 const route = Router();
 
@@ -16,7 +16,8 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.floor.name) as IFloorController;
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         floorNumber: Joi.number().required(),
@@ -31,7 +32,8 @@ export default (app: Router) => {
     });
 
   route.patch("/:domainID",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         floorNumber: Joi.number().optional(),
@@ -46,14 +48,16 @@ export default (app: Router) => {
   );
 
   route.get("/:buildingCode",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listFloorsOfABuilding(req, res, next);
     }
   );
 
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listFloors(req, res, next);
     }

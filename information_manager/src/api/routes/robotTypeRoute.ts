@@ -1,10 +1,10 @@
-import { Router } from "express";
-import { celebrate, Joi } from "celebrate";
-import { Container } from "typedi";
+import {Router} from "express";
+import {celebrate, Joi} from "celebrate";
+import {Container} from "typedi";
 import config from "../../../config";
 import IRobotTypeController from "../../controllers/IControllers/IRobotTypeController";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 const route = Router();
 
@@ -14,7 +14,8 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.robotType.name) as IRobotTypeController;
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
     celebrate({
       body: Joi.object({
         code: Joi.string().required().max(25),
@@ -30,7 +31,8 @@ export default (app: Router) => {
   );
 
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
     (req, res, next) => {
       ctrl.listRobotTypes(req, res, next);
     }

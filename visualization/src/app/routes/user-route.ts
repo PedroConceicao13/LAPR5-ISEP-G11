@@ -5,9 +5,34 @@ export default class UserRoute {
   constructor() {
   }
 
-  registerUser(data: string) {
+  registerUserData(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/register");
     return requestFactory.sendRequest(data);
+  }
+
+  registerUserAuth(email: string, password: string) {
+    const auth0Body = {
+      client_id: 'ByXDMPJRnf34rpvPJe8KTD9cVlVlgxne',
+      email: email,
+      password: password,
+      connection: 'Username-Password-Authentication',
+    };
+
+    const httpRequest = new XMLHttpRequest();
+    httpRequest.open(HttpMethod.POST, "https://dev-5ftvd0oxhbm7r5lu.us.auth0.com/dbconnections/signup", true);
+    httpRequest.setRequestHeader("Content-Type", "application/json");
+
+    return new Promise((resolve, reject) => {
+      httpRequest.onload = () => {
+        if (((httpRequest.status / 100) | 0) === 2) {
+          resolve(JSON.parse(httpRequest.response));
+        } else {
+          reject(httpRequest.response);
+        }
+      };
+
+      httpRequest.send(JSON.stringify(auth0Body));
+    });
   }
 
   getRoles() {
@@ -23,5 +48,10 @@ export default class UserRoute {
   login(data: string) {
     const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/login");
     return requestFactory.sendRequest(data);
+  }
+
+  profile() {
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/profile");
+    return requestFactory.sendRequest("");
   }
 }

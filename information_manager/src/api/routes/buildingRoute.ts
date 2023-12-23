@@ -1,12 +1,12 @@
-import { Router } from "express";
-import { celebrate, Joi } from "celebrate";
+import {Router} from "express";
+import {celebrate, Joi} from "celebrate";
 
-import { Container } from "typedi";
+import {Container} from "typedi";
 import IBuildingController from "../../controllers/IControllers/IBuildingController";
 
 import config from "../../../config";
-import { AuthMiddleware } from "../middlewares/auth";
-import { UserRole } from "../../domain/user/userRole";
+import {UserRole} from "../../domain/user/userRole";
+import Middlewares from "../middlewares";
 
 const route = Router();
 
@@ -18,7 +18,8 @@ export default (app: Router) => {
   const ctrl = Container.get(config.controllers.building.name) as IBuildingController;
 
   route.post("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         buildingCode: Joi.string().max(5).required(),
@@ -36,14 +37,16 @@ export default (app: Router) => {
   // There is no need to validate the request body, since it is empty
   // For commit identification purposes only
   route.get("",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.getBuildings(req, res, next);
     }
   );
 
   route.patch("/:buildingCode",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     celebrate({
       body: Joi.object({
         name: Joi.string().max(50).optional(),
@@ -59,7 +62,8 @@ export default (app: Router) => {
   );
 
   route.get("/:min/:max",
-    AuthMiddleware.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.listBuildingsWithMinAndMaxFloors(req, res, next);
     }

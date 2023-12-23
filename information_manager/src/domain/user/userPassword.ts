@@ -44,11 +44,6 @@ export class UserPassword extends ValueObject<UserPasswordProps> {
   public static async valueOf(value: string): Promise<UserPassword> {
     if (!this.isValid(value)) throw new Error("Password doesnt meet criteria:\n\t- 1 uppercase\n\t- 1 lowercase\n\t- 1 digit\n\t- 1 symbol\n\t- 10 chars min].");
 
-
-    // If password is already hashed, return it
-    if (value.startsWith("$argon2")) return new UserPassword({ value });
-
-
     // Hash password
     const hashed = await argon2.hash(value);
 

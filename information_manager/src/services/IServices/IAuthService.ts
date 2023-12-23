@@ -7,5 +7,5 @@ export default interface IAuthService {
   register(userDTO: IUserDTO): Promise<Result<IUserDTO>>;
   getRoles(): [string, UserRole][];
   signup(signupRequest: ISignupRequestDTO): Promise<Result<ISignupRequestDTO>>;
-  login(email: string, password: string): Promise<Result<string>>;
+  profile(email: string): Promise<Result<IUserDTO>>;
 }

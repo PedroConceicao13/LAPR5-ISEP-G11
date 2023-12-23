@@ -13,8 +13,9 @@ export class HttpRequestFactory {
     this.httpRequest.open(method.toString(), HttpRequestFactory.SERVER_URL + path, true);
     this.httpRequest.setRequestHeader("Content-Type", "application/json");
 
-    // const token = cookieService.get("token");
-    // if (token) this.httpRequest.setRequestHeader("Authorization", "Bearer " + token);
+    // add token to request if it exists
+    const token = localStorage.getItem("token");
+    if (token) this.httpRequest.setRequestHeader("Authorization", `Bearer ${token}`);
   }
 
   sendRequest(data: string): Promise<any> {
