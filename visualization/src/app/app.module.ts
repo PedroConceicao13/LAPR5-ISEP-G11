@@ -1,16 +1,14 @@
 // app.module.ts
-import { NgModule } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
-import { RouterModule } from "@angular/router";
-import { AppComponent } from "./app.component";
+import {NgModule} from "@angular/core";
+import {BrowserModule} from "@angular/platform-browser";
+import {RouterModule} from "@angular/router";
+import {AppComponent} from "./app.component";
 import routes from "./routes";
-import { FloorLoadMapComponent } from "./components/floor/floor-load-map/floor-load-map.component";
-import { AuthModule } from "@auth0/auth0-angular";
-import { MenuComponent } from "./components/menu/menu.component";
+import {AuthModule} from "@auth0/auth0-angular";
+import {MenuComponent} from "./components/menu/menu.component";
 
 @NgModule({
   declarations: [
-    FloorLoadMapComponent,
     MenuComponent
   ],
   imports: [

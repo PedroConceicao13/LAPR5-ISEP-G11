@@ -1,0 +1,50 @@
+<nav>
+  <a [routerLink]="['/home']">
+    <i class="fa fa-home" aria-hidden="true"></i> Home
+  </a>
+  <img src="./assets/isepinho.png" alt="ISEP" class="isep">
+  <div>
+    <a style="cursor: pointer; user-select: none" (click)="logout()">
+      <i class="fa fa-sign-in" aria-hidden="true"></i> Logout
+    </a>
+  </div>
+</nav>
+<div class="form" onclick="onclick" *ngIf="user">
+  <h2>Profile</h2>
+
+  <div class="form-row">
+    <div class="input-field">
+      <label class="param_title">Email</label>
+      <label>{{user.email}}</label>
+    </div>
+
+    <div class="input-field">
+      <label class="param_title">Role</label>
+      <label>{{user.role}}</label>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-field">
+      <label class="param_title">First Name</label>
+      <label>{{user.firstName}}</label>
+    </div>
+
+    <div class="input-field">
+      <label class="param_title">Last Name</label>
+      <label>{{user.lastName}}</label>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-field">
+      <label class="param_title">Phone Number</label>
+      <label>{{user.phone}}</label>
+    </div>
+
+    <div class="input-field" *ngIf="user.nif">
+      <label class="param_title">Nif</label>
+      <label>{{user.nif}}</label>
+    </div>
+  </div>
+</div>
