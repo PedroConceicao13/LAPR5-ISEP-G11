@@ -7,6 +7,7 @@ describe('UserPassword', () => {
   it("should create a valid user password", async() => {
     const userPassword = await UserPassword.valueOf("P@ssw0rd10");
     assert(userPassword);
+    assert(userPassword.value);
   });
 
   it("should verify correctly the valid password", async() => {

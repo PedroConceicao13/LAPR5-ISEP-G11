@@ -16,6 +16,35 @@ describe('SignupRequest', async () => {
     assert(signupRequest.isSuccess);
   });
 
+  it('should create a valid signup request (values validations)', async () => {
+    const firstName = 'John';
+    const lastName = 'Doe';
+    const email = 'peasent@isep.ipp.pt';
+    const phone = '923456789';
+    const nif = '123456789';
+    const password = 'P@ssw0rd123';
+
+    const signupRequestResult = await SignupRequest.create({
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      phone: phone,
+      nif: nif,
+      password: password,
+    });
+
+    assert(signupRequestResult.isSuccess);
+
+    const signupRequest = signupRequestResult.getValue();
+    assert(signupRequest.id);
+    assert(signupRequest.firstName === firstName);
+    assert(signupRequest.lastName === lastName);
+    assert(signupRequest.email === email);
+    assert(signupRequest.phone === phone);
+    assert(signupRequest.nif === nif);
+    assert(signupRequest.password.verifyPassword(password));
+  });
+
   it('should throw an error if first name is null', async () => {
     const signupRequest = await SignupRequest.create({
       firstName: null,
@@ -26,7 +55,7 @@ describe('SignupRequest', async () => {
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if first name is undefined', async () => {
@@ -39,7 +68,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if first name is empty', async () => {
@@ -52,7 +81,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if first name is blank', async () => {
@@ -65,7 +94,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if last name is null', async () => {
@@ -78,7 +107,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if last name is undefined', async () => {
@@ -91,7 +120,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if last name is empty', async () => {
@@ -104,7 +133,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if last name is blank', async () => {
@@ -117,7 +146,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if email is null', async () => {
@@ -130,7 +159,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if email is undefined', async () => {
@@ -143,7 +172,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if email is empty', async () => {
@@ -156,7 +185,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if email is blank', async () => {
@@ -169,7 +198,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if phone is null', async () => {
@@ -182,7 +211,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if phone is undefined', async () => {
@@ -195,7 +224,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if phone is empty', async () => {
@@ -208,7 +237,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if phone is blank', async () => {
@@ -221,7 +250,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if nif is null', async () => {
@@ -234,7 +263,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if nif is undefined', async () => {
@@ -247,7 +276,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if nif is empty', async () => {
@@ -260,7 +289,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if nif is blank', async () => {
@@ -273,7 +302,7 @@ assert(signupRequest.isFailure);
       password: 'P@ssw0rd123',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if password is null', async () => {
@@ -286,7 +315,7 @@ assert(signupRequest.isFailure);
       password: null,
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if password is undefined', async () => {
@@ -299,7 +328,7 @@ assert(signupRequest.isFailure);
       password: undefined,
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if password is empty', async () => {
@@ -312,7 +341,7 @@ assert(signupRequest.isFailure);
       password: '',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
   });
 
   it('should throw an error if password is blank', async () => {
@@ -325,6 +354,18 @@ assert(signupRequest.isFailure);
       password: '    ',
     });
 
-assert(signupRequest.isFailure);
+    assert(signupRequest.isFailure);
+  });
+
+  it('should fail if trying to create signup from null', async () => {
+    const signupRequest = await SignupRequest.create(null);
+
+    assert(signupRequest.isFailure);
+  });
+
+  it('should fail if trying to create signup from undefined', async () => {
+    const signupRequest = await SignupRequest.create(undefined);
+
+    assert(signupRequest.isFailure);
   });
 });

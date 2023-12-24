@@ -8,6 +8,7 @@ import sinon from "sinon";
 import {IUserDTO} from "../../../src/dto/IUserDTO";
 // @ts-ignore
 import assert from "assert";
+import {User} from "../../../src/domain/user/user";
 
 
 describe('AuthController', function () {
@@ -163,6 +164,177 @@ describe('AuthController', function () {
     try {
       authController.getRoles(req as Request, res as Response, () => {
       })
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should create signup request successfully', async function () {
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    const req: Partial<Request> = {
+      body: signupRequest,
+    };
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.signup as sinon.SinonStub).resolves(Result.ok(signupRequest));
+
+    // Act
+    await authController.signup(req as Request, res as Response, () => {});
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 201);
+    sinon.assert.calledOnce(res.json as sinon.SinonStub);
+    sinon.assert.calledWith(res.json as sinon.SinonStub, signupRequest);
+  });
+
+  it('should handle signup request creation failure', async function () {
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    const req: Partial<Request> = {
+      body: signupRequest,
+    };
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.signup as sinon.SinonStub).resolves(Result.fail(new Error('Failed to create signup request')));
+
+    try {
+      await authController.signup(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should handle any error thrown on signup', async function () {
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    const req: Partial<Request> = {
+      body: signupRequest,
+    };
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.signup as sinon.SinonStub).throws(new Error('Failed to create signup request'));
+
+    try {
+      await authController.signup(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should show profile successfully', async function () {
+    const req: Partial<Request> = {
+    };
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt"
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    const user = await User.create({
+      firstName: "User",
+      lastName: "User",
+      email: "user@isep.ipp.pt",
+      phone: "912345678",
+      nif: "123456789",
+      role: "USER"
+    } as IUserDTO);
+
+    (authService.profile as sinon.SinonStub).returns(Result.ok(user));
+
+    // Act
+    await authController.profile(req as Request, res as Response, () => {});
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+    sinon.assert.calledOnce(res.json as sinon.SinonStub);
+    sinon.assert.calledWith(res.json as sinon.SinonStub, user);
+  });
+
+  it('should handle profile failure', async function () {
+    const req: Partial<Request> = {};
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt"
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.profile as sinon.SinonStub).returns(Result.fail(new Error('Failed to get user profile')));
+
+    // Act
+    try {
+      await authController.profile(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should handle any error thrown getting profile', async function () {
+    const req: Partial<Request> = {};
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt"
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.profile as sinon.SinonStub).throws(new Error('Failed to get user profile'));
+
+    // Act
+    try {
+      await authController.profile(req as Request, res as Response, () => {});
     } catch (e) {
       assert(e)
     }

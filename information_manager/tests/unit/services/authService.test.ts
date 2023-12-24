@@ -9,6 +9,8 @@ import AuthService from "../../../src/services/authService";
 // @ts-ignore
 import assert from "assert";
 import ISignupRequestRepo from "../../../src/services/IRepos/ISignupRequestRepo";
+import {SignupRequest} from "../../../src/domain/user/signupRequest";
+import {Result} from "../../../src/core/logic/Result";
 
 describe("AuthService", function () {
   let authService: IAuthService;
@@ -83,7 +85,7 @@ describe("AuthService", function () {
       email: "john.doe@example.com",
       phone: "123456789",
       nif: "123456789",
-      password: "password123",
+      password: "P@ssw0rd10",
       role: "ADMIN",
     };
 
@@ -98,13 +100,32 @@ describe("AuthService", function () {
     assert(result.isFailure);
   });
 
-  it("should handle any error thrown", async () => {
+  it("should not register a new user with an invalid password", async () => {
     // Arrange
     const userDTO: IUserDTO = {
       firstName: "John",
       lastName: "Doe",
       email: "john.doe@example.com",
       phone: "123456789",
+      nif: "123456789",
+      password: "password",
+      role: "ADMIN",
+    };
+
+    // Act
+    const result = await authService.register(userDTO);
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it("should handle any error thrown at registration", async () => {
+    // Arrange
+    const userDTO: IUserDTO = {
+      firstName: "John",
+      lastName: "Doe",
+      email: "john.doe@isep.ipp.pt",
+      phone: "923456789",
       nif: "123456789",
       password: "password123",
       role: "ADMIN",
@@ -116,6 +137,151 @@ describe("AuthService", function () {
 
     // Act
     const result = await authService.register(userDTO);
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it('should create a valid signup request', async () => {
+    // Arrange
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    // Act
+    const result = await authService.signup(signupRequest);
+
+    // Assert
+    assert(result.isSuccess);
+  });
+
+  it('should handle any error thrown at signup request creation', async () => {
+    // Arrange
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    // Act
+    when(signupRequestRepo.findByEmail(anything())).thenThrow(new Error('Unexpected error'));
+    const result = await authService.signup(signupRequest);
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it('should fail to create a signup request for an existing user', async () => {
+    // Arrange
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    const user = await User.create({
+      firstName: "Administrator",
+      lastName: "Administrator",
+      email: "admin@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO);
+
+    // Act
+    when(userRepo.findByEmail(anything())).thenResolve(user.getValue());
+    const result = await authService.signup(signupRequest);
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it('should fail to create a signup request for an existing request', async () => {
+    // Arrange
+    const signupRequest = {
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    }
+
+    const existingRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'john.doe@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    })
+
+    // Act
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(existingRequest.getValue());
+    const result = await authService.signup(signupRequest);
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it('should handle signup request creation failure', async () => {
+    // Arrange
+    const signupRequest = {
+      firstName: null,
+      lastName: null,
+      email: null,
+      phone: null,
+      nif: null,
+      password: null,
+    };
+
+    // Act
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(null);
+    const result = await authService.signup(signupRequest);
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it('should get a user profile', async () => {
+    const user = await User.create({
+      firstName: "Administrator",
+      lastName: "Administrator",
+      email: "admin@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO);
+
+    // Act
+    when(userRepo.findByEmail(anything())).thenResolve(user.getValue());
+    const result = await authService.profile(user.getValue().email);
+
+    // Assert
+    assert(result.isSuccess);
+  });
+
+  it('should fail when user does not exist', async () => {
+    when(userRepo.findByEmail(anything())).thenResolve(null)
+    const result = await authService.profile("admin@isep.ipp.pt");
+
+    // Assert
+    assert(result.isFailure);
+  });
+
+  it('should handle user profile retrieval failure', async () => {
+    when(userRepo.findByEmail(anything())).thenThrow(new Error('Unexpected error'));
+    const result = await authService.profile("admin@isep.ipp.pt");
 
     // Assert
     assert(result.isFailure);
