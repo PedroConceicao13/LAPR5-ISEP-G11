@@ -22,6 +22,29 @@
   opacity: 1;
 }
 
+h2{
+  color: white;
+}
+
+.submit-button{
+  margin-top: 30px;
+  width: 25%;
+  background-color: #d04409;
+  color: #ffffff;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 25px;
+  align-self: center;
+  outline: none;
+}
+
+.submit-button:hover{
+  background-color: #973407;
+  transition: background-color 0.5s ease-in-out;
+}
+
 /* Success message */
 .success-box {
   top: 80%;
