@@ -1,6 +1,6 @@
 import {RegistrationComponent} from "./registration.component";
 
-describe("registrationComponent", () => {
+/*describe("registrationComponent", () => {
   // let component: RegistrationComponent;
   //
   // beforeEach(async () => {
@@ -10,4 +10,4 @@ describe("registrationComponent", () => {
   // it("should create", () => {
   //   expect(component).toBeTruthy();
   // })
-})
+})*/
