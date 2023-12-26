@@ -1,6 +1,5 @@
-import { HttpRequestFactory } from "./core/http_request_factory";
-import { HttpMethod } from "./core/http_methods";
-import { CookieService } from "ngx-cookie-service";
+import {HttpRequestFactory} from "./core/http_request_factory";
+import {HttpMethod} from "./core/http_methods";
 
 export default class PassageRoute {
   constructor() {
