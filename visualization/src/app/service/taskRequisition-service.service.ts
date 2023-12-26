@@ -5,10 +5,10 @@ import TaskRequisitionRoute from "../routes/taskRequisition-route";
   providedIn: "root"
 })
 export class TaskRequisitionService {
-  private route: TaskRequisitionRoute;
+  route: TaskRequisitionRoute;
 
-  constructor() {
-    this.route = new TaskRequisitionRoute();
+  constructor(route: TaskRequisitionRoute) {
+    this.route = route;
   }
 
   createSurveillanceTaskRequisition(description: string, type: string, phoneNumber: string, floorID: string, userID: string,
@@ -27,8 +27,9 @@ export class TaskRequisitionService {
     return this.route.createSurveillanceTaskRequisition(jsonMessage);
   }
 
-  createPickUpDeliveryTaskRequisition(description: string, type: string, senderName: string, receiverName: string, senderContact: string, receiverContact: string, confirmationCode: string, userID: string,
-                                      roomPickUpID: string, roomDeliveryID: string) {
+  createPickUpDeliveryTaskRequisition(description: string, type: string, senderName: string, receiverName: string, senderContact: string,
+                                      receiverContact: string, confirmationCode: string, userID: string, roomPickUpID: string,
+                                      roomDeliveryID: string) {
 
     const jsonMessage = JSON.stringify({
       description: description,
