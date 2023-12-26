@@ -2,6 +2,7 @@ import { LiftComponent } from "./lift.component";
 import { LiftService } from "../../service/lift-service.service";
 import { TestBed } from "@angular/core/testing";
 import {Lift} from "../../model/lift";
+import LiftRoute from "../../routes/lift-route";
 
 describe('LiftComponent', () => {
   let component: LiftComponent;
@@ -9,7 +10,10 @@ describe('LiftComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [LiftService]
+      providers: [
+        LiftService,
+        LiftRoute
+      ]
     }).compileComponents();
 
     liftService = TestBed.inject(LiftService);

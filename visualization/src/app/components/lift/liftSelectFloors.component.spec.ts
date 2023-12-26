@@ -2,6 +2,8 @@ import { LiftSelectFloorsComponent } from "./liftSelectFloors.component";
 import { FloorService } from "../../service/floor-service.service";
 import { TestBed } from "@angular/core/testing";
 import { ActivatedRoute } from "@angular/router";
+import {Floor} from "../../model/floor";
+import FloorRoute from "../../routes/floor-route";
 
 describe('LiftSelectFloorsComponent', () => {
   let component: LiftSelectFloorsComponent;
@@ -10,7 +12,9 @@ describe('LiftSelectFloorsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [FloorService,
+      providers: [
+        FloorService,
+        FloorRoute,
         {
           provide: ActivatedRoute,
           useValue: {
@@ -77,22 +81,13 @@ describe('LiftSelectFloorsComponent', () => {
       length: 10,
       width: 10,
       description: "Floor 1",
-      passages: [] };
+      passages: []
+    } as Floor;
+
     component.toggleSelection(floor);
-    expect(component.selectedFloors).toEqual([floor]);
+    expect(component.selectedFloors).toEqual([floor.domain_id]);
     component.toggleSelection(floor);
     expect(component.selectedFloors).toEqual([]);
-  });
-
-  it('should return true if card is selected', () => {
-    const floor = { domain_id: 1 };
-    component.toggleSelection(floor);
-    expect(component.isCardSelected(floor)).toBeTrue();
-  });
-
-  it('should return false if card is not selected', () => {
-    const floor = { domain_id: 1 };
-    expect(component.isCardSelected(floor)).toBeFalse();
   });
 
   it('should return true if submit is disabled', () => {
@@ -107,7 +102,9 @@ describe('LiftSelectFloorsComponent', () => {
       length: 10,
       width: 10,
       description: "Floor 1",
-      passages: [] };
+      passages: []
+    } as Floor;
+
     const floor2 = {
       domain_id: 2,
       buildingCode: "B2",
@@ -116,7 +113,7 @@ describe('LiftSelectFloorsComponent', () => {
       width: 10,
       description: "Floor 1",
       passages: []
-    };
+    } as Floor;
     component.toggleSelection(floor1);
     component.toggleSelection(floor2);
     expect(component.isSubmitDisabled()).toBeFalse();

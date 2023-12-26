@@ -1,7 +1,8 @@
-import { TestBed } from "@angular/core/testing";
-import { FloorListBuildingsComponent } from "./floorListBuildings.component";
-import { BuildingService } from "../../service/building-service.service";
-import { Building } from "../../model/building";
+import {TestBed} from "@angular/core/testing";
+import {FloorListBuildingsComponent} from "./floorListBuildings.component";
+import {BuildingService} from "../../service/building-service.service";
+import {Building} from "../../model/building";
+import BuildingRoute from "../../routes/building-route";
 
 describe("FloorListBuildingsComponent", () => {
   let component: FloorListBuildingsComponent;
@@ -9,7 +10,10 @@ describe("FloorListBuildingsComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [BuildingService]
+      providers: [
+        BuildingService,
+        BuildingRoute,
+      ]
     })
       .compileComponents();
 
@@ -28,7 +32,7 @@ describe("FloorListBuildingsComponent", () => {
   });
 
   it("should set buildingList on listBuildings call for FloorListBuildings", (done) => {
-    const buildings = [{ buildingCode: "B1", maxLength: 100, maxWidth: 50 } as unknown as Building];
+    const buildings = [{buildingCode: "B1", maxLength: 100, maxWidth: 50} as unknown as Building];
     spyOn(buildingService, "listBuildings").and.returnValue(Promise.resolve(buildings));
     component.listBuildings();
     setTimeout(() => {
@@ -38,7 +42,7 @@ describe("FloorListBuildingsComponent", () => {
   });
 
   it("should handle error on listRooms call", (done) => {
-    const error = { message: "Error occurred" };
+    const error = {message: "Error occurred"};
     spyOn(buildingService, "listBuildings").and.returnValue(Promise.reject(error));
     spyOn(console, "error");
     component.listBuildings();

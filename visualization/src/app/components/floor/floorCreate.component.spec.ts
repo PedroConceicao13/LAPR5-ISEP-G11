@@ -2,6 +2,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 import { FloorCreateComponent } from "./floorCreate.component";
 import { FloorService } from "../../service/floor-service.service";
+import FloorRoute from "../../routes/floor-route";
 
 
 describe("FloorCreateComponent", () => {
@@ -17,6 +18,7 @@ describe("FloorCreateComponent", () => {
     await TestBed.configureTestingModule({
       providers: [
         FloorService,
+        FloorRoute,
         Router,
         {
           provide: ActivatedRoute,

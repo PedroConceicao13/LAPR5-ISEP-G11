@@ -2,6 +2,7 @@ import {TestBed } from '@angular/core/testing';
 import { FloorComponent } from './floor.component';
 import { FloorService } from '../../service/floor-service.service';
 import {Floor} from "../../model/floor";
+import FloorRoute from "../../routes/floor-route";
 
 describe('FloorComponent', () => {
   let component: FloorComponent;
@@ -9,7 +10,10 @@ describe('FloorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ FloorService ]
+      providers: [
+        FloorService,
+        FloorRoute
+      ]
     })
       .compileComponents();
 

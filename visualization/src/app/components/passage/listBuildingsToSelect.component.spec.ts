@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { BuildingService } from '../../service/building-service.service';
 import {ListBuildingsToSelectComponent} from "./listBuildingsToSelect.component";
 import {Building} from "../../model/building";
+import BuildingRoute from "../../routes/building-route";
 
 describe('ListBuildingsToSelectComponent', () => {
   let component: ListBuildingsToSelectComponent;
@@ -10,7 +11,10 @@ describe('ListBuildingsToSelectComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ BuildingService ]
+      providers: [
+        BuildingService,
+        BuildingRoute
+      ]
     })
       .compileComponents();
 

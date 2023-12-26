@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { PassageService } from '../../service/passage-service.service';
 import {PassageListComponent} from "./passageListFromBuilding.component";
+import PassageRoute from "../../routes/passage-route";
 
 
 describe('PassageListComponent', () => {
@@ -11,9 +12,11 @@ describe('PassageListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ PassageService, {provide: ActivatedRoute, useValue: {snapshot: {paramMap: {get: () => 'building_code'}}}} ]
-    })
-      .compileComponents();
+      providers: [
+        PassageService,
+        PassageRoute,
+        {provide: ActivatedRoute, useValue: {snapshot: {paramMap: {get: () => 'building_code'}}}} ]
+    }).compileComponents();
 
     passageService = TestBed.inject(PassageService);
     route = TestBed.inject(ActivatedRoute);

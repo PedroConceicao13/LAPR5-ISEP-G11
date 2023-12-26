@@ -2,6 +2,7 @@ import { FloorEditComponent } from "./floorEdit.component";
 import { FloorService } from "../../service/floor-service.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
+import FloorRoute from "../../routes/floor-route";
 
 describe('FloorEditComponent', () => {
 
@@ -16,6 +17,7 @@ describe('FloorEditComponent', () => {
     await TestBed.configureTestingModule({
       providers: [
         FloorService,
+        FloorRoute,
         {
           provide: ActivatedRoute,
           useValue: {

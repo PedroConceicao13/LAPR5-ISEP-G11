@@ -9,7 +9,7 @@ import {MenuComponent} from "./components/menu/menu.component";
 
 @NgModule({
   declarations: [
-    MenuComponent
+    MenuComponent,
   ],
   imports: [
     BrowserModule,

@@ -48,7 +48,7 @@ export class ListFloorsToEditLiftComponent {
   route : ActivatedRoute;
   buildingCode: string;
   domain_id : string;
-  selectedFloors: Floor[] = [];
+  selectedFloors: string[] = [];
 
   constructor(floorService: FloorService, route: ActivatedRoute) {
     this.floorService = floorService;

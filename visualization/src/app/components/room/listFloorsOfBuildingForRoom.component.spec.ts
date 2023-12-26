@@ -1,8 +1,9 @@
-import { TestBed } from '@angular/core/testing';
+import {TestBed} from '@angular/core/testing';
 
-import { FloorService } from '../../service/floor-service.service';
-import { ActivatedRoute } from '@angular/router';
+import {FloorService} from '../../service/floor-service.service';
+import {ActivatedRoute} from '@angular/router';
 import {ListFloorsOfBuildingForRoomComponent} from "./ListFloorsOfBuildingForRoom.component";
+import FloorRoute from "../../routes/floor-route";
 
 describe('ListFloorsOfBuildingForRoomComponent', () => {
   let component: ListFloorsOfBuildingForRoomComponent;
@@ -13,7 +14,8 @@ describe('ListFloorsOfBuildingForRoomComponent', () => {
     await TestBed.configureTestingModule({
       providers: [
         FloorService,
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => 'buildingCode' } } } }
+        FloorRoute,
+        {provide: ActivatedRoute, useValue: {snapshot: {paramMap: {get: () => 'buildingCode'}}}}
       ]
     })
       .compileComponents();
@@ -53,7 +55,7 @@ describe('ListFloorsOfBuildingForRoomComponent', () => {
 
   it('should handle error on listFloors call', (done) => {
     spyOn(console, 'log');
-    const error = { message: 'Error occurred' };
+    const error = {message: 'Error occurred'};
     spyOn(floorService, 'listFloorsOfABuilding').and.returnValue(Promise.reject(error));
     component.listFloors('B1');
     setTimeout(() => {

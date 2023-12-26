@@ -46,7 +46,7 @@ export class LiftSelectFloorsComponent {
   floorService: FloorService;
   route: ActivatedRoute;
   buildingCode: string;
-  selectedFloors: Floor[] = [];
+  selectedFloors: number[] = [];
 
   constructor(floorService: FloorService, route: ActivatedRoute) {
     this.floorService = floorService;
@@ -64,14 +64,14 @@ export class LiftSelectFloorsComponent {
     });
   }
 
-  toggleSelection(floor: any) {
-    const index = this.selectedFloors.indexOf(floor.domain_id.toString());
+  toggleSelection(floor: Floor) {
+    const index = this.selectedFloors.indexOf(floor.domain_id);
     if (index > -1) {
       // Already selected, remove selection
       this.selectedFloors.splice(index, 1);
       return;
     }
-    this.selectedFloors.push(floor.domain_id.toString());
+    this.selectedFloors.push(floor.domain_id);
   }
 
   isCardSelected(floor: any): boolean {

@@ -3,6 +3,7 @@ import { LiftCreateComponent } from "./liftCreate.component";
 import { ActivatedRoute, Router } from "@angular/router";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 import { of } from "rxjs";
+import LiftRoute from "../../routes/lift-route";
 
 describe("LiftCreateComponent", () => {
   let liftService: LiftService;
@@ -12,6 +13,8 @@ describe("LiftCreateComponent", () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        LiftService,
+        LiftRoute,
         {
           provide: ActivatedRoute,
           useValue: {

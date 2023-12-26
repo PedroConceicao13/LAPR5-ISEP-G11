@@ -1,8 +1,9 @@
-import { TestBed } from '@angular/core/testing';
-import { ListBuildingWithMinAndMaxComponent } from './ListBuildingWithMinAndMax.component';
-import { BuildingService } from '../../service/building-service.service';
-import { ActivatedRoute } from '@angular/router';
-import { of } from 'rxjs';
+import {TestBed} from '@angular/core/testing';
+import {ListBuildingWithMinAndMaxComponent} from './ListBuildingWithMinAndMax.component';
+import {BuildingService} from '../../service/building-service.service';
+import {ActivatedRoute} from '@angular/router';
+import {of} from 'rxjs';
+import BuildingRoute from "../../routes/building-route";
 
 describe('ListBuildingWithMinAndMaxComponent', () => {
   let component: ListBuildingWithMinAndMaxComponent;
@@ -16,10 +17,11 @@ describe('ListBuildingWithMinAndMaxComponent', () => {
     await TestBed.configureTestingModule({
       providers: [
         BuildingService,
+        BuildingRoute,
         {
           provide: ActivatedRoute,
           useValue: {
-            params: of({ min: mockMin, max: mockMax })
+            params: of({min: mockMin, max: mockMax})
           }
         }
       ]
@@ -59,7 +61,7 @@ describe('ListBuildingWithMinAndMaxComponent', () => {
   });
 
   it('should handle error on buildingList call', (done) => {
-    const error = { message: 'Error occurred' };
+    const error = {message: 'Error occurred'};
     spyOn(buildingService, "listBuildingsWithMaxAndMinFloors").and.returnValue(Promise.reject(error));
     spyOn(console, 'error');
     component.listBuildingsWithMaxAndMinFloors();

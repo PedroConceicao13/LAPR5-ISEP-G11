@@ -1,84 +1,34 @@
 import { RoomService } from "./room-service.service";
+import RoomRoute from "../routes/room-route";
+import {TestBed} from "@angular/core/testing";
 
 describe('RoomService', () => {
     let service: RoomService;
-    let mockHttp: { open: jasmine.Spy, setRequestHeader: jasmine.Spy, send: jasmine.Spy, onload: any, status: number, response: any };
+    let roomRouteSpy: jasmine.SpyObj<RoomRoute>;
 
     beforeEach(() => {
-        mockHttp = {
-            open: jasmine.createSpy('open'),
-            setRequestHeader: jasmine.createSpy('setRequestHeader'),
-            send: jasmine.createSpy('send'),
-            onload: null,
-            status: 200,
-            response: null
-        };
-        (window as any).XMLHttpRequest = jasmine.createSpy('XMLHttpRequest').and.returnValue(mockHttp);
-        service = new RoomService();
+      const spy = jasmine.createSpyObj('RoomRoute', ['createRoom', 'listRooms']);
+
+      TestBed.configureTestingModule({
+        providers: [RoomService, { provide: RoomRoute, useValue: spy }]
+      });
+
+      roomRouteSpy = TestBed.inject(RoomRoute) as jasmine.SpyObj<RoomRoute>;
+      service = TestBed.inject(RoomService);
     });
 
     it('should create', () => {
         expect(service).toBeTruthy();
     });
 
-    it('should create a room', (done) => {
-        const roomNumber = '101';
-        const floorId = '1';
-        const roomCategory = 'Deluxe';
-        const length = 5;
-        const width = 5;
-        const description = 'Test room';
-
-        service.createRoom(roomNumber, floorId, roomCategory, length, width, description).then((status) => {
-            expect(status).toBe(201);
-            expect(mockHttp.open).toHaveBeenCalledWith('POST', 'http://localhost:4000/api/rooms', true);
-            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            expect(mockHttp.send).toHaveBeenCalledWith(JSON.stringify({ roomNumber, floorId, roomCategory, length, width, description }));
-            done();
-        });
-
-        mockHttp.status = 201;
-        mockHttp.onload();
+    it('should call createRoom on RoomRoute when createRoom is called', () => {
+        const expectedData = '{"roomNumber":"roomNumber","floorId":"floorId","roomCategory":"roomCategory","length":1,"width":1,"description":"description"}';
+        service.createRoom('roomNumber', 'floorId', 'roomCategory', 1, 1, 'description');
+        expect(roomRouteSpy.createRoom).toHaveBeenCalledWith(expectedData);
     });
 
-    it('should list rooms', (done) => {
-        const rooms = [{ roomNumber: '101', floorId: '1', roomCategory: 'Deluxe', length: 5, width: 5, description: 'Test room' }];
-
-        service.listRooms().then((response) => {
-            expect(response).toEqual(rooms);
-            expect(mockHttp.open).toHaveBeenCalledWith('GET', 'http://localhost:4000/api/rooms', true);
-            expect(mockHttp.setRequestHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
-            done();
-        });
-
-        mockHttp.response = JSON.stringify(rooms);
-        mockHttp.onload();
-    });
-
-    it('should handle error when creating a room', (done) => {
-        const roomNumber = '101';
-        const floorId = '1';
-        const roomCategory = 'Deluxe';
-        const length = 5;
-        const width = 5;
-        const description = 'Test room';
-
-        service.createRoom(roomNumber, floorId, roomCategory, length, width, description).catch((status) => {
-            expect(status).toBe(500);
-            done();
-        });
-
-        mockHttp.status = 500;
-        mockHttp.onload();
-    });
-
-    it('should handle error when listing rooms', (done) => {
-        service.listRooms().catch((status) => {
-            expect(status).toBe(500);
-            done();
-        });
-
-        mockHttp.status = 500;
-        mockHttp.onload();
+    it('should call listRooms on RoomRoute when listRooms is called', () => {
+        service.listRooms();
+        expect(roomRouteSpy.listRooms).toHaveBeenCalled();
     });
 });

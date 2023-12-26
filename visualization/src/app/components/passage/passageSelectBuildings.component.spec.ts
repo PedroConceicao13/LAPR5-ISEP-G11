@@ -1,6 +1,7 @@
 import {fakeAsync, TestBed, tick} from '@angular/core/testing';
 import { BuildingService } from '../../service/building-service.service';
 import { PassageSelectBuildingsComponent } from './passageSelectBuildings.component';
+import BuildingRoute from "../../routes/building-route";
 
 describe('PassageSelectBuildingsComponent', () => {
   let component: PassageSelectBuildingsComponent;
@@ -8,9 +9,8 @@ describe('PassageSelectBuildingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ BuildingService ]
-    })
-      .compileComponents();
+      providers: [ BuildingService, BuildingRoute ]
+    }).compileComponents();
 
     buildingService = TestBed.inject(BuildingService);
     component = new PassageSelectBuildingsComponent(buildingService);

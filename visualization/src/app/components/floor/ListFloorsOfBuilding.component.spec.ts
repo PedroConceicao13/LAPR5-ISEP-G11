@@ -3,6 +3,7 @@ import { ListFloorsOfBuildingComponent } from "./ListFloorsOfBuilding.component"
 import { FloorService } from "../../service/floor-service.service";
 import { ActivatedRoute } from "@angular/router";
 import { Floor } from "../../model/floor";
+import FloorRoute from "../../routes/floor-route";
 
 describe("ListFloorOfBuildingComponent", () => {
   let component: ListFloorsOfBuildingComponent;
@@ -15,6 +16,7 @@ describe("ListFloorOfBuildingComponent", () => {
     await TestBed.configureTestingModule({
       providers: [
         FloorService,
+        FloorRoute,
         {
           provide: ActivatedRoute,
           useValue: {

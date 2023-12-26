@@ -3,6 +3,7 @@ import { FloorService } from "../../service/floor-service.service";
 import { ActivatedRoute } from "@angular/router";
 import { TestBed } from "@angular/core/testing";
 import {Floor} from "../../model/floor";
+import FloorRoute from "../../routes/floor-route";
 
 describe("ListFloorsToEditLiftComponent", function() {
   let component: ListFloorsToEditLiftComponent;
@@ -11,7 +12,9 @@ describe("ListFloorsToEditLiftComponent", function() {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [FloorService,
+      providers: [
+        FloorService,
+        FloorRoute,
         {
           provide: ActivatedRoute,
           useValue: {
@@ -90,7 +93,7 @@ describe("ListFloorsToEditLiftComponent", function() {
       passages: []
     };
     component.toggleSelection(floor);
-    expect(component.selectedFloors).toEqual([floor]);
+    expect(component.selectedFloors).toEqual([floor.domain_id.toString()]);
     component.toggleSelection(floor);
     expect(component.selectedFloors).toEqual([]);
   });
@@ -124,9 +127,9 @@ describe("ListFloorsToEditLiftComponent", function() {
     };
 
     expect(component.isSubmitDisabled()).toBeTruthy();
-    component.selectedFloors.push(floor1);
+    component.selectedFloors.push(floor1.domain_id.toString());
     expect(component.isSubmitDisabled()).toBeTruthy();
-    component.selectedFloors.push(floor2);
+    component.selectedFloors.push(floor2.domain_id.toString());
     expect(component.isSubmitDisabled()).toBeFalsy();
   });
 });

@@ -7,8 +7,8 @@ import RobotRoute from "../routes/robot-route";
 export class RobotService {
   private route: RobotRoute;
 
-  constructor() {
-    this.route = new RobotRoute();
+  constructor(route: RobotRoute) {
+    this.route = route;
   }
 
   createRobot(nickname: string, serialNumber: string, code: string, description: string, robotTypeCode: string | null) {

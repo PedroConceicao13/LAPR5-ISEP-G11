@@ -2,6 +2,7 @@ import { RobotCreateComponent } from "./robotCreate.component";
 import { RobotService } from "../../service/robot-service.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
+import RobotRoute from "../../routes/robot-route";
 
 describe('RobotCreateComponent', () => {
   let component: RobotCreateComponent;
@@ -13,6 +14,7 @@ describe('RobotCreateComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         RobotService,
+        RobotRoute,
         {
           provide: ActivatedRoute,
           useValue: {

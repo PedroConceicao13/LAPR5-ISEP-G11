@@ -1,7 +1,8 @@
-import { TestBed } from "@angular/core/testing";
-import { BuildingComponent } from "./building.component";
-import { BuildingService } from "../../service/building-service.service";
-import { Building } from "../../model/building";
+import {TestBed} from "@angular/core/testing";
+import {BuildingComponent} from "./building.component";
+import {BuildingService} from "../../service/building-service.service";
+import {Building} from "../../model/building";
+import BuildingRoute from "../../routes/building-route";
 
 describe("BuildingComponent", () => {
   let component: BuildingComponent;
@@ -9,9 +10,11 @@ describe("BuildingComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [BuildingService]
-    })
-      .compileComponents();
+      providers: [
+        BuildingService,
+        BuildingRoute
+      ]
+    }).compileComponents();
 
     buildingService = TestBed.inject(BuildingService);
     component = new BuildingComponent(buildingService);
@@ -28,7 +31,7 @@ describe("BuildingComponent", () => {
   });
 
   it("should set buildingList on listBuildings call", (done) => {
-    const buildings = [{ buildingCode: "B1", maxLength: 100, maxWidth: 50 } as unknown as Building];
+    const buildings = [{buildingCode: "B1", maxLength: 100, maxWidth: 50} as unknown as Building];
     spyOn(buildingService, "listBuildings").and.returnValue(Promise.resolve(buildings));
     component.listBuildings();
     setTimeout(() => {

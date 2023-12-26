@@ -4,6 +4,8 @@ import {FloorService} from "../../service/floor-service.service";
 import {PassageCreateComponent} from "./passageCreate.component";
 import {Router} from "@angular/router";
 import {Floor} from "../../model/floor";
+import PassageRoute from "../../routes/passage-route";
+import FloorRoute from "../../routes/floor-route";
 
 describe("PassageCreateComponent", () => {
   let component: PassageCreateComponent;
@@ -13,7 +15,7 @@ describe("PassageCreateComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [PassageService, FloorService, Router]
+      providers: [PassageService, PassageRoute, FloorService, FloorRoute, Router]
     })
       .compileComponents();
 

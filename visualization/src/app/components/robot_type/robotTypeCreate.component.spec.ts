@@ -1,7 +1,8 @@
-import { ActivatedRoute, Router } from "@angular/router";
-import { TestBed } from "@angular/core/testing";
-import { RobotTypeCreateComponent } from "./robotTypeCreate.component";
-import { RobotTypeService } from "../../service/robotType-service.service";
+import {ActivatedRoute, Router} from "@angular/router";
+import {TestBed} from "@angular/core/testing";
+import {RobotTypeCreateComponent} from "./robotTypeCreate.component";
+import {RobotTypeService} from "../../service/robotType-service.service";
+import RobotTypeRoute from "../../routes/robotType-route";
 
 describe("RobotTypeCreateComponent", () => {
 
@@ -10,12 +11,13 @@ describe("RobotTypeCreateComponent", () => {
   let route: ActivatedRoute;
   let router: Router;
 
-  const taskTypesList: string[] = ["task1","task2"];
+  const taskTypesList: string[] = ["task1", "task2"];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [
         RobotTypeService,
+        RobotTypeRoute,
         Router,
         {
           provide: ActivatedRoute,
@@ -44,9 +46,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should call createRobotType on button click", () => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
@@ -58,9 +60,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show success message on successful robot type creation", (done) => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
@@ -76,9 +78,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show error message on unsuccessful robot type creation", (done) => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
@@ -93,9 +95,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show error message on empty code", (done) => {
     const mockInputElements = {
-      0: { value: "" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: ""} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
@@ -110,9 +112,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show error message on empty brand", (done) => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: ""} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     component.taskTypesList = ["task1", "task2"];
@@ -128,9 +130,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show error message on empty model", (done) => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: ""} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
@@ -146,9 +148,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show error message on empty task types", (done) => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);
@@ -163,9 +165,9 @@ describe("RobotTypeCreateComponent", () => {
 
   it("should show error message on invalid task types", (done) => {
     const mockInputElements = {
-      0: { value: "1" } as HTMLInputElement, // code
-      1: { value: "Description" } as HTMLInputElement, // brand
-      2: { value: "10" } as HTMLInputElement, // model
+      0: {value: "1"} as HTMLInputElement, // code
+      1: {value: "Description"} as HTMLInputElement, // brand
+      2: {value: "10"} as HTMLInputElement, // model
       length: 3
     };
     spyOn(document, "getElementsByTagName").and.returnValue(mockInputElements as any);

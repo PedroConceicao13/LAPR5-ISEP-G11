@@ -2,6 +2,7 @@ import { RobotTypeService } from "../../service/robotType-service.service";
 import { ListRobotTypeComponent } from "./listRobotTypes.component";
 import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 import {RobotType} from "../../model/robotType";
+import RobotTypeRoute from "../../routes/robotType-route";
 
 describe('ListRobotTypeComponent', () => {
   let component: ListRobotTypeComponent;
@@ -9,7 +10,7 @@ describe('ListRobotTypeComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [RobotTypeService]
+      providers: [RobotTypeService, RobotTypeRoute]
     });
 
     robotTypeService = TestBed.inject(RobotTypeService);

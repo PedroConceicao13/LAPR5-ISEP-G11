@@ -1,6 +1,7 @@
-import { Component } from '@angular/core'
-import { HomeComponent } from './components/home/home.component';
-import {RouterModule } from '@angular/router'
+import {Component} from '@angular/core'
+import {HomeComponent} from './components/home/home.component';
+import {RouterModule} from '@angular/router'
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -10,14 +11,12 @@ import {RouterModule } from '@angular/router'
   ],
   template: `
     <main>
-        <router-outlet>
-        </router-outlet>
+      <router-outlet>
+      </router-outlet>
     </main>
   `,
   styleUrls: ['./app.component.scss'],
 })
-
-
 export class AppComponent {
   title = 'home';
 }

@@ -4,6 +4,7 @@ import { PassageService } from "../../service/passage-service.service";
 import { ActivatedRoute } from "@angular/router";
 import { ListFloorsOfBuildingWithPassagesComponent } from "./listFloorsOfBuildingWithPassages.component";
 import { Floor } from "../../model/floor";
+import PassageRoute from "../../routes/passage-route";
 
 describe("ListFloorsOfBuildingWithPassagesComponent", () => {
   let component: ListFloorsOfBuildingWithPassagesComponent;
@@ -14,6 +15,7 @@ describe("ListFloorsOfBuildingWithPassagesComponent", () => {
     await TestBed.configureTestingModule({
       providers: [
         PassageService,
+        PassageRoute,
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => "buildingCode" } } } }
       ]
     })

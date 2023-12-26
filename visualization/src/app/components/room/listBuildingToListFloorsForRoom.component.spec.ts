@@ -1,7 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import {TestBed} from '@angular/core/testing';
 
-import { BuildingService } from '../../service/building-service.service';
+import {BuildingService} from '../../service/building-service.service';
 import {ListBuildingToListFloorsForRoomComponent} from "./listBuildingToListFloorsForRoom";
+import BuildingRoute from "../../routes/building-route";
 
 describe('ListBuildingToListFloorsForRoomComponent', () => {
   let component: ListBuildingToListFloorsForRoomComponent;
@@ -9,7 +10,7 @@ describe('ListBuildingToListFloorsForRoomComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ BuildingService ]
+      providers: [BuildingService, BuildingRoute]
     })
       .compileComponents();
 
@@ -45,7 +46,7 @@ describe('ListBuildingToListFloorsForRoomComponent', () => {
 
   it('should handle error on listBuildings call', (done) => {
     spyOn(console, 'error');
-    const error = { message: 'Error occurred' };
+    const error = {message: 'Error occurred'};
     spyOn(buildingService, 'listBuildings').and.returnValue(Promise.reject(error));
     component.listBuildings();
     setTimeout(() => {

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { PassageComponent } from './passage.component';
 import { PassageService } from '../../service/passage-service.service';
 import {Passage} from "../../model/passage";
+import PassageRoute from "../../routes/passage-route";
 
 describe('PassageComponent', () => {
   let component: PassageComponent;
@@ -9,7 +10,10 @@ describe('PassageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ PassageService ]
+      providers: [
+        PassageService,
+        PassageRoute
+      ]
     })
       .compileComponents();
 

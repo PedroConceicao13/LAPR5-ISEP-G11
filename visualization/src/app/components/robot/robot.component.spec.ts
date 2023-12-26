@@ -1,8 +1,9 @@
-import { RobotComponent } from "./robot.component";
-import { RobotService } from "../../service/robot-service.service";
-import { fakeAsync, TestBed, tick } from "@angular/core/testing";
-import { Router } from "@angular/router";
+import {RobotComponent} from "./robot.component";
+import {RobotService} from "../../service/robot-service.service";
+import {fakeAsync, TestBed, tick} from "@angular/core/testing";
+import {Router} from "@angular/router";
 import {Robot} from "../../model/robot";
+import RobotRoute from "../../routes/robot-route";
 
 describe('RobotComponent', () => {
   let component: RobotComponent;
@@ -13,6 +14,7 @@ describe('RobotComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         RobotService,
+        RobotRoute,
         {
           provide: Router,
           useValue: {
@@ -39,8 +41,8 @@ describe('RobotComponent', () => {
     expect(component.listRobots).toHaveBeenCalled();
   });
 
-  it("should set robotList on listRobots call success", function() {
-    const robots : Robot[] = [{
+  it("should set robotList on listRobots call success", function () {
+    const robots: Robot[] = [{
       nickname: 'nickname',
       serialNumber: 'serialNumber',
       code: 'code',
@@ -82,7 +84,7 @@ describe('RobotComponent', () => {
     tick();
 
     expect(robotService.disableRobot).toHaveBeenCalledWith(robotCode);
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/', { skipLocationChange: true });
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/', {skipLocationChange: true});
     expect(router.navigate).toHaveBeenCalledWith(['/current-url']);
   }));
 });

@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { BuildingService } from '../../service/building-service.service';
 import { ListBuildingToListFloorsComponent } from "./listBuildingToListFloors";
+import FloorRoute from "../../routes/floor-route";
+import BuildingRoute from "../../routes/building-route";
 
 describe('ListBuildingToListFloorsComponent', () => {
   let component: ListBuildingToListFloorsComponent;
@@ -8,7 +10,12 @@ describe('ListBuildingToListFloorsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [ BuildingService ]
+      providers: [
+        BuildingService,
+        BuildingRoute,
+        FloorRoute,
+        FloorRoute
+      ]
     })
       .compileComponents();
 

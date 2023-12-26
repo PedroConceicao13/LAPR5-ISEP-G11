@@ -1,8 +1,9 @@
-import { ActivatedRoute, Router } from "@angular/router";
-import { TestBed } from "@angular/core/testing";
-import { SelectTwoRoomsRequisitionComponent } from "./selectTwoRoomsRequisition.component";
-import { RoomService } from "../../service/room-service.service";
-import { Room } from "../../model/room";
+import {ActivatedRoute, Router} from "@angular/router";
+import {TestBed} from "@angular/core/testing";
+import {SelectTwoRoomsRequisitionComponent} from "./selectTwoRoomsRequisition.component";
+import {RoomService} from "../../service/room-service.service";
+import {Room} from "../../model/room";
+import RoomRoute from "../../routes/room-route";
 
 describe("SelectTwoRoomsRequisitionComponent", () => {
 
@@ -34,6 +35,7 @@ describe("SelectTwoRoomsRequisitionComponent", () => {
       await TestBed.configureTestingModule({
         providers: [
           RoomService,
+          RoomRoute,
           Router,
           {
             provide: ActivatedRoute,
@@ -79,6 +81,7 @@ describe("SelectTwoRoomsRequisitionComponent", () => {
       await TestBed.configureTestingModule({
         providers: [
           RoomService,
+          RoomRoute,
           Router,
           {
             provide: ActivatedRoute,

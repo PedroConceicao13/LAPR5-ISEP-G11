@@ -1,7 +1,8 @@
-import { TestBed } from "@angular/core/testing";
-import { RobotTypeService } from "../../service/robotType-service.service";
-import { RobotTypeComponent } from "./robotType.component";
-import { RobotType } from "../../model/robotType";
+import {TestBed} from "@angular/core/testing";
+import {RobotTypeService} from "../../service/robotType-service.service";
+import {RobotTypeComponent} from "./robotType.component";
+import {RobotType} from "../../model/robotType";
+import RobotTypeRoute from "../../routes/robotType-route";
 
 describe("RobotTypeComponent", () => {
   let component: RobotTypeComponent;
@@ -9,7 +10,7 @@ describe("RobotTypeComponent", () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [RobotTypeService]
+      providers: [RobotTypeService, RobotTypeRoute]
     })
       .compileComponents();
 
@@ -43,7 +44,7 @@ describe("RobotTypeComponent", () => {
   });
 
   it("should handle error on robotTypeList call", (done) => {
-    const error = { message: "Error occurred" };
+    const error = {message: "Error occurred"};
     spyOn(robotTypeService, "listRobotTypes").and.returnValue(Promise.reject(error));
     spyOn(console, "error");
     component.listRobotTypes();

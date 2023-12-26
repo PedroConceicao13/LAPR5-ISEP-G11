@@ -7,8 +7,8 @@ import RoomRoute from "../routes/room-route";
 export class RoomService {
   private route: RoomRoute;
 
-  constructor() {
-    this.route = new RoomRoute();
+  constructor(route: RoomRoute) {
+    this.route = route;
   }
 
   createRoom(roomNumber: string, floorId: string | null, roomCategory: string, length: number, width: number, description: string) {

@@ -5,6 +5,8 @@ import { FloorService } from '../../service/floor-service.service';
 import { PassageService } from '../../service/passage-service.service';
 import {PassageEditComponent} from "./passageEdit.component";
 import { Floor } from "../../model/floor";
+import FloorRoute from "../../routes/floor-route";
+import PassageRoute from "../../routes/passage-route";
 
 describe('PassageEditComponent', () => {
   let component: PassageEditComponent;
@@ -15,7 +17,11 @@ describe('PassageEditComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [FloorService, PassageService,
+      providers: [
+        FloorService,
+        FloorRoute,
+        PassageService,
+        PassageRoute,
         {provide: ActivatedRoute,
         useValue:
           {snapshot:
