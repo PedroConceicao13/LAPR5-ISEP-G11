@@ -64,6 +64,12 @@ import {SignupComponent} from "./components/signup/signup.component";
 import {MenuComponent} from "./components/menu/menu.component";
 import {TaskRequisitionToBeApprovedComponent} from "./components/taskRequisitions/taskRequisitionToBeApproved";
 import {TaskRequisitionCreateComponent} from "./components/taskRequisitions/taskRequisitionCreate.component";
+import {
+  ListBuildingsForRequisitionComponent
+} from "./components/taskRequisitions/ListBuildingsForRequisition.component";
+import { ListFloorsForRequisitionComponent } from "./components/taskRequisitions/ListFloorsForRequisition.component";
+import { SelectTwoRoomsRequisitionComponent } from "./components/taskRequisitions/selectTwoRoomsRequisition.component";
+import { ChooseTaskTypeComponent } from "./components/taskRequisitions/ChooseTaskType.component";
 import {ProfileComponent} from "./components/profile/profile.component";
 
 const routeConfig: Routes = [
@@ -363,7 +369,12 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Task Requisitions"
   },
   {
-    path: "createTaskRequisitions",
+    path: "createTaskRequisitions/:roomNumberA/:roomNumberB/:domain_id/:taskType",
+    component: TaskRequisitionCreateComponent,
+    title: "RobDroneGo - Task Requisitions"
+  },
+  {
+    path: "createTaskRequisitions/:roomNumberA/:roomNumberB/:taskType",
     component: TaskRequisitionCreateComponent,
     title: "RobDroneGo - Task Requisitions"
   },
@@ -372,6 +383,31 @@ const routeConfig: Routes = [
     component: TaskRequisitionToBeApprovedComponent,
     title: "RobDroneGo - Task Requisitions To Approve"
   },
+  {
+    path: "listBuildingsForRequisition/:taskType",
+    component: ListBuildingsForRequisitionComponent,
+    title: "RobDroneGo - Choose a Building"
+  },
+  {
+    path: "floorListForRequisition/:buildingCode/:taskType",
+    component: ListFloorsForRequisitionComponent,
+    title: "RobDroneGo - Choose a Floor"
+  },
+  {
+    path: "selectTwoRoomsForRequisitions/:taskType",
+    component: SelectTwoRoomsRequisitionComponent,
+    title: "RobDroneGo - Choose Two Rooms"
+  },
+  {
+    path: "selectTwoRoomsForRequisitions/:domain_id/:taskType",
+    component: SelectTwoRoomsRequisitionComponent,
+    title: "RobDroneGo - Choose Two Rooms"
+  },
+  {
+    path: "selectTaskTypeRequisitions",
+    component: ChooseTaskTypeComponent,
+    title: "RobDroneGo - Choose Task Type"
+  }
 ];
 
 export default routeConfig;
