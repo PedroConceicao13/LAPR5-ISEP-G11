@@ -45,11 +45,6 @@ export default class UserRoute {
     return requestFactory.sendRequest(data);
   }
 
-  login(data: string) {
-    const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/login");
-    return requestFactory.sendRequest(data);
-  }
-
   profile() {
     const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/profile");
     return requestFactory.sendRequest("");
