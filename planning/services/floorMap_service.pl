@@ -174,3 +174,137 @@ estimativa(Nodo1,Nodo2,Estimativa):-
           transform_facts7([NotMatching | Rest]) :-
               NotMatching \= m(_, _, 7),
               transform_facts7(Rest).
+
+
+execute_operations(Operations, Origin, End, Caminhos, TotalCost) :-
+    room(Origin,Y),
+    map(Y,_,_,B,_),
+    assert_rooms_position(B),
+    rooms_position(Origin,X,Z),
+    execute_operations_helper(Operations, cel(X,Z) ,Origin, End, Caminhos, TotalCost).
+
+execute_operations_helper([],CurrentCell, _ ,End, [Caminho], Cost) :-
+    retract_after_call,
+    room(End,Y),
+    map(Y,R,_,B,_),
+    convert_maze(R),
+    transform_m,
+    transform_m7,
+    matrix_dimensions(R, NumRows, NumColumns),
+    cria_grafo(NumColumns,NumRows),
+    transform_node,
+    assert_rooms_position(B),
+    rooms_position(End,X,Z),
+    aStar(CurrentCell, cel(X,Z), Caminho, Cost),
+    retract_after_call.
+
+execute_operations_helper([Operation | Operations], CurrentCell, Origin, End, [Caminho|Caminhos], TotalCost) :-
+    execute_operation(Operation, CurrentCell, NewCell , Caminho, Cost),
+    execute_operations_helper(Operations, NewCell ,Origin,End, Caminhos, RemainingCost),
+    TotalCost is Cost + RemainingCost.
+
+execute_operation(elev(X,Y), CurrentCell, NewCell, Caminho, Cost) :-
+    retract_after_call,
+    map(X,R,_,_,P),
+    convert_maze(R),
+    transform_m,
+    transform_m7,
+    matrix_dimensions(R, NumRows, NumColumns),
+    cria_grafo(NumColumns,NumRows),
+    transform_node,
+    assert_elevators_position(P),
+    lifts_position(L,H),
+    aStar(CurrentCell, cel(L,H) , Caminho, Cost1),
+    retract_after_call,
+    map(Y,R,_,_,S),
+    assert_elevators_position(S),
+    lifts_position(N,T),
+    NewCell = cel(N,T),
+    Cost is Cost1 + 30.
+
+execute_operation(cor(X,Y), CurrentCell,NewCell, Caminho, Cost) :-
+    retract_after_call,
+    map(X,R,B,_,_),
+    convert_maze(R),
+    transform_m,
+    transform_m7,
+    matrix_dimensions(R, NumRows, NumColumns),
+    cria_grafo(NumColumns,NumRows),
+    transform_node,
+    assert_passages_position(B),
+    passages_position(Y,L,H),
+    aStar(CurrentCell, cel(L,H) , Caminho, Cost1),
+    retract_after_call,
+    map(Y,_,Z,_,_),
+    assert_passages_position(Z),
+    passages_position(X,O,K),
+    NewCell = cel(O,K),
+    Cost is Cost1 + 5.
+
+
+
+
+
+matrix_dimensions(Matrix, NumRows, NumColumns) :-
+    % Check if the matrix is non-empty
+    nonvar(Matrix),
+    Matrix \= [],
+
+    % Get the first row to determine the number of columns
+    Matrix = [FirstRow | _],
+    length(FirstRow, NumColumns),
+
+    % Calculate the number of rows
+    length(Matrix, NumRows).
+
+
+retract_after_call :-
+      retractall(m(_, _, _)),
+      retractall(ligacel(_, _)),
+      retractall(node(_, _)),
+      retractall(edge(_, _, _)),
+      retractall(rooms_position(_, _, _)),
+      retractall(elevators_position(_, _, _)),
+      retractall(lifts_position(_, _)),
+      retractall(passages_position(_, _, _)).
+
+
+assert_rooms_position([]).
+
+assert_rooms_position([json([roomId=RoomId,position=[X, Y],_]) | Rest]) :-
+    X1 is X + 1,
+    Y1 is Y + 1,
+    assertz(rooms_position(RoomId, Y1, X1)),
+    assert_rooms_position(Rest).
+
+assert_passages_position([]).
+
+assert_passages_position([json([passageId=PassageId,position=[X, Y]]) | Rest]) :-
+    X1 is X + 1,
+    Y1 is Y + 1,
+    assertz(passages_position(PassageId, Y1, X1)),
+    assert_passages_position(Rest).
+
+assert_elevators_position([]).
+
+assert_elevators_position([X, Y]) :-
+    X1 is X + 1,
+    Y1 is Y + 1,
+    assertz(lifts_position(Y1, X1)).
+
+format_response(ResultPath, PathBuilding, PathFloors, Response) :-
+    % Cria o termo JSON com os campos especificados
+    term_to_string(ResultPath, ResultPathString),
+    term_to_string(PathBuilding, PathBuildingString),
+    term_to_string(PathFloors, PathFloorsString),
+    Response = json{
+    path:ResultPathString,
+    building:PathBuildingString,
+    floor:PathFloorsString
+    }.
+
+result_path_to_string(ResultPath, ResultString) :-
+        atomic_list_concat(ResultPath, ',', ResultString).
+
+term_to_string(Term, String) :-
+    with_output_to(string(String), write_term(Term, [quoted(true)])).

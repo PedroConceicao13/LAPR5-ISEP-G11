@@ -1,7 +1,6 @@
 import {Routes} from "@angular/router";
 import {HomeComponent} from "./components/home/home.component";
 import {DetailsComponent} from "./components/details/details.component";
-import {LoginComponent} from "./components/login/login.component";
 import {BuildingCreateComponent} from "./components/building/buildingCreate.component";
 import {BuildingComponent} from "./components/building/building.component";
 import {BuildingEditComponent} from "./components/building/buildingEdit.component";
@@ -34,27 +33,38 @@ import {ListRobotTypeComponent} from "./components/robot/listRobotTypes.componen
 import {PassageListComponent} from "./components/passage/passageListFromBuilding.component";
 import {PassageSelectBuildingsComponent} from "./components/passage/passageSelectBuildings.component";
 import {ListBuildingsToSelectComponent} from "./components/passage/listBuildingsToSelect.component";
-import {ListFloorsOfBuildingWithPassagesComponent} from "./components/passage/listFloorsOfBuildingWithPassages.component";
+import {
+  ListFloorsOfBuildingWithPassagesComponent
+} from "./components/passage/listFloorsOfBuildingWithPassages.component";
 import {ListFloorsToEditLiftComponent} from "./components/lift/listFloorsToEditLift.component";
 import {AboutUsComponent} from "./components/about_us/aboutUs.component";
 import {Visualization3DComponent} from "./visualization3-d/visualization3-d.component";
 import {FloorLoadMapComponent} from "./components/floor/floor-load-map/floor-load-map.component";
-import {ListBuildingToListFloorsForLoadingMapComponent} from "./components/floor/floor-load-map/ListBuildingToListFloorsForLoadingMap.component";
-import {ListFloorsOfBuildingForLoadingMapComponent} from "./components/floor/floor-load-map/ListFloorsOfBuildingForLoadingMap.component";
+import {
+  ListBuildingToListFloorsForLoadingMapComponent
+} from "./components/floor/floor-load-map/ListBuildingToListFloorsForLoadingMap.component";
+import {
+  ListFloorsOfBuildingForLoadingMapComponent
+} from "./components/floor/floor-load-map/ListFloorsOfBuildingForLoadingMap.component";
 import {ViewMapComponent} from "./components/floor/floor-load-map/viewMap.component";
-import {ListBuildingToListFloorsForViewingMapComponent} from "./components/floor/floor-load-map/ListBuildingToListFloorForViewingMap.component";
-import {ListFloorsOfBuildingForViewingMapComponent} from "./components/floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
+import {
+  ListBuildingToListFloorsForViewingMapComponent
+} from "./components/floor/floor-load-map/ListBuildingToListFloorForViewingMap.component";
+import {
+  ListFloorsOfBuildingForViewingMapComponent
+} from "./components/floor/floor-load-map/ListFloorsOfBuildingForViewingMap.component";
 import {RobotTypeSelectTasksComponent} from "./components/robot_type/robotTypeSelectTasks.component";
 import {SelectTwoRoomsComponent} from "./components/paths/selectTwoRooms.component";
 import {ShowPathsComponent} from "./components/paths/showPaths.component";
 import {RegistrationComponent} from "./components/registration/registration.component";
-import { TaskRequisitionComponent } from "./components/taskRequisitions/taskRequisition.component";
+import {TaskRequisitionComponent} from "./components/taskRequisitions/taskRequisition.component";
 import {ConsentPopupComponent} from "./components/signup/consentPopup.component";
 import {PrivacyPolicyComponent} from "./components/signup/privacyPolicy.component";
 import {SignupComponent} from "./components/signup/signup.component";
-import { MenuComponent } from "./components/menu/menu.component";
-import { TaskRequisitionToBeApprovedComponent } from "./components/taskRequisitions/taskRequisitionToBeApproved";
+import {MenuComponent} from "./components/menu/menu.component";
+import {TaskRequisitionToBeApprovedComponent} from "./components/taskRequisitions/taskRequisitionToBeApproved";
 import {TaskRequisitionCreateComponent} from "./components/taskRequisitions/taskRequisitionCreate.component";
+import {ProfileComponent} from "./components/profile/profile.component";
 
 const routeConfig: Routes = [
   {
@@ -63,9 +73,9 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Menu"
   },
   {
-    path: "login",
-    component: LoginComponent,
-    title: "RobDroneGo - LogIn"
+    path: "profile",
+    component: ProfileComponent,
+    title: "RobDroneGo - Profile"
   },
   {
     path: "signup",
@@ -118,7 +128,7 @@ const routeConfig: Routes = [
     title: "floors with passages list page"
   },
   {
-    path:"showPath/:roomNumberA/:roomNumberB",
+    path: "showPath/:roomNumberA/:roomNumberB",
     component: ShowPathsComponent,
     title: "RobDroneGo - show paths page"
   },
@@ -128,7 +138,7 @@ const routeConfig: Routes = [
     title: "passage select buildings page"
   },
   {
-    path:"selectTwoRooms",
+    path: "selectTwoRooms",
     component: SelectTwoRoomsComponent,
     title: "RobDroneGo - select two rooms page"
   },

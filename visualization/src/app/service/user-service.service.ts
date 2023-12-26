@@ -66,6 +66,13 @@ export class UserService {
     });
   }
 
+  logout() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    localStorage.removeItem('token');
+  }
+
   profile() {
     return this.route.profile();
   }
