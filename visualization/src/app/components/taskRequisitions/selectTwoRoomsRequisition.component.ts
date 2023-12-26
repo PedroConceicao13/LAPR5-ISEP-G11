@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import { HousingLocationComponent } from "../housing-location/housing-location.component";
 import { RoomService } from "../../service/room-service.service";
 import { Room } from "../../model/room";
@@ -44,22 +44,27 @@ import { Room } from "../../model/room";
 })
 
 export class SelectTwoRoomsRequisitionComponent {
+  roomService: RoomService;
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
 
-  route: ActivatedRoute = inject(ActivatedRoute);
-
-  floorId = this.route.snapshot.paramMap.get('domain_id') ?? "";
-  taskType = this.route.snapshot.paramMap.get('taskType') ?? "";
-
+  route: ActivatedRoute;
+  floorId: string | null = "";
+  taskType: string | null = "";
+  router: Router;
 
   // Selection
   selectedRooms: Room[] = [];
 
   roomList: Room[] = [];
 
-  constructor(private roomService: RoomService) {
+  constructor(roomService: RoomService, route: ActivatedRoute, router: Router) {
+    this.roomService = roomService;
+    this.route = route;
+    this.router = router;
+    this.floorId = this.route.snapshot.paramMap.get('domain_id');
+    this.taskType = this.route.snapshot.paramMap.get('taskType');
     this.listRooms();
   }
 
@@ -76,11 +81,15 @@ export class SelectTwoRoomsRequisitionComponent {
   selectRooms() {
     if (this.selectedRooms.length === 2) {
       if(this.taskType === "Surveillance"){
-        window.location.href = "/createTaskRequisitions/" + this.selectedRooms[0].roomNumber + "/" + this.selectedRooms[1].roomNumber +
-          "/" + this.floorId + "/" + this.taskType;
+        this.router.navigate(["/createTaskRequisitions/" + this.selectedRooms[0].roomNumber + "/" + this.selectedRooms[1].roomNumber +
+          "/" + this.floorId + "/" + this.taskType]);
+        /*window.location.href = "/createTaskRequisitions/" + this.selectedRooms[0].roomNumber + "/" + this.selectedRooms[1].roomNumber +
+          "/" + this.floorId + "/" + this.taskType; */
       } else if(this.taskType === "PickUpDelivery"){
-        window.location.href = "/createTaskRequisitions/" + this.selectedRooms[0].roomNumber + "/" + this.selectedRooms[1].roomNumber +
-          "/" + this.taskType;
+        this.router.navigate(["/createTaskRequisitions/" + this.selectedRooms[0].roomNumber + "/" + this.selectedRooms[1].roomNumber +
+          "/" + this.taskType]);
+        /* window.location.href = "/createTaskRequisitions/" + this.selectedRooms[0].roomNumber + "/" + this.selectedRooms[1].roomNumber +
+          "/" + this.taskType; */
       }
 
     }
