@@ -1,6 +1,5 @@
-import { Injectable } from "@angular/core";
+import {Injectable} from "@angular/core";
 import MapRoute from "../routes/map-route";
-import {floor} from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElements";
 
 @Injectable({
   providedIn: "root"
@@ -8,8 +7,8 @@ import {floor} from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElements"
 export class LoaderService {
   private route: MapRoute;
 
-  constructor() {
-    this.route = new MapRoute();
+  constructor(route: MapRoute) {
+    this.route = route;
   }
 
   /*load(floorId: string, file: File) {
@@ -60,7 +59,7 @@ export class LoaderService {
     });
   }
 
-  view (floorId: string) {
+  view(floorId: string) {
     return this.route.view(floorId);
   }
 }

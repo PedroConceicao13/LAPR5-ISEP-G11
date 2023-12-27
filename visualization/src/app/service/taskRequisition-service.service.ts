@@ -7,8 +7,8 @@ import TaskRequisitionRoute from "../routes/taskRequisition-route";
 export class TaskRequisitionService {
   route: TaskRequisitionRoute;
 
-  constructor() {
-    this.route = new TaskRequisitionRoute();
+  constructor(route: TaskRequisitionRoute) {
+    this.route = route;
   }
 
   createSurveillanceTaskRequisition(description: string, type: string, phoneNumber: string, floorID: string, userID: string,

@@ -10,8 +10,8 @@ export class UserService {
   private route: UserRoute;
   private auth: AuthService;
 
-  constructor(auth: AuthService) {
-    this.route = new UserRoute();
+  constructor(auth: AuthService, route: UserRoute) {
+    this.route = route;
     this.auth = auth;
   }
 
