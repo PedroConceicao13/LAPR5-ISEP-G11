@@ -71,4 +71,14 @@ export default (app: Router) => {
       await ctrl.deleteAccount(req, res, next);
     }
   );
+
+  // m2m token
+  app.use("/m2m", route);
+
+  route.get("/token",
+    Middlewares.isPROLOGServer,
+    async (req: Request, res: Response, next: NextFunction) => {
+      await ctrl.getM2MToken(req, res, next);
+    }
+  );
 };

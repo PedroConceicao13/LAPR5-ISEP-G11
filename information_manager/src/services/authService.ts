@@ -125,7 +125,7 @@ export default class AuthService implements IAuthService {
     }
   }
 
-  private async getAuth0ApiToken(): Promise<Result<string>> {
+  public async getAuth0ApiToken(): Promise<Result<string>> {
     try {
       const response = await axios.post(`https://${config.auth0_domain}/oauth/token`, {
         client_id: config.auth0_client_id,

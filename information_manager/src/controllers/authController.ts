@@ -68,4 +68,15 @@ export default class AuthController implements IAuthController {
       return next(e);
     }
   }
+
+  public async getM2MToken(req: Request, res: Response, next: NextFunction) {
+    try {
+      const token = await this.authServiceInstance.getAuth0ApiToken();
+      if (token.isFailure) return res.status(400).send(token.errorValue());
+
+      return res.status(200).json(token.getValue());
+    } catch (e) {
+      return next(e);
+    }
+  }
 }

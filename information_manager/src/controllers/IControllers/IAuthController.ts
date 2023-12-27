@@ -6,4 +6,5 @@ export default interface IAuthController {
   signup(req: Request, res: Response, next: NextFunction);
   profile(req: Request, res: Response, next: NextFunction);
   deleteAccount(req: Request, res: Response, next: NextFunction);
+  getM2MToken(req: Request, res: Response, next: NextFunction);
 }
