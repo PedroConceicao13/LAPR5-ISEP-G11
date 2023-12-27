@@ -125,7 +125,25 @@ export default class AuthService implements IAuthService {
     }
   }
 
-  public async getAuth0ApiToken(): Promise<Result<string>> {
+  public async superUserLogin(password: string): Promise<Result<IUserDTO>> {
+    try {
+      const response = await axios.post(`https://${config.auth0_domain}/oauth/token`, {
+        grant_type: 'password',
+        username: 'super@isep.ipp.pt',
+        password: password,
+        audience: `https://${config.auth0_domain}/api/v2/`,
+        client_id: config.auth0_client_id,
+        client_secret: config.auth0_client_secret,
+      });
+
+      return Result.ok<IUserDTO>(response.data.access_token);
+    } catch (e) {
+      console.log(e);
+      return Result.fail<IUserDTO>(e);
+    }
+  }
+
+  private async getAuth0ApiToken(): Promise<Result<string>> {
     try {
       const response = await axios.post(`https://${config.auth0_domain}/oauth/token`, {
         client_id: config.auth0_client_id,

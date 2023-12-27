@@ -72,13 +72,18 @@ export default (app: Router) => {
     }
   );
 
-  // m2m token
-  app.use("/m2m", route);
+  // get super user session token
+  app.use("/token", route);
 
-  route.get("/token",
-    Middlewares.isPROLOGServer,
+  route.post("",
+    //Middlewares.isPROLOGServer,
+    celebrate({
+      body: Joi.object({
+        password: Joi.string().required()
+      })
+    }),
     async (req: Request, res: Response, next: NextFunction) => {
-      await ctrl.getM2MToken(req, res, next);
+      await ctrl.superUserLogin(req, res, next);
     }
   );
 };

@@ -69,9 +69,9 @@ export default class AuthController implements IAuthController {
     }
   }
 
-  public async getM2MToken(req: Request, res: Response, next: NextFunction) {
+  public async superUserLogin(req: Request, res: Response, next: NextFunction) {
     try {
-      const token = await this.authServiceInstance.getAuth0ApiToken();
+      const token = await this.authServiceInstance.superUserLogin(req.body.password);
       if (token.isFailure) return res.status(400).send(token.errorValue());
 
       return res.status(200).json(token.getValue());

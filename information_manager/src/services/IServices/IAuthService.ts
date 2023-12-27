@@ -9,5 +9,5 @@ export default interface IAuthService {
   signup(signupRequest: ISignupRequestDTO): Promise<Result<ISignupRequestDTO>>;
   profile(email: string): Promise<Result<IUserDTO>>;
   deleteAccount(email: string, auth0UserId: string): Promise<Result<IUserDTO>>;
-  getAuth0ApiToken(): Promise<Result<string>>;
+  superUserLogin(password: string): Promise<Result<IUserDTO>>;
 }

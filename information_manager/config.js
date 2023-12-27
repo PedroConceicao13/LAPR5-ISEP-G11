@@ -34,11 +34,6 @@ export default {
   databaseURL: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/test",
 
   /**
-   * ALGAV url
-   */
-  algavURL: process.env.ALGAV_URL || "http://127.0.0.1:5000",
-
-  /**
    * auth0 domain
    */
   auth0_domain: process.env.AUTH0_DOMAIN || "dev-5ftvd0oxhbm7r5lu.us.auth0.com",
