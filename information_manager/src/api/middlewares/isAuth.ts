@@ -1,5 +1,6 @@
 // remove by JRT : import jwt from 'express-jwt';
 import jwksRsa from "jwks-rsa";
+import config from "../../../config";
 
 const {expressjwt: jwt} = require("express-jwt");
 
@@ -11,6 +12,8 @@ const {expressjwt: jwt} = require("express-jwt");
  * Extracted token will be stored in req.auth
  */
 const getTokenFromHeader = req => {
+  if (req.headers.from === config.algavURL) return "ALGAV";
+
   let authHeader = req.headers.authorization;
   if (!authHeader) throw new Error("You must be logged in to access this route");
 
