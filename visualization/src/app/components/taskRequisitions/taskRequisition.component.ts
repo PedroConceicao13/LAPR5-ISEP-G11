@@ -79,7 +79,7 @@ export class TaskRequisitionComponent {
   searchCriteria: string = ""; // For the search bar input
   searchResults: any[] = []; // To store filtered results
 
-  constructor(private taskRequisitionService: TaskRequisitionService, private router: Router) {
+  constructor(private taskRequisitionService: TaskRequisitionService) {
     this.listTaskRequisitions();
   }
 

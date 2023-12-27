@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FloorService} from "../../service/floor-service.service";
 import { Floor } from "../../model/floor";
 
@@ -48,31 +48,32 @@ import { Floor } from "../../model/floor";
 
 export class ListFloorsForRequisitionComponent {
   floorList: Floor[] = [];
-  floorService : FloorService = inject(FloorService);
-  route : ActivatedRoute = inject(ActivatedRoute);
-  buildingCode = this.route.snapshot.paramMap.get('buildingCode') ?? "";
-  roomPickUpId = this.route.snapshot.paramMap.get('roomNumberA') ?? "";
-  roomDeliveryId = this.route.snapshot.paramMap.get('roomNumberB') ?? "";
-  taskType = this.route.snapshot.paramMap.get('taskType') ?? "";
+  floorService: FloorService;
+  route: ActivatedRoute;
+  router: Router;
+  buildingCode: string;
+  taskType: string;
 
-  constructor(){
+  constructor(floorService: FloorService, route: ActivatedRoute, router: Router) {
+    this.floorService = floorService;
+    this.route = route;
+    this.router = router;
+    this.buildingCode = this.route.snapshot.paramMap.get('buildingCode') ?? "";
+    this.taskType = this.route.snapshot.paramMap.get('taskType') ?? "";
     this.listFloors(this.buildingCode);
+
   }
 
   listFloors(buildingCode: string) {
-    console.log(buildingCode)
-    console.log(this.roomPickUpId)
-    console.log(this.roomDeliveryId)
     this.floorService.listFloorsOfABuilding(buildingCode)
-      .then((floorList: any) => {
-        this.floorList = floorList;
-      }).catch((err: any) => {
-      console.log(err);
+        .then((floorList: any) => {
+          this.floorList = floorList;
+        }).catch((err: any) => {
+      console.error(err);
     });
   }
 
-  select(floorId : number){
-    window.location.href = "/selectTwoRoomsForRequisitions/" + floorId  + "/" + this.taskType //this.roomPickUpId + "/" + this.roomDeliveryId + "/"
+  select(floorId: number) {
+    this.router.navigate(["/selectTwoRoomsForRequisitions/" + floorId + "/" + this.taskType]);
   }
-
 }

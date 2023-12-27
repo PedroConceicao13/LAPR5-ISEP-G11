@@ -1,6 +1,6 @@
 describe('Consent Popup Component', () => {
   beforeEach(() => {
-    cy.visit('http://localhost:4200/login');
+    cy.visit('http://localhost:4200');
     cy.get('[data-cy=signup-button]').click();
   });
 
