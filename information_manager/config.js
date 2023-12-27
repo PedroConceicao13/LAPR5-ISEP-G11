@@ -1,7 +1,7 @@
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 
 // Set the NODE_ENV to 'development' by default
-process.env.NODE_ENV = process.env.NODE_ENV || 'development';
+process.env.NODE_ENV = process.env.NODE_ENV || "development";
 
 const envFound = dotenv.config();
 if (!envFound) {
@@ -47,17 +47,17 @@ export default {
    * Used by winston logger
    */
   logs: {
-    level: process.env.LOG_LEVEL || 'info',
+    level: process.env.LOG_LEVEL || "info"
   },
 
   /**
    * API configs
    */
   api: {
-    prefix: '/api',
+    prefix: "/api"
   },
 
-  emailDomain: process.env.EMAIL_DOMAIN || 'isep.ipp.pt',
+  emailDomain: process.env.EMAIL_DOMAIN || "isep.ipp.pt",
 
   controllers: {
     auth: {
@@ -96,15 +96,19 @@ export default {
       name: "RobotTypeController",
       path: "../controllers/robotTypeController"
     },
-    robot:{
+    robot: {
       name: "RobotController",
       path: "../controllers/robotController"
     },
     taskRequisition: {
       name: "TaskRequisitionController",
       path: "../controllers/taskRequisitionController"
-    }
     },
+    task: {
+      name: "TaskController",
+      path: "../controllers/taskController"
+    }
+  },
 
   repos: {
     role: {
@@ -197,16 +201,20 @@ export default {
     taskRequisition: {
       name: "TaskRequisitionService",
       path: "../services/taskRequisitionService"
+    },
+    task: {
+      name: "TaskService",
+      path: "../services/taskService"
     }
   },
   schemas: {
     user: {
-      name: 'userSchema',
-      schema: '../persistence/schemas/userSchema',
+      name: "userSchema",
+      schema: "../persistence/schemas/userSchema"
     },
     signupRequest: {
-      name: 'signupRequestSchema',
-      schema: '../persistence/schemas/signupRequestSchema',
-    },
-  },
+      name: "signupRequestSchema",
+      schema: "../persistence/schemas/signupRequestSchema"
+    }
+  }
 };
