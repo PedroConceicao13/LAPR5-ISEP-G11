@@ -59,4 +59,11 @@ export default class UserRepo implements IUserRepo {
 
     return UserMap.toDomain(userRecord);
   }
+
+  public async delete(userId: string): Promise<User> {
+    const query = {domainId: userId};
+    const userRecord = await this.userSchema.findOneAndDelete(query);
+
+    return UserMap.toDomain(userRecord);
+  }
 }

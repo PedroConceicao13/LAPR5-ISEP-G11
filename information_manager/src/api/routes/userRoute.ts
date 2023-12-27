@@ -61,7 +61,14 @@ export default (app: Router) => {
   route.get("",
     Middlewares.isAuth,
     async (req: Request, res: Response, next: NextFunction) => {
-      ctrl.profile(req, res, next);
+      await ctrl.profile(req, res, next);
+    }
+  );
+
+  route.delete("",
+    Middlewares.isAuth,
+    async (req: Request, res: Response, next: NextFunction) => {
+      await ctrl.deleteAccount(req, res, next);
     }
   );
 };

@@ -43,4 +43,14 @@ export class ProfileComponent {
     this.userService.logout();
     this.router.navigate(['/']);
   }
+
+  deleteAccount() {
+    this.userService.deleteAccount()
+      .then(() => {
+        this.logout();
+      })
+      .catch((error: any) => {
+        console.log(error);
+      });
+  }
 }

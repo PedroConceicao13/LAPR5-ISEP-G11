@@ -56,4 +56,16 @@ export default class AuthController implements IAuthController {
       return next(e);
     }
   }
+
+  public async deleteAccount(req: Request, res: Response, next: NextFunction) {
+    try {
+      // @ts-ignore
+      const user = await this.authServiceInstance.deleteAccount(req.auth.email, req.auth.sub);
+      if (user.isFailure) return res.status(400).send(user.errorValue());
+
+      return res.status(200).json(user.getValue());
+    } catch (e) {
+      return next(e);
+    }
+  }
 }

@@ -51,7 +51,7 @@
   <div class="form-row">
     <a class="button download" [href]="downloadUrl" download="user_data.json">Download</a>
     <button class="button edit">Edit</button>
-    <button class="button delete">Delete</button>
+    <button class="button delete" (click)="deleteAccount()">Delete</button>
   </div>
 </div>
 <ng-template #notfound>

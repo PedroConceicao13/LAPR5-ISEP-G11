@@ -85,4 +85,8 @@ export class UserService {
     const url = window.URL.createObjectURL(blob);
     return this.sanitizer.bypassSecurityTrustUrl(url);
   }
+
+  deleteAccount() {
+    return this.route.deleteAccount();
+  }
 }
