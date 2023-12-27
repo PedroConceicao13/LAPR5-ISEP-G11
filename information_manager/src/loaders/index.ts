@@ -4,8 +4,6 @@ import mongooseLoader from './mongoose';
 import Logger from './logger';
 
 import config from '../../config';
-import taskRequisitionController from "../controllers/taskRequisitionController";
-import sessionSchema from "../persistence/schemas/sessionSchema";
 
 export default async ({ expressApp }) => {
   const mongoConnection = await mongooseLoader();
@@ -244,6 +242,16 @@ export default async ({ expressApp }) => {
     path: config.services.taskRequisition.path
   }
 
+  const taskController = {
+    name: config.controllers.task.name,
+    path: config.controllers.task.path
+  }
+
+  const taskService = {
+    name: config.services.task.name,
+    path: config.services.task.path
+  }
+
   await dependencyInjectorLoader({
     mongoConnection,
     schemas: [
@@ -270,7 +278,8 @@ export default async ({ expressApp }) => {
       mapController,
       robotTypeController,
       robotController,
-      taskRequisitionController
+      taskRequisitionController,
+      taskController
     ],
     repos: [
       roleRepo,
@@ -296,7 +305,8 @@ export default async ({ expressApp }) => {
       mapService,
       robotTypeService,
       robotService,
-      taskRequisitionService
+      taskRequisitionService,
+      taskService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');

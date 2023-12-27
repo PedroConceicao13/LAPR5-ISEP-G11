@@ -10,6 +10,7 @@ import robotTypeRoute from './routes/robotTypeRoute';
 import robotRoute from "./routes/robotRoute";
 import map from "./routes/mapRoute";
 import taskRequisitionRoute from "./routes/taskRequisitionRoute";
+import taskRoute from "./routes/TaskRoute";
 
 export default () => {
   const app = Router();
@@ -25,6 +26,7 @@ export default () => {
 	robotTypeRoute(app);
 	robotRoute(app);
   taskRequisitionRoute(app);
+  taskRoute(app);
 
 
   return app
