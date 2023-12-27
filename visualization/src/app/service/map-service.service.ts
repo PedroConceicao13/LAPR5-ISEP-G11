@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import {Injectable} from "@angular/core";
 import MapRoute from "../routes/map-route";
 
 @Injectable({
@@ -7,8 +7,8 @@ import MapRoute from "../routes/map-route";
 export class LoaderService {
   private route: MapRoute;
 
-  constructor() {
-    this.route = new MapRoute();
+  constructor(route: MapRoute) {
+    this.route = route;
   }
 
   /*load(floorId: string, file: File) {
@@ -29,9 +29,13 @@ export class LoaderService {
       //@ts-ignore
       formData.append('floorId', floorId); // Append floorCode
 
+      console.log(floorId);
+
       if (file) {
         formData.append('file', file); // Append file
       }
+
+      console.log(file);
 
       const httprequest = new XMLHttpRequest();
       httprequest.open('POST', 'http://localhost:4000/api/floorMap', true);
@@ -55,7 +59,7 @@ export class LoaderService {
     });
   }
 
-  view (floorId: string) {
+  view(floorId: string) {
     return this.route.view(floorId);
   }
 }

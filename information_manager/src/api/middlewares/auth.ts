@@ -7,6 +7,9 @@ import {Container} from "typedi";
 const auth = (authorizedRoles: UserRole[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
+      // @ts-ignore
+      if (req.auth === "ALGAV") next();
+
       const userRepo = Container.get(config.repos.user.name) as IUserRepo;
 
       // @ts-ignore

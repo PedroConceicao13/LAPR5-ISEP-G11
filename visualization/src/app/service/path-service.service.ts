@@ -7,8 +7,8 @@ import PathRoute from "../routes/path-route";
 export class PathsService {
   private route: PathRoute;
 
-  constructor() {
-    this.route = new PathRoute();
+  constructor(route: PathRoute) {
+    this.route = route;
   }
 
   getPaths(roomNumberA: string, roomNumberB: string) {

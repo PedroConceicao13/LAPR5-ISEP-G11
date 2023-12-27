@@ -34,6 +34,11 @@ export default {
   databaseURL: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/test",
 
   /**
+   * ALGAV url
+   */
+  algavURL: process.env.ALGAV_URL || "http://127.0.0.1:5000",
+
+  /**
    * Your secret sauce
    */
   jwtSecret: process.env.JWT_SECRET || "my sakdfho2390asjod$%jl)!sdjas0i secret",

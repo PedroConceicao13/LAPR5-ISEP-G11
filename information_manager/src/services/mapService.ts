@@ -79,7 +79,7 @@ export default class MapService implements IMapService {
 
         try {
 
-            console.log(floorId);
+            console.log("BACKEND" + floorId);
 
             const floorExists = await this.floorRepo.findByDomainId(floorId);
 

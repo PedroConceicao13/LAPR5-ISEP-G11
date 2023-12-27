@@ -6,7 +6,7 @@
 
 /* Set variables */
 :root {
-  --navHeight: 12vh;
+  --navHeight: 10vh;
 }
 
 /* generic css */
@@ -51,6 +51,7 @@ a {
 nav {
   display: flex;
   justify-content: left;
+  align-items: center;
   background-color: #d04409;
   padding: 10px;
   height: var(--navHeight);

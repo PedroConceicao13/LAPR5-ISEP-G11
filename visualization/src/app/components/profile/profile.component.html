@@ -9,7 +9,7 @@
     </a>
   </div>
 </nav>
-<div class="form" onclick="onclick" *ngIf="user">
+<div class="form" onclick="onclick" *ngIf="user; else notfound">
   <h2>Profile</h2>
 
   <div class="form-row">
@@ -48,3 +48,10 @@
     </div>
   </div>
 </div>
+<ng-template #notfound>
+  <div class="form">
+    <h2>Profile</h2>
+    <br>
+    <label class="title">User data not found</label>
+  </div>
+</ng-template>
