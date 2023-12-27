@@ -7,8 +7,8 @@ import PassageRoute from "../routes/passage-route";
 export class PassageService {
   private route: PassageRoute;
 
-  constructor(route : PassageRoute) {
-    this.route = route;
+  constructor() {
+    this.route = new PassageRoute();
   }
 
   listPassages() {

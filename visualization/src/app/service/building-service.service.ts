@@ -7,8 +7,8 @@ import BuildingRoute from "../routes/building-route";
 export class BuildingService {
   private route: BuildingRoute;
 
-  constructor(route : BuildingRoute) {
-    this.route = route;
+  constructor() {
+    this.route = new BuildingRoute();
   }
 
   createBuilding(buildingCode: string, name: string, maxLength: number, maxWidth: number, description: string) {

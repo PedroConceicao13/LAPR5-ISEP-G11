@@ -8,8 +8,8 @@ import LiftRoute from "../routes/lift-route";
 export class LiftService {
   private route: LiftRoute;
 
-  constructor(route: LiftRoute) {
-    this.route = route;
+  constructor() {
+    this.route = new LiftRoute();
   }
 
   createLift(buildingCode: string | null, floorIds: string[], brand: string, model: string, serialNumber: string, description: string | null) {

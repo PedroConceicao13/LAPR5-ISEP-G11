@@ -7,8 +7,8 @@ import FloorRoute from "../routes/floor-route";
 export class FloorService {
   private route: FloorRoute;
 
-  constructor(route: FloorRoute) {
-    this.route = route;
+  constructor() {
+    this.route = new FloorRoute();
   }
 
   createFloor(floorNumber: number, length: number, width: number, buildingCode: string, description: string) {

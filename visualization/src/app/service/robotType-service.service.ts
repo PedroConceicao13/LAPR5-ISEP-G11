@@ -7,8 +7,8 @@ import RobotTypeRoute from "../routes/robotType-route";
 export class RobotTypeService {
   private route: RobotTypeRoute;
 
-  constructor(route: RobotTypeRoute) {
-    this.route = route;
+  constructor() {
+    this.route = new RobotTypeRoute();
   }
 
   createRobotType(code: string, brand: string, model: string, taskType: string[]) {

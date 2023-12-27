@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import MapRoute from "../routes/map-route";
+import {floor} from "three/examples/jsm/nodes/shadernode/ShaderNodeBaseElements";
 
 @Injectable({
   providedIn: "root"
@@ -29,9 +30,13 @@ export class LoaderService {
       //@ts-ignore
       formData.append('floorId', floorId); // Append floorCode
 
+      console.log(floorId);
+
       if (file) {
         formData.append('file', file); // Append file
       }
+
+      console.log(file);
 
       const httprequest = new XMLHttpRequest();
       httprequest.open('POST', 'http://localhost:4000/api/floorMap', true);
