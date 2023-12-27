@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 
 @Component({
   selector: "app-floor-create",
@@ -42,8 +42,10 @@ export class ChooseTaskTypeComponent {
   // Selection
   selectedTaskType: any;
   taskTypeList: any[] = ["Surveillance", "PickUpDelivery"];
+  router: Router;
 
-  constructor() {
+  constructor(router: Router) {
+    this.router = router;
   }
 
   selectTaskType(taskType: any) {
@@ -60,23 +62,11 @@ export class ChooseTaskTypeComponent {
 
   select(selectedTaskType: string) {
     if(selectedTaskType === "Surveillance"){
-      window.location.href = "/listBuildingsForRequisition" + "/" + selectedTaskType;
+     this.router.navigate(["/listBuildingsForRequisition" + "/" + selectedTaskType]);
     }
     else if(selectedTaskType === "PickUpDelivery"){
       // TODO: New route for PickUpDelivery
-      window.location.href = "/selectTwoRoomsForRequisitions" + "/" + selectedTaskType;
-    }
-  }
-
-  generateRoute(): any[] {
-    // Customize this logic based on your route requirements
-    if (this.selectedTaskType === "Surveillance") {
-      return ["/listBuildingsForRequisition", { taskType: this.selectedTaskType }];
-    } else if (this.selectedTaskType === "PickUpDelivery") {
-      return ["/pickupdelivery", { taskType: this.selectedTaskType }];
-    } else {
-      // Default route or handle other task types as needed
-      return ["/default", { taskType: this.selectedTaskType }];
+      this.router.navigate(["/selectTwoRoomsForRequisitions" + "/" + selectedTaskType])
     }
   }
 }
