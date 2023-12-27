@@ -107,3 +107,37 @@ nav a:hover {
   background-color: #973407;
   border-radius: 20px;
 }
+
+.button {
+  border-radius: 20px;
+  color: #fff;
+  font-size: 20px;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+
+  &.download {
+    background-color: dodgerblue;
+
+    &:hover {
+      background-color: #0069d9;
+    }
+  }
+
+  &.edit {
+    background-color: #ffc107;
+
+    &:hover {
+      background-color: #d39e00;
+    }
+  }
+
+  &.delete {
+    background-color: darkred;
+
+    &:hover {
+      background-color: #590e15;
+    }
+  }
+}

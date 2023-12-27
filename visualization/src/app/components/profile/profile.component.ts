@@ -3,6 +3,7 @@ import {CommonModule} from "@angular/common";
 import {Component} from "@angular/core";
 import {UserService} from "../../service/user-service.service";
 import {User} from "../../model/user";
+import {DomSanitizer, SafeUrl} from "@angular/platform-browser";
 
 @Component({
   selector: 'app-profile',
@@ -14,19 +15,24 @@ import {User} from "../../model/user";
 export class ProfileComponent {
   userService: UserService;
   router: Router;
+  sanitizer: DomSanitizer;
 
   // User info
   user: User | undefined;
 
-  constructor(userService: UserService, router: Router) {
+  downloadUrl: SafeUrl | undefined;
+
+  constructor(userService: UserService, router: Router, sanitizer: DomSanitizer) {
     this.userService = userService;
     this.router = router;
+    this.sanitizer = sanitizer;
   }
 
   ngOnInit() {
     this.userService.profile()
       .then((user: User) => {
         this.user = user;
+        this.downloadUrl = this.userService.generateDownloadUrl(this.user);
       })
       .catch((error: any) => {
         console.log(error);

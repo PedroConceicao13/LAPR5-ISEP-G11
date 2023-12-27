@@ -241,16 +241,16 @@ export default async ({ expressApp }) => {
     name: config.services.taskRequisition.name,
     path: config.services.taskRequisition.path
   }
-
-  const taskController = {
-    name: config.controllers.task.name,
-    path: config.controllers.task.path
-  }
-
-  const taskService = {
-    name: config.services.task.name,
-    path: config.services.task.path
-  }
+  //
+  // const taskController = {
+  //   name: config.controllers.task.name,
+  //   path: config.controllers.task.path
+  // }
+  //
+  // const taskService = {
+  //   name: config.services.task.name,
+  //   path: config.services.task.path
+  // }
 
   await dependencyInjectorLoader({
     mongoConnection,
@@ -279,7 +279,7 @@ export default async ({ expressApp }) => {
       robotTypeController,
       robotController,
       taskRequisitionController,
-      taskController
+      // taskController
     ],
     repos: [
       roleRepo,
@@ -306,7 +306,7 @@ export default async ({ expressApp }) => {
       robotTypeService,
       robotService,
       taskRequisitionService,
-      taskService
+      // taskService
     ]
   });
   Logger.info('✌️ Schemas, Controllers, Repositories, Services, etc. loaded');
