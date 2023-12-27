@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import { BuildingService } from "../../service/building-service.service";
 import { Building } from "../../model/building";
 
@@ -47,15 +47,17 @@ import { Building } from "../../model/building";
 })
 
 export class ListBuildingsForRequisitionComponent {
+  buildingService: BuildingService;
+  router: Router;
+  taskType: string;
+  route: ActivatedRoute;
   buildingList: Building[] = [];
-  selectedBuilding: Building | null = null;
-  route: ActivatedRoute = inject(ActivatedRoute);
-  roomPickUpId = this.route.snapshot.paramMap.get('roomNumberA') ?? "";
-  roomDeliveryId = this.route.snapshot.paramMap.get('roomNumberB') ?? "";
 
-  taskType = this.route.snapshot.paramMap.get('taskType') ?? "";
-
-  constructor(private buildingService: BuildingService) {
+  constructor(buildingService: BuildingService, route: ActivatedRoute, router: Router) {
+    this.buildingService = buildingService;
+    this.route = route;
+    this.router = router;
+    this.taskType = this.route.snapshot.paramMap.get('taskType') ?? "";
     this.listBuildings();
   }
 
@@ -71,6 +73,6 @@ export class ListBuildingsForRequisitionComponent {
 
   select(buildingCode: string) {
     // get the buildingCode of the selected building
-    window.location.href = "/floorListForRequisition/" + buildingCode + "/" + this.taskType// + "/" + this.roomPickUpId + "/" + this.roomDeliveryId;
+    this.router.navigate(["/floorListForRequisition/" + buildingCode + "/" + this.taskType]);
   }
 }
