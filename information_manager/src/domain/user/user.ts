@@ -45,14 +45,6 @@ export class User extends AggregateRoot<UserProps> {
     return this.props.role;
   }
 
-  set firstName(value: string) {
-    this.props.name.firstName = value;
-  }
-
-  set lastName(value: string) {
-    this.props.name.lastName = value;
-  }
-
   set phone(value: string) {
     this.props.phone = UserPhoneNumber.valueOf(value);
   }
@@ -69,15 +61,17 @@ export class User extends AggregateRoot<UserProps> {
     try {
       if (!props) return Result.fail<User>("User props must be defined");
 
+      const role = UserRole[props.role];
+
       // If role is user, nif is required
-      if (props.role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
+      if (role === UserRole.USER && !props.nif) return Result.fail<User>("NIF is required for users");
 
       const user = new User({
         name: UserName.valueOf(props.firstName, props.lastName),
         email: UserEmail.valueOf(props.email),
         phone: UserPhoneNumber.valueOf(props.phone),
         nif: props.nif ? UserNIF.valueOf(props.nif) : null,
-        role: UserRole[props.role]
+        role: role
       }, id);
 
       return Result.ok<User>(user);
@@ -90,14 +84,21 @@ export class User extends AggregateRoot<UserProps> {
     try {
       if (!userData) return Result.fail<User>("User data must be defined");
 
-      if (userData.firstName) this.firstName = userData.firstName;
-      if (userData.lastName) this.lastName = userData.lastName;
+      if (userData.firstName || userData.lastName) {
+        const firstName = (userData.firstName ?? "").trim() || this.firstName;
+        const lastName = (userData.lastName ?? "").trim() || this.lastName;
+        this.changeName(firstName, lastName);
+      }
       if (userData.phone) this.phone = userData.phone;
-      if (userData.nif) this.nif = userData.nif;
+      if (userData.nif && this.role == UserRole.USER) this.nif = userData.nif;
 
       return Result.ok<User>(this);
     } catch (e) {
       return Result.fail<User>(e);
     }
+  }
+
+  private changeName(firstName: string, lastName: string): void {
+    this.props.name = UserName.valueOf(firstName, lastName);
   }
 }
