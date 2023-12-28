@@ -1,23 +1,27 @@
-import { expect } from "chai";
-import { anything, instance, mock, when } from "ts-mockito";
+import {expect} from "chai";
+import {anything, instance, mock, when} from "ts-mockito";
 import IAuthService from "../../../src/services/IServices/IAuthService";
 import IUserRepo from "../../../src/services/IRepos/IUserRepo";
-import { UserRole } from "../../../src/domain/user/userRole";
-import { IUserDTO } from "../../../src/dto/IUserDTO";
-import { User } from "../../../src/domain/user/user";
+import {UserRole} from "../../../src/domain/user/userRole";
+import {IUserDTO} from "../../../src/dto/IUserDTO";
+import {User} from "../../../src/domain/user/user";
 import AuthService from "../../../src/services/authService";
 // @ts-ignore
 import assert from "assert";
 import ISignupRequestRepo from "../../../src/services/IRepos/ISignupRequestRepo";
 import {SignupRequest} from "../../../src/domain/user/signupRequest";
-import {Result} from "../../../src/core/logic/Result";
+
+const axios = require('axios');
+const MockAdapter = require('axios-mock-adapter');
 
 describe("AuthService", function () {
   let authService: IAuthService;
   let userRepo: IUserRepo;
   let signupRequestRepo: ISignupRequestRepo;
+  let axiosMock: any;
 
   beforeEach(() => {
+    axiosMock = new MockAdapter(axios);
     userRepo = mock<IUserRepo>();
     signupRequestRepo = mock<ISignupRequestRepo>();
     authService = new AuthService(instance(userRepo), instance(signupRequestRepo));
@@ -286,5 +290,165 @@ describe("AuthService", function () {
     // Assert
     assert(result.isFailure);
   });
-});
 
+  it('should delete an account successfully', async () => {
+    const user = (await User.create({
+      firstName: "Administrator",
+      lastName: "Test",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO)).getValue();
+
+    when(userRepo.findByEmail(anything())).thenResolve(user);
+    axiosMock.onDelete().reply(200, {});
+    axiosMock.onPost().reply(200, {
+      data: {
+        access_token: 'token',
+      }
+    });
+
+    const result = await authService.deleteAccount(user.email, 'password');
+
+    assert(result.isSuccess);
+  });
+
+  it('should fail to delete an account when user does not exist', async () => {
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    const result = await authService.deleteAccount('email@isep.ipp.pt', 'password');
+
+    assert(result.isFailure);
+  });
+
+  it('should fail to delete an account when password is incorrect', async () => {
+    const user = (await User.create({
+      firstName: "Administrator",
+      lastName: "Test",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO)).getValue();
+
+    when(userRepo.findByEmail(anything())).thenResolve(user);
+    axiosMock.onPost().reply(200, {});
+    axiosMock.onDelete().reply(401, {});
+
+    const result = await authService.deleteAccount(user.email, 'password');
+
+    assert(result.isFailure);
+  });
+
+  it('should fail to delete an account if token is unavailable', async () => {
+    const user = (await User.create({
+      firstName: "Administrator",
+      lastName: "Test",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO)).getValue();
+
+    when(userRepo.findByEmail(anything())).thenResolve(user);
+    axiosMock.onPost().reply(401, {});
+
+    const result = await authService.deleteAccount(user.email, 'password');
+
+    assert(result.isFailure);
+  });
+
+  it('should handle repository delete throwing an error', async () => {
+    const user = (await User.create({
+      firstName: "Administrator",
+      lastName: "Test",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO)).getValue();
+
+    when(userRepo.findByEmail(anything())).thenResolve(user);
+    axiosMock.onDelete().reply(200, {});
+    axiosMock.onPost().reply(200, {
+      data: {
+        access_token: 'token',
+      }
+    });
+    when(userRepo.delete(anything())).thenThrow(new Error('Unexpected error'));
+
+    const result = await authService.deleteAccount(user.email, 'password');
+
+    assert(result.isFailure);
+  });
+
+  it('should edit user data successfully', async () => {
+    const user = (await User.create({
+      firstName: "Administrator",
+      lastName: "Test",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO)).getValue();
+
+    const userData = {
+      firstName: "User",
+      lastName: "Different",
+      phone: "911222333",
+    } as IUserDTO;
+
+    when(userRepo.findByEmail(anything())).thenResolve(user);
+    when(userRepo.save(anything())).thenResolve(user);
+
+    const result = await authService.editData(user.email, userData);
+
+    assert(result.isSuccess);
+  });
+
+  it('should fail to edit user data if user does not exist', async () => {
+    const userData = {
+      firstName: "User",
+      lastName: "Different",
+      phone: "911222333",
+    } as IUserDTO;
+
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+
+    const result = await authService.editData('email@isep.ipp.pt', userData);
+
+    assert(result.isFailure);
+  });
+
+  it('should handle errors thrown when editing user data', async () => {
+    const userData = {
+      firstName: "User",
+      lastName: "Different",
+      phone: "911222333",
+    } as IUserDTO;
+
+    when(userRepo.findByEmail(anything())).thenThrow(new Error('Unexpected error'));
+
+    const result = await authService.editData("email@isep.ipp.pt", userData);
+
+    assert(result.isFailure);
+  });
+
+  it('should handle repository save failure when editing user data', async () => {
+    const user = (await User.create({
+      firstName: "Administrator",
+      lastName: "Test",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN"
+    } as IUserDTO)).getValue();
+
+    const userData = {
+      firstName: "User",
+      lastName: "Different",
+      phone: "911222333",
+    } as IUserDTO;
+
+    when(userRepo.findByEmail(anything())).thenResolve(user);
+    when(userRepo.save(anything())).thenResolve(null);
+
+    const result = await authService.editData(user.email, userData);
+
+    assert(result.isFailure);
+  });
+});
