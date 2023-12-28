@@ -6,6 +6,8 @@ import { CommonModule } from "@angular/common";
 @Component({
   selector: 'app-floor-load-map',
   styleUrls: ['../floorCreate.component.css', './floor-load-map.component.css'],
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   template: `
       <nav>
           <a href="/home">

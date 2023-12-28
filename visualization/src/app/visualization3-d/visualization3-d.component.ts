@@ -7,6 +7,7 @@ import { BuildingService } from "../service/building-service.service";
 import { FloorService } from "../service/floor-service.service";
 import { combineLatest, map, Observable } from "rxjs";
 import {PassageService} from "../service/passage-service.service";
+import {RoomService} from "../service/room-service.service";
 
 declare var _: any;
 
@@ -23,11 +24,13 @@ export class Visualization3DComponent implements AfterViewInit {
   buildingService: BuildingService;
   floorService: FloorService;
   passageService: PassageService;
+  roomService : RoomService;
 
-  constructor(private route: ActivatedRoute, buildingService: BuildingService, floorService: FloorService, passageService: PassageService) {
+  constructor(private route: ActivatedRoute, buildingService: BuildingService, floorService: FloorService, passageService: PassageService, roomService: RoomService) {
     this.buildingService = buildingService;
     this.floorService = floorService;
     this.passageService = passageService;
+    this.roomService = roomService;
   };
 
   getData(): Observable<any> {
@@ -35,9 +38,15 @@ export class Visualization3DComponent implements AfterViewInit {
     const floors1 = this.floorService;
     let floors = floors1.listFloors();
     const passages = this.passageService.listPassages();
+    const rooms = this.roomService.listRooms();
 
-    return combineLatest([buildings1, floors, passages]).pipe(
-      map(([buildings, floors, passages]) => {
+    return combineLatest([buildings1, floors, passages, rooms]).pipe(
+      map(([buildings, floors, passages, rooms]) => {
+        console.log('buildings:', buildings);
+        console.log('floors:', floors);
+        console.log('passages:', passages);
+        console.log('rooms:', rooms);
+
         // @ts-ignore
         return buildings.map(building => {
           // @ts-ignore
@@ -46,17 +55,40 @@ export class Visualization3DComponent implements AfterViewInit {
             ...building,
             // @ts-ignore
             floors: buildingFloors.map(floor => {
+              const expectedFloorId = floor.buildingCode + floor.floorNumber.toString();
+              console.log('Expected Floor ID:', expectedFloorId);
+
+              // @ts-ignore
+              const filteredPassages = passages.filter((passage) =>
+                (floor.buildingCode === passage.buildingCodeA && floor.floorNumber === passage.floorNumberA) ||
+                (floor.buildingCode === passage.buildingCodeB && floor.floorNumber === passage.floorNumberB)
+              );
+              console.log('Filtered Passages:', filteredPassages);
+
+              // @ts-ignore
+              const filteredRooms = rooms.filter((room) => {
+                const roomFloorId = room.floorId;
+                return roomFloorId === expectedFloorId;
+              });
+
               return {
                 ...floor,
                 // @ts-ignore
-                passages: passages.filter((passage) => floor.buildingCode === passage.buildingCodeA && floor.floorNumber === passage.floorNumberA
-                || floor.buildingCode === passage.buildingCodeB && floor.floorNumber === passage.floorNumberB)
+                passages: filteredPassages,
+                // @ts-ignore
+                rooms: filteredRooms
               };
             })
           };
         });
       })
     );
+
+  }
+
+  getRooms(){
+    const rooms = this.roomService.listRooms();
+    return rooms;
   }
 
   url: string | null = this.route.snapshot.queryParamMap.get("url");
@@ -69,6 +101,7 @@ export class Visualization3DComponent implements AfterViewInit {
       this.data = data;
 
       const build = data;
+      const rooms = this.getRooms();
 
       this.thumbRaiser = new ThumbRaiser(
         {}, // General Parameters
@@ -209,7 +242,7 @@ export class Visualization3DComponent implements AfterViewInit {
             },
             { // Calm sea
               name: "Calm sea",
-              texturePath: "./../../assets/cube_textures/xonotic-skyboxes/skyboxes/calm_sea/",
+              texturePath: /* "./../../assets/cube_textures/xonotic-skyboxes/skyboxes/calm_sea/" */ "",
               texturePositiveXUrl: "calm_sea_ft.jpg",
               textureNegativeXUrl: "calm_sea_bk.jpg",
               texturePositiveYUrl: "calm_sea_up.jpg",
@@ -316,8 +349,8 @@ export class Visualization3DComponent implements AfterViewInit {
         {}, // Collision detection parameters
         { view: "fixed", initialViewport: new THREE.Vector4(0.0, 1.0, 0.45, 0.5), initialFogDensity: 0.1 }, // Fixed view camera parameters
         { view: "first-person", initialViewport: new THREE.Vector4(1.0, 1.0, 0.55, 0.5), initialOrientation: new Orientation(0.0, -10.0), orientationMax: new Orientation(180.0, 90.0), initialFogDensity: 0.7 }, // First-person view camera parameters
-        { view: "third-person", initialViewport: new THREE.Vector4(0.0, 0.0, 0.55, 0.5), initialOrientation: new Orientation(0.0, -20.0), initialDistance: 2.0, distanceMin: 1.0, distanceMax: 4.0, initialFogDensity: 0.3 }, // Third-person view camera parameters
-        { view: "top", initialViewport: new THREE.Vector4(1.0, 0.0, 0.45, 0.5), initialOrientation: new Orientation(0.0, -90.0), initialDistance: 4.0, distanceMin: 1.0, distanceMax: 16.0, initialFogDensity: 0.2 }, // Top view camera parameters
+        { view: "third-person", initialViewport: new THREE.Vector4(0.0, 0.0, 1, 1), initialOrientation: new Orientation(0.0, -20.0), initialDistance: 6.5, distanceMin: 1.0, distanceMax: 4.0, initialFogDensity: 0.3 }, // Third-person view camera parameters
+        { view: "top", initialViewport: new THREE.Vector4(1.0, 0.0, 0.55, 0.55), initialOrientation: new Orientation(0.0, -90.0), initialDistance: 6.5, distanceMin: 1.0, distanceMax: 16.0, initialFogDensity: 0.2 }, // Top view camera parameters
         { view: "mini-map", initialViewport: new THREE.Vector4(0.5, 0.5, 0.3, 0.3), initialOrientation: new Orientation(180.0, -90.0), initialZoom: 0.64, zoomMin: 0.64, zoomMax: 5.12 }, // Mini-map view camera parameters
         {build}
       );

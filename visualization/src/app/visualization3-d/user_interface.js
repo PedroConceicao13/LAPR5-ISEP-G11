@@ -9,10 +9,12 @@ export default class UserInterface extends GUI {
   thumbRaiser;
   isPopUpCreated = false;
 
-  constructor(thumbRaiser, build) {
+  constructor(thumbRaiser, build, maze, mazeParameters, player) {
     super();
 
     this.thumbRaiser = thumbRaiser;
+    this.maze = maze;
+    this.player = player;
 
     const audioCallback = function (enabled) {
       if (!enabled) {
@@ -173,6 +175,60 @@ export default class UserInterface extends GUI {
     fogFolder.addColor(this.fogParameters, "color").onChange(color => thumbRaiser.fog.color.set(color));
     fogFolder.add(this.fogParameters, "density", thumbRaiser.fog.densityMin, thumbRaiser.fog.densityMax, thumbRaiser.fog.densityStep).onChange(density => thumbRaiser.activeViewCamera.fogDensity = density).listen();
     fogFolder.close();
+
+    // Create the path folder
+    const pathFolder = this.addFolder("Path");
+    pathFolder.close();
+
+    let rooms = [];
+    for (let i = 0; i < build.build.length; i++) {
+      for (let j = 0; j < build.build[i].floors.length; j++) {
+        for (let k = 0; k < build.build[i].floors[j].rooms.length; k++) {
+          rooms.push(build.build[i].floors[j].rooms[k]);
+        }
+      }
+    }
+    console.log(rooms);
+
+    let roomsOfFloor = [];
+    const fileName = mazeParameters.url.split("/")[5];
+    const floor = fileName.split(".")[0];
+    for (let i = 0; i < build.build.length; i++) {
+      for (let j = 0; j < build.build[i].floors.length; j++) {
+        if (build.build[i].floors[j].domain_id == floor) {
+          roomsOfFloor = build.build[i].floors[j].rooms;
+          break;
+        }
+      }
+    }
+
+    console.log("ROOMS OF FLOOR")
+    console.log(roomsOfFloor);
+
+
+    let roomsControlOr = null;
+    let roomsControlDest = null;
+
+    let or = rooms[0].roomNumber;
+    let dest = rooms[0].roomNumber;
+
+    // Create the path folder
+    // Add dropdowns for room of origin and room of destiny
+    const roomsOr = roomsOfFloor.map(room => room.roomNumber);
+    roomsControlOr = pathFolder.add({room: roomsOr[0]}, 'roomOfOrigin', roomsOr);
+    roomsControlOr.onChange(function (room) {
+      or = room
+    });
+    let romtDestTemp = rooms[0].roomNumber
+    const roomsDest = rooms.map(room => room.roomNumber);
+
+    roomsControlDest = pathFolder.add({room: roomsDest[0]}, 'roomOfDestiny', roomsDest);
+    roomsControlDest.onChange(function (room) {
+      dest = room
+    });
+    this.roomOfDestiny = romtDestTemp;
+    // Add a submit button
+    pathFolder.add({submit: () => this.submitPath(or, dest)}, 'submit');
 
     // Create the collision detection folder
     const collisionDetectionFolder = this.addFolder("Collision detection");
@@ -553,5 +609,97 @@ export default class UserInterface extends GUI {
         this.domElement.style.display = "none";
       }
     }
+  }
+
+  getPathFromHTTP(roomOfOrigin, roomOfDestiny){
+    return new Promise((resolve, reject) => {
+      const url = 'http://localhost:4000/api/floorMap/' + roomOfOrigin + "/" + roomOfDestiny;
+      const httpRequest = new XMLHttpRequest();
+      httpRequest.open('GET', url, true);
+
+      httpRequest.onload = function(){
+        if(httpRequest.status === 200){
+          resolve(httpRequest.responseText);
+        }else{
+          reject(Error(httpRequest.statusText));
+        }
+      }
+      httpRequest.send();
+    });
+  }
+
+  async submitPath(roomOfOrigin, roomOfDestiny) {
+    console.log(roomOfOrigin)
+    console.log(roomOfDestiny)
+    console.log(`Path submitted from ${roomOfOrigin} to ${roomOfDestiny}`);
+    //const floorChange = new ModelChangeFloor(this.thumbRaiser.request);
+
+    try {
+
+      let result = await this.getPathFromHTTP(roomOfOrigin, roomOfDestiny);
+
+      console.log("PATH FROM HTTP");
+      console.log(result);
+      console.log("PATH FROM HTTP");
+
+      var tempData = JSON.parse(result);
+      console.log(tempData);
+
+      let data = tempData.path;
+
+      //let data = "[[cel(5,5),cel(6,6),cel(6,7),cel(6,8),cel(6,9),cel(6,10),cel(6,11),cel(6,12),cel(6,13),cel(6,14),cel(5,15)]]"
+      //temp = await floorChange.getPath(tempRoomOfOrigin, tempRoomOfDestiny);
+      //temp.subscribe(
+      //(data) => {
+      let dataTemp = data.match(/\[(.*)\]/)[1];
+      console.log(dataTemp);
+      let t = dataTemp.substring(0, 2);
+      let building = t; // Substitua "a2" pela variÃ¡vel desejada
+      //let regex = new RegExp(building + "\\(\\d+,\\d+\\)", "g");
+      let items = dataTemp.split(',');
+      let regex = /cel\((\d+),(\d+)\)/g;
+      let match;
+      let output = [];
+      while ((match = regex.exec(dataTemp)) !== null) {
+        console.log(match)
+        let x = parseInt(match[2]);
+        console.log("X ON UI: " + x);
+        let y = parseInt(match[1]);
+        console.log("Y ON UI: " + y);
+        output.push({x: x-1, y: y-1});
+        console.log(output)
+      }
+      //this.player.maze.cartesianToCell()
+      var tem = []
+      console.log("OUTPUT: " + output)
+      for (let index = 0; index < output.length; index++) {
+        console.log(output[index])
+        var temp = this.maze.cellToCartesianAlgavToSgrai(output[index].y, output[index].x);
+        console.log(temp)
+        tem.push({x: temp.x, y: temp.y, z: temp.z});
+
+      }
+      console.log(tem)
+
+      this.playerPath(tem)
+
+
+      //},
+      //(err) => {
+      //console.log(err);
+      //}
+      //)
+
+    } catch (error) {
+      console.error('Error getting path:', error);
+      return;
+    }
+
+    // add your submission handling code here
+  }
+
+  playerPath(path) {
+    this.player.path = path;
+    this.player.currentStep = 0; // Reset to the start of the new path
   }
 }

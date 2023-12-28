@@ -475,15 +475,16 @@ export default class ThumbRaiser {
     this.realisticViewMode = {checkBox: document.getElementById("realistic")};
     this.realisticViewMode.checkBox.checked = false;
     this.fixedViewCamera.checkBox = document.getElementById("fixed");
-    this.fixedViewCamera.checkBox.checked = true;
+    this.fixedViewCamera.checkBox.checked = false;
     this.firstPersonViewCamera.checkBox = document.getElementById("first-person");
-    this.firstPersonViewCamera.checkBox.checked = true;
+    this.firstPersonViewCamera.checkBox.checked = false;
     this.thirdPersonViewCamera.checkBox = document.getElementById("third-person");
     this.thirdPersonViewCamera.checkBox.checked = true;
     this.topViewCamera.checkBox = document.getElementById("top");
-    this.topViewCamera.checkBox.checked = true;
+    // TODO: THIS IS THE CAMERAS CHECKED OR UNCHECKED (ACTIVATE OR DEACTIVATED)
+    this.topViewCamera.checkBox.checked = false;
     this.miniMapCamera.checkBox = document.getElementById("mini-map");
-    this.miniMapCamera.checkBox.checked = true;
+    this.miniMapCamera.checkBox.checked = false;
     this.statistics.checkBox = document.getElementById("statistics");
     this.statistics.checkBox.checked = false;
     this.help = {checkBox: document.getElementById("help")};
@@ -493,10 +494,11 @@ export default class ThumbRaiser {
     // There must always be at least one visible viewport
     // The first element in the list corresponds to the topmost visible viewport; it will be the first viewport being selected (with the mouse pointer) and the last being rendered
     // The list applies to the primary viewports only; the secondary (mini-map) viewport will be selected and rendered separately
-    this.visibleViewportCameras = [this.fixedViewCamera, this.firstPersonViewCamera, this.thirdPersonViewCamera, this.topViewCamera];
+    // TODO: CAMERAS
+    this.visibleViewportCameras = [/* this.fixedViewCamera, this.firstPersonViewCamera ,  */ this.thirdPersonViewCamera/* this.topViewCamera */];
 
     // Set the active view camera (first-person view)
-    this.setActiveViewCamera(this.firstPersonViewCamera);
+    this.setActiveViewCamera(this.thirdPersonViewCamera);
 
     // Set the mouse related information
     this.mouse = {
@@ -514,6 +516,7 @@ export default class ThumbRaiser {
     // Build the credits panel
     this.buildCreditsPanel();
   }
+
 
   buildHelpPanels() {
     // Mouse help panel is static; so, it doesn't need to be built
@@ -559,6 +562,41 @@ export default class ThumbRaiser {
     }
     this.zoom.value = this.activeViewCamera.zoom.toFixed(1);
   }
+
+  // Add a method to your player object to move along the path
+  moveAlongPath(path, currentStep) {
+    //console.log(this.player.position.x);
+    //console.log(this.player.position.y);
+    if (currentStep >= path.length) {
+      //console.log("End of path reached");
+      return;
+    }
+    const deltaT = this.clock.getDelta();
+
+    let targetPosition = path[currentStep];
+    let currentPosition;
+    if (currentStep == 0) {
+      currentPosition = this.player.position;
+    } else {
+      currentPosition = path[currentStep - 1];
+    }
+
+    // Calculate the direction to the target position
+    let directionToTarget = Math.atan2(targetPosition.z - currentPosition.z, targetPosition.x - currentPosition.x);
+    this.player.direction = THREE.MathUtils.radToDeg(directionToTarget);
+    let coveredDistance = this.player.walkingSpeed * deltaT + 0.02;
+    const direction = THREE.MathUtils.degToRad(this.player.direction);
+    console.log(direction)
+    const newPosition = new THREE.Vector3(coveredDistance * Math.cos(direction), 0.0, coveredDistance * Math.sin(direction)).add(this.player.position);
+    this.animations.fadeToAction( "Idle", 2 );
+    this.player.position.set(newPosition.x, newPosition.y, newPosition.z);
+    console.log(newPosition)
+    if (this.player.position.distanceTo(targetPosition) < 0.5) {
+      this.player.currentStep++;
+      console.log(`Player moved to (${this.player.position.x}, ${this.player.position.z})`);
+    }
+  };
+
 
   setCursor(action) {
     let cursor;
@@ -1200,6 +1238,7 @@ export default class ThumbRaiser {
     this.topViewCamera.checkBox.checked = false;
     this.miniMapCamera.checkBox.checked = false;
     // Reconfigure the third-person view camera and maximize its viewport
+    // TODO: CAMERA HERE
     this.thirdPersonViewCamera.setOrientation(new Orientation(-180.0, this.thirdPersonViewCamera.initialOrientation.v));
     this.thirdPersonViewCamera.setDistance(this.thirdPersonViewCamera.initialDistance);
     this.thirdPersonViewCamera.setZoom(2.0);
@@ -1264,6 +1303,9 @@ export default class ThumbRaiser {
         this.scene.add(this.flashLight);
         this.scene.add(this.flashLight.target);
 
+        this.player.path = [{ x: 7, y: 0 }, { x: 6, y: 0 }, { x: 5, y: 0 }]; // Your path
+        this.player.currentStep = 3; // Start at the first step
+
         // Create model animations (states, emotes and expressions)
         this.animations = new Animations(this.player);
 
@@ -1284,7 +1326,7 @@ export default class ThumbRaiser {
         }
 
         // Create the user interface
-        this.userInterface = new UserInterface(this, this.build);
+        this.userInterface = new UserInterface(this, this.build, this.maze, this.mazeParameters, this.player);
 
         // Get and configure the user interface checkbox
         this.userInterface.checkBox = document.getElementById("user-interface");
@@ -1351,6 +1393,7 @@ export default class ThumbRaiser {
       if (!this.animations.actionInProgress) {
         let elevator = true;
         let passage = true;
+        //console.log (this.maze.cartesianToCell(this.player.position));
         // Check if the player found the exit
         if (this.maze.foundExit(this.player.position)) {
           this.finalSequence();
@@ -1380,6 +1423,7 @@ export default class ThumbRaiser {
             playerMoved = true;
             position.add(new THREE.Vector3(coveredDistance * Math.sin(directionRad), 0.0, coveredDistance * Math.cos(directionRad)));
           }
+          this.moveAlongPath(this.player.path, this.player.currentStep);
           if (this.maze.collision(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize, directionRad - this.player.defaultDirection)) {
             this.audio.play(this.audio.deathClips, false);
             this.animations.fadeToAction("Death", 0.2);
@@ -1420,7 +1464,6 @@ export default class ThumbRaiser {
               const destination = this.maze.checkIfIsPassageWay(this.player.position)
               const buildings = this.build.build;
               console.log(buildings);
-
 
               let i = 0;
               for (let index = 0; index < buildings.length; index++) {

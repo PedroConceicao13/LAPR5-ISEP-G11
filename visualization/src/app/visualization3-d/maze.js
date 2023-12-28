@@ -6,6 +6,9 @@ import Ground from "./ground.js";
 import Wall from "./wall.js";
 import Elevator from "./elevator";
 import Passage from "./passage";
+import Door from "./door";
+import Table from "./table";
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 /*
  * parameters = {
@@ -22,6 +25,8 @@ export default class Maze extends THREE.Group {
     super();
     merge(this, parameters);
     this.loaded = false;
+
+    console.log("MAZE CLASS");
 
     this.onLoad = function (description) {
       const normalMapTypes = [THREE.TangentSpaceNormalMap, THREE.ObjectSpaceNormalMap];
@@ -70,6 +75,8 @@ export default class Maze extends THREE.Group {
         secondaryColor: new THREE.Color(parseInt(description.ground.secondaryColor, 16))
       });
       this.add(ground);
+
+      console.log(ground);
 
       // Create a wall
       const wall = new Wall({
@@ -153,6 +160,39 @@ export default class Maze extends THREE.Group {
         secondaryColor: new THREE.Color(parseInt(description.wall.secondaryColor, 16))
       });
 
+      //Create a door
+      const door = new Door({
+        groundHeight: description.ground.size.height,
+        segments: new THREE.Vector2(description.wall.segments.width, description.wall.segments.height),
+        materialParameters: {
+          mapUrl: "./assets/textures/newtxt/door_upt.jpg",
+          aoMapUrl: description.wall.maps.ao.url,
+          aoMapIntensity: description.wall.maps.ao.intensity,
+          displacementMapUrl: description.wall.maps.displacement.url,
+          displacementScale: description.wall.maps.displacement.scale,
+          displacementBias: description.wall.maps.displacement.bias,
+          normalMapUrl: description.wall.maps.normal.url,
+          normalMapType: normalMapTypes[description.wall.maps.normal.type],
+          normalScale: new THREE.Vector2(description.wall.maps.normal.scale.x, description.wall.maps.normal.scale.y),
+          bumpMapUrl: description.wall.maps.bump.url,
+          bumpScale: description.wall.maps.bump.scale,
+          roughnessMapUrl: description.wall.maps.roughness.url,
+          roughness: description.wall.maps.roughness.rough,
+          wrapS: wrappingModes[description.wall.wrapS],
+          wrapT: wrappingModes[description.wall.wrapT],
+          repeat: new THREE.Vector2(description.wall.repeat.u, description.wall.repeat.v),
+          magFilter: magnificationFilters[description.wall.magFilter],
+          minFilter: minificationFilters[description.wall.minFilter]
+        },
+        secondaryColor: new THREE.Color(parseInt(description.wall.secondaryColor, 16))
+      });
+
+      const table = new Table({
+        size: new THREE.Vector3(2, 0.1, 1),
+        materialColor: 0x8B4513, // SaddleBrown
+      });
+
+
       // Build the maze
       let geometry;
 
@@ -171,6 +211,15 @@ export default class Maze extends THREE.Group {
       let geometries = [];
       geometries[0] = [];
       geometries[1] = [];
+
+      let doorGeometries = [];
+      doorGeometries[0] = [];
+      doorGeometries[1] = [];
+
+      let tableGeometries = [];
+      tableGeometries[0] = [];
+      tableGeometries[1] = [];
+
 
       this.aabb = [];
       for (let i = 0; i <= this.size.depth; i++) { // In order to represent the southmost walls, the map depth is one row greater than the actual maze depth
@@ -233,21 +282,22 @@ export default class Maze extends THREE.Group {
               elevatorGeometries[k].push(geometry);
               this.aabb[i][j][3].union(geometry.boundingBox);
             }
+            this.helper.add(new THREE.Box3Helper(this.aabb[i][j][3], this.helpersColor));
           }
           if (this.map[i][j] == 6) {
             this.aabb[i][j][4] = new THREE.Box3();
             for (let k = 0; k < 2; k++) {
               geometry = passage.geometries[k].clone();
-              geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2.0));
-              geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width, 0.25, i - this.halfSize.depth + 0.5));
+              geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width + 0.5, 0.25, i - this.halfSize.depth));
               geometry.computeBoundingBox();
               geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
               passageGeometries[k].push(geometry);
               this.aabb[i][j][4].union(geometry.boundingBox);
             }
+            this.helper.add(new THREE.Box3Helper(this.aabb[i][j][4], this.helpersColor));
           }
           if (this.map[i][j] == 7) {
-            this.aabb[i][j][4] = new THREE.Box3();
+            this.aabb[i][j][5] = new THREE.Box3();
             for (let k = 0; k < 2; k++) {
               geometry = passage.geometries[k].clone();
               geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2.0));
@@ -255,8 +305,60 @@ export default class Maze extends THREE.Group {
               geometry.computeBoundingBox();
               geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
               passageGeometries[k].push(geometry);
-              this.aabb[i][j][4].union(geometry.boundingBox);
+              this.aabb[i][j][5].union(geometry.boundingBox);
             }
+            this.helper.add(new THREE.Box3Helper(this.aabb[i][j][5], this.helpersColor));
+          }
+          if(this.map[i][j] == 10){
+            this.aabb[i][j][6] = new THREE.Box3();
+            for (let k = 0; k < 2; k++) {
+              geometry = door.geometries[k].clone();
+              geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width + 0.5, 0.25, i - this.halfSize.depth));
+              geometry.computeBoundingBox();
+              geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
+              doorGeometries[k].push(geometry);
+              this.aabb[i][j][6].union(geometry.boundingBox);
+            }
+            this.helper.add(new THREE.Box3Helper(this.aabb[i][j][6], this.helpersColor));
+          }
+          if(this.map[i][j] == 11){
+            this.aabb[i][j][7] = new THREE.Box3();
+            for (let k = 0; k < 2; k++) {
+              geometry = door.geometries[k].clone();
+              geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI / 2.0));
+              geometry.applyMatrix4(new THREE.Matrix4().makeTranslation(j - this.halfSize.width, 0.25, i - this.halfSize.depth + 0.5));
+              geometry.computeBoundingBox();
+              geometry.boundingBox.applyMatrix4(new THREE.Matrix4().makeScale(this.scale.x, this.scale.y, this.scale.z));
+              doorGeometries[k].push(geometry);
+              this.aabb[i][j][7].union(geometry.boundingBox);
+            }
+            this.helper.add(new THREE.Box3Helper(this.aabb[i][j][7], this.helpersColor));
+          }
+          if (this.map[i][j] == 9) {
+            const loader = new GLTFLoader();
+            loader.load('./assets/models/gltf/school_desk_and_chair/scene.gltf', (gltf) => {
+              const model = gltf.scene;
+              model.scale.set(0.05, 0.05, 0.05);
+
+              // Set the position based on the cell location
+              model.position.set(j - this.halfSize.width + 1.5, 0, i - this.halfSize.depth + 1.5);
+
+              this.add(model);
+            });
+          }
+          if(this.map[i][j] == 13){
+            const loader = new GLTFLoader();
+            loader.load('./assets/models/gltf/whiteboard/scene.gltf', (gltf) => {
+              const model = gltf.scene;
+              model.scale.set(0.05, 0.05, 0.05);
+
+              // Set the position based on the cell location
+              model.position.set(j - this.halfSize.width, 0, i - this.halfSize.depth);
+              // I want to r
+              model.rotation.set(0, -Math.PI/4, 0);
+
+              this.add(model);
+            });
           }
         }
       }
@@ -286,6 +388,15 @@ export default class Maze extends THREE.Group {
         mesh2.castShadow = true;
         mesh2.receiveShadow = true;
         this.add(mesh2);
+      }
+
+      let mergedGeometry3, mesh3;
+      for(let i = 0; i < 2; i++){
+        mergedGeometry3 = BufferGeometryUtils.mergeGeometries(doorGeometries[i], false);
+        mesh3 = new THREE.Mesh(mergedGeometry3, door.materials[i]);
+        mesh3.castShadow = true;
+        mesh3.receiveShadow = true;
+        this.add(mesh3);
       }
 
       // Store the player's initial position and direction
@@ -459,6 +570,19 @@ export default class Maze extends THREE.Group {
   // Convert cell [row, column] coordinates to cartesian (x, y, z) coordinates
   cellToCartesian(position) {
     return new THREE.Vector3((position[1] - this.halfSize.width + 0.5) * this.scale.x, 0.0, (position[0] - this.halfSize.depth + 0.5) * this.scale.z);
+  }
+
+  cellToCartesianAlgavToSgrai(x1,z1) {
+    console.log("On cellToCartesian1")
+    console.log(x1)
+    console.log(z1)
+    var x = (x1 - this.halfSize.width + 0.5) * this.scale.x;
+    console.log("X: " + x);
+    var y = 0.0;
+    console.log("Y: " + y)
+    var z = (z1- this.halfSize.depth + 0.5) * this.scale.z;
+    console.log("Z: " + z)
+    return new THREE.Vector3(x, y, z);
   }
 
   // Convert cartesian (x, y, z) coordinates to cell [row, column] coordinates
