@@ -89,4 +89,14 @@ export class UserService {
   deleteAccount() {
     return this.route.deleteAccount();
   }
+
+  edit(firstName: string | undefined, lastName: string | undefined, phone: string | undefined, nif: string | undefined) {
+    const jsonMessage = JSON.stringify({
+      firstName,
+      lastName,
+      phone,
+      nif
+    });
+    return this.route.edit(jsonMessage);
+  }
 }

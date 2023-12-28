@@ -14,6 +14,16 @@ export class UserName extends ValueObject<UserNameProps> {
     return this.props.lastName;
   }
 
+  set firstName(value: string) {
+    if (!value.trim()) throw new Error("First name is required");
+    this.props.firstName = value;
+  }
+
+  set lastName(value: string) {
+    if (!value.trim()) throw new Error("Last name is required");
+    this.props.lastName = value;
+  }
+
   private constructor(props: UserNameProps) {
     super(props);
   }

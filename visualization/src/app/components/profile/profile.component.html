@@ -24,35 +24,67 @@
     </div>
   </div>
 
-  <div class="form-row">
-    <div class="input-field">
-      <label class="param_title">First Name</label>
-      <label>{{user.firstName}}</label>
+  <ng-container *ngIf="!editing; else editState">
+    <div class="form-row">
+      <div class="input-field">
+        <label class="param_title">First Name</label>
+        <label>{{user.firstName}}</label>
+      </div>
+
+      <div class="input-field">
+        <label class="param_title">Last Name</label>
+        <label>{{user.lastName}}</label>
+      </div>
     </div>
 
-    <div class="input-field">
-      <label class="param_title">Last Name</label>
-      <label>{{user.lastName}}</label>
-    </div>
-  </div>
+    <div class="form-row">
+      <div class="input-field">
+        <label class="param_title">Phone Number</label>
+        <label>{{user.phone}}</label>
+      </div>
 
-  <div class="form-row">
-    <div class="input-field">
-      <label class="param_title">Phone Number</label>
-      <label>{{user.phone}}</label>
+      <div class="input-field" *ngIf="user.nif">
+        <label class="param_title">Nif</label>
+        <label>{{user.nif}}</label>
+      </div>
     </div>
 
-    <div class="input-field" *ngIf="user.nif">
-      <label class="param_title">Nif</label>
-      <label>{{user.nif}}</label>
+    <div class="form-row">
+      <a class="button download" [href]="downloadUrl" download="user_data.json">Download</a>
+      <button class="button edit" (click)="toggleEditState()">Edit</button>
+      <button class="button delete" (click)="deleteAccount()">Delete</button>
     </div>
-  </div>
+  </ng-container>
+  <ng-template #editState>
+    <div class="form-row">
+      <div class="input-field">
+        <label class="param_title">First Name</label>
+        <input type="text" placeholder="{{user.firstName}}" id="firstName" required>
+      </div>
 
-  <div class="form-row">
-    <a class="button download" [href]="downloadUrl" download="user_data.json">Download</a>
-    <button class="button edit">Edit</button>
-    <button class="button delete" (click)="deleteAccount()">Delete</button>
-  </div>
+      <div class="input-field">
+        <label class="param_title">Last Name</label>
+        <input type="text" placeholder="{{user.lastName}}" id="lastName" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="input-field">
+        <label class="param_title">Phone Number</label>
+        <input type="text" placeholder="{{user.phone}}" id="phone" required>
+      </div>
+
+      <div class="input-field" *ngIf="user.nif">
+        <label class="param_title">Nif</label>
+        <input type="text" placeholder="{{user.nif}}" id="nif" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <button class="button save" (click)="edit()">Save</button>
+      <button class="button delete" (click)="toggleEditState()">Cancel</button>
+    </div>
+  </ng-template>
 </div>
 <ng-template #notfound>
   <div class="form">
@@ -61,3 +93,9 @@
     <label class="title">User data not found</label>
   </div>
 </ng-template>
+<div class="error-box" [ngClass]="{'show': showError}">
+  <p>{{ errorText }}</p>
+</div>
+<div class="success-box" [ngClass]="{'show': showSuccess}">
+  <p>User data altered successfully!</p>
+</div>

@@ -45,6 +45,22 @@ export class User extends AggregateRoot<UserProps> {
     return this.props.role;
   }
 
+  set firstName(value: string) {
+    this.props.name.firstName = value;
+  }
+
+  set lastName(value: string) {
+    this.props.name.lastName = value;
+  }
+
+  set phone(value: string) {
+    this.props.phone = UserPhoneNumber.valueOf(value);
+  }
+
+  set nif(value: string) {
+    this.props.nif = UserNIF.valueOf(value);
+  }
+
   private constructor(props: UserProps, id?: UniqueEntityID) {
     super(props, id);
   }
@@ -65,6 +81,21 @@ export class User extends AggregateRoot<UserProps> {
       }, id);
 
       return Result.ok<User>(user);
+    } catch (e) {
+      return Result.fail<User>(e);
+    }
+  }
+
+  public editData(userData: IUserDTO): Result<User> {
+    try {
+      if (!userData) return Result.fail<User>("User data must be defined");
+
+      if (userData.firstName) this.firstName = userData.firstName;
+      if (userData.lastName) this.lastName = userData.lastName;
+      if (userData.phone) this.phone = userData.phone;
+      if (userData.nif) this.nif = userData.nif;
+
+      return Result.ok<User>(this);
     } catch (e) {
       return Result.fail<User>(e);
     }

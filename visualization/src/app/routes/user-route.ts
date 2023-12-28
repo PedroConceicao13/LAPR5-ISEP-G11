@@ -58,4 +58,9 @@ export default class UserRoute {
     const requestFactory = new HttpRequestFactory(HttpMethod.DELETE, "/profile");
     return requestFactory.sendRequest("");
   }
+
+  edit(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.PATCH, "/profile");
+    return requestFactory.sendRequest(data);
+  }
 }

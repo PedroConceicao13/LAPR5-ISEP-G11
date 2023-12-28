@@ -157,4 +157,20 @@ export default class AuthService implements IAuthService {
       return Result.fail<string>(e.response);
     }
   }
+
+  public async editData(email: string, userData: IUserDTO): Promise<Result<IUserDTO>> {
+    try {
+      const user = await this.userRepo.findByEmail(email);
+      if (user === null) return Result.fail("User not found");
+
+      user.editData(userData);
+
+      const saveResult = await this.userRepo.save(user);
+      if (!saveResult) return Result.fail("Error saving user");
+
+      return Result.ok<IUserDTO>(UserMap.toDTO(saveResult));
+    } catch (e) {
+      return Result.fail<IUserDTO>(e);
+    }
+  }
 }

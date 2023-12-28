@@ -7,4 +7,5 @@ export default interface IAuthController {
   profile(req: Request, res: Response, next: NextFunction);
   deleteAccount(req: Request, res: Response, next: NextFunction);
   superUserLogin(req: Request, res: Response, next: NextFunction);
+  editData(req: Request, res: Response, next: NextFunction);
 }

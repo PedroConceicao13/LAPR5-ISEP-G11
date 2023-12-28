@@ -79,4 +79,16 @@ export default class AuthController implements IAuthController {
       return next(e);
     }
   }
+
+  public async editData(req: Request, res: Response, next: NextFunction) {
+    try {
+      // @ts-ignore
+      const user = await this.authServiceInstance.editData(req.auth.email, req.body);
+      if (user.isFailure) return res.status(400).send(user.errorValue());
+
+      return res.status(200).json(user.getValue());
+    } catch (e) {
+      return next(e);
+    }
+  }
 }

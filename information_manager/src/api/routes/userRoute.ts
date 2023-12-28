@@ -65,6 +65,21 @@ export default (app: Router) => {
     }
   );
 
+  route.patch("",
+    Middlewares.isAuth,
+    celebrate({
+      body: Joi.object({
+        firstName: Joi.string().optional(),
+        lastName: Joi.string().optional(),
+        phone: Joi.string().optional(),
+        nif: Joi.string().optional()
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      await ctrl.editData(req, res, next);
+    }
+  );
+
   route.delete("",
     Middlewares.isAuth,
     async (req: Request, res: Response, next: NextFunction) => {
