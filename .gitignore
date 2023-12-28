@@ -17,3 +17,5 @@ information_manager/node_modules
 information_manager/coverage
 .nyc_output
 information_manager/.env
+information_manager/package-lock.json
+visualization/package-lock.json

@@ -34,9 +34,19 @@ export default {
   databaseURL: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/test",
 
   /**
-   * ALGAV url
+   * auth0 domain
    */
-  algavURL: process.env.ALGAV_URL || "http://127.0.0.1:5000",
+  auth0_domain: process.env.AUTH0_DOMAIN || "dev-5ftvd0oxhbm7r5lu.us.auth0.com",
+
+  /**
+   * auth0 client id
+   */
+  auth0_client_id: process.env.AUTH0_CLIENT_ID || "h4MUbGDQDDV6lSf6KJsdNj6zVnRJGdfr",
+
+  /**
+   * auth0 client secret
+   */
+  auth0_client_secret: process.env.AUTH0_CLIENT_SECRET || "130FjrChD4RGJfyj_WqMGj7Iw8KdMjkyW6VGG8jGvSRwSBlzHKLy0J2QSj1cVP_h",
 
   /**
    * Your secret sauce

@@ -8,4 +8,7 @@ export default interface IAuthService {
   getRoles(): [string, UserRole][];
   signup(signupRequest: ISignupRequestDTO): Promise<Result<ISignupRequestDTO>>;
   profile(email: string): Promise<Result<IUserDTO>>;
+  deleteAccount(email: string, auth0UserId: string): Promise<Result<IUserDTO>>;
+  superUserLogin(password: string): Promise<Result<IUserDTO>>;
+  editData(email: string, userData: IUserDTO): Promise<Result<IUserDTO>>;
 }

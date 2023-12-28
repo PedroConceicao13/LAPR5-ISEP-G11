@@ -61,7 +61,44 @@ export default (app: Router) => {
   route.get("",
     Middlewares.isAuth,
     async (req: Request, res: Response, next: NextFunction) => {
-      ctrl.profile(req, res, next);
+      await ctrl.profile(req, res, next);
+    }
+  );
+
+  route.patch("",
+    Middlewares.isAuth,
+    celebrate({
+      body: Joi.object({
+        firstName: Joi.string().optional(),
+        lastName: Joi.string().optional(),
+        phone: Joi.string().optional(),
+        nif: Joi.string().optional()
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      await ctrl.editData(req, res, next);
+    }
+  );
+
+  route.delete("",
+    Middlewares.isAuth,
+    async (req: Request, res: Response, next: NextFunction) => {
+      await ctrl.deleteAccount(req, res, next);
+    }
+  );
+
+  // get super user session token
+  app.use("/token", route);
+
+  route.post("",
+    //Middlewares.isPROLOGServer,
+    celebrate({
+      body: Joi.object({
+        password: Joi.string().required()
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      await ctrl.superUserLogin(req, res, next);
     }
   );
 };

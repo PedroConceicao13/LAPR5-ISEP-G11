@@ -339,4 +339,176 @@ describe('AuthController', function () {
       assert(e)
     }
   });
+
+  it('should delete profile successfully', async function () {
+    const req: Partial<Request> = {};
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt",
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.deleteAccount as sinon.SinonStub).returns(Result.ok());
+
+    // Act
+    await authController.deleteAccount(req as Request, res as Response, () => {});
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+    sinon.assert.calledOnce(res.json as sinon.SinonStub);
+  });
+
+  it('should handle delete profile failure', async function () {
+    const req: Partial<Request> = {};
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt",
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.deleteAccount as sinon.SinonStub).returns(Result.fail(new Error('Failed to delete account')));
+
+    // Act
+    try {
+      await authController.deleteAccount(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should handle any error thrown deleting profile', async function () {
+    const req: Partial<Request> = {};
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt",
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.deleteAccount as sinon.SinonStub).throws(new Error('Failed to delete account'));
+
+    // Act
+    try {
+      await authController.deleteAccount(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should edit profile successfully', async function () {
+    const req: Partial<Request> = {
+      body: {
+        firstName: "Test",
+        lastName: "Test",
+        phone: "912345678",
+        nif: "123456789",
+      }
+    };
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt",
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    const user = await User.create({
+      firstName: "User",
+      lastName: "User",
+      email: "email@isep.ipp.pt",
+      phone: "912345678",
+      nif: "123456789",
+      role: "USER"
+    } as IUserDTO);
+
+    (authService.editData as sinon.SinonStub).returns(Result.ok(user));
+
+    // Act
+    await authController.editData(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+    sinon.assert.calledOnce(res.json as sinon.SinonStub);
+    sinon.assert.calledWith(res.json as sinon.SinonStub, user);
+  });
+
+  it('should handle edit profile failure', async function () {
+    const req: Partial<Request> = {
+      body: {
+        firstName: "Test",
+        lastName: "Test",
+        phone: "912345678",
+        nif: "123456789",
+      }
+    };
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt",
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.editData as sinon.SinonStub).returns(Result.fail(new Error('Failed to edit data')));
+
+    // Act
+    try {
+      await authController.editData(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should handle any error thrown editing profile', async function () {
+    const req: Partial<Request> = {
+      body: {
+        firstName: "Test",
+        lastName: "Test",
+        phone: "912345678",
+        nif: "123456789",
+      }
+    };
+
+    req["auth"] = {
+      email: "email@isep.ipp.pt",
+    }
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.editData as sinon.SinonStub).throws(new Error('Failed to edit data'));
+
+    // Act
+    try {
+      await authController.editData(req as Request, res as Response, () => {});
+    } catch (e) {
+      assert(e)
+    }
+  });
 });

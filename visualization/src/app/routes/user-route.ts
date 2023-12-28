@@ -53,4 +53,14 @@ export default class UserRoute {
     const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/profile");
     return requestFactory.sendRequest("");
   }
+
+  deleteAccount() {
+    const requestFactory = new HttpRequestFactory(HttpMethod.DELETE, "/profile");
+    return requestFactory.sendRequest("");
+  }
+
+  edit(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.PATCH, "/profile");
+    return requestFactory.sendRequest(data);
+  }
 }
