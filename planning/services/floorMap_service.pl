@@ -175,6 +175,83 @@ estimativa(Nodo1,Nodo2,Estimativa):-
               NotMatching \= m(_, _, 7),
               transform_facts7(Rest).
 
+          % Predicate to transform m/3 facts with Z = 6 to Z = 0
+          transform_m6 :-
+              findall(m(X, Y, Z), (m(X, Y, Z), Z = 6), Facts),
+              transform_facts6(Facts).
+
+          % Base case: No more facts to transform
+          transform_facts6([]).
+
+          % Recursive case: Transform the first fact and continue with the rest
+          transform_facts6([m(X, Y, 6) | Rest]) :-
+              retract(m(X, Y, 6)),
+              assertz(m(X, Y, 0)),
+              transform_facts6(Rest).
+
+          % Recursive case: Skip facts that don't match the transformation condition
+          transform_facts6([NotMatching | Rest]) :-
+              NotMatching \= m(_, _, 6),
+              transform_facts6(Rest).
+
+          % Predicate to transform m/3 facts with Z = 4 to Z = 0
+          transform_m4 :-
+              findall(m(X, Y, Z), (m(X, Y, Z), Z = 4), Facts),
+              transform_facts4(Facts).
+
+          % Base case: No more facts to transform
+          transform_facts4([]).
+
+          % Recursive case: Transform the first fact and continue with the rest
+          transform_facts4([m(X, Y, 4) | Rest]) :-
+              retract(m(X, Y, 4)),
+              assertz(m(X, Y, 0)),
+              transform_facts4(Rest).
+
+          % Recursive case: Skip facts that don't match the transformation condition
+          transform_facts4([NotMatching | Rest]) :-
+              NotMatching \= m(_, _, 4),
+              transform_facts4(Rest).
+
+          % Predicate to transform m/3 facts with Z = 10 to Z = 0
+          transform_m10 :-
+              findall(m(X, Y, Z), (m(X, Y, Z), Z = 10), Facts),
+              transform_facts10(Facts).
+
+          % Base case: No more facts to transform
+          transform_facts10([]).
+
+          % Recursive case: Transform the first fact and continue with the rest
+          transform_facts10([m(X, Y, 10) | Rest]) :-
+              retract(m(X, Y, 10)),
+              assertz(m(X, Y, 0)),
+              transform_facts10(Rest).
+
+          % Recursive case: Skip facts that don't match the transformation condition
+          transform_facts10([NotMatching | Rest]) :-
+              NotMatching \= m(_, _, 10),
+              transform_facts10(Rest).
+
+          % Predicate to transform m/3 facts with Z = 11 to Z = 0
+          transform_m11 :-
+              findall(m(X, Y, Z), (m(X, Y, Z), Z = 11), Facts),
+              transform_facts11(Facts).
+
+          % Base case: No more facts to transform
+          transform_facts11([]).
+
+          % Recursive case: Transform the first fact and continue with the rest
+          transform_facts11([m(X, Y, 11) | Rest]) :-
+              retract(m(X, Y, 11)),
+              assertz(m(X, Y, 0)),
+              transform_facts11(Rest).
+
+          % Recursive case: Skip facts that don't match the transformation condition
+          transform_facts11([NotMatching | Rest]) :-
+              NotMatching \= m(_, _, 11),
+              transform_facts11(Rest).
+
+
 
 execute_operations(Operations, Origin, End, Caminhos, TotalCost) :-
     room(Origin,Y),
@@ -183,6 +260,7 @@ execute_operations(Operations, Origin, End, Caminhos, TotalCost) :-
     rooms_position(Origin,X,Z),
     execute_operations_helper(Operations, cel(X,Z) ,Origin, End, Caminhos, TotalCost).
 
+
 execute_operations_helper([],CurrentCell, _ ,End, [Caminho], Cost) :-
     retract_after_call,
     room(End,Y),
@@ -190,6 +268,10 @@ execute_operations_helper([],CurrentCell, _ ,End, [Caminho], Cost) :-
     convert_maze(R),
     transform_m,
     transform_m7,
+    transform_m4,
+    transform_m6,
+    transform_m10,
+    transform_m11,
     matrix_dimensions(R, NumRows, NumColumns),
     cria_grafo(NumColumns,NumRows),
     transform_node,
@@ -209,6 +291,10 @@ execute_operation(elev(X,Y), CurrentCell, NewCell, Caminho, Cost) :-
     convert_maze(R),
     transform_m,
     transform_m7,
+    transform_m4,
+    transform_m6,
+    transform_m10,
+    transform_m11,
     matrix_dimensions(R, NumRows, NumColumns),
     cria_grafo(NumColumns,NumRows),
     transform_node,
@@ -216,7 +302,7 @@ execute_operation(elev(X,Y), CurrentCell, NewCell, Caminho, Cost) :-
     lifts_position(L,H),
     aStar(CurrentCell, cel(L,H) , Caminho, Cost1),
     retract_after_call,
-    map(Y,R,_,_,S),
+    map(Y,_,_,_,S),
     assert_elevators_position(S),
     lifts_position(N,T),
     NewCell = cel(N,T),
@@ -228,6 +314,10 @@ execute_operation(cor(X,Y), CurrentCell,NewCell, Caminho, Cost) :-
     convert_maze(R),
     transform_m,
     transform_m7,
+    transform_m4,
+    transform_m6,
+    transform_m10,
+    transform_m11,
     matrix_dimensions(R, NumRows, NumColumns),
     cria_grafo(NumColumns,NumRows),
     transform_node,
