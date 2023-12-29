@@ -59,6 +59,11 @@ export default (app: Router) => {
       ctrl.editLift(req, res, next);
     });
 
+  route.get("/algav",
+    (req, res, next) => {
+      ctrl.listLifts(req, res, next);
+    });
+
   route.get("/:buildingCode",
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
@@ -72,4 +77,6 @@ export default (app: Router) => {
     (req, res, next) => {
       ctrl.listLifts(req, res, next);
     });
+
+
 }

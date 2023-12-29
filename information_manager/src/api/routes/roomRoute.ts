@@ -37,10 +37,17 @@ export default (app: Router) => {
       ctrl.createRoom(req, res, next);
     });
 
+  route.get("/algav",
+    (req, res, next) => {
+      ctrl.getAllRooms(req, res, next);
+    });
+
   route.get("",
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => {
       ctrl.getAllRooms(req, res, next);
     });
+
+
 }

@@ -68,4 +68,10 @@ export default (app: Router) => {
       ctrl.listBuildingsWithMinAndMaxFloors(req, res, next);
     }
   );
+
+  route.get("/algav",
+    (req, res, next) => {
+      ctrl.getBuildings(req, res, next);
+    }
+  );
 };

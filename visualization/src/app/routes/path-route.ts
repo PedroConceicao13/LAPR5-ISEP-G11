@@ -10,7 +10,7 @@ export default class PathRoute {
   }
 
   getPaths(roomNumberA: string, roomNumberB: string) {
-    const requestFactory = new HttpRequestFactory(HttpMethod.GET, `floorMap/${roomNumberA}/${roomNumberB}`);
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, `/floorMap/${roomNumberA}/${roomNumberB}`);
     return requestFactory.sendRequest("");
   }
 }

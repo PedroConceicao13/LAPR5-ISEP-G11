@@ -31,6 +31,14 @@ export default (app: Router) => {
       ctrl.createFloor(req, res, next);
     });
 
+  route.get("",
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    (req, res, next) => {
+      ctrl.listFloors(req, res, next);
+    }
+  );
+
   route.patch("/:domainID",
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
@@ -47,6 +55,12 @@ export default (app: Router) => {
     }
   );
 
+  route.get("/algav",
+    (req, res, next) => {
+      ctrl.listFloors(req, res, next);
+    }
+  );
+
   route.get("/:buildingCode",
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
@@ -55,11 +69,5 @@ export default (app: Router) => {
     }
   );
 
-  route.get("",
-    Middlewares.isAuth,
-    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
-    (req, res, next) => {
-      ctrl.listFloors(req, res, next);
-    }
-  );
-}
+
+};

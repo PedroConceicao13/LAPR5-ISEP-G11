@@ -29,6 +29,12 @@ export default (app: Router) => {
     }
   );
 
+  route.get("/algav",
+    (req, res, next) => {
+      ctrl.listPassages(req, res, next);
+    }
+  );
+
   route.patch("/:passageId",
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
@@ -66,4 +72,5 @@ export default (app: Router) => {
       ctrl.listPassages(req, res, next);
     }
   );
+
 }

@@ -34,6 +34,12 @@ export default (app: Router) => {
     }
   )
 
+  route.get('/algav',
+    (req, res, next) => {
+      ctrl.listAllRobots(req, res, next);
+    }
+  )
+
   route.patch('/:code',
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.FLEET_MANAGER]),
@@ -49,4 +55,5 @@ export default (app: Router) => {
       ctrl.listAllRobots(req, res, next);
     }
   )
+
 }

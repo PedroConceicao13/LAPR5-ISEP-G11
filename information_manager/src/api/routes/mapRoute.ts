@@ -35,6 +35,10 @@ export default (app: Router) => {
       }
     }
   );
+
+  route.get("/algav",
+    (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
+
   route.get("/:floorId",
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
@@ -49,5 +53,5 @@ export default (app: Router) => {
     Middlewares.isAuth,
     Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getPaths(req, res, next));
-
 }
+
