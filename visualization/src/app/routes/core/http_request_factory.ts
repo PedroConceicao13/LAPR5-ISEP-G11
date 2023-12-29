@@ -1,7 +1,7 @@
 import { HttpMethod } from "./http_methods";
 
 export class HttpRequestFactory {
-  private static SERVER_URL = "http://localhost:4000/api";
+  private static SERVER_URL = "http://10.9.25.9:4000/api";
   private readonly httpRequest: XMLHttpRequest;
 
   constructor(method: HttpMethod, path: string) {
