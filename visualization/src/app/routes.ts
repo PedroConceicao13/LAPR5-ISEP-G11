@@ -71,6 +71,9 @@ import { ListFloorsForRequisitionComponent } from "./components/taskRequisitions
 import { SelectTwoRoomsRequisitionComponent } from "./components/taskRequisitions/selectTwoRoomsRequisition.component";
 import { ChooseTaskTypeComponent } from "./components/taskRequisitions/ChooseTaskType.component";
 import {ProfileComponent} from "./components/profile/profile.component";
+import {BetterSequenceTaskComponent} from "./components/task/betterSequenceTask.component";
+import {ShowSequenceBetterComponent} from "./components/task/showSequenceBetter.component";
+import {ShowSequenceGeneticComponent} from "./components/task/showSequenceGenetic.component";
 
 const routeConfig: Routes = [
   {
@@ -407,6 +410,21 @@ const routeConfig: Routes = [
     path: "selectTaskTypeRequisitions",
     component: ChooseTaskTypeComponent,
     title: "RobDroneGo - Choose Task Type"
+  },
+  {
+    path: "betterSequenceTask",
+    component: BetterSequenceTaskComponent,
+    title: "RobDroneGo - Better Sequence Task"
+  },
+  {
+    path: "showSequenceBetter",
+    component: ShowSequenceBetterComponent,
+    title: "RobDroneGo - Show Sequence Better"
+  },
+  {
+    path: "showSequenceGenetic",
+    component: ShowSequenceGeneticComponent,
+    title: "RobDroneGo - Show Sequence Genetic"
   }
 ];
 

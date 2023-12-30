@@ -1,0 +1,246 @@
+/* Add this to your existing CSS */
+.error-box {
+  position: fixed;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ff4d4d;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  user-select: none;
+  z-index: 4;
+}
+
+.error-box.show {
+  opacity: 1;
+}
+
+h2{
+  color: white;
+}
+
+.submit-button{
+  margin-top: 30px;
+  width: 25%;
+  background-color: #d04409;
+  color: #ffffff;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 25px;
+  align-self: center;
+  outline: none;
+}
+
+.submit-button:hover{
+  background-color: #973407;
+  transition: background-color 0.5s ease-in-out;
+}
+
+/* Success message */
+.success-box {
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #33aa33;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  user-select: none;
+  z-index: 4;
+}
+
+.success-box.show {
+  opacity: 1;
+}
+
+.approval-buttons {
+  display: flex;
+  justify-content: center; /* Adjust spacing between items */
+}
+
+.approve-button,
+.decline-button {
+  margin-left: 5px; /* Adjust the margin as needed */
+}
+
+.approve-button {
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.decline-button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.approve-button:hover {
+  background-color: #014301;
+  color: white;
+}
+
+.decline-button:hover {
+  background-color: #760000;
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between; /* Adjust spacing between items */
+  background-color: #d04409;
+  padding: 10px;
+}
+
+.search-bar {
+  margin-top: 27px;
+  margin-left: 900px;
+  align-items: center;
+  margin-right: 10px; /* Adjust the right margin for spacing */
+}
+
+.search-bar input {
+  height: 40px;
+  width: 250px;
+  background-color: rgba(255, 255, 255, 0.0);
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 550;
+  border: none;
+  border-bottom: 3px solid #0b2141; /* Add a line underneath */
+  color: #0b2141;
+  margin-right: 5px; /* Adjust the right margin for spacing */
+  outline: none;
+}
+
+.search-bar button {
+  background-color: #0b2141;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 25px;
+  cursor: pointer;
+  height: 40px;
+  width: 75px;
+}
+
+.search-bar input:hover,
+.search-bar input:focus {
+  border-bottom: 3px solid #0b2141; /* Add a line underneath */
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+nav a:hover {
+  background-color: #973407;
+  border-radius: 15px;
+}
+
+.isep {
+  height: 40px;
+  margin-left: auto;
+  margin-top: 10px;
+  margin-bottom: 23px;
+}
+
+.card {
+  height: 350px;
+  width: 450px;
+}
+
+.power-off {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+}
+
+.power-off i {
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.5s ease-in-out;
+}
+
+.power-off.disabled i {
+  background-color: red;
+  color: white;
+}
+
+.power-off.disabled i:hover {
+  background-color: #760000;
+  color: white;
+}
+
+.power-off i:hover {
+  background-color: #014301;
+  color: white;
+}
+
+.card-body p {
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: left;
+  background-color: #d04409;
+  padding: 10px;
+  height: 115px;
+}
+
+.card_to_choose {
+  color: #fcf8f8;
+  position: relative;
+  display: inline-block;
+  height: 250px;
+  width: calc(20% - 2vh);
+  margin: 10px;
+  padding: 10px;
+  transition: transform 0.3s ease-in-out;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 45px;
+  border: none;
+  background-color: rgb(164, 67, 7);
+  box-shadow: 0 0 40px rgba(7, 7, 10, 0.6);
+  z-index: 3;
+}
+
+.card_to_choose {
+  height: 85px;
+  width: 700px;
+}
