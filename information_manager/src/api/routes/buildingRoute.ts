@@ -70,6 +70,7 @@ export default (app: Router) => {
   );
 
   route.get("/algav",
+    Middlewares.isPROLOGServer,
     (req, res, next) => {
       ctrl.getBuildings(req, res, next);
     }

@@ -37,7 +37,9 @@ export default (app: Router) => {
   );
 
   route.get("/algav",
-    (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
+    Middlewares.isPROLOGServer,
+    (req, res, next) => floorMapController.getAllFloorMaps(req, res, next)
+  );
 
   route.get("/:floorId",
     Middlewares.isAuth,

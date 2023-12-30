@@ -56,6 +56,7 @@ export default (app: Router) => {
   );
 
   route.get("/algav",
+    Middlewares.isPROLOGServer,
     (req, res, next) => {
       ctrl.listFloors(req, res, next);
     }
@@ -68,6 +69,4 @@ export default (app: Router) => {
       ctrl.listFloorsOfABuilding(req, res, next);
     }
   );
-
-
 };
