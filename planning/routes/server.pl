@@ -3,6 +3,7 @@
 
 :- use_module('../persistence/base_conhecimento').
 :- use_module('../controllers/all_paths_controller').
+:- use_module('../controllers/tasks_controller').
 :- use_module(library(http/http_client)).
 :- use_module(library(http/thread_httpd)).
 :- use_module(library(http/http_dispatch)).
@@ -20,6 +21,25 @@ handle_rooms(Request) :-
     format('Access-Control-Allow-Origin: *\r\n'),
     format('Content-type: application/json\r\n\r\n'),
     reply_json(Response).
+
+:- http_handler('/tasks', handle_tasks, []).
+handle_tasks(Request) :-
+    tasks_controller:get_tasks_ordered_all_cases(Response), % Call the controller
+    cors_enable(Request, [methods([get]), headers([content_type])]),
+    format('Access-Control-Allow-Origin: *\r\n'),
+    format('Content-type: application/json\r\n\r\n'),
+    reply_json(Response).
+
+:- http_handler('/tasks/genetic', handle_tasks_genetic, []).
+handle_tasks_genetic(Request) :-
+    tasks_controller:get_tasks_ordered_genetic(Response), % Call the controller
+    cors_enable(Request, [methods([get]), headers([content_type])]),
+    format('Access-Control-Allow-Origin: *\r\n'),
+    format('Content-type: application/json\r\n\r\n'),
+    reply_json(Response).
+
+
+
 
 % Iniciar o servidor na porta 5000
 start(Port) :- % Começa o servidor com a porta 'Port' - http://localhost:Port

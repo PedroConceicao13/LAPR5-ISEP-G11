@@ -1,5 +1,5 @@
 % Define o modulo
-:- module(bc, [building_code/1,floor/3,passage/4,room/2,lift/2,map/5,liga/2,pisos/2,ligacel/2,m/3,passage2/4,edge/3,node/2, passages_position/3, rooms_position/3, lifts_position/2, task/3,task_distance/3]).
+:- module(bc, [building_code/1,floor/3,passage/4,room/2,lift/2,map/5,liga/2,pisos/2,ligacel/2,m/3,passage2/4,edge/3,node/2, passages_position/3, rooms_position/3, lifts_position/2, task/3,task_distance/3, tarefas/1]).
 
 % Base de conhecimento
 :- dynamic(building_code/1). % buildingCode
@@ -20,3 +20,4 @@
 :- dynamic (lifts_position/2).
 :- dynamic (task/3).
 :- dynamic (task_distance/3).
+:- dynamic (tarefas/1).
