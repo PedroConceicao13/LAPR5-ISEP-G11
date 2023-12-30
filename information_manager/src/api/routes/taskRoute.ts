@@ -18,5 +18,11 @@ export default (app: Router) => {
     ctrl.getAllTasks(req, res, next);
   })
 
+  route.get('/order', (req, res, next) => {
+    ctrl.getOrderedTasks(req, res, next);
+  })
 
+  route.get('/order/genetic', (req, res, next) => {
+    ctrl.getOrderedTasksGenetic(req, res, next);
+  })
 }
