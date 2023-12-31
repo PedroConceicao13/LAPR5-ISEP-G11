@@ -129,7 +129,7 @@ export default class Door extends THREE.Group {
   open(){
 
     console.log("BEFORE OPEN" + this.rotation.y);
-    console.log("OPENING");
+    //console.log("OPENING");
     this.rotateY(-Math.PI / 2);
     console.log("AFTER THE ROTATION " + this.rotation.y);
 

@@ -492,6 +492,7 @@ export default class Maze extends THREE.Group {
 
   }
 
+  // Manual Passage Collision
   passageEntrance(method, position, halfSize) {
     const indices = this.cartesianToCell(position);
     if (method != "obb-aabb") {
@@ -506,6 +507,7 @@ export default class Maze extends THREE.Group {
     }
   }
 
+  // Automatic Passage Collision
   passageEntranceAuto(method, position, halfSize) {
     const indices = this.cartesianToCell(position);
     if (method != "obb-aabb") {
