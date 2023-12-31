@@ -42,15 +42,14 @@ import {UserService} from "../../service/user-service.service";
             <p><strong>TaskType: </strong> {{ taskRequisition.type }}</p>
             <p><strong>SenderName: </strong> {{ taskRequisition.senderName }}</p>
             <p><strong>ReceiverName: </strong> {{ taskRequisition.receiverName }}</p>
-            <p><strong>SenderContact: </strong> {{ taskRequisition.senderContact }}</p>
-            <p><strong>ReceiverContact: </strong> {{ taskRequisition.receiverContact }}</p>
+<!--            <p><strong>SenderContact: </strong> {{ taskRequisition.senderContact }}</p>-->
+<!--            <p><strong>ReceiverContact: </strong> {{ taskRequisition.receiverContact }}</p>-->
             <p><strong>RoomPickUpId: </strong> {{ taskRequisition.roomPickUpID }}</p>
             <p><strong>RoomDeliveryId: </strong>{{ taskRequisition.roomDeliveryID }} </p>
-            <p><strong>ConfirmationCode:</strong> {{ taskRequisition.confirmationCode }}</p>
+<!--            <p><strong>ConfirmationCode:</strong> {{ taskRequisition.confirmationCode }}</p>-->
             <p><strong>Description:</strong> {{ taskRequisition.description }}</p>
             <p><strong>UserID: </strong>{{ email }}</p>
-            <p><strong>FirstName: </strong>{{ firstName }}</p>
-            <p><strong>LastName: </strong>{{ lastName }}</p>
+            <p><strong>Requisition Owner: </strong>{{ firstName }} {{ lastName }}</p>
             <p data-cy="status"><strong>Status:</strong> {{ taskRequisition.status }}</p>
           </div>
           <div class="details" *ngIf="taskRequisition.type === 'Surveillance'">
@@ -61,8 +60,7 @@ import {UserService} from "../../service/user-service.service";
             <p><strong>EmergencyNumber: </strong> {{ taskRequisition.phoneNumber }}</p>
             <p><strong>Description: </strong>{{ taskRequisition.description }}</p>
             <p><strong>UserID: </strong>{{ email }}</p>
-            <p><strong>FirstName: </strong>{{ firstName }}</p>
-            <p><strong>LastName: </strong>{{ lastName }}</p>
+            <p><strong>Requisition Owner: </strong>{{ firstName }} {{ lastName }}</p>
             <p><strong>Status: </strong> {{ taskRequisition.status }}</p>
           </div>
         </div>
