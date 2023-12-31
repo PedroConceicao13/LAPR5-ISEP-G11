@@ -8,7 +8,7 @@ import Elevator from "./elevator";
 import Passage from "./passage";
 import Door from "./door";
 import Table from "./table";
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 /*
  * parameters = {
@@ -53,7 +53,7 @@ export default class Maze extends THREE.Group {
         segments: new THREE.Vector3(description.ground.segments.width, description.ground.segments.height, description.ground.segments.depth),
         materialParameters: {
           color: new THREE.Color(parseInt(description.ground.primaryColor, 16)),
-          mapUrl: description.ground.maps.color.url,
+          mapUrl: "./assets/textures/newtxt/light-wood-texture.jpg",
           aoMapUrl: description.ground.maps.ao.url,
           aoMapIntensity: description.ground.maps.ao.intensity,
           displacementMapUrl: description.ground.maps.displacement.url,
@@ -84,7 +84,7 @@ export default class Maze extends THREE.Group {
         segments: new THREE.Vector2(description.wall.segments.width, description.wall.segments.height),
         materialParameters: {
           color: new THREE.Color(parseInt(description.wall.primaryColor, 16)),
-          mapUrl: description.wall.maps.color.url,
+          mapUrl: "./assets/textures/newtxt/wall.jpg",
           aoMapUrl: description.wall.maps.ao.url,
           aoMapIntensity: description.wall.maps.ao.intensity,
           displacementMapUrl: description.wall.maps.displacement.url,
@@ -139,15 +139,15 @@ export default class Maze extends THREE.Group {
         segments: new THREE.Vector2(description.wall.segments.width, description.wall.segments.height),
         materialParameters: {
           mapUrl: "./assets/textures/newtxt/passage.jpg",
-          aoMapUrl: description.wall.maps.ao.url,
+          aoMapUrl: "./assets/textures/newtxt/passage.jpg",
           aoMapIntensity: description.wall.maps.ao.intensity,
-          displacementMapUrl: description.wall.maps.displacement.url,
+          displacementMapUrl: "./assets/textures/newtxt/passage.jpg",
           displacementScale: description.wall.maps.displacement.scale,
           displacementBias: description.wall.maps.displacement.bias,
-          normalMapUrl: description.wall.maps.normal.url,
+          normalMapUrl: "./assets/textures/newtxt/passage.jpg",
           normalMapType: normalMapTypes[description.wall.maps.normal.type],
           normalScale: new THREE.Vector2(description.wall.maps.normal.scale.x, description.wall.maps.normal.scale.y),
-          bumpMapUrl: description.wall.maps.bump.url,
+          bumpMapUrl: "./assets/textures/newtxt/passage.jpg",
           bumpScale: description.wall.maps.bump.scale,
           roughnessMapUrl: description.wall.maps.roughness.url,
           roughness: description.wall.maps.roughness.rough,
@@ -161,6 +161,11 @@ export default class Maze extends THREE.Group {
       });
 
       //Create a door
+      const table = new Table({
+        size: new THREE.Vector3(2, 0.1, 1),
+        materialColor: 0x8B4513, // SaddleBrown
+      });
+
       const door = new Door({
         groundHeight: description.ground.size.height,
         segments: new THREE.Vector2(description.wall.segments.width, description.wall.segments.height),
@@ -185,11 +190,6 @@ export default class Maze extends THREE.Group {
           minFilter: minificationFilters[description.wall.minFilter]
         },
         secondaryColor: new THREE.Color(parseInt(description.wall.secondaryColor, 16))
-      });
-
-      const table = new Table({
-        size: new THREE.Vector3(2, 0.1, 1),
-        materialColor: 0x8B4513, // SaddleBrown
       });
 
 
@@ -309,7 +309,7 @@ export default class Maze extends THREE.Group {
             }
             this.helper.add(new THREE.Box3Helper(this.aabb[i][j][5], this.helpersColor));
           }
-          if(this.map[i][j] == 10){
+          if (this.map[i][j] == 10) {
             this.aabb[i][j][6] = new THREE.Box3();
             for (let k = 0; k < 2; k++) {
               geometry = door.geometries[k].clone();
@@ -321,7 +321,7 @@ export default class Maze extends THREE.Group {
             }
             this.helper.add(new THREE.Box3Helper(this.aabb[i][j][6], this.helpersColor));
           }
-          if(this.map[i][j] == 11){
+          if (this.map[i][j] == 11) {
             this.aabb[i][j][7] = new THREE.Box3();
             for (let k = 0; k < 2; k++) {
               geometry = door.geometries[k].clone();
@@ -346,7 +346,7 @@ export default class Maze extends THREE.Group {
               this.add(model);
             });
           }
-          if(this.map[i][j] == 13){
+          if (this.map[i][j] == 13) {
             const loader = new GLTFLoader();
             loader.load('./assets/models/gltf/whiteboard/scene.gltf', (gltf) => {
               const model = gltf.scene;
@@ -355,7 +355,7 @@ export default class Maze extends THREE.Group {
               // Set the position based on the cell location
               model.position.set(j - this.halfSize.width, 0, i - this.halfSize.depth);
               // I want to r
-              model.rotation.set(0, -Math.PI/4, 0);
+              model.rotation.set(0, -Math.PI / 4, 0);
 
               this.add(model);
             });
@@ -391,7 +391,7 @@ export default class Maze extends THREE.Group {
       }
 
       let mergedGeometry3, mesh3;
-      for(let i = 0; i < 2; i++){
+      for (let i = 0; i < 2; i++) {
         mergedGeometry3 = BufferGeometryUtils.mergeGeometries(doorGeometries[i], false);
         mesh3 = new THREE.Mesh(mergedGeometry3, door.materials[i]);
         mesh3.castShadow = true;
@@ -404,8 +404,8 @@ export default class Maze extends THREE.Group {
         console.log("I am here");
         if (this.thumbRaiser.usedPassageway != null) {
           console.log("HELLO");
-          for(let i = 0; i < this.exitLocation.length; i++){
-            if(this.exitLocation[i].passageId == this.thumbRaiser.usedPassageway){
+          for (let i = 0; i < this.exitLocation.length; i++) {
+            if (this.exitLocation[i].passageId == this.thumbRaiser.usedPassageway) {
               console.log("passageID");
               console.log(this.exitLocation[i].passageId);
               console.log(this.thumbRaiser.usedPassageway);
@@ -418,7 +418,7 @@ export default class Maze extends THREE.Group {
             }
           }
         }
-      }else{
+      } else {
         // Store the player's initial position and direction
         this.initialPosition = this.cellToCartesian(description.player.initialPosition);
         console.log(this.initialPosition);
@@ -426,6 +426,8 @@ export default class Maze extends THREE.Group {
       }
 
       this.loaded = true;
+
+      this.door = door;
     };
 
     const onProgress = function (url, xhr) {
@@ -461,14 +463,28 @@ export default class Maze extends THREE.Group {
     );
   }
 
+  doorEntrance(method, position, halfSize) {
+    const indices = this.cartesianToCell(position);
+    if (method != "obb-aabb") {
+      if (
+        this.doorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.2) ||
+        this.doorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.2) ||
+        this.doorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2) ||
+        this.doorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.2)
+      ) {
+        return true;
+      }
+    }
+  }
+
   elevatorEntrance(method, position, halfSize) {
     const indices = this.cartesianToCell(position);
     if (method != "obb-aabb") {
       if (
-        this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.2) ||
-        this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.2) ||
-        this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2) ||
-        this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.2)
+        this.elevatorCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.7) ||
+        this.elevatorCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.7)
+        //this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2) ||
+        //this.elevatorCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.2)
       ) {
         return true;
       }
@@ -480,10 +496,24 @@ export default class Maze extends THREE.Group {
     const indices = this.cartesianToCell(position);
     if (method != "obb-aabb") {
       if (
-        this.passageCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.2) ||
-        this.passageCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.2) ||
-        this.passageCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2) ||
+        //this.passageCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.1) ||
+        //this.passageCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.01)
+        //this.passageCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.2)
         this.passageCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.2)
+      ) {
+        return true;
+      }
+    }
+  }
+
+  passageEntranceAuto(method, position, halfSize) {
+    const indices = this.cartesianToCell(position);
+    if (method != "obb-aabb") {
+      if (
+        //this.passageCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall", 0.8) ||
+        //this.passageCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall", 0.8) ||
+        //this.passageCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall", 0.8) ||
+        this.passageCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall", 0.8)
       ) {
         return true;
       }
@@ -501,18 +531,19 @@ export default class Maze extends THREE.Group {
   isInPassageEntrance(position) {
     const indices = this.cartesianToCell(position);
     if (this.map[indices[0]][indices[1]] == 6 || this.map[indices[0]][indices[1]] == 7
-    || this.map[indices[0]+1][indices[1]] == 6 || this.map[indices[0]+1][indices[1]] == 7 ||
-    this.map[indices[0]][indices[1]+1] == 6 || this.map[indices[0]][indices[1]+1] == 7) {
+      || this.map[indices[0] + 1][indices[1]] == 6 || this.map[indices[0] + 1][indices[1]] == 7 ||
+      this.map[indices[0]][indices[1] + 1] == 6 || this.map[indices[0]][indices[1] + 1] == 7) {
       return true;
     }
     return false;
   }
 
   checkIfIsPassageWay(position) {
+    console.log("CHECK IF PASSAGEWAY " + this.cartesianToCell(position));
     const indices = this.cartesianToCell(position);
     let foundPassage;
-    console.log (indices[0] + " " + indices[1])
-    for(let i = 0; i < this.exitLocation.length; i++){
+    console.log(indices[0] + " " + indices[1])
+    for (let i = 0; i < this.exitLocation.length; i++) {
       console.log(this.exitLocation[i].position[0] + " " + this.exitLocation[i].position[1])
       if (this.exitLocation[i].position[0] == indices[0] && this.exitLocation[i].position[1] == indices[1]) {
         foundPassage = this.exitLocation[i];
@@ -572,7 +603,7 @@ export default class Maze extends THREE.Group {
     return new THREE.Vector3((position[1] - this.halfSize.width + 0.5) * this.scale.x, 0.0, (position[0] - this.halfSize.depth + 0.5) * this.scale.z);
   }
 
-  cellToCartesianAlgavToSgrai(x1,z1) {
+  cellToCartesianAlgavToSgrai(x1, z1) {
     console.log("On cellToCartesian1")
     console.log(x1)
     console.log(z1)
@@ -580,7 +611,7 @@ export default class Maze extends THREE.Group {
     console.log("X: " + x);
     var y = 0.0;
     console.log("Y: " + y)
-    var z = (z1- this.halfSize.depth + 0.5) * this.scale.z;
+    var z = (z1 - this.halfSize.depth + 0.5) * this.scale.z;
     console.log("Z: " + z)
     return new THREE.Vector3(x, y, z);
   }
@@ -625,9 +656,57 @@ export default class Maze extends THREE.Group {
     return false;
   }
 
+  isInDoorEntrance(position) {
+    const indices = this.cartesianToCell(position);
+    if (this.map[indices[0]][indices[1]] == 10 || this.map[indices[0]][indices[1]] == 11) {
+      return true;
+    }
+    return false;
+  }
+
+  doorCollision(indices, offsets, orientation, position, delta, radius, name, proximityDistance) {
+    const row = indices[0] + offsets[0];
+    const column = indices[1] + offsets[1];
+
+    // Verifica se o objeto está próximo do elevador
+    if (this.isObjectNearDoor(row, column, proximityDistance, position, delta, radius, orientation)) {
+      //console.log("Object near " + name + ".");
+      return true;
+    }
+    return false;
+  }
+
+  isObjectNearDoor(row, column, proximityDistance, position, delta, radius, orientation) {
+    // Verifica se a posição está dentro dos limites do mapa
+    if (
+      row >= 0 &&
+      column >= 0 &&
+      row < this.map.length &&
+      column < this.map[0].length
+    ) {
+      // Verifica se a posição está perto do elevador
+      if (this.map[row][column] == 10 || this.map[row][column] == 11) {
+        if (orientation != 0) {
+          if (Math.abs(position.x - (this.cellToCartesian([row, column]).x + delta.x * this.scale.x)) < proximityDistance + radius) {
+            return true;
+          }
+        } else {
+          if (Math.abs(position.z - (this.cellToCartesian([row, column]).z + delta.z * this.scale.z)) < proximityDistance + radius) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  openDoor(){
+    if(this.door){
+      this.door.open();
+    }
+  }
+
   // Detect coliision with elevators (method: BC/AABB)
-
-
   elevatorCollision(indices, offsets, orientation, position, delta, radius, name, proximityDistance) {
     const row = indices[0] + offsets[0];
     const column = indices[1] + offsets[1];
@@ -706,10 +785,10 @@ export default class Maze extends THREE.Group {
         //this.elevatorCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south elevator") || // Collision with south elevator
         //this.elevatorCollision(indices, [0, 1], 1, position, { x: -0.525, z: 0.0 }, halfSize, "east elevator") || // Collision with east elevator
         this.wallCollision(indices, [0, 0], 0, position, {x: 0.0, z: -0.475}, halfSize, "north wall") || // Collision with north wall
-        this.wallCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall") || // Collision with west wall
-        this.wallCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall") || // Collision with south wall
-        this.wallCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall") || // Collision with east wall
-        this.cornerCollision(indices, [1, 0], 1, position, {
+        //this.wallCollision(indices, [0, 0], 1, position, {x: -0.475, z: 0.0}, halfSize, "west wall") || // Collision with west wall
+        //this.wallCollision(indices, [1, 0], 0, position, {x: 0.0, z: -0.525}, halfSize, "south wall") || // Collision with south wall
+        this.wallCollision(indices, [0, 1], 1, position, {x: -0.525, z: 0.0}, halfSize, "east wall") // Collision with east wall
+        /*this.cornerCollision(indices, [1, 0], 1, position, {
           x: -0.475,
           z: -0.5
         }, halfSize, "southwest corner (NS-oriented wall)") || // Collision with southwest corner (NS-oriented wall)
@@ -744,8 +823,8 @@ export default class Maze extends THREE.Group {
           this.cornerCollision(indices, [1, -1], 0, position, {
             x: 0.5,
             z: -0.525
-          }, halfSize, "southwest corner (WE-oriented wall)") // Collision with southwest corner (WE-oriented wall)
-        )
+          } , halfSize, "southwest corner (WE-oriented wall)") // Collision with southwest corner (WE-oriented wall)
+        ) */
       ) {
         return true;
       }
@@ -783,6 +862,6 @@ export default class Maze extends THREE.Group {
   }
 
   foundExit(position) {
-    return Math.abs(position.x - this.exitLocation.x) < 0.5 * this.scale.x && Math.abs(position.z - this.exitLocation.z) < 0.5 * this.scale.z;
+    //return Math.abs(position.x - this.exitLocation.x) < 0.5 * this.scale.x && Math.abs(position.z - this.exitLocation.z) < 0.5 * this.scale.z;
   };
 }

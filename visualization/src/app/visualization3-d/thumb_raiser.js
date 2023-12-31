@@ -361,6 +361,8 @@ import Maze from "./maze";
 
 export default class ThumbRaiser {
   usedPassageway = null;
+  isMoving = false;
+  isSameBuilding = false;
 
   constructor(generalParameters, audioParameters, cubeTexturesParameters, mazeParameters, playerParameters, ambientLightParameters, directionalLightParameters, spotLightParameters, flashLightParameters, shadowsParameters, fogParameters, collisionDetectionParameters, fixedViewCameraParameters, firstPersonViewCameraParameters, thirdPersonViewCameraParameters, topViewCameraParameters, miniMapCameraParameters, build) {
     this.generalParameters = merge({}, generalData, generalParameters);
@@ -568,7 +570,7 @@ export default class ThumbRaiser {
     //console.log(this.player.position.x);
     //console.log(this.player.position.y);
     if (currentStep >= path.length) {
-      //console.log("End of path reached");
+      console.log("End of path reached");
       return;
     }
     const deltaT = this.clock.getDelta();
@@ -666,10 +668,13 @@ export default class ThumbRaiser {
 
     console.log(mapFile);
 
+    const mazeParams = {
+      url: mapFile,
+      helpersColor: new THREE.Color(0xff0077)
+    }
+
     // Initialize this.mazeParameters
-    this.mazeParameters = {
-      url: mapFile // You may want to set other properties here as needed
-    };
+    this.mazeParameters = merge({}, mazeData, mazeParams);
 
     fetch(mapFile)
       .then(response => {
@@ -694,6 +699,7 @@ export default class ThumbRaiser {
             console.log("Success: File uploaded");
             this.mazeParameters.url = mapFile;
             this.maze = new Maze(this.mazeParameters);
+            this.mazeParameters.url = mapFile;
             this.maze.thumbRaiser = this;
             this.scene.add(this.maze);
           } else {
@@ -1303,8 +1309,8 @@ export default class ThumbRaiser {
         this.scene.add(this.flashLight);
         this.scene.add(this.flashLight.target);
 
-        this.player.path = [{ x: 7, y: 0 }, { x: 6, y: 0 }, { x: 5, y: 0 }]; // Your path
-        this.player.currentStep = 3; // Start at the first step
+        // this.player.path = [{ x: 7, y: 0 }, { x: 6, y: 0 }, { x: 5, y: 0 }]; // Your path
+        // this.player.currentStep = 3; // Start at the first step
 
         // Create model animations (states, emotes and expressions)
         this.animations = new Animations(this.player);
@@ -1393,6 +1399,7 @@ export default class ThumbRaiser {
       if (!this.animations.actionInProgress) {
         let elevator = true;
         let passage = true;
+        let door = true;
         //console.log (this.maze.cartesianToCell(this.player.position));
         // Check if the player found the exit
         if (this.maze.foundExit(this.player.position)) {
@@ -1423,11 +1430,169 @@ export default class ThumbRaiser {
             playerMoved = true;
             position.add(new THREE.Vector3(coveredDistance * Math.sin(directionRad), 0.0, coveredDistance * Math.cos(directionRad)));
           }
-          this.moveAlongPath(this.player.path, this.player.currentStep);
+          /*if(this.maze.isInDoorEntrance(position)){
+            console.log("Player is in the door entrance");
+          } */
+          else if(this.userInterface.submittedPath){
+            if(!this.isMoving){
+              this.isMoving = true;
+
+              this.player.path = [{ x: 7, y: 0 }, { x: 6, y: 0 }, { x: 5, y: 0 }]; // Your path
+              this.player.currentStep = 0; // Start at the first step
+
+              let path = this.userInterface.pathsWay;
+              let floorsPath = this.userInterface.floorsPath;
+
+              if(floorsPath.length > 1){
+                this.nextFloor = floorsPath[1];
+                const building1 = floorsPath[0].substring(0, 3);
+                const building2 = floorsPath[1].substring(0, 3);
+                this.isSameBuilding = building1 === building2;
+
+              }
+              let regex = /cel\((\d+),(\d+)\)/g;
+              let match;
+              let output = [];
+              while ((match = regex.exec(path[0])) !== null) {
+                //console.log(match)
+                let x = parseInt(match[2]);
+                //console.log("X ON UI: " + x);
+                let y = parseInt(match[1]);
+                //console.log("Y ON UI: " + y);
+                output.push({x: x-1, y: y-1});
+                //console.log(output)
+              }
+              //this.player.maze.cartesianToCell()
+              var tem = []
+              //console.log("OUTPUT: " + output)
+              for (let index = 0; index < output.length; index++) {
+                //console.log(output[index])
+                var temp = this.maze.cellToCartesianAlgavToSgrai(output[index].y, output[index].x);
+                //console.log(temp)
+                tem.push({x: temp.x, y: temp.y, z: temp.z});
+
+              }
+              //console.log(tem)
+
+              path.shift();
+              this.userInterface.pathsWay = path;
+              floorsPath.shift();
+              this.userInterface.floorsPath = floorsPath;
+
+              this.player.path = tem;
+            }
+            this.moveAlongPath(this.player.path, this.player.currentStep);
+            if(this.maze.elevatorEntrance(this.collisionDetectionParameters.method, position,
+              this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)){
+              //console.log("HELLO ELEVATOR BUG TRY")
+              if(elevator){
+                if(this.isSameBuilding){
+                  if(this.isMoving && this.nextFloor !== undefined){
+                    elevator = false;
+                    const fileName = this.mazeParameters.url.split("/")[5];
+                    const currentFloor = fileName.split(".")[0];
+                    console.log("PROXIMO FLOOR: ", this.nextFloor.substring(0,3));
+                    console.log("PROXIMO FLOOR: ", this.nextFloor.substring(3));
+                    this.userInterface.showSelectionFloorsAutomatic(this.build, this.nextFloor, currentFloor);
+                  }
+                }
+              }
+            }
+            else if(this.maze.passageEntranceAuto(this.collisionDetectionParameters.method, position,
+              this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)){
+              //console.log("BATI");
+              if(passage){
+                //console.log("ENTREI NO PASSAGE")
+                if(this.isMoving && this.nextFloor !== undefined){
+                  passage = false;
+
+                  const destination = this.maze.checkIfIsPassageWay(this.player.position)
+                  console.log("DESTINATION ON THUMB RAISER CLASS: ", destination);
+                  const buildings = this.build.build;
+                  console.log(buildings);
+
+                  const fileName = this.mazeParameters.url.split("/")[5];
+                  const currentFloor = fileName.split(".")[0];
+
+                  let i = 0;
+                  for (let index = 0; index < buildings.length; index++) {
+                    if (buildings[index].buildingCode == buildings) {
+                      i = index;
+                      break;
+                    }
+                  }
+
+                  let buildingCode;
+                  // Get the current building by finding all the floors of each building and compare with the parameter (currentFloor)
+                  for (let j = 0; j < buildings.length; j++) {
+                    for (let k = 0; k < buildings[j].floors.length; k++) {
+                      if (buildings[j].floors[k].domain_id == currentFloor) {
+                        i = j; //Q: Why is this necessary? A: Because the index of the building is not the same as the index of the floor
+                        buildingCode = buildings[j].buildingCode;
+                        break;
+                      }
+                    }
+                  }
+
+                  let currentBuilding;
+                  for (let j = 0; j < buildings.length; j++) {
+                    if (buildings[j].buildingCode == buildingCode) {
+                      currentBuilding = buildings[j];
+                      break;
+                    }
+                  }
+                  console.log("building current")
+                  console.log(currentBuilding);
+
+                  let actualFloorNumber;
+                  for (let j = 0; j < currentBuilding.floors.length; j++) {
+                    if (currentBuilding.floors[j].domain_id == currentFloor) {
+                      actualFloorNumber = currentBuilding.floors[j].floorNumber;
+                      break;
+                    }
+                  }
+
+                  let previousFloor = buildingCode + actualFloorNumber;
+                  this.usedPassageway = previousFloor;
+                  console.log("CURRENT FLOOR: ", previousFloor);
+
+                  this.userInterface.showConfirmFloorsAutomatic(this.build, this.nextFloor, currentFloor);
+
+                }
+              }
+            }
+          }
           if (this.maze.collision(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize, directionRad - this.player.defaultDirection)) {
             this.audio.play(this.audio.deathClips, false);
             this.animations.fadeToAction("Death", 0.2);
-          } else if (this.maze.elevatorEntrance(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)) {
+          }
+          if(this.maze.doorEntrance(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ?
+            this.player.radius : this.player.halfSize)){
+            if(door){
+              door = false;
+
+              function isPlayerInPosition(maze, player, method, halfSize) {
+                if (maze.isInDoorEntrance(player.position)) {
+                  //console.log("Player is in the door area");
+                  //Change the rotation of the door
+                  maze.openDoor();
+                  return true;
+                } else {
+                  console.log("Player is not in the door area");
+                  return false;
+                }
+              }
+              // Active waiting loop
+              const waitingInterval = setInterval(() => {
+                if (!isPlayerInPosition(this.maze, this.player, this.collisionDetectionParameters.method, this.player.halfSize)) {
+                  door = true;
+                  clearInterval(waitingInterval); // Stop the active waiting
+                }
+              }, 1000); // Check every second (you can adjust the interval)
+            }
+          }
+          else if (this.maze.elevatorEntrance(this.collisionDetectionParameters.method, position,
+            this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)) {
             if (elevator) {
               elevator = false;
               const fileName = this.mazeParameters.url.split("/")[5];
@@ -1454,9 +1619,9 @@ export default class ThumbRaiser {
                 }
               }, 1000); // Check every second (you can adjust the interval)
             }
-
           }
-          if (this.maze.passageEntrance(this.collisionDetectionParameters.method, position, this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)) {
+          if (this.maze.passageEntrance(this.collisionDetectionParameters.method, position,
+            this.collisionDetectionParameters.method != "obb-aabb" ? this.player.radius : this.player.halfSize)) {
             if (passage) {
               passage = false;
               const fileName = this.mazeParameters.url.split("/")[5];

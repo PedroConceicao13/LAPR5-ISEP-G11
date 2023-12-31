@@ -125,4 +125,59 @@ export default class Door extends THREE.Group {
     knobMesh.position.set(0.4, 0, 0); // Adjust the position based on your door geometry
     this.add(knobMesh); // Add the knob to the door
   }
+
+  open(){
+
+    console.log("BEFORE OPEN" + this.rotation.y);
+    console.log("OPENING");
+    this.rotateY(-Math.PI / 2);
+    console.log("AFTER THE ROTATION " + this.rotation.y);
+
+    // Define the door open animation
+    /*const openDoor = new THREE.AnimationAction(
+      new THREE.AnimationClip(null, 1, [
+        new THREE.VectorKeyframeTrack('.rotation[y]', [0, 1], [0, Math.PI / 2])
+      ])
+    );
+
+    // Create an animation mixer and connect it to the door
+    const mixer = new THREE.AnimationMixer(this);
+    const action = mixer.clipAction(openDoor);
+
+    // Start the animation
+    action.play();
+
+    // Update the animation mixer on each frame
+    this.update = function (delta) {
+      mixer.update(delta);
+    };
+
+    setTimeout(() => {
+      this.close();
+    }, 5000); // 5000 milliseconds = 5 seconds */
+  }
+
+  close(){
+
+    console.log("CLOSING");
+
+    // Define the door close animation
+    /*const closeDoor = new THREE.AnimationAction(
+      new THREE.AnimationClip(null, 1, [
+        new THREE.VectorKeyframeTrack('.rotation[y]', [0, 1], [Math.PI / 2, 0])
+      ])
+    );
+
+    // Create an animation mixer and connect it to the door
+    const mixer = new THREE.AnimationMixer(this);
+    const action = mixer.clipAction(closeDoor);
+
+    // Start the animation
+    action.play();
+
+    // Update the animation mixer on each frame
+    this.update = function (delta) {
+      mixer.update(delta);
+    }; */
+  }
 }

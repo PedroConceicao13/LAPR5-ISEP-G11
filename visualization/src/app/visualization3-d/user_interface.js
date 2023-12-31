@@ -8,6 +8,7 @@ export default class UserInterface extends GUI {
 
   thumbRaiser;
   isPopUpCreated = false;
+  submittedPath = false;
 
   constructor(thumbRaiser, build, maze, mazeParameters, player) {
     super();
@@ -595,6 +596,207 @@ export default class UserInterface extends GUI {
     }
   }
 
+  showSelectionFloorsAutomatic(building, floor, currentFloor)
+  {
+    if (!this.isPopUpCreated) {
+
+      const buildings = building.build;
+      console.log(buildings);
+
+      const popUp = document.createElement('div');
+      popUp.id = 'popUp';
+      popUp.style.position = 'absolute';
+      popUp.style.top = '50%';
+      popUp.style.left = '50%';
+      popUp.style.transform = 'translate(-50%, -50%)';
+      popUp.style.backgroundColor = 'white';
+      popUp.style.padding = '20px';
+      popUp.style.zIndex = '100';
+      popUp.style.borderRadius = '10px';
+      popUp.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.25)';
+      popUp.style.display = 'flex';
+      popUp.style.flexDirection = 'column';
+      popUp.style.alignItems = 'center';
+      popUp.style.justifyContent = 'center';
+      popUp.style.fontFamily = 'sans-serif';
+
+      // create a title
+      const title = document.createElement('h1');
+      title.style.fontSize = '32px';
+      title.style.margin = '0';
+      title.style.marginBottom = '20px';
+      title.style.textAlign = 'center';
+      title.style.color = '#333';
+      title.textContent = 'A ir para o piso ' + floor;
+      popUp.appendChild(title);
+
+      // add the popup to the document
+
+      document.body.appendChild(popUp);
+
+      // add an event listener to the button
+
+      let i = 0;
+      for (let index = 0; index < buildings.length; index++) {
+        if (buildings[index].buildingCode == building) {
+          i = index;
+          break;
+        }
+      }
+
+      let buildingCode;
+      // Get the current building by finding all the floors of each building and compare with the parameter (currentFloor)
+      for (let j = 0; j < buildings.length; j++) {
+        for (let k = 0; k < buildings[j].floors.length; k++) {
+          if (buildings[j].floors[k].domain_id == currentFloor) {
+            i = j; //Q: Why is this necessary? A: Because the index of the building is not the same as the index of the floor
+            buildingCode = buildings[j].buildingCode;
+            break;
+          }
+        }
+      }
+
+      let currentBuilding;
+      for (let j = 0; j < buildings.length; j++) {
+        if (buildings[j].buildingCode == buildingCode) {
+          currentBuilding = buildings[j];
+          break;
+        }
+      }
+
+      console.log("CURRENT BUILDING");
+      console.log(currentBuilding);
+      console.log("CURRENT BUILDING");
+
+      let floors = currentBuilding.floors;
+      console.log(floors)
+
+      let floorIdToLoad;
+      for(let i = 0; i < floors.length; i++){
+        if(floors[i].floorNumber == floor.substring(3)){
+          floorIdToLoad = floors[i].domain_id;
+          break;
+        }
+      }
+
+      setTimeout(() => {
+        this.thumbRaiser.isMoving = false;
+        this.thumbRaiser.nextFloor = undefined;
+        this.thumbRaiser.player.currentStep = 0;
+        document.body.removeChild(popUp);
+        this.isPopUpCreated = false;
+        this.thumbRaiser.loadMap(floorIdToLoad);  // Carregue o mapa após 3 segundos
+        console.log("NEXT FLOOR MY GUY: " + floorIdToLoad);
+      }, 3000);
+
+      this.isPopUpCreated = true;
+    }
+
+  }
+
+  showConfirmFloorsAutomatic(building, floor, currentFloor)
+  {
+    if (!this.isPopUpCreated) {
+
+      const buildings = building.build;
+      console.log(buildings);
+
+      const popUp = document.createElement('div');
+      popUp.id = 'popUp';
+      popUp.style.position = 'absolute';
+      popUp.style.top = '50%';
+      popUp.style.left = '50%';
+      popUp.style.transform = 'translate(-50%, -50%)';
+      popUp.style.backgroundColor = 'white';
+      popUp.style.padding = '20px';
+      popUp.style.zIndex = '100';
+      popUp.style.borderRadius = '10px';
+      popUp.style.boxShadow = '0 0 10px rgba(0, 0, 0, 0.25)';
+      popUp.style.display = 'flex';
+      popUp.style.flexDirection = 'column';
+      popUp.style.alignItems = 'center';
+      popUp.style.justifyContent = 'center';
+      popUp.style.fontFamily = 'sans-serif';
+
+      // create a title
+      const title = document.createElement('h1');
+      title.style.fontSize = '32px';
+      title.style.margin = '0';
+      title.style.marginBottom = '20px';
+      title.style.textAlign = 'center';
+      title.style.color = '#333';
+      title.textContent = 'A ir para o piso ' + floor;
+      popUp.appendChild(title);
+
+      // add the popup to the document
+
+      document.body.appendChild(popUp);
+
+      // add an event listener to the button
+
+      console.log("***********************")
+      console.log("CURRENT FLOOR ON UI: " + currentFloor);
+      console.log("FLOOR ON UI: " + floor);
+      console.log("***********************")
+
+      let i = 0;
+      for (let index = 0; index < buildings.length; index++) {
+        if (buildings[index].buildingCode == building) {
+          i = index;
+          break;
+        }
+      }
+
+      let destinationBuilding;
+      for (let j = 0; j < buildings.length; j++) {
+        if (buildings[j].buildingCode == floor.substring(0,3)) {
+          destinationBuilding = buildings[j];
+          break;
+        }
+      }
+
+      console.log("DESTINATION BUILDING");
+      console.log(destinationBuilding);
+      console.log("DESTINATION BUILDING");
+
+      let floors = destinationBuilding.floors;
+      console.log(floors)
+
+      let floorIdToLoad;
+      for(let i = 0; i < floors.length; i++){
+        if(floors[i].floorNumber == floor.substring(3)){
+          floorIdToLoad = floors[i].domain_id;
+          break;
+        }
+      }
+
+      console.log("FLOOR ID TO LOAD: " + floorIdToLoad);
+
+      console.log("ENTREI NO UI DE ALGAV OK" +
+        "D" +
+        "D" +
+        "D" +
+        "D" +
+        "D" +
+        "D" +
+        "D" +
+        "");
+
+      setTimeout(() => {
+        this.thumbRaiser.isMoving = false;
+        this.thumbRaiser.nextFloor = undefined;
+        this.thumbRaiser.player.currentStep = 0;
+        document.body.removeChild(popUp);
+        this.isPopUpCreated = false;
+        this.thumbRaiser.loadMap(floorIdToLoad);  // Carregue o mapa após 3 segundos
+        console.log("NEXT FLOOR MY GUY: " + floorIdToLoad);
+      }, 3000);
+
+      this.isPopUpCreated = true;
+    }
+
+  }
+
   setVisibility(visible) {
     if ("show" in this && "hide" in this) {
       if (visible) {
@@ -629,6 +831,7 @@ export default class UserInterface extends GUI {
   }
 
   async submitPath(roomOfOrigin, roomOfDestiny) {
+
     console.log(roomOfOrigin)
     console.log(roomOfDestiny)
     console.log(`Path submitted from ${roomOfOrigin} to ${roomOfDestiny}`);
@@ -646,17 +849,47 @@ export default class UserInterface extends GUI {
       console.log(tempData);
 
       let data = tempData.path;
+      let floor = tempData.floor
+      console.log("THIS IS THE HTTP FLOORS " + floor);
+
+      let floorRegex = /'([^']*)'/g;
+      let matchFloor;
+      let outputFloor = [];
+
+      while ((matchFloor = floorRegex.exec(floor)) !== null) {
+        outputFloor.push(matchFloor[1]);
+      }
+
+      console.log("OUTPUT FLOOR " + outputFloor)
+
+      // I want to take the floor of outputFloor and separate them
+      let tempFloorOfOrigin = outputFloor[0];
+      let tempFloorOfDestiny = outputFloor[1];
+
 
       //let data = "[[cel(5,5),cel(6,6),cel(6,7),cel(6,8),cel(6,9),cel(6,10),cel(6,11),cel(6,12),cel(6,13),cel(6,14),cel(5,15)]]"
       //temp = await floorChange.getPath(tempRoomOfOrigin, tempRoomOfDestiny);
       //temp.subscribe(
       //(data) => {
       let dataTemp = data.match(/\[(.*)\]/)[1];
-      console.log(dataTemp);
-      let t = dataTemp.substring(0, 2);
-      let building = t; // Substitua "a2" pela variÃ¡vel desejada
-      //let regex = new RegExp(building + "\\(\\d+,\\d+\\)", "g");
-      let items = dataTemp.split(',');
+      console.log("DataTemp " + dataTemp);
+
+      const pathsRegex = /\[([^[]+)\]/g;
+
+      const paths = [];
+      let matchPaths;
+      while((matchPaths = pathsRegex.exec(dataTemp)) !== null){
+        paths.push(matchPaths[1]);
+      }
+
+      console.log("PATHS " + paths);
+      console.log("FIRST FLOOR PATH " + paths[0]);
+      console.log("SECOND FLOOR PATH " + paths[1]);
+
+      this.pathsWay = paths;
+      this.floorsPath = outputFloor;
+
+
       let regex = /cel\((\d+),(\d+)\)/g;
       let match;
       let output = [];
@@ -681,6 +914,7 @@ export default class UserInterface extends GUI {
       }
       console.log(tem)
 
+
       this.playerPath(tem)
 
 
@@ -701,5 +935,6 @@ export default class UserInterface extends GUI {
   playerPath(path) {
     this.player.path = path;
     this.player.currentStep = 0; // Reset to the start of the new path
+    this.submittedPath = true;
   }
 }
