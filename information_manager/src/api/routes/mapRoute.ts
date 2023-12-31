@@ -18,8 +18,8 @@ export default (app: Router) => {
   const upload = multer({dest: "uploads/"});
 
   route.post("",
-    Middlewares.isAuth,
-    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    //Middlewares.isAuth,
+    //Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     upload.single("file"),
     celebrate({
       body: Joi.object({
@@ -42,18 +42,18 @@ export default (app: Router) => {
   );
 
   route.get("/:floorId",
-    Middlewares.isAuth,
-    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    //Middlewares.isAuth,
+    //Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getFloorMap(req, res, next));
 
   route.get("",
-    Middlewares.isAuth,
-    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    //Middlewares.isAuth,
+    //Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getAllFloorMaps(req, res, next));
 
   route.get("/:roomNumberA/:roomNumberB",
-    Middlewares.isAuth,
-    Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
+    //Middlewares.isAuth,
+    //Middlewares.auth([UserRole.ADMIN, UserRole.CAMPUS_MANAGER]),
     (req, res, next) => floorMapController.getPaths(req, res, next));
 }
 

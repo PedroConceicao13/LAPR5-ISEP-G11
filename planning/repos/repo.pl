@@ -77,10 +77,11 @@ save_maps([_|Rest]) :-
 
 save_tasks([]).
 save_tasks([Task|Rest]) :-
-    Task = json([_, _, _, _, roomPickUpID=Origin, roomDeliveryID=End,confirmationCode = Code,_,_,type=Type,status=Status,_,_| _]),
+    Task = json([_, _, _, _, roomPickUpID=Origin, roomDeliveryID=End,_,id = ID,_,_,status=Status,_,_| _]),
     % Verifica se já está no sistema
     Status = 'Pending',
-    concat_strings(Type, Code, TaskId),
+    createSubstring(ID, Code),
+    concat_strings('REQPU', Code, TaskId),
     \+ bc:task(TaskId, _, _), !,
     % Se não estiver salva
     assertz(bc:task(TaskId, Origin, End)),
@@ -90,11 +91,11 @@ save_tasks([_|Rest]) :-
 
 save_surveillance_tasks([]).
 save_surveillance_tasks([Task|Rest]) :-
-    Task = json([_, _, _ , _, type=Type, status=Status, _, roomPickUpID=Origin, roomDeliveryID=End| _]),
+    Task = json([_, _, id = ID , _, _, status=Status, _, roomPickUpID=Origin, roomDeliveryID=End| _]),
     % Verifica se já está no sistema
     Status = 'Pending',
-    concat_strings(Type,Origin,FirstString),
-    concat_strings(FirstString,End,TaskId),
+    createSubstring(ID, Code),
+    concat_strings('REQS', Code, TaskId),
     \+ bc:task(TaskId, _, _), !,
     % Se não estiver salva
     assertz(bc:task(TaskId, Origin, End)),
@@ -110,3 +111,6 @@ concat_strings(String1, String2, Result) :-
     append(Chars1, ['-'|Chars2], ResultChars),
     atom_chars(Result, ResultChars).
 
+% Predicate to extract the first 6 characters from a string
+createSubstring(InputString, Substring) :-
+    sub_string(InputString, 0, 6, _, Substring).

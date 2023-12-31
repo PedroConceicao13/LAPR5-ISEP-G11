@@ -10,16 +10,19 @@ export default class TaskService implements ITaskService {
   constructor() {
   }
 
+  axiosInstance = axios.create({
+    httpsAgent: new https.Agent({
+      rejectUnauthorized: false
+    })
+  });
+
   public async getAllTasks(): Promise<Result<any[]>> {
 
-    const agent = new https.Agent({
-      rejectUnauthorized: false // This allows self-signed certificates
-    });
 
     const apiUrl = "http://localhost:6000/api/Tasks";
 
     try {
-      const response = await axios.get<any[]>(apiUrl, { httpsAgent: agent });
+      const response = await this.axiosInstance.get<any[]>(apiUrl);
       const tasks = response.data;
 
       console.log("All Tasks:", tasks);
@@ -86,5 +89,16 @@ export default class TaskService implements ITaskService {
         reject(err.message);
       });
     });
+  }
+  public async startTasks() {
+
+
+    const apiUrl = "http://localhost:6000/api/Tasks/Start";
+    try {
+      const response = await this.axiosInstance.patch<any[]>(apiUrl);
+    } catch (error) {
+      console.error("Error fetching Tasks:", error.message);
+      throw error;
+    }
   }
 }
