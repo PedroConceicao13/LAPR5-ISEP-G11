@@ -4,6 +4,7 @@ import { Router, RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import {TaskService} from "../../service/task-service-service";
 import {Task} from "../../model/task";
+import {UserService} from "../../service/user-service.service";
 
 
 @Component({
@@ -34,13 +35,11 @@ import {Task} from "../../model/task";
             <p><strong>TaskType: </strong> {{ task.type }}</p>
             <p><strong>SenderName: </strong> {{ task.senderName }}</p>
             <p><strong>ReceiverName: </strong> {{ task.receiverName }}</p>
-            <p><strong>SenderContact: </strong> {{ task.senderContact }}</p>
-            <p><strong>ReceiverContact: </strong> {{ task.receiverContact }}</p>
             <p><strong>RoomPickUpId: </strong> {{ task.roomPickUpID }}</p>
             <p><strong>RoomDeliveryId: </strong>{{ task.roomDeliveryID }} </p>
-            <p><strong>ConfirmationCode:</strong> {{ task.confirmationCode }}</p>
             <p><strong>Description:</strong> {{ task.description }}</p>
-            <p><strong>Id: </strong>{{ task.Id }}</p>
+            <p><strong>UserID: </strong>{{ email }}</p>
+            <p><strong>TaskOwner: </strong>{{ firstName }} {{ lastName }}</p>
             <p data-cy="status"><strong>Status:</strong> {{ task.status }}</p>
           </div>
           <div class="details" *ngIf="task.type === 'Surveillance'">
@@ -49,7 +48,10 @@ import {Task} from "../../model/task";
             <p><strong>StartPosition: </strong> {{ task.roomPickUpID }}</p>
             <p><strong>EndPosition: </strong> {{ task.roomDeliveryID }}</p>
             <p><strong>EmergencyNumber: </strong> {{ task.phoneNumber }}</p>
-            <p><strong>Status: </strong> {{ task.status }}</p>
+            <p><strong>Description: </strong>{{ task.description }}</p>
+            <p><strong>UserID: </strong>{{ email }}</p>
+            <p><strong>TaskOwner: </strong>{{ firstName }} {{ lastName }}</p>
+            <p data-cy="status"><strong>Status:</strong> {{ task.status }}</p>
           </div>
         </div>
     </div>
@@ -59,7 +61,7 @@ import {Task} from "../../model/task";
         <h2>Get Sequence with Genetic Algorithm</h2>
       </a>
     </div>
-    <div class="card_to_choose" *ngIf="pendingTasks.length <= 7">
+    <div class="card_to_choose" *ngIf="pendingTasks.length <= 7 && pendingTasks.length>1">
       <a [routerLink]="['/showSequenceBetter']" data-item="Create">
         <h2>Get Sequence with Algorithm that considers all cases</h2>
       </a>
@@ -74,9 +76,14 @@ export class BetterSequenceTaskComponent {
   pendingTasks: any[] = [];
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
+  userService: UserService;
+  email: string = "";
+  firstName: string = "";
+  lastName: string = "";
 
-  constructor(private taskService: TaskService) {
+  constructor(private taskService: TaskService,userService: UserService) {
     this.listTasks();
+    this.userService = userService;
   }
 
   listTasks() {
@@ -103,5 +110,15 @@ export class BetterSequenceTaskComponent {
     } else {
       return "No Type";
     }
+  }
+
+  ngOnInit(): void {
+    this.userService.profile().then(userProfile => {
+      this.email = userProfile.email;
+      this.firstName = userProfile.firstName;
+      this.lastName = userProfile.lastName;
+    }).catch(error => {
+      console.error(error);
+    });
   }
 }

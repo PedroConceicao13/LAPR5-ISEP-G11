@@ -196,13 +196,18 @@ gera_geracao(N,G,Pop,MelhorAntigo, Best):-
 	%write('Melhor: '), write(Melhor), nl,
 	Melhor = _List*Number,
 	MelhorNumber is Number,
-	cruzamento(Pop,NPop1),
+	Melhor1 = Melhor,
+	random_permutation(Pop,Pop1),
+	cruzamento(Pop1,NPop1),
 	mutacao(NPop1,NPop),
 	avalia_populacao(NPop,NPopAv),
 	ordena_populacao(NPopAv,NPopOrd),
 	N1 is N+1,
 	(MelhorNumber @< MelhorAntigo -> MelhorNovo = MelhorNumber , Best = Melhor ; MelhorNovo = MelhorAntigo),
-	gera_geracao(N1,G,NPopOrd,MelhorNovo, Best).
+  (MelhorNovo > 15 ->
+        retira_e_adiciona_dois(NPopOrd, Melhor1, Best, NovaLista),
+        gera_geracao(N1, G, NovaLista, MelhorNovo, Best);
+        Best = Best).
 
 
 gerar_pontos_cruzamento(P1,P2):-
@@ -333,6 +338,11 @@ mutacao23(G1,1,[G2|Ind],G2,[G1|Ind]):-!.
 mutacao23(G1,P,[G|Ind],G2,[G|NInd]):-
 	P1 is P-1,
 	mutacao23(G1,P1,Ind,G2,NInd).
+
+retira_e_adiciona_dois(Lista, Melhor, Best, NovaLista) :-
+    random_select(_, Lista, Resto1),
+    random_select(_, Resto1, Resto2),
+    NovaLista = [Melhor, Best | Resto2].
 
 
 % Convert the input from the provided format to a list of pairs
