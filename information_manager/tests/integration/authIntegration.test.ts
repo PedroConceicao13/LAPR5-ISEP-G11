@@ -17,11 +17,13 @@ describe('Auth Integration Test', function () {
   let signupRequestRepo: ISignupRequestRepo;
   let authService: IAuthService;
   let authController: IAuthController;
+  let signupRequestRegistryRepo: any;
+
 
   beforeEach(function () {
     userRepo = sinon.createStubInstance(UserRepo);
     signupRequestRepo = sinon.createStubInstance(SignupRequestRepo);
-    authService = new AuthService(userRepo as any, signupRequestRepo as any);
+    authService = new AuthService(userRepo as any, signupRequestRepo as any, signupRequestRegistryRepo as any);
     authController = new AuthController(authService as any);
   });
 
