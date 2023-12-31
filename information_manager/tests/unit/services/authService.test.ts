@@ -1,4 +1,4 @@
-/*import {expect} from "chai";
+import {expect} from "chai";
 import {anything, instance, mock, when} from "ts-mockito";
 import IAuthService from "../../../src/services/IServices/IAuthService";
 import IUserRepo from "../../../src/services/IRepos/IUserRepo";
@@ -10,6 +10,7 @@ import AuthService from "../../../src/services/authService";
 import assert from "assert";
 import ISignupRequestRepo from "../../../src/services/IRepos/ISignupRequestRepo";
 import {SignupRequest} from "../../../src/domain/user/signupRequest";
+import ISignupRequestRegistryRepo from "../../../src/services/IRepos/ISignupRequestRegistryRepo";
 
 const axios = require('axios');
 const MockAdapter = require('axios-mock-adapter');
@@ -19,12 +20,13 @@ describe("AuthService", function () {
   let userRepo: IUserRepo;
   let signupRequestRepo: ISignupRequestRepo;
   let axiosMock: any;
-  let signupRequestRegistryRepo: any;
+  let signupRequestRegistryRepo: ISignupRequestRegistryRepo;
 
   beforeEach(() => {
     axiosMock = new MockAdapter(axios);
     userRepo = mock<IUserRepo>();
     signupRequestRepo = mock<ISignupRequestRepo>();
+    signupRequestRegistryRepo = mock<ISignupRequestRegistryRepo>();
     authService = new AuthService(instance(userRepo), instance(signupRequestRepo), instance(signupRequestRegistryRepo));
   });
 
@@ -453,4 +455,3 @@ describe("AuthService", function () {
     assert(result.isFailure);
   });
 });
-*/
