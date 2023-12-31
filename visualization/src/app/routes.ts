@@ -75,6 +75,8 @@ import {BetterSequenceTaskComponent} from "./components/task/betterSequenceTask.
 import {ShowSequenceBetterComponent} from "./components/task/showSequenceBetter.component";
 import {ShowSequenceGeneticComponent} from "./components/task/showSequenceGenetic.component";
 import {EvaluateRequestsComponent} from "./components/evaluate_requests/evaluate-requests.component";
+import {HomeRedirectComponent} from "./components/homeRedirect/homeRedirect.component";
+import {HomeAdminComponent} from "./components/home-admin/home-admin.component";
 
 const routeConfig: Routes = [
   {
@@ -96,6 +98,21 @@ const routeConfig: Routes = [
     path: "evaluateRequests",
     component: EvaluateRequestsComponent,
     title: "RobDroneGo - Evaluate Signup Requests"
+  },
+  {
+    path: "redirect",
+    component: HomeRedirectComponent,
+    title: "RobDroneGo - Redirect"
+  },
+  {
+    path: "home",
+    component: HomeComponent,
+    title: "RobDroneGo - Home Campus"
+  },
+  {
+    path: "homeAdmin",
+    component: HomeAdminComponent,
+    title: "RobDroneGo - Home Admin"
   },
   {
     path: "register",
@@ -291,11 +308,6 @@ const routeConfig: Routes = [
     path: "robotCreate/:robotTypeCode",
     component: RobotCreateComponent,
     title: "RobDroneGo - Create Robot"
-  },
-  {
-    path: "home",
-    component: HomeComponent,
-    title: "RobDroneGo - Home Campus"
   },
   {
     path: "robotType",

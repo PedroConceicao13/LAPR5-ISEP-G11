@@ -64,7 +64,7 @@ export class UserService {
   login() {
     this.auth.loginWithRedirect({
       appState: {
-        target: '/home'
+        target: '/redirect'
       }
     });
   }

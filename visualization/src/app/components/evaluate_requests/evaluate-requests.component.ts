@@ -24,6 +24,7 @@ export class EvaluateRequestsComponent {
 
   requests: SignupRequest[] = [];
   evaluating: string = "";
+  noData: boolean = false;
 
   constructor(userService: UserService, router: Router) {
     this.userService = userService;
@@ -34,6 +35,7 @@ export class EvaluateRequestsComponent {
   getSignupRequests() {
     this.userService.getSignupRequests().then(
       (requests: any[]) => {
+        if (requests.length === 0) this.noData = true;
         this.requests = requests;
       }
     ).catch(() => {

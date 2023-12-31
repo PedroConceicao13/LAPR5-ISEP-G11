@@ -18,7 +18,7 @@ import {MenuComponent} from "./components/menu/menu.component";
       domain: "dev-5ftvd0oxhbm7r5lu.us.auth0.com",
       clientId: "ByXDMPJRnf34rpvPJe8KTD9cVlVlgxne",
       authorizationParams: {
-        redirect_uri: "http://localhost:4200/home"
+        redirect_uri: "http://localhost:4200/redirect"
       }
     })
   ],
