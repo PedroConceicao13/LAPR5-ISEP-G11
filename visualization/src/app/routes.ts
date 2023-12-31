@@ -74,6 +74,7 @@ import {ProfileComponent} from "./components/profile/profile.component";
 import {BetterSequenceTaskComponent} from "./components/task/betterSequenceTask.component";
 import {ShowSequenceBetterComponent} from "./components/task/showSequenceBetter.component";
 import {ShowSequenceGeneticComponent} from "./components/task/showSequenceGenetic.component";
+import {EvaluateRequestsComponent} from "./components/evaluate_requests/evaluate-requests.component";
 
 const routeConfig: Routes = [
   {
@@ -90,6 +91,11 @@ const routeConfig: Routes = [
     path: "signup",
     component: SignupComponent,
     title: "RobDroneGo - SignUp"
+  },
+  {
+    path: "evaluateRequests",
+    component: EvaluateRequestsComponent,
+    title: "RobDroneGo - Evaluate Signup Requests"
   },
   {
     path: "register",

@@ -208,7 +208,7 @@ export default class AuthService implements IAuthService {
       if (signupRequest === null) return Result.fail("Signup request not found");
 
       const user = await this.userRepo.findByEmail(signupRequest.email);
-      if (user !== null) return Result.fail("User already exists");
+      if (user !== null) state = RegistryStatus.REJECTED; // user already exists
 
       if (state) {
         // create user

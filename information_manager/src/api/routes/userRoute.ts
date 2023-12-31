@@ -70,7 +70,8 @@ export default (app: Router) => {
         lastName: Joi.string().required(),
         email: Joi.string().required(),
         phone: Joi.string().required(),
-        nif: Joi.string().required()
+        nif: Joi.string().required(),
+        password: Joi.string().required(),
       })
     }),
     async (req: Request, res: Response, next: NextFunction) => {

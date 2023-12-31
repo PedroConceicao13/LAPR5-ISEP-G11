@@ -63,4 +63,14 @@ export default class UserRoute {
     const requestFactory = new HttpRequestFactory(HttpMethod.PATCH, "/profile");
     return requestFactory.sendRequest(data);
   }
+
+  getSignupRequests() {
+    const requestFactory = new HttpRequestFactory(HttpMethod.GET, "/auth/signup-requests");
+    return requestFactory.sendRequest("");
+  }
+
+  evaluateRequest(data: string) {
+    const requestFactory = new HttpRequestFactory(HttpMethod.POST, "/auth/signup-requests");
+    return requestFactory.sendRequest(data);
+  }
 }

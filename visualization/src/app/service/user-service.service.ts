@@ -99,4 +99,18 @@ export class UserService {
     });
     return this.route.edit(jsonMessage);
   }
+
+  getSignupRequests() {
+    return this.route.getSignupRequests();
+  }
+
+  evaluateRequest(email: string, reason: string, status: string) {
+    const jsonMessage = JSON.stringify({
+      email,
+      reason,
+      status
+    });
+
+    return this.route.evaluateRequest(jsonMessage);
+  }
 }
