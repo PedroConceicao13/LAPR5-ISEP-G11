@@ -6,4 +6,5 @@ export default interface ISignupRequestRepo extends Repo<SignupRequest> {
   delete(id: string): Promise<boolean>;
   findById(id: string): Promise<SignupRequest>;
   findByEmail(email: string): Promise<SignupRequest>;
+  findAll(): Promise<SignupRequest[]>;
 }

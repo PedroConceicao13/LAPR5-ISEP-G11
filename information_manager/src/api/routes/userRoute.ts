@@ -40,6 +40,29 @@ export default (app: Router) => {
     }
   );
 
+  route.get("/signup-requests",
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN]),
+    async (req: Request, res: Response, next: NextFunction) => {
+      ctrl.getSignupRequests(req, res, next);
+    }
+  );
+
+  route.post("/signup-requests",
+    Middlewares.isAuth,
+    Middlewares.auth([UserRole.ADMIN]),
+    celebrate({
+      body: Joi.object({
+        email: Joi.string().required(),
+        reason: Joi.string().required(),
+        status: Joi.string().required(),
+      })
+    }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      ctrl.evaluateSignupRequest(req, res, next);
+    }
+  );
+
   route.post("/signup",
     celebrate({
       body: Joi.object({
@@ -47,7 +70,8 @@ export default (app: Router) => {
         lastName: Joi.string().required(),
         email: Joi.string().required(),
         phone: Joi.string().required(),
-        nif: Joi.string().required()
+        nif: Joi.string().required(),
+        password: Joi.string().required(),
       })
     }),
     async (req: Request, res: Response, next: NextFunction) => {
@@ -84,21 +108,6 @@ export default (app: Router) => {
     Middlewares.isAuth,
     async (req: Request, res: Response, next: NextFunction) => {
       await ctrl.deleteAccount(req, res, next);
-    }
-  );
-
-  // get super user session token
-  app.use("/token", route);
-
-  route.post("",
-    //Middlewares.isPROLOGServer,
-    celebrate({
-      body: Joi.object({
-        password: Joi.string().required()
-      })
-    }),
-    async (req: Request, res: Response, next: NextFunction) => {
-      await ctrl.superUserLogin(req, res, next);
     }
   );
 };

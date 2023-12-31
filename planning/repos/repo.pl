@@ -1,4 +1,4 @@
-:- module(repo, [save_buildings/1,save_floors/1,save_passages/1,save_rooms/1,save_lifts/1,save_maps/1]).
+:- module(repo, [save_buildings/1,save_floors/1,save_passages/1,save_rooms/1,save_lifts/1,save_maps/1,save_tasks/1, save_surveillance_tasks/1]).
 
 :- use_module('../repos/repo').
 
@@ -74,3 +74,39 @@ save_maps([Map|Rest]) :-
     save_maps(Rest).
 save_maps([_|Rest]) :-
     save_maps(Rest).
+
+save_tasks([]).
+save_tasks([Task|Rest]) :-
+    Task = json([_, _, _, _, roomPickUpID=Origin, roomDeliveryID=End,confirmationCode = Code,_,_,type=Type,status=Status,_,_| _]),
+    % Verifica se já está no sistema
+    Status = 'Pending',
+    concat_strings(Type, Code, TaskId),
+    \+ bc:task(TaskId, _, _), !,
+    % Se não estiver salva
+    assertz(bc:task(TaskId, Origin, End)),
+    save_tasks(Rest).
+save_tasks([_|Rest]) :-
+    save_tasks(Rest).
+
+save_surveillance_tasks([]).
+save_surveillance_tasks([Task|Rest]) :-
+    Task = json([_, _, _ , _, type=Type, status=Status, _, roomPickUpID=Origin, roomDeliveryID=End| _]),
+    % Verifica se já está no sistema
+    Status = 'Pending',
+    concat_strings(Type,Origin,FirstString),
+    concat_strings(FirstString,End,TaskId),
+    \+ bc:task(TaskId, _, _), !,
+    % Se não estiver salva
+    assertz(bc:task(TaskId, Origin, End)),
+    save_surveillance_tasks(Rest).
+save_surveillance_tasks([_|Rest]) :-
+    save_surveillance_tasks(Rest).
+
+
+% Predicate to concatenate two strings with a hyphen in between
+concat_strings(String1, String2, Result) :-
+    atom_chars(String1, Chars1),
+    atom_chars(String2, Chars2),
+    append(Chars1, ['-'|Chars2], ResultChars),
+    atom_chars(Result, ResultChars).
+

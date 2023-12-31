@@ -71,6 +71,12 @@ import { ListFloorsForRequisitionComponent } from "./components/taskRequisitions
 import { SelectTwoRoomsRequisitionComponent } from "./components/taskRequisitions/selectTwoRoomsRequisition.component";
 import { ChooseTaskTypeComponent } from "./components/taskRequisitions/ChooseTaskType.component";
 import {ProfileComponent} from "./components/profile/profile.component";
+import {BetterSequenceTaskComponent} from "./components/task/betterSequenceTask.component";
+import {ShowSequenceBetterComponent} from "./components/task/showSequenceBetter.component";
+import {ShowSequenceGeneticComponent} from "./components/task/showSequenceGenetic.component";
+import {EvaluateRequestsComponent} from "./components/evaluate_requests/evaluate-requests.component";
+import {HomeRedirectComponent} from "./components/homeRedirect/homeRedirect.component";
+import {HomeAdminComponent} from "./components/home-admin/home-admin.component";
 
 const routeConfig: Routes = [
   {
@@ -87,6 +93,26 @@ const routeConfig: Routes = [
     path: "signup",
     component: SignupComponent,
     title: "RobDroneGo - SignUp"
+  },
+  {
+    path: "evaluateRequests",
+    component: EvaluateRequestsComponent,
+    title: "RobDroneGo - Evaluate Signup Requests"
+  },
+  {
+    path: "redirect",
+    component: HomeRedirectComponent,
+    title: "RobDroneGo - Redirect"
+  },
+  {
+    path: "home",
+    component: HomeComponent,
+    title: "RobDroneGo - Home Campus"
+  },
+  {
+    path: "homeAdmin",
+    component: HomeAdminComponent,
+    title: "RobDroneGo - Home Admin"
   },
   {
     path: "register",
@@ -284,11 +310,6 @@ const routeConfig: Routes = [
     title: "RobDroneGo - Create Robot"
   },
   {
-    path: "home",
-    component: HomeComponent,
-    title: "RobDroneGo - Home Campus"
-  },
-  {
     path: "robotType",
     component: RobotTypeComponent,
     title: "RobDroneGo - Robot Types"
@@ -407,6 +428,21 @@ const routeConfig: Routes = [
     path: "selectTaskTypeRequisitions",
     component: ChooseTaskTypeComponent,
     title: "RobDroneGo - Choose Task Type"
+  },
+  {
+    path: "betterSequenceTask",
+    component: BetterSequenceTaskComponent,
+    title: "RobDroneGo - Better Sequence Task"
+  },
+  {
+    path: "showSequenceBetter",
+    component: ShowSequenceBetterComponent,
+    title: "RobDroneGo - Show Sequence Better"
+  },
+  {
+    path: "showSequenceGenetic",
+    component: ShowSequenceGeneticComponent,
+    title: "RobDroneGo - Show Sequence Genetic"
   }
 ];
 

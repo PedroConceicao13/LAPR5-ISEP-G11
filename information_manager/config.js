@@ -133,6 +133,10 @@ export default {
       name: "SignupRequestRepo",
       path: "../repos/signupRequestRepo"
     },
+    signupRequestRegistry: {
+      name: "SignupRequestRegistryRepo",
+      path: "../repos/signupRequestRegistryRepo"
+    },
     building: {
       name: "BuildingRepo",
       path: "../repos/buildingRepo"
@@ -225,6 +229,10 @@ export default {
     signupRequest: {
       name: "signupRequestSchema",
       schema: "../persistence/schemas/signupRequestSchema"
+    },
+    signupRequestRegistry: {
+      name: "signupRequestRegistrySchema",
+      schema: "../persistence/schemas/signupRequestRegistrySchema"
     }
   }
 };

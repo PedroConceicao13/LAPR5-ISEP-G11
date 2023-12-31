@@ -47,6 +47,13 @@ get_maps() :-
     json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
     repo:save_maps(PrologData).
 
+get_tasks() :-
+    routes:tasks_url(URL), % Obtem url da api
+    http_get(URL, Response, []), % Envia http get
+    json_to_prolog(Response, PrologData), % Transforma a lista json para uma lista prolog
+    repo:save_tasks(PrologData),
+    repo:save_surveillance_tasks(PrologData).
+
 
 % Método principal para carregar todos os componente de dominio
 carregar_bc() :-
@@ -55,4 +62,5 @@ carregar_bc() :-
     get_passages,
     get_rooms,
     get_lifts,
-    get_maps.
+    get_maps,
+    get_tasks.

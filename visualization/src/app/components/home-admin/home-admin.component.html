@@ -1,0 +1,15 @@
+<nav *ngIf="user">
+  <a [routerLink]="['/homeAdmin']"><i class="fa fa-home" aria-hidden="true"></i> Home</a>
+  <!-- <a href="#about">About Us</a> -->
+  <a [routerLink]="['/register']" data-item='Register'>Register</a>
+  <a [routerLink]="['/evaluateRequests']" data-item='EvaluateRequests'>Evaluate Requests</a>
+  <img src="./assets/isepinho.png" alt="ISEP" class="isep">
+
+  <a [routerLink]="['/profile']">
+    <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.firstName ?? user.nickname ?? "Not Found" }}!
+  </a>
+</nav>
+<div class="background">
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>

@@ -1,0 +1,61 @@
+<nav>
+  <a href="/homeAdmin">Home</a>
+  <img src="./assets/isepinho.png" alt="ISEP" class="isep">
+</nav>
+<div>
+  <div class="card-container" *ngIf="evaluating === ''; else evaluateForm">
+    <div *ngFor="let request of requests" class="card">
+      <div class="card-body">
+        <i class="fa-regular fa-envelope"></i>
+        <h5 class="card-title">{{ request.firstName }}</h5>
+        <div class="details">
+          <p><strong>Name:</strong> {{ request.firstName }} {{ request.lastName }}</p>
+          <p><strong>Email:</strong> {{ request.email }}</p>
+          <p><strong>Phone:</strong> {{ request.phone }}</p>
+          <p><strong>NIF:</strong> {{ request.nif }}</p>
+        </div>
+        <a (click)="evaluating = request.email">
+          <button class="btn btn-primary">
+            <i class="fas fa-pencil"></i> Evaluate
+          </button>
+        </a>
+      </div>
+    </div>
+    <div class="information-text" [ngClass]="{'show': noData}">
+      <p>No SignUp requests to evaluate!</p>
+    </div>
+  </div>
+  <ng-template #evaluateForm>
+    <div class="form">
+      <h2>Evaluating SignUp Request</h2>
+      <h3>Please evaluate and give a reason</h3>
+
+      <div class="form-row">
+        <div class="input-field">
+          <label class="param_title">Reason</label>
+          <input type="text" placeholder="Reason" id="reason" required>
+        </div>
+
+        <div class="input-field">
+          <label class="param_title">Evaluation</label>
+          <select id="evaluation">
+            <option value="" disabled selected>Select your evaluation</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <button class="button save" (click)="evaluate()"><i class="fas fa-check"></i> Save</button>
+        <button class="button cancel" (click)="evaluating = ''"><i class="fas fa-times"></i> Cancel</button>
+      </div>
+    </div>
+  </ng-template>
+  <div class="error-box" [ngClass]="{'show': showError}">
+    <p>{{ errorText }}</p>
+  </div>
+  <div class="success-box" [ngClass]="{'show': showSuccess}">
+    <p>{{ successText }}</p>
+  </div>
+</div>

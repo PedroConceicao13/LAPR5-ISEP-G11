@@ -7,8 +7,9 @@
  */
 const isPROLOGServer = (req, res, next) => {
   try {
-    if (req.headers["user-agent"] === "SWI-Prolog") next();
-    next(new Error("Unauthorized"));
+    if (req.headers["user-agent"] !== "SWI-Prolog") next(new Error("Unauthorized"));
+
+    next();
   } catch (e) {
     return next(e);
   }

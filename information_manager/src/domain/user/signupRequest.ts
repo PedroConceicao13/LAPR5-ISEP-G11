@@ -13,7 +13,7 @@ interface SignupRequestProps {
   email: UserEmail;
   phone: UserPhoneNumber;
   nif: UserNIF;
-  password: UserPassword; // for secure password hashing
+  password: string;
   // role is always "user" for signup requests
 }
 
@@ -38,7 +38,7 @@ export class SignupRequest extends AggregateRoot<SignupRequestProps> {
     return this.props.phone.value;
   }
 
-  get password(): UserPassword {
+  get password(): string {
     return this.props.password;
   }
 
@@ -54,12 +54,15 @@ export class SignupRequest extends AggregateRoot<SignupRequestProps> {
     try {
       if (!props) return Result.fail<SignupRequest>("SignupRequest props must be defined");
 
+      // validate password
+      await UserPassword.valueOf(props.password);
+
       const request = new SignupRequest({
         name: UserName.valueOf(props.firstName, props.lastName),
         email: UserEmail.valueOf(props.email),
         phone: UserPhoneNumber.valueOf(props.phone),
         nif: UserNIF.valueOf(props.nif),
-        password: await UserPassword.valueOf(props.password),
+        password: props.password
       }, id);
 
       return Result.ok<SignupRequest>(request);

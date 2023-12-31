@@ -30,6 +30,7 @@ export default (app: Router) => {
   );
 
   route.get("/algav",
+    Middlewares.isPROLOGServer,
     (req, res, next) => {
       ctrl.listPassages(req, res, next);
     }
