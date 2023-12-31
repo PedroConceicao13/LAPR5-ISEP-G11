@@ -1,6 +1,5 @@
-import { Inject, Service } from "typedi";
+import { Service } from "typedi";
 import ITaskRequisitionService from "./IServices/ITaskRequisitionService";
-import config from "../../config";
 import axios from "axios";
 import https from "https"
 import { Result } from "../core/logic/Result";
