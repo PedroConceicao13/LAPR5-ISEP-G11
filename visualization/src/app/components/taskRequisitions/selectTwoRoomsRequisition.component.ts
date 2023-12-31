@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { HousingLocationComponent } from "../housing-location/housing-location.component";
 import { RoomService } from "../../service/room-service.service";
 import { Room } from "../../model/room";
+import { FloorService } from "../../service/floor-service.service";
 
 @Component({
   selector: "app-floor-list",
@@ -45,12 +46,14 @@ import { Room } from "../../model/room";
 
 export class SelectTwoRoomsRequisitionComponent {
   roomService: RoomService;
+  floorService: FloorService;
   // Error box variables
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
 
   route: ActivatedRoute;
   floorId: string | null = "";
+  updatedFloorId: string | null = "";
   taskType: string | null = "";
   router: Router;
 
@@ -59,19 +62,32 @@ export class SelectTwoRoomsRequisitionComponent {
 
   roomList: Room[] = [];
 
-  constructor(roomService: RoomService, route: ActivatedRoute, router: Router) {
+  constructor(roomService: RoomService, route: ActivatedRoute, router: Router, floorService: FloorService){
     this.roomService = roomService;
     this.route = route;
     this.router = router;
     this.floorId = this.route.snapshot.paramMap.get("domain_id");
     this.taskType = this.route.snapshot.paramMap.get("taskType");
+    this.floorService = floorService;
     this.listRooms();
   }
 
   listRooms() {
     this.roomService.listRooms()
       .then((roomList: any) => {
-        this.roomList = roomList;
+        if(this.taskType === "Surveillance") {
+          this.floorService.listFloors().then((floorList: any) => {
+            floorList.forEach((floor: any) => {
+              if (floor.domain_id === this.floorId) {
+                this.updatedFloorId = floor.buildingCode + floor.floorNumber.toString();
+                this.roomList = roomList.filter((room: Room) => room.floorId === this.updatedFloorId);
+              }
+            })
+          })
+        }
+        else {
+          this.roomList = roomList;
+        }
       })
       .catch((err: any) => {
         console.error(err);
