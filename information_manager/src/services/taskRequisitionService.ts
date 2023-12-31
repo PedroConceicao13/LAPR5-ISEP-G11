@@ -14,16 +14,18 @@ export default class TaskRequisitionService implements ITaskRequisitionService {
   ) {
   }
 
-  public async getAllTaskRequisitions(): Promise<Result<any[]>> {
+  axiosInstance = axios.create({
+    httpsAgent: new https.Agent({
+      rejectUnauthorized: false
+    })
+  });
 
-    const agent = new https.Agent({
-      rejectUnauthorized: false, // This allows self-signed certificates
-    });
+  public async getAllTaskRequisitions(): Promise<Result<any[]>> {
 
     const apiUrl = 'http://localhost:6000/api/taskRequisitions';
 
     try {
-      const response = await axios.get<any[]>(apiUrl, { httpsAgent: agent });
+      const response = await this.axiosInstance.get<ISurveillanceTaskRequisitionDTO[]>(apiUrl);
       const taskRequisitions = response.data;
 
       console.log('All TaskRequisitions:', taskRequisitions);
@@ -43,8 +45,7 @@ export default class TaskRequisitionService implements ITaskRequisitionService {
     const apiUrl = 'http://localhost:6000/api/taskRequisitions';
 
     try {
-      const response = await axios.post<ISurveillanceTaskRequisitionDTO>(apiUrl, taskRequisitionDTO,
-        { httpsAgent: agent });
+      const response = await this.axiosInstance.post<ISurveillanceTaskRequisitionDTO>(apiUrl, taskRequisitionDTO, { httpsAgent: agent });
       const taskRequisition = response.data;
 
       console.log('TaskRequisition:', taskRequisition);
@@ -64,7 +65,7 @@ export default class TaskRequisitionService implements ITaskRequisitionService {
     const apiUrl = 'http://localhost:6000/api/Tasks/' + taskRequisitionId;
 
     try{
-      const response = await axios.post<any>(apiUrl, { httpsAgent: agent });
+      const response = await this.axiosInstance.post<any>(apiUrl, { httpsAgent: agent });
       const taskRequisition = response.data;
 
       console.log('TaskRequisition:', taskRequisition);
@@ -82,10 +83,12 @@ export default class TaskRequisitionService implements ITaskRequisitionService {
       rejectUnauthorized: false, // This allows self-signed certificates
     });
 
-    const apiUrl = 'http://localhost:6000/api/taskRequisitions/' + taskRequisitionId;
+    console.log("I AM ON BACKEND");
+
+    const apiUrl = 'http://localhost:6000/api/TaskRequisitions/' + taskRequisitionId;
 
     try{
-      const response = await axios.patch<any>(apiUrl, { httpsAgent: agent });
+      const response = await this.axiosInstance.patch<any>(apiUrl, { httpsAgent: agent });
       const taskRequisition = response.data;
 
       console.log('TaskRequisition:', taskRequisition);
