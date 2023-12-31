@@ -54,12 +54,12 @@ import {Task} from "../../model/task";
         </div>
     </div>
     </div>
-    <div class="card_to_choose" >
+    <div class="card_to_choose" *ngIf="pendingTasks.length >=4">
       <a [routerLink]="['/showSequenceGenetic']" data-item="Create">
         <h2>Get Sequence with Genetic Algorithm</h2>
       </a>
     </div>
-    <div class="card_to_choose" *ngIf="taskList.length <= 7">
+    <div class="card_to_choose" *ngIf="pendingTasks.length <= 7">
       <a [routerLink]="['/showSequenceBetter']" data-item="Create">
         <h2>Get Sequence with Algorithm that considers all cases</h2>
       </a>
@@ -71,17 +71,23 @@ import {Task} from "../../model/task";
 export class BetterSequenceTaskComponent {
 
   taskList: any[] = [];
+  pendingTasks: any[] = [];
   showError: boolean = false;
   errorText: string = "Error: Something went wrong!";
 
   constructor(private taskService: TaskService) {
-    this.listTaskRequisitions();
+    this.listTasks();
   }
 
-  listTaskRequisitions() {
+  listTasks() {
     this.taskService.listTasks()
-      .then((taskRequisitionList: any) => {
-        this.taskList = taskRequisitionList;
+      .then((tasks: any) => {
+        this.taskList = tasks;
+        for (let task of this.taskList) {
+          if (task.status === "Pending") {
+            this.pendingTasks.push(task);
+          }
+        }
       })
       .catch((err: any) => {
         console.error(err);

@@ -35,7 +35,7 @@ export default class taskController implements ITaskController {
   public async getOrderedTasks(req: Request, res: Response, next: NextFunction) {
     try {
       const tasksOrError = await this.taskServiceInstance.getOrderedTasksAllOptions() as Result<any>;
-
+      await this.taskServiceInstance.startTasks();
       if (tasksOrError.isFailure) {
         console.log("Error on the Controller")
         return res.status(404).send(tasksOrError.errorValue());
@@ -50,7 +50,7 @@ export default class taskController implements ITaskController {
   public async getOrderedTasksGenetic(req: Request, res: Response, next: NextFunction) {
     try {
       const tasksOrError = await this.taskServiceInstance.getOrderedTasksGenetic() as Result<any>;
-
+      await this.taskServiceInstance.startTasks();
       if (tasksOrError.isFailure) {
         console.log("Error on the Controller")
         return res.status(404).send(tasksOrError.errorValue());
@@ -62,4 +62,5 @@ export default class taskController implements ITaskController {
       return next(e);
     }
   }
+
 }

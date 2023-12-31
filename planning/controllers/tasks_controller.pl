@@ -20,7 +20,8 @@ get_tasks_ordered_all_cases(Response) :-
   tasks_service:calculate_task_distances,
   tasks_service:get_list_of_task_distances(BestPermutation,_),
   tasks_service:format_response(BestPermutation,Responses),
-  Response = Responses, !.
+  Response = Responses,
+  retractall(bc:task(_,_,_)), !.
 
 get_tasks_ordered_genetic(Response) :-
   main:bootstrap,
@@ -29,4 +30,5 @@ get_tasks_ordered_genetic(Response) :-
   assertz(bc:tarefas(NumTasks)),
   tasks_service:gera(BestPermutation),
   tasks_service:format_response(BestPermutation,Responses),
-   Response = Responses, !.
+  Response = Responses,
+  retractall(bc:task(_,_,_)), !.
