@@ -69,17 +69,6 @@ export default class AuthController implements IAuthController {
     }
   }
 
-  public async superUserLogin(req: Request, res: Response, next: NextFunction) {
-    try {
-      const token = await this.authServiceInstance.superUserLogin(req.body.password);
-      if (token.isFailure) return res.status(400).send(token.errorValue());
-
-      return res.status(200).json(token.getValue());
-    } catch (e) {
-      return next(e);
-    }
-  }
-
   public async editData(req: Request, res: Response, next: NextFunction) {
     try {
       // @ts-ignore
@@ -87,6 +76,28 @@ export default class AuthController implements IAuthController {
       if (user.isFailure) return res.status(400).send(user.errorValue());
 
       return res.status(200).json(user.getValue());
+    } catch (e) {
+      return next(e);
+    }
+  }
+
+  public async getSignupRequests(req: Request, res: Response, next: NextFunction) {
+    try {
+      const signupRequests = await this.authServiceInstance.getSignupRequests();
+      if (signupRequests.isFailure) return res.status(400).send(signupRequests.errorValue());
+
+      return res.status(200).json(signupRequests.getValue());
+    } catch (e) {
+      return next(e);
+    }
+  }
+
+  public async evaluateSignupRequest(req: Request, res: Response, next: NextFunction) {
+    try {
+      const signupRequest = await this.authServiceInstance.evaluateSignupRequest(req.body.email, req.body.reason, req.body.status);
+      if (signupRequest.isFailure) return res.status(400).send(signupRequest.errorValue());
+
+      return res.status(200).json(signupRequest.getValue());
     } catch (e) {
       return next(e);
     }

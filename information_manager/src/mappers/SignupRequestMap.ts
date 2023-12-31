@@ -44,7 +44,15 @@ export class SignupRequestMap extends Mapper<SignupRequest> {
       email: signupRequest.email,
       phone: signupRequest.phone,
       nif: signupRequest.nif,
-      password: signupRequest.password.value
+      password: signupRequest.password
     };
+  }
+
+  public static listToDTO(requests: SignupRequest[]): ISignupRequestDTO[] {
+    let result: ISignupRequestDTO[] = [];
+    requests.forEach((floor) => {
+      result.push(SignupRequestMap.toDTO(floor));
+    });
+    return result;
   }
 }

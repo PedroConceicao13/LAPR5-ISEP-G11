@@ -53,6 +53,11 @@ export default async ({ expressApp }) => {
     path: config.repos.signupRequest.path
   };
 
+  const signupRequestRegistryRepo = {
+    name: config.repos.signupRequestRegistry.name,
+    path: config.repos.signupRequestRegistry.path
+  }
+
   const userSchema = {
     name: config.schemas.user.name,
     schema: config.schemas.user.schema
@@ -60,6 +65,10 @@ export default async ({ expressApp }) => {
   const signupRequestSchema = {
     name: config.schemas.signupRequest.name,
     schema: config.schemas.signupRequest.schema
+  };
+  const signupRequestRegistrySchema = {
+    name: config.schemas.signupRequestRegistry.name,
+    schema: config.schemas.signupRequestRegistry.schema
   };
 
 
@@ -256,6 +265,7 @@ export default async ({ expressApp }) => {
     schemas: [
       userSchema,
       signupRequestSchema,
+      signupRequestRegistrySchema,
       roleSchema,
       buildingSchema,
       floorSchema,
@@ -284,6 +294,7 @@ export default async ({ expressApp }) => {
       roleRepo,
       userRepo,
       signupRequestRepo,
+      signupRequestRegistryRepo,
       buildingRepo,
       floorRepo,
       roomRepo,

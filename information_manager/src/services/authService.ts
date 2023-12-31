@@ -12,13 +12,20 @@ import {SignupRequest} from "../domain/user/signupRequest";
 import {SignupRequestMap} from "../mappers/SignupRequestMap";
 import {ISignupRequestDTO} from "../dto/ISignupRequestDTO";
 import {UserPassword} from "../domain/user/userPassword";
+import {SignupRequestRegistry} from "../domain/user/signupRequestRegistry";
+import {RegistryStatus} from "../domain/user/registryStatus";
+import ISignupRequestRegistryRepo from "./IRepos/ISignupRequestRegistryRepo";
+import {SignupRequestRegistryMap} from "../mappers/SignupRequestRegistryMap";
+import ISignupRequestRegistryDTO from "../dto/ISignupRequestRegistryDTO";
+
 const axios = require('axios');
 
 @Service()
 export default class AuthService implements IAuthService {
   constructor(
     @Inject(config.repos.user.name) private userRepo: IUserRepo,
-    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo
+    @Inject(config.repos.signupRequest.name) private signupRequestRepo: ISignupRequestRepo,
+    @Inject(config.repos.signupRequestRegistry.name) private signupRequestRegistryRepo: ISignupRequestRegistryRepo,
   ) {
   }
 
@@ -106,6 +113,34 @@ export default class AuthService implements IAuthService {
     }
   }
 
+  private async createAuth0Account(email: string, password: string): Promise<Result<IUserDTO>> {
+    try {
+      const token = await this.getAuth0ApiToken();
+      if (token.isFailure) return Result.fail<IUserDTO>(token.errorValue());
+
+      // send delete to auth0 service
+      const response = await axios.post(`https://${config.auth0_domain}/api/v2/users`, {
+        connection: "Username-Password-Authentication",
+        email: email,
+        password: password,
+        email_verified: true,
+        verify_email: false,
+        app_metadata: {
+          roles: ["USER"]
+        }
+      }, {
+        headers: {
+          'Authorization': `Bearer ${token.getValue()}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      return Result.ok<IUserDTO>(UserMap.toDTO(response));
+    } catch (e) {
+      return Result.fail<IUserDTO>(e);
+    }
+  }
+
   private async deleteAuth0Account(auth0UserId: string): Promise<Result<IUserDTO>> {
     try {
       const token = await this.getAuth0ApiToken();
@@ -121,24 +156,6 @@ export default class AuthService implements IAuthService {
 
       return Result.ok<IUserDTO>(UserMap.toDTO(response));
     } catch (e) {
-      return Result.fail<IUserDTO>(e);
-    }
-  }
-
-  public async superUserLogin(password: string): Promise<Result<IUserDTO>> {
-    try {
-      const response = await axios.post(`https://${config.auth0_domain}/oauth/token`, {
-        grant_type: 'password',
-        username: 'super@isep.ipp.pt',
-        password: password,
-        audience: `https://${config.auth0_domain}/api/v2/`,
-        client_id: config.auth0_client_id,
-        client_secret: config.auth0_client_secret,
-      });
-
-      return Result.ok<IUserDTO>(response.data.access_token);
-    } catch (e) {
-      console.log(e);
       return Result.fail<IUserDTO>(e);
     }
   }
@@ -171,6 +188,73 @@ export default class AuthService implements IAuthService {
       return Result.ok<IUserDTO>(UserMap.toDTO(saveResult));
     } catch (e) {
       return Result.fail<IUserDTO>(e);
+    }
+  }
+
+  public async getSignupRequests(): Promise<Result<ISignupRequestDTO[]>> {
+    try {
+      const signupRequests = await this.signupRequestRepo.findAll();
+      if (signupRequests === null) return Result.fail("No signup requests found");
+
+      return Result.ok<ISignupRequestDTO[]>(SignupRequestMap.listToDTO(signupRequests));
+    } catch (e) {
+      return Result.fail<ISignupRequestDTO[]>(e);
+    }
+  }
+
+  public async evaluateSignupRequest(email: string, reason: string, state: RegistryStatus): Promise<Result<ISignupRequestRegistryDTO>> {
+    try {
+      const signupRequest = await this.signupRequestRepo.findByEmail(email);
+      if (signupRequest === null) return Result.fail("Signup request not found");
+
+      const user = await this.userRepo.findByEmail(signupRequest.email);
+      if (user !== null) return Result.fail("User already exists");
+
+      if (state) {
+        // create user
+        const userOrError = await User.create({
+          firstName: signupRequest.firstName,
+          lastName: signupRequest.lastName,
+          email: signupRequest.email,
+          phone: signupRequest.phone,
+          nif: signupRequest.nif,
+          password: signupRequest.password,
+          role: "USER"
+        } as IUserDTO);
+        if (userOrError.isFailure) return Result.fail(userOrError.errorValue());
+
+        const createdUser = userOrError.getValue();
+
+        await this.userRepo.save(createdUser);
+
+        // create auth0 account
+        await this.createAuth0Account(signupRequest.email, signupRequest.password);
+      }
+
+      // create registry
+      const registryOrError = SignupRequestRegistry.create({
+        firstName: signupRequest.firstName,
+        lastName: signupRequest.lastName,
+        email: signupRequest.email,
+        reason: reason,
+        status: state
+      });
+      if (registryOrError.isFailure) return Result.fail(registryOrError.errorValue());
+
+      const createdRegistry = registryOrError.getValue();
+
+
+      // save a registry of the request
+      await this.signupRequestRegistryRepo.save(createdRegistry);
+
+
+      // delete pending signup request
+      await this.signupRequestRepo.delete(signupRequest.id.toString());
+
+
+      return Result.ok<ISignupRequestRegistryDTO>(SignupRequestRegistryMap.toDTO(createdRegistry));
+    } catch (e) {
+      return Result.fail<ISignupRequestRegistryDTO>(e.message);
     }
   }
 }

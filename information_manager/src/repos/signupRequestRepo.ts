@@ -4,11 +4,12 @@ import {Inject, Service} from "typedi";
 import {Model} from "mongoose";
 import {ISignupRequestPersistence} from "../dataschema/ISignupRequestPersistence";
 import {SignupRequestMap} from "../mappers/SignupRequestMap";
+import config from "../../config";
 
 @Service()
 export default class SignupRequestRepo implements ISignupRequestRepo {
   constructor(
-    @Inject("signupRequestSchema") private signupRequestSchema: Model<ISignupRequestPersistence & Document>,
+    @Inject(config.schemas.signupRequest.name) private signupRequestSchema: Model<ISignupRequestPersistence & Document>,
     @Inject("logger") private logger
   ) {
   }
@@ -21,8 +22,6 @@ export default class SignupRequestRepo implements ISignupRequestRepo {
   }
 
   public async save(signupRequest: SignupRequest): Promise<SignupRequest> {
-    console.log()
-
     const query = {domainId: signupRequest.id.toString()};
     const signupRequestDocument = await this.signupRequestSchema.findOne(query);
 
@@ -37,7 +36,7 @@ export default class SignupRequestRepo implements ISignupRequestRepo {
     if (signupRequest.email) signupRequestDocument.email = signupRequest.email;
     if (signupRequest.phone) signupRequestDocument.phone = signupRequest.phone;
     if (signupRequest.nif) signupRequestDocument.nif = signupRequest.nif;
-    if (signupRequest.password) signupRequestDocument.password = signupRequest.password.value;
+    if (signupRequest.password) signupRequestDocument.password = signupRequest.password;
     await signupRequestDocument.save();
 
     return signupRequest;
@@ -60,5 +59,11 @@ export default class SignupRequestRepo implements ISignupRequestRepo {
     const signupRequestDocument = await this.signupRequestSchema.findOne(query);
 
     return SignupRequestMap.toDomain(signupRequestDocument);
+  }
+
+  public async findAll(): Promise<SignupRequest[]> {
+    const signupRequestDocument = await this.signupRequestSchema.find();
+
+    return await Promise.all(signupRequestDocument.map((item) => SignupRequestMap.toDomain(item)));
   }
 }
