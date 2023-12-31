@@ -104,9 +104,11 @@ export class BetterSequenceTaskComponent {
 
   getTitle(task: any): string {
     if (task.type === "PickUpDelivery") {
-      return `${task.type}-${task.confirmationCode}`;
+      const code = task.id.substring(0, 6)
+      return `TASKPU-${code}`
     } else if (task.type === "Surveillance") {
-      return `${task.type}-${task.roomPickUpID}-${task.roomDeliveryID}`;
+      const code = task.id.substring(0, 6)
+      return `TASKS-${code}`;
     } else {
       return "No Type";
     }

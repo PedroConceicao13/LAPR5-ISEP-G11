@@ -81,7 +81,7 @@ save_tasks([Task|Rest]) :-
     % Verifica se já está no sistema
     Status = 'Pending',
     createSubstring(ID, Code),
-    concat_strings('REQPU', Code, TaskId),
+    concat_strings('TASKPU', Code, TaskId),
     \+ bc:task(TaskId, _, _), !,
     % Se não estiver salva
     assertz(bc:task(TaskId, Origin, End)),
@@ -95,7 +95,7 @@ save_surveillance_tasks([Task|Rest]) :-
     % Verifica se já está no sistema
     Status = 'Pending',
     createSubstring(ID, Code),
-    concat_strings('REQS', Code, TaskId),
+    concat_strings('TASKS', Code, TaskId),
     \+ bc:task(TaskId, _, _), !,
     % Se não estiver salva
     assertz(bc:task(TaskId, Origin, End)),
