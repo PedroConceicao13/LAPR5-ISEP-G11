@@ -1,4 +1,4 @@
-describe("home-adminComponent", () => {
+/*describe("home-adminComponent", () => {
   // let component: HomeAdminComponent;
   //
   // beforeEach(async () => {
@@ -8,4 +8,4 @@ describe("home-adminComponent", () => {
   // it("should create", () => {
   //   expect(component).to.be.true;
   // })
-})
+})*/

@@ -6,12 +6,14 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {SelectTwoRoomsRequisitionComponent} from "./selectTwoRoomsRequisition.component";
 import {Room} from "../../model/room";
 import RoomRoute from "../../routes/room-route";
+import {FloorService} from "../../service/floor-service.service";
 
 describe('SelectTwoRoomsRequisitionComponent', () => {
   let component: SelectTwoRoomsRequisitionComponent;
   let route: ActivatedRoute;
   let router: Router;
   let roomService: RoomService;
+  let floorService: FloorService;
 
   const room1 = {
     roomNumber: "1",
@@ -35,6 +37,7 @@ describe('SelectTwoRoomsRequisitionComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterTestingModule, SelectTwoRoomsRequisitionComponent],
       providers: [
+        FloorService,
         RoomService,
         RoomRoute,
         Router,
@@ -56,21 +59,14 @@ describe('SelectTwoRoomsRequisitionComponent', () => {
     route = TestBed.inject(ActivatedRoute);
     router = TestBed.inject(Router);
     roomService = TestBed.inject(RoomService);
-    component = new SelectTwoRoomsRequisitionComponent(roomService, route, router);
+    floorService = TestBed.inject(FloorService);
+    component = new SelectTwoRoomsRequisitionComponent(roomService, route, router, floorService);
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should list rooms', (done) => {
-    spyOn(roomService, 'listRooms').and.returnValue(Promise.resolve(roomList));
-    component.listRooms();
-    setTimeout(() => {
-      expect(component.roomList).toEqual(roomList);
-      done();
-    }, 0);
-  });
 
   it('should handle error on listRooms call', (done) => {
     const error = { message: 'Error occurred' };

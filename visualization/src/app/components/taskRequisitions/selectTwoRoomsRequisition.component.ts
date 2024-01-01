@@ -21,7 +21,7 @@ import { FloorService } from "../../service/floor-service.service";
     <div class="card-container">
       <h2>Select two rooms for the starting and final position</h2>
       <div *ngFor="let room of roomList" class="card" [class.selected]="isCardSelected(room)"
-           (click)="toggleSelection(room)">
+           (click)="toggleSelection(room)" [attr.data-cy]="'room-' + room.roomNumber">>
         <div class="card-body">
           <i class="fas fa-table-cells-large"></i>
           <h5 class="card-title">{{ room.roomNumber }}</h5>
@@ -37,7 +37,7 @@ import { FloorService } from "../../service/floor-service.service";
     <div class="error-box" [ngClass]="{'show': showError}">
       <p>{{ errorText }}</p>
     </div>
-    <button class="dynamic-button" type="button" (click)="selectRooms()" [disabled]="isChooseDisabled()">Select
+    <button data-cy="select-button" class="dynamic-button" type="button" (click)="selectRooms()" [disabled]="isChooseDisabled()">Select
     </button>
   `,
   styleUrls: ["../../components/paths/selectTwoRooms.component.scss"]

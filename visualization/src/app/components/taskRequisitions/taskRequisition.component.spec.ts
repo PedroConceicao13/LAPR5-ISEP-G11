@@ -4,24 +4,28 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { ActivatedRoute } from '@angular/router';
 import {TaskRequisitionComponent} from "./taskRequisition.component";
 import {TaskRequisitionService} from "../../service/taskRequisition-service.service";
+import {UserService} from "../../service/user-service.service";
 
 describe('TaskRequisitionComponent', () => {
   let component: TaskRequisitionComponent;
   let taskRequisitionService: TaskRequisitionService;
+  let userService: UserService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RouterTestingModule, TaskRequisitionComponent],
       providers: [
         { provide: TaskRequisitionService, useValue: { listTaskRequisitions: () => Promise.resolve([]) } },
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => '1' } } } }
+        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: { get: () => '1' } } } },
+        { provide: UserService, useValue: { profile: () => Promise.resolve({ email: 'test@test.com', firstName: 'Test', lastName: 'User' }) } } // Adicione esta linha
       ],
       declarations: []
     })
       .compileComponents();
 
     taskRequisitionService = TestBed.inject(TaskRequisitionService);
-    component = new TaskRequisitionComponent(taskRequisitionService);
+    userService = TestBed.inject(UserService);
+    component = new TaskRequisitionComponent(taskRequisitionService, userService);
   });
 
   it('should create', () => {
@@ -63,22 +67,25 @@ describe('TaskRequisitionComponent', () => {
 
   it('should return correct title for PickUpDelivery task', () => {
     const taskRequisition = {
+      id: '1234567890abcdef',
       type: 'PickUpDelivery',
       confirmationCode: '123'
     };
     const title = component.getTitle(taskRequisition);
-    expect(title).toEqual('PickUpDelivery-123');
+    expect(title).toEqual('REQPU-123456');
   });
 
   it('should return correct title for Surveillance task', () => {
     const taskRequisition = {
+      id: '1234567890abcdef',
       type: 'Surveillance',
       roomPickUpID: 'R1',
       roomDeliveryID: 'R2'
     };
     const title = component.getTitle(taskRequisition);
-    expect(title).toEqual('Surveillance-R1-R2');
+    expect(title).toEqual('REQS-123456');
   });
+
 
   it('should return "No Type" for task with no type', () => {
     const taskRequisition = {};
