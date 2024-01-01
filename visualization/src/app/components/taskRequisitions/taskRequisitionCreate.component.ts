@@ -26,7 +26,7 @@ import { UserService } from "../../service/user-service.service";
       <div class="form">
 
           <!-- Fields for Surveillance -->
-          <div *ngIf=" taskType === 'Surveillance'" class="surveillence">
+          <div *ngIf=" taskType === 'Surveillance'" class="surveillence" data-cy="surveillence-form">
               <h2>Surveillance Task Requisition</h2>
               <h3>Please fill the info</h3>
               <div class="form-row">
@@ -65,7 +65,7 @@ import { UserService } from "../../service/user-service.service";
           </div>
 
           <!-- Fields for Pickup Delivery -->
-          <div *ngIf="taskType === 'PickUpDelivery'" class="pickup-delivery">
+          <div *ngIf="taskType === 'PickUpDelivery'" class="pickup-delivery" data-cy="pickup-delivery-form">
               <h2>PickUpDelivery Task Requisition</h2>
               <h3>Please fill the info</h3>
               <div class="form-row">
@@ -162,21 +162,14 @@ export class TaskRequisitionCreateComponent {
   }
 
   createTaskRequisition() {
-
-
     if (this.taskType === "PickUpDelivery") {
-
       this.userService.profile().then(userProfile => {
-
         const senderName = (document.getElementById("senderName") as HTMLInputElement).value;
         const receiverName = (document.getElementById("receiverName") as HTMLInputElement).value;
         const senderContact = (document.getElementById("senderContact") as HTMLInputElement).value;
         const receiverContact = (document.getElementById("receiverContact") as HTMLInputElement).value;
-        //const roomPickUpId = (document.getElementById("roomPickUpId") as HTMLInputElement).value;
-        //const roomDeliveryId = (document.getElementById("roomDeliveryId") as HTMLInputElement).value;
         const confirmationCode = (document.getElementById("confirmationCode") as HTMLInputElement).value;
         const description = (document.getElementById("description") as HTMLInputElement).value;
-
         const userEmail = userProfile.email;
         console.log(userEmail); // This will log the email to the console
         console.log(this.roomPickUpId)
@@ -188,31 +181,16 @@ export class TaskRequisitionCreateComponent {
           this.router.navigate(["/taskRequisitions"]);
         })
           .catch(error => {
-            alert("Error! Something went wrong: " + error);
+              this.showErrorMessage(error.message);
+              alert("Error! Something went wrong: " + error);
           });
       }).catch(error => {
         console.error("Error getting user profile: ", error);
       });
-
-      /*this.taskRequisitionService.createPickUpDeliveryTaskRequisition(description, this.taskType, senderName, receiverName, senderContact,
-        receiverContact, confirmationCode, userEmail, roomPickUpId, roomDeliveryId).then(() => {
-          alert("Task Requisition created successfully!");
-          this.router.navigate(["/taskRequisitions"]);
-        })
-        .catch(error => {
-          alert("Error! Something went wrong: " + error);
-        });*/
     } else if (this.taskType === "Surveillance") {
-
       this.userService.profile().then(userProfile => {
-
-        //const roomPickUpId = (document.getElementById("roomPickUpId") as HTMLInputElement).value;
-        //const roomDeliveryId = (document.getElementById("roomDeliveryId") as HTMLInputElement).value;
         const phoneNumber = (document.getElementById("phoneNumber") as HTMLInputElement).value;
         const description = (document.getElementById("description") as HTMLInputElement).value;
-        //const floorId = (document.getElementById("floorId") as HTMLInputElement).value;
-
-
         const userEmail = userProfile.email;
         console.log(userEmail); // This will log the email to the console
         console.log(this.roomPickUpId)
@@ -233,22 +211,10 @@ export class TaskRequisitionCreateComponent {
       }).catch(error => {
         console.error("Error getting user profile: ", error);
       });
-
-      /*this.taskRequisitionService.createSurveillanceTaskRequisition(description, this.taskType, phoneNumber,
-        floorId, userEmail, roomPickUpId, roomDeliveryId)
-        .then(() => {
-          alert("Surveillance Task Requisition created successfully!");
-          this.router.navigate(["/taskRequisitions"]);
-        })
-        .catch(error => {
-          this.showErrorMessage(error.message);
-          alert("Error! Something went wrong: " + error);
-        });*/
     } else {
       alert("Please select a task type");
     }
   }
-
   showErrorMessage(message: string) {
     this.errorText = message;
     this.showError = true;
@@ -257,7 +223,6 @@ export class TaskRequisitionCreateComponent {
       this.hideError();
     }, 3000);
   }
-
   hideError() {
     this.showError = false;
   }
