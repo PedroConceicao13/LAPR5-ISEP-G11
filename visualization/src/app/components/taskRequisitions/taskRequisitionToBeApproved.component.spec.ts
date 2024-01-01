@@ -57,28 +57,20 @@ describe('TaskRequisitionToBeApprovedComponent', () => {
     });
 
 
-    /*it('should approve task', (done) => {
+    it('should approve task', () => {
         const taskRequisition = { id: '1' };
         spyOn(taskRequisitionService, 'approveTask').and.returnValue(Promise.resolve());
-        spyOn(router, 'navigateByUrl');
         component.approveTask(taskRequisition);
-        setTimeout(() => {
-            expect(taskRequisitionService.approveTask).toHaveBeenCalledWith(taskRequisition.id.toString());
-            expect(router.navigateByUrl).toHaveBeenCalled();
-            done();
-        }, 1500);
+        expect(taskRequisitionService.approveTask).toHaveBeenCalledWith(taskRequisition.id);
     });
 
-    it('should decline task', fakeAsync(() => {
+
+    it('should decline task', () => {
         const taskRequisition = { id: '1' };
         spyOn(taskRequisitionService, 'declineTask').and.returnValue(Promise.resolve());
-        spyOn(router, 'navigateByUrl');
         component.declineTask(taskRequisition);
-        tick(1500); // Simulate the passage of time until all pending asynchronous activities finish.
-        expect(taskRequisitionService.declineTask).toHaveBeenCalledWith(taskRequisition.id.toString());
-        expect(router.navigateByUrl).toHaveBeenCalled();
-    }));*/
-
+        expect(taskRequisitionService.declineTask).toHaveBeenCalledWith(taskRequisition.id);
+    });
 
     it('should show error message', () => {
         const message = 'Error occurred';
