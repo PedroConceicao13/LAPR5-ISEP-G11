@@ -21,7 +21,7 @@ import { FloorService } from "../../service/floor-service.service";
     <div class="card-container">
       <h2>Select two rooms for the starting and final position</h2>
       <div *ngFor="let room of roomList" class="card" [class.selected]="isCardSelected(room)"
-           (click)="toggleSelection(room)" [attr.data-cy]="'room-' + room.roomNumber">>
+           (click)="toggleSelection(room)" [attr.data-cy]="'room-' + room.roomNumber">
         <div class="card-body">
           <i class="fas fa-table-cells-large"></i>
           <h5 class="card-title">{{ room.roomNumber }}</h5>
