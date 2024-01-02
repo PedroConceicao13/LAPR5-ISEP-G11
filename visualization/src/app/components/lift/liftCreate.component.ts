@@ -9,7 +9,7 @@ import { LiftService } from "../../service/lift-service.service";
   imports: [CommonModule, RouterLink],
   template: `
       <nav>
-          <a [routerLink]="['/home']">
+          <a [routerLink]="['/homeCampus']">
               <i class="fa fa-home" aria-hidden="true"></i> Home
           </a>
           <!-- <a href="#about">About Us</a> -->

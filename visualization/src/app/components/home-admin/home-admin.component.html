@@ -3,10 +3,13 @@
   <!-- <a href="#about">About Us</a> -->
   <a [routerLink]="['/register']" data-item='Register'>Register</a>
   <a [routerLink]="['/evaluateRequests']" data-item='EvaluateRequests'>Evaluate Requests</a>
+  <a [routerLink]="['/homeCampus']" data-item='HomeCampus'>Home Campus</a>
+  <a [routerLink]="['/homeFleet']" data-item='HomeFleet'>Home Fleet</a>
+  <a [routerLink]="['/homeTask']" data-item='HomeTask'>Home Task</a>
   <img src="./assets/isepinho.png" alt="ISEP" class="isep">
 
   <a [routerLink]="['/profile']">
-    <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.firstName ?? user.nickname ?? "Not Found" }}!
+    <i class="fa fa-user" aria-hidden="true"></i> {{ user.firstName ?? user.nickname ?? "Not Found" }}
   </a>
 </nav>
 <div class="background">

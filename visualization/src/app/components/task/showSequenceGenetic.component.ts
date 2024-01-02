@@ -12,7 +12,7 @@ import {RobotService} from "../../service/robot-service.service";
   imports: [CommonModule, RouterLink, HousingLocationComponent],
   template: `
     <nav>
-      <a [routerLink]="['/home']">
+      <a [routerLink]="['/homeTask']">
         <i class="fa fa-home" aria-hidden="true"></i> Home
       </a>
       <!-- <a href="#about">About Us</a> -->

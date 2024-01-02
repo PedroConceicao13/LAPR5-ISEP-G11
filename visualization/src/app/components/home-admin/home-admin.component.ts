@@ -1,6 +1,7 @@
 import {Router, RouterLink} from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {Component} from "@angular/core";
+import {Role} from "../../model/Role";
 
 @Component({
   selector: 'app-home-admin',
@@ -12,10 +13,10 @@ import {Component} from "@angular/core";
 export class HomeAdminComponent {
   user: any;
 
-  constructor(private router: Router) {
-    const user = localStorage.getItem('user');
-    if (user === null) this.router.navigate(['/']);
+  constructor(router: Router) {
+    let user = JSON.parse(localStorage.getItem('user') as string);
+    if (user === null || user?.role !== Role.ADMIN) router.navigate(['/']);
 
-    this.user = JSON.parse(user as string);
+    this.user = user;
   }
 }

@@ -10,7 +10,7 @@ import { CommonModule } from "@angular/common";
   imports: [CommonModule, RouterLink],
   template: `
       <nav>
-          <a href="/home">
+          <a href="/homeCampus">
               <i class="fa fa-home" aria-hidden="true"></i> Home
           </a>
           <!-- <a href="#about">About Us</a> -->

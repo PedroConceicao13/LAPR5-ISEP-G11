@@ -9,7 +9,7 @@ import { FloorService } from "../../service/floor-service.service";
     imports: [CommonModule, RouterLink],
     template: `
         <nav>
-            <a [routerLink]="['/home']">
+            <a [routerLink]="['/homeCampus']">
                 <i class="fa fa-home" aria-hidden="true"></i> Home
             </a>
             <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">

@@ -8,7 +8,7 @@ import { RouterLink } from "@angular/router";
   imports: [CommonModule, RouterLink],
   template: `
       <nav>
-          <a [routerLink]="['/home']">
+          <a [routerLink]="['/homeFleet']">
               <i class="fa fa-home" aria-hidden="true"></i> Home
           </a>
           <!-- <a href="#about">About Us</a> -->

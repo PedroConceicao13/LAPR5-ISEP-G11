@@ -1,19 +1,12 @@
 <nav>
   <a [routerLink]="['/home']"><i class="fa fa-home" aria-hidden="true"></i> Home</a>
-  <!-- <a href="#about">About Us</a> -->
-  <a [routerLink]="['/building']" data-item='Building'>Building</a>
-  <a [routerLink]="['/floor']" data-item='Floor'>Floor</a>
-  <a [routerLink]="['/room']" data-item='Room'>Room</a>
-  <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
-  <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
+
+  <a [routerLink]="['/taskRequisitions']" data-item='Robot'>Request Tasks</a>
   <a [routerLink]="['/selectTwoRooms']" data-item='Path'>Path</a>
-  <a [routerLink]="['/taskRequisitions']" data-item='Robot'>Tasks</a>
-  <a [routerLink]="['/register']" data-item='Register'>Register</a>
-  <a [routerLink]="['/betterSequenceTask']" data-item='BetterSequenceTask'>Better Sequence Task</a>
   <img src="./assets/isepinho.png" alt="ISEP" class="isep">
 
   <a [routerLink]="['/profile']" *ngIf="user; else loginLink">
-    <i class="fa fa-user" aria-hidden="true"></i> Welcome, {{ user.firstName ?? user.nickname ?? "Not Found" }}!
+    <i class="fa fa-user" aria-hidden="true"></i> {{ user.firstName ?? user.nickname ?? "Not Found" }}
   </a>
   <ng-template #loginLink>
     <a style="cursor: pointer; user-select: none" (click)="login()">

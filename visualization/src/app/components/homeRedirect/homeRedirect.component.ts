@@ -3,6 +3,7 @@ import {CommonModule} from "@angular/common";
 import {Component} from "@angular/core";
 import {AuthService} from "@auth0/auth0-angular";
 import {UserService} from "../../service/user-service.service";
+import {Role} from "../../model/Role";
 
 @Component({
   selector: 'app-homeRedirect',
@@ -34,10 +35,22 @@ export class HomeRedirectComponent {
         }
         localStorage.setItem('user', JSON.stringify(this.user));
 
-        if (this.user.role === "Administrator") {
-          this.router.navigate(['/homeAdmin']);
-        } else {
-          this.router.navigate(['/home']);
+        switch (this.user.role) {
+          case Role.ADMIN:
+            this.router.navigate(['/homeAdmin']);
+            break;
+          case Role.CAMPUS_MANAGER:
+            this.router.navigate(['/homeCampus']);
+            break;
+          case Role.FLEET_MANAGER:
+            this.router.navigate(['/homeFleet']);
+            break;
+          case Role.TASK_MANAGER:
+            this.router.navigate(['/homeTask']);
+            break;
+          default:
+            this.router.navigate(['/home']);
+            break;
         }
       }).catch((err) => {
         console.log(err);

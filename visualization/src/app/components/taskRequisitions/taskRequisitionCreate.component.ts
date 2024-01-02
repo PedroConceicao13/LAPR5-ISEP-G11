@@ -1,131 +1,130 @@
-import { Component } from "@angular/core";
+import {Component} from "@angular/core";
 
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
-import { TaskRequisitionService } from "../../service/taskRequisition-service.service";
-import { CommonModule, NgClass } from "@angular/common";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { AuthService } from "@auth0/auth0-angular";
-import { UserService } from "../../service/user-service.service";
+import {ActivatedRoute, Router, RouterLink} from "@angular/router";
+import {TaskRequisitionService} from "../../service/taskRequisition-service.service";
+import {CommonModule} from "@angular/common";
+import {FormsModule} from "@angular/forms";
+import {UserService} from "../../service/user-service.service";
 
 @Component({
   selector: "app-task-requisition-create",
   standalone: true,
   template: `
-      <nav>
-          <a [routerLink]="['/homeFleet']">
-              <i class="fa fa-home" aria-hidden="true"></i> Home
-          </a>
-          <!-- <a href="#about">About Us</a> -->
-          <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
-          <div class="logout">
-              <a [routerLink]="['/']">
-                  <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
-              </a>
-          </div>
-      </nav>
-      <div class="form">
-
-          <!-- Fields for Surveillance -->
-          <div *ngIf=" taskType === 'Surveillance'" class="surveillence" data-cy="surveillence-form">
-              <h2>Surveillance Task Requisition</h2>
-              <h3>Please fill the info</h3>
-              <div class="form-row">
-                  <!-- <div class="input-field">
-                      <label for="roomPickUpId">Room Pick Up Id</label>
-                      <input data-cy="roomPickUpId" type="text" placeholder="Room Pick Up Id" id="roomPickUpId">
-                  </div> -->
-
-                  <!-- <div class="input-field">
-                      <label for="roomDeliveryId">Room Delivery Id</label>
-                      <input data-cy="roomDeliveryId" type="text" placeholder="Room Delivery Id" id="roomDeliveryId">
-                  </div> -->
-              </div>
-
-              <div class="form-row">
-                  <div class="input-field">
-                      <label for="phoneNumber">Emergency Number</label>
-                      <input data-cy="phoneNumber" type="text" placeholder="Emergency Number" id="phoneNumber">
-                  </div>
-              </div>
-
-              <div class="form-row">
-                  <div class="input-field">
-                      <label for="description">Description</label>
-                      <input data-cy="description" type="text" placeholder="Description" id="description">
-                  </div>
-              </div>
-
-              <!-- <div class="form-row">
-                  <div class="input-field">
-                      <label for="floorId">Floor Id</label>
-                      <input data-cy="floorId" type="text" placeholder="Floor Id" id="floorId">
-                  </div>
-              </div> -->
-
-          </div>
-
-          <!-- Fields for Pickup Delivery -->
-          <div *ngIf="taskType === 'PickUpDelivery'" class="pickup-delivery" data-cy="pickup-delivery-form">
-              <h2>PickUpDelivery Task Requisition</h2>
-              <h3>Please fill the info</h3>
-              <div class="form-row">
-                  <div class="input-field">
-                      <label for="senderName">Sender Name</label>
-                      <input data-cy="senderName" type="text" placeholder="Sender Name" id="senderName">
-                  </div>
-
-                  <div class="input-field">
-                      <label for="receiverName">Receiver Name</label>
-                      <input data-cy="receiverName" type="text" placeholder="Receiver Name" id="receiverName">
-                  </div>
-              </div>
-
-              <div class="form-row">
-                  <div class="input-field">
-                      <label for="senderContact">Sender Contact</label>
-                      <input data-cy="senderContact" type="text" placeholder="Sender Contact" id="senderContact">
-                  </div>
-
-                  <div class="input-field">
-                      <label for="receiverContact">Receiver Contact</label>
-                      <input data-cy="receiverContact" type="text" placeholder="Receiver Contact"
-                             id="receiverContact">
-                  </div>
-              </div>
-
-              <div class="form-row">
-                  <!-- <div class="input-field">
-                      <label for="roomPickUpId">Room Pick Up Id</label>
-                      <input data-cy="roomPickUpId" type="text" placeholder="Room Pick Up Id" id="roomPickUpId">
-                  </div> -->
-
-                  <!-- <div class="input-field">
-                      <label for="roomDeliveryId">Room Delivery Id</label>
-                      <input data-cy="roomDeliveryId" type="text" placeholder="Room Delivery Id"
-                             id="roomDeliveryId">
-                  </div> -->
-              </div>
-
-              <div class="form-row">
-                  <div class="input-field">
-                      <label for="confirmationCode">Confirmation Code</label>
-                      <input data-cy="confirmationCode" type="text" placeholder="Confirmation Code"
-                             id="confirmationCode">
-                  </div>
-              </div>
-
-              <div class="form-row">
-                  <div class="input-field">
-                      <label for="description">Description</label>
-                      <input data-cy="description" type="text" placeholder="Description" id="description">
-                  </div>
-              </div>
-          </div>
-
-          <button data-cy="create-button" class="submit-button" type="button" (click)="createTaskRequisition()">
-              Submit
-          </button>
+    <nav>
+      <a [routerLink]="['/homeTask']">
+        <i class="fa fa-home" aria-hidden="true"></i> Home
+      </a>
+      <!-- <a href="#about">About Us</a> -->
+      <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">
+      <div class="logout">
+        <a [routerLink]="['/']">
+          <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
+        </a>
       </div>
+    </nav>
+    <div class="form">
+
+      <!-- Fields for Surveillance -->
+      <div *ngIf=" taskType === 'Surveillance'" class="surveillence" data-cy="surveillence-form">
+        <h2>Surveillance Task Requisition</h2>
+        <h3>Please fill the info</h3>
+        <div class="form-row">
+          <!-- <div class="input-field">
+              <label for="roomPickUpId">Room Pick Up Id</label>
+              <input data-cy="roomPickUpId" type="text" placeholder="Room Pick Up Id" id="roomPickUpId">
+          </div> -->
+
+          <!-- <div class="input-field">
+              <label for="roomDeliveryId">Room Delivery Id</label>
+              <input data-cy="roomDeliveryId" type="text" placeholder="Room Delivery Id" id="roomDeliveryId">
+          </div> -->
+        </div>
+
+        <div class="form-row">
+          <div class="input-field">
+            <label for="phoneNumber">Emergency Number</label>
+            <input data-cy="phoneNumber" type="text" placeholder="Emergency Number" id="phoneNumber">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="input-field">
+            <label for="description">Description</label>
+            <input data-cy="description" type="text" placeholder="Description" id="description">
+          </div>
+        </div>
+
+        <!-- <div class="form-row">
+            <div class="input-field">
+                <label for="floorId">Floor Id</label>
+                <input data-cy="floorId" type="text" placeholder="Floor Id" id="floorId">
+            </div>
+        </div> -->
+
+      </div>
+
+      <!-- Fields for Pickup Delivery -->
+      <div *ngIf="taskType === 'PickUpDelivery'" class="pickup-delivery" data-cy="pickup-delivery-form">
+        <h2>PickUpDelivery Task Requisition</h2>
+        <h3>Please fill the info</h3>
+        <div class="form-row">
+          <div class="input-field">
+            <label for="senderName">Sender Name</label>
+            <input data-cy="senderName" type="text" placeholder="Sender Name" id="senderName">
+          </div>
+
+          <div class="input-field">
+            <label for="receiverName">Receiver Name</label>
+            <input data-cy="receiverName" type="text" placeholder="Receiver Name" id="receiverName">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="input-field">
+            <label for="senderContact">Sender Contact</label>
+            <input data-cy="senderContact" type="text" placeholder="Sender Contact" id="senderContact">
+          </div>
+
+          <div class="input-field">
+            <label for="receiverContact">Receiver Contact</label>
+            <input data-cy="receiverContact" type="text" placeholder="Receiver Contact"
+                   id="receiverContact">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- <div class="input-field">
+              <label for="roomPickUpId">Room Pick Up Id</label>
+              <input data-cy="roomPickUpId" type="text" placeholder="Room Pick Up Id" id="roomPickUpId">
+          </div> -->
+
+          <!-- <div class="input-field">
+              <label for="roomDeliveryId">Room Delivery Id</label>
+              <input data-cy="roomDeliveryId" type="text" placeholder="Room Delivery Id"
+                     id="roomDeliveryId">
+          </div> -->
+        </div>
+
+        <div class="form-row">
+          <div class="input-field">
+            <label for="confirmationCode">Confirmation Code</label>
+            <input data-cy="confirmationCode" type="text" placeholder="Confirmation Code"
+                   id="confirmationCode">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="input-field">
+            <label for="description">Description</label>
+            <input data-cy="description" type="text" placeholder="Description" id="description">
+          </div>
+        </div>
+      </div>
+
+      <button data-cy="create-button" class="submit-button" type="button" (click)="createTaskRequisition()">
+        Submit
+      </button>
+    </div>
   `,
   imports: [
     RouterLink,
@@ -181,8 +180,8 @@ export class TaskRequisitionCreateComponent {
           this.router.navigate(["/taskRequisitions"]);
         })
           .catch(error => {
-              this.showErrorMessage(error.message);
-              alert("Error! Something went wrong: " + error);
+            this.showErrorMessage(error.message);
+            alert("Error! Something went wrong: " + error);
           });
       }).catch(error => {
         console.error("Error getting user profile: ", error);
@@ -215,6 +214,7 @@ export class TaskRequisitionCreateComponent {
       alert("Please select a task type");
     }
   }
+
   showErrorMessage(message: string) {
     this.errorText = message;
     this.showError = true;
@@ -223,6 +223,7 @@ export class TaskRequisitionCreateComponent {
       this.hideError();
     }, 3000);
   }
+
   hideError() {
     this.showError = false;
   }

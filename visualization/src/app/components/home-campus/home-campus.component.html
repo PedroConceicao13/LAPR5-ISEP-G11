@@ -1,0 +1,21 @@
+<nav>
+  <a *ngIf="!admin; else adminTemp" [routerLink]="['/homeCampus']"><i class="fa fa-home" aria-hidden="true"></i> Home</a>
+  <ng-template #adminTemp>
+    <a [routerLink]="['/homeAdmin']"><i class="fa fa-home" aria-hidden="true"></i> Home</a>
+  </ng-template>
+
+  <a [routerLink]="['/building']" data-item='Building'>Building</a>
+  <a [routerLink]="['/floor']" data-item='Floor'>Floor</a>
+  <a [routerLink]="['/room']" data-item='Room'>Room</a>
+  <a [routerLink]="['/lift']" data-item='Lift'>Lift</a>
+  <a [routerLink]="['/passage']" data-item='Passage'>Passage</a>
+  <img src="./assets/isepinho.png" alt="ISEP" class="isep">
+
+  <a [routerLink]="['/profile']" *ngIf="user">
+    <i class="fa fa-user" aria-hidden="true"></i> {{ user.firstName ?? user.nickname ?? "Not Found" }}
+  </a>
+</nav>
+<div class="background">
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>

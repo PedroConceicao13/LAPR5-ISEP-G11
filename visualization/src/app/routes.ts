@@ -24,7 +24,6 @@ import {ListBuildingWithMinAndMaxComponent} from "./components/building/ListBuil
 import {ChooseMinAndMaxFloorsComponent} from "./components/building/chooseMinAndMaxFloors.component";
 import {ListBuildingToListFloorsForRoomComponent} from "./components/room/listBuildingToListFloorsForRoom";
 import {ListFloorsOfBuildingForRoomComponent} from "./components/room/ListFloorsOfBuildingForRoom.component";
-import {HomeFleetComponent} from "./components/home/home-fleet.component";
 import {RobotTypeComponent} from "./components/robot_type/robotType.component";
 import {RobotTypeCreateComponent} from "./components/robot_type/robotTypeCreate.component";
 import {RobotComponent} from "./components/robot/robot.component";
@@ -77,6 +76,9 @@ import {ShowSequenceGeneticComponent} from "./components/task/showSequenceGeneti
 import {EvaluateRequestsComponent} from "./components/evaluate_requests/evaluate-requests.component";
 import {HomeRedirectComponent} from "./components/homeRedirect/homeRedirect.component";
 import {HomeAdminComponent} from "./components/home-admin/home-admin.component";
+import {HomeTaskComponent} from "./components/home-task/home-task.component";
+import {HomeFleetComponent} from "./components/home-fleet/home-fleet.component";
+import {HomeCampusComponent} from "./components/home-campus/home-campus.component";
 
 const routeConfig: Routes = [
   {
@@ -107,12 +109,27 @@ const routeConfig: Routes = [
   {
     path: "home",
     component: HomeComponent,
-    title: "RobDroneGo - Home Campus"
+    title: "RobDroneGo - Home"
   },
   {
     path: "homeAdmin",
     component: HomeAdminComponent,
     title: "RobDroneGo - Home Admin"
+  },
+  {
+    path: "homeCampus",
+    component: HomeCampusComponent,
+    title: "RobDroneGo - Home Campus"
+  },
+  {
+    path: "homeFleet",
+    component: HomeFleetComponent,
+    title: "RobDroneGo - Home Fleet"
+  },
+  {
+    path: "homeTask",
+    component: HomeTaskComponent,
+    title: "RobDroneGo - Home Task"
   },
   {
     path: "register",
@@ -323,11 +340,6 @@ const routeConfig: Routes = [
     path: "selectTasks",
     component: RobotTypeSelectTasksComponent,
     title: "RobDroneGo - Select Tasks"
-  },
-  {
-    path: "homeFleet",
-    component: HomeFleetComponent,
-    title: "RobDroneGo - Home Fleet"
   },
   {
     path: "details/:id",

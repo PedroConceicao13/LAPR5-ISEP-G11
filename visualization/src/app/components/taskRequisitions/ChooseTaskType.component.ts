@@ -8,7 +8,7 @@ import {Router, RouterLink} from "@angular/router";
   imports: [CommonModule, RouterLink],
   template: `
       <nav>
-          <a [routerLink]="['/home']">
+          <a [routerLink]="['/homeTask']">
               <i class="fa fa-home" aria-hidden="true"></i> Home
           </a>
           <img src="../../../assets/isepinho.png" alt="ISEP" class="isep">

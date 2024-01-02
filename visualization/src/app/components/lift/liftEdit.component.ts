@@ -10,7 +10,7 @@ import { FormsModule } from "@angular/forms";
   imports: [CommonModule, RouterLink, FormsModule],
   template: `
       <nav>
-          <a [routerLink]="['/home']">
+          <a [routerLink]="['/homeCampus']">
               <i class="fa fa-home" aria-hidden="true"></i> Home
           </a>
           <!-- <a href="#about">About Us</a> -->

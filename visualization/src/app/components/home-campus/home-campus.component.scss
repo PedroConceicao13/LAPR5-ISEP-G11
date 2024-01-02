@@ -1,0 +1,35 @@
+body {
+  height: 100%;
+  background-color: #f9f9f9;
+  display: inline-flex;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  justify-content: left;
+  background-color: #d04409;
+  padding: 10px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+nav a:hover {
+  background-color: #973407;
+  border-radius: 20px;
+}
+
+.isep {
+  height: 40px;
+  margin-left: auto;
+  margin-top: 10px; /* Adjust the top margin as needed */
+  margin-bottom: 23px; /* Adjust the bottom margin as needed */
+}

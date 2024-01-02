@@ -13,7 +13,6 @@ import {SignupRequest} from "../../../src/domain/user/signupRequest";
 import ISignupRequestRegistryRepo from "../../../src/services/IRepos/ISignupRequestRegistryRepo";
 import {RegistryStatus} from "../../../src/domain/user/registryStatus";
 import config from "../../../config";
-import {Result} from "../../../src/core/logic/Result";
 
 const axios = require('axios');
 const MockAdapter = require('axios-mock-adapter');
