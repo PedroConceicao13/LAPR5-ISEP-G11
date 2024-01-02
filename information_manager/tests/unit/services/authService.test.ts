@@ -11,6 +11,9 @@ import assert from "assert";
 import ISignupRequestRepo from "../../../src/services/IRepos/ISignupRequestRepo";
 import {SignupRequest} from "../../../src/domain/user/signupRequest";
 import ISignupRequestRegistryRepo from "../../../src/services/IRepos/ISignupRequestRegistryRepo";
+import {RegistryStatus} from "../../../src/domain/user/registryStatus";
+import config from "../../../config";
+import {Result} from "../../../src/core/logic/Result";
 
 const axios = require('axios');
 const MockAdapter = require('axios-mock-adapter');
@@ -452,6 +455,209 @@ describe("AuthService", function () {
 
     const result = await authService.editData(user.email, userData);
 
+    assert(result.isFailure);
+  });
+
+  it('should get all signup requests', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    when(signupRequestRepo.findAll()).thenResolve([signupRequest.getValue()]);
+
+    const result = await authService.getSignupRequests();
+
+    assert(result.isSuccess);
+  });
+
+  it('should handle signup request retrieval failure', async () => {
+    when(signupRequestRepo.findAll()).thenThrow(new Error('Unexpected error'));
+
+    const result = await authService.getSignupRequests();
+
+    assert(result.isFailure);
+  });
+
+  it('should handle signup request retrieval returning null', async () => {
+    when(signupRequestRepo.findAll()).thenResolve(null);
+
+    const result = await authService.getSignupRequests();
+
+    assert(result.isFailure);
+  });
+
+  it('should reject correctly a signup request', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(signupRequest.getValue());
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    when(signupRequestRegistryRepo.save(anything())).thenResolve(null);
+    when(signupRequestRepo.delete(anything())).thenResolve();
+
+    const result = await authService.evaluateSignupRequest(signupRequest.getValue().email, "I want to", RegistryStatus.REJECTED);
+
+    assert(result.isSuccess);
+  });
+
+  it('should approve correctly a signup request', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(signupRequest.getValue());
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    when(signupRequestRegistryRepo.save(anything())).thenResolve(null);
+    when(signupRequestRepo.delete(anything())).thenResolve();
+    when(userRepo.save(anything())).thenResolve(null);
+    axiosMock.onPost(`https://${config.auth0_domain}/api/v2/users`).reply(201, {})
+    axiosMock.onPost(`https://${config.auth0_domain}/oauth/token`).reply(200, {
+      data: {
+        access_token: 'token',
+      }
+    });
+
+    const result = await authService.evaluateSignupRequest(signupRequest.getValue().email, "I want to", RegistryStatus.APPROVED);
+
+    assert(result.isSuccess);
+  });
+
+  it('should not evaluate non existing signup request', async () => {
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(null);
+
+    const result = await authService.evaluateSignupRequest("pending@isep.ipp.pt", "I want to", RegistryStatus.APPROVED);
+
+    assert(result.isFailure);
+  });
+
+  it('should reject signup request if user already exists', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    const user = await User.create({
+      firstName: "Administrator",
+      lastName: "Administrator",
+      email: "pending@isep.ipp.pt",
+      phone: "912345678",
+      role: "ADMIN",
+    } as IUserDTO);
+
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(signupRequest.getValue());
+    when(userRepo.findByEmail(anything())).thenResolve(user.getValue());
+    when(signupRequestRegistryRepo.save(anything())).thenResolve(null);
+    when(signupRequestRepo.delete(anything())).thenResolve();
+    when(userRepo.save(anything())).thenResolve(null);
+    axiosMock.onPost(`https://${config.auth0_domain}/api/v2/users`).reply(201, {})
+    axiosMock.onPost(`https://${config.auth0_domain}/oauth/token`).reply(200, {
+      data: {
+        access_token: 'token',
+      }
+    });
+
+    const result = await authService.evaluateSignupRequest('pending@isep.ipp.pt', "I want to", RegistryStatus.APPROVED);
+
+    assert(result.isSuccess);
+    assert(result.getValue().status === RegistryStatus.REJECTED);
+  });
+
+  it('should handle signup request registry creation error at signup request evaluation', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(signupRequest.getValue());
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    when(signupRequestRegistryRepo.save(anything())).thenResolve(null);
+    when(signupRequestRepo.delete(anything())).thenResolve();
+    when(userRepo.save(anything())).thenResolve(null);
+    axiosMock.onPost(`https://${config.auth0_domain}/api/v2/users`).reply(201, {})
+    axiosMock.onPost(`https://${config.auth0_domain}/oauth/token`).reply(200, {
+      data: {
+        access_token: 'token',
+      }
+    });
+
+    const result = await authService.evaluateSignupRequest('pending@isep.ipp.pt', null, RegistryStatus.REJECTED);
+
+    assert(result.isFailure);
+  });
+
+  it('should handle any error thrown at signup request evaluation', async () => {
+    when(signupRequestRepo.findByEmail(anything())).thenThrow(new Error('Unexpected error'));
+
+    const result = await authService.evaluateSignupRequest('pending@isep.ipp.pt', "I want to", RegistryStatus.APPROVED);
+
+    assert(result.isFailure);
+  });
+
+  it('should handle get token failure at signup request evaluation', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(signupRequest.getValue());
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    when(signupRequestRegistryRepo.save(anything())).thenResolve(null);
+    when(signupRequestRepo.delete(anything())).thenResolve();
+    when(userRepo.save(anything())).thenResolve(null);
+    axiosMock.onPost(`https://${config.auth0_domain}/api/v2/users`).reply(201, {})
+    axiosMock.onPost(`https://${config.auth0_domain}/oauth/token`).reply(401, {});
+
+    const result = await authService.evaluateSignupRequest(signupRequest.getValue().email, "I want to", RegistryStatus.APPROVED);
+    assert(result.isFailure);
+  });
+
+  it('should handle auth0 creation failure at signup request evaluation', async () => {
+    const signupRequest = await SignupRequest.create({
+      firstName: 'John',
+      lastName: 'Doe',
+      email: 'pending@isep.ipp.pt',
+      phone: '912345678',
+      nif: '123456789',
+      password: 'P@ssword123',
+    });
+
+    when(signupRequestRepo.findByEmail(anything())).thenResolve(signupRequest.getValue());
+    when(userRepo.findByEmail(anything())).thenResolve(null);
+    when(signupRequestRegistryRepo.save(anything())).thenResolve(null);
+    when(signupRequestRepo.delete(anything())).thenResolve();
+    when(userRepo.save(anything())).thenResolve(null);
+    axiosMock.onPost(`https://${config.auth0_domain}/api/v2/users`).reply(401, {})
+    axiosMock.onPost(`https://${config.auth0_domain}/oauth/token`).reply(201, {});
+
+    const result = await authService.evaluateSignupRequest(signupRequest.getValue().email, "I want to", RegistryStatus.APPROVED);
     assert(result.isFailure);
   });
 });

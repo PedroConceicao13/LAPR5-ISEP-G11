@@ -210,7 +210,7 @@ export default class AuthService implements IAuthService {
       const user = await this.userRepo.findByEmail(signupRequest.email);
       if (user !== null) state = RegistryStatus.REJECTED; // user already exists
 
-      if (state) {
+      if (state === RegistryStatus.APPROVED) {
         // create user
         const userOrError = await User.create({
           firstName: signupRequest.firstName,
@@ -228,7 +228,8 @@ export default class AuthService implements IAuthService {
         await this.userRepo.save(createdUser);
 
         // create auth0 account
-        await this.createAuth0Account(signupRequest.email, signupRequest.password);
+        const auth0CreationResult = await this.createAuth0Account(signupRequest.email, signupRequest.password);
+        if (auth0CreationResult.isFailure) return Result.fail(auth0CreationResult.errorValue());
       }
 
       // create registry

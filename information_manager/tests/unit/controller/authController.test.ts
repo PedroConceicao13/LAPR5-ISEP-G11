@@ -9,6 +9,7 @@ import {IUserDTO} from "../../../src/dto/IUserDTO";
 // @ts-ignore
 import assert from "assert";
 import {User} from "../../../src/domain/user/user";
+import {RegistryStatus} from "../../../src/domain/user/registryStatus";
 
 
 describe('AuthController', function () {
@@ -90,7 +91,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.register(req as Request, res as Response, () => {});
+      await authController.register(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -122,7 +124,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.register(req as Request, res as Response, () => {});
+      await authController.register(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -192,7 +195,8 @@ describe('AuthController', function () {
     (authService.signup as sinon.SinonStub).resolves(Result.ok(signupRequest));
 
     // Act
-    await authController.signup(req as Request, res as Response, () => {});
+    await authController.signup(req as Request, res as Response, () => {
+    });
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
@@ -224,7 +228,8 @@ describe('AuthController', function () {
     (authService.signup as sinon.SinonStub).resolves(Result.fail(new Error('Failed to create signup request')));
 
     try {
-      await authController.signup(req as Request, res as Response, () => {});
+      await authController.signup(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -253,15 +258,15 @@ describe('AuthController', function () {
     (authService.signup as sinon.SinonStub).throws(new Error('Failed to create signup request'));
 
     try {
-      await authController.signup(req as Request, res as Response, () => {});
+      await authController.signup(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
   });
 
   it('should show profile successfully', async function () {
-    const req: Partial<Request> = {
-    };
+    const req: Partial<Request> = {};
 
     req["auth"] = {
       email: "email@isep.ipp.pt"
@@ -285,7 +290,8 @@ describe('AuthController', function () {
     (authService.profile as sinon.SinonStub).returns(Result.ok(user));
 
     // Act
-    await authController.profile(req as Request, res as Response, () => {});
+    await authController.profile(req as Request, res as Response, () => {
+    });
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
@@ -311,7 +317,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.profile(req as Request, res as Response, () => {});
+      await authController.profile(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -334,7 +341,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.profile(req as Request, res as Response, () => {});
+      await authController.profile(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -356,7 +364,8 @@ describe('AuthController', function () {
     (authService.deleteAccount as sinon.SinonStub).returns(Result.ok());
 
     // Act
-    await authController.deleteAccount(req as Request, res as Response, () => {});
+    await authController.deleteAccount(req as Request, res as Response, () => {
+    });
 
     // Assert
     sinon.assert.calledOnce(res.status as sinon.SinonStub);
@@ -381,7 +390,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.deleteAccount(req as Request, res as Response, () => {});
+      await authController.deleteAccount(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -404,7 +414,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.deleteAccount(req as Request, res as Response, () => {});
+      await authController.deleteAccount(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -476,7 +487,8 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.editData(req as Request, res as Response, () => {});
+      await authController.editData(req as Request, res as Response, () => {
+      });
     } catch (e) {
       assert(e)
     }
@@ -506,7 +518,165 @@ describe('AuthController', function () {
 
     // Act
     try {
-      await authController.editData(req as Request, res as Response, () => {});
+      await authController.editData(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should get signup requests successfully', async function () {
+    const req: Partial<Request> = {};
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    const signupRequests = [
+      {
+        firstName: "Test",
+        lastName: "Test",
+        email: "pending@isep.ipp.pt",
+        phone: "912345678",
+        nif: "123456789",
+      }
+    ];
+
+    (authService.getSignupRequests as sinon.SinonStub).returns(Result.ok(signupRequests));
+
+    // Act
+    await authController.getSignupRequests(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+    sinon.assert.calledOnce(res.json as sinon.SinonStub);
+    sinon.assert.calledWith(res.json as sinon.SinonStub, signupRequests);
+  });
+
+  it('should handle get signup requests failure', async function () {
+    const req: Partial<Request> = {};
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.getSignupRequests as sinon.SinonStub).returns(Result.fail(new Error('Failed to get signup requests')));
+
+    // Act
+    try {
+      await authController.getSignupRequests(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should handle any error thrown getting signup requests', async function () {
+    const req: Partial<Request> = {};
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.getSignupRequests as sinon.SinonStub).throws(new Error('Failed to get signup requests'));
+
+    // Act
+    try {
+      await authController.getSignupRequests(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should evaluate signup request successfully', async function () {
+    const req: Partial<Request> = {
+      body: {
+        email: "pending@isep.ipp.pt",
+        status: RegistryStatus.APPROVED,
+      }
+    };
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    }
+
+    const user = await User.create({
+      firstName: "Test",
+      lastName: "Test",
+      email: "pending@isep.ipp.pt",
+      phone: "912345678",
+      nif: "123456789",
+      role: "USER"
+    } as IUserDTO);
+
+    (authService.evaluateSignupRequest as sinon.SinonStub).returns(Result.ok(user));
+
+    // Act
+    await authController.evaluateSignupRequest(req as Request, res as Response, () => {
+    });
+
+    // Assert
+    sinon.assert.calledOnce(res.status as sinon.SinonStub);
+    sinon.assert.calledWith(res.status as sinon.SinonStub, 200);
+    sinon.assert.calledOnce(res.json as sinon.SinonStub);
+    sinon.assert.calledWith(res.json as sinon.SinonStub, user);
+  });
+
+  it('should handle evaluate signup request failure', async function () {
+    const req: Partial<Request> = {
+      body: {
+        email: "pending@isep.ipp.pt",
+        status: RegistryStatus.APPROVED,
+      }
+    };
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.evaluateSignupRequest as sinon.SinonStub).returns(Result.fail(new Error('Failed to evaluate signup request')));
+
+    // Act
+    try {
+      await authController.evaluateSignupRequest(req as Request, res as Response, () => {
+      });
+    } catch (e) {
+      assert(e)
+    }
+  });
+
+  it('should handle any error thrown evaluating signup request', async function () {
+    const req: Partial<Request> = {
+      body: {
+        email: "pending@isep.ipp.pt",
+        status: RegistryStatus.APPROVED,
+      }
+    };
+
+    const res: Partial<Response> = {
+      json: sinon.stub(),
+      status: sinon.stub().returnsThis(),
+      send: sinon.stub(),
+    };
+
+    (authService.evaluateSignupRequest as sinon.SinonStub).throws(new Error('Failed to evaluate signup request'));
+
+    // Act
+    try {
+      await authController.evaluateSignupRequest(req as Request, res as Response, () => {});
     } catch (e) {
       assert(e)
     }
