@@ -71,8 +71,8 @@ export class ShowSequenceGeneticComponent {
         this.tasks = pathData.tasks;
         const inputList: string[] = JSON.parse(this.tasks.replace(/'/g, '"'));
 
-        this.tasksS = inputList.filter(item => item.startsWith('REQS')).join(',');
-        this.tasksPU = inputList.filter(item => item.startsWith('REQPU')).join(',');
+        this.tasksS = inputList.filter(item => item.startsWith('TASKS')).join(',');
+        this.tasksPU = inputList.filter(item => item.startsWith('TASKPU')).join(',');
 
       }).catch((err: any) => {
       console.error(err);
